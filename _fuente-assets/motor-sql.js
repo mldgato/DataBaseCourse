@@ -215,12 +215,27 @@
   function nullRow(table, schema) { const data = {}, cols = {}; schema[table].forEach(c => { data[c] = null; cols[c] = true; }); return { data, __cols: cols, __table: table }; }
   function mkRow(table, obj, schema) { const cols = {}; schema[table].forEach(c => cols[c] = true); return { data: obj, __cols: cols, __table: table }; }
 
-  function execute(sql, db) {
+  function executeSelect(sql, db, _resolving) {
+    _resolving = _resolving || new Set();
     const ast = parse(sql);
-    const schema = db.schema, data = db.data;
+    // schema/data locales (copia superficial): permiten resolver vistas sin mutar
+    // el db original ni contaminar otras consultas.
+    const schema = Object.assign({}, db.schema);
+    const data = Object.assign({}, db.data);
     const tables = {}; // alias -> {name}
     function reg(ref) {
-      if (!(ref.name in data)) throw err("No encuentro la tabla '" + ref.name + "'. Tablas disponibles: " + Object.keys(data).join(", ") + ".");
+      if (!(ref.name in data)) {
+        if (db.views && ref.name in db.views) {
+          if (_resolving.has(ref.name)) throw err("La vista '" + ref.name + "' depende de sí misma (referencia circular).");
+          const nextResolving = new Set(_resolving); nextResolving.add(ref.name);
+          const sub = executeSelect(db.views[ref.name], db, nextResolving);
+          schema[ref.name] = sub.columns.slice();
+          data[ref.name] = sub.rows.map(r => { const o = {}; sub.columns.forEach((c, i) => o[c] = r[i]); return o; });
+        } else {
+          const viewNames = db.views ? Object.keys(db.views) : [];
+          throw err("No encuentro la tabla ni la vista '" + ref.name + "'. Tablas disponibles: " + Object.keys(db.data).join(", ") + (viewNames.length ? ". Vistas disponibles: " + viewNames.join(", ") : "") + ".");
+        }
+      }
       if (ref.alias in tables) throw err("El alias '" + ref.alias + "' está repetido.");
       tables[ref.alias] = ref.name;
     }
@@ -304,7 +319,366 @@
     return { columns, rows };
   }
 
-  const api = { execute, parse, tokenize };
+  /* ============================================================
+     Extensión DDL: CREATE TABLE / ALTER TABLE / DROP TABLE / TRUNCATE TABLE.
+     Cada sentencia opera sobre el objeto db { schema, data, meta } que se le
+     pase (mutándolo in-place). Usa cloneDB() para no tocar AUTOPRISMA global.
+     ============================================================ */
+
+  function ddlTokens(sql) { return tokenize(sql); }
+
+  function parseDataType(toks, pRef) {
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el tipo de dato de la columna.");
+    let type = toks[pRef.p++].v.toUpperCase();
+    if (toks[pRef.p] && toks[pRef.p].t === "(") {
+      pRef.p++;
+      const nums = [];
+      while (toks[pRef.p] && toks[pRef.p].t !== ")") {
+        if (toks[pRef.p].t === "num") { nums.push(toks[pRef.p].v); pRef.p++; }
+        else if (toks[pRef.p].t === ",") { pRef.p++; }
+        else throw err("Tipo de dato mal formado: se esperaba un número entre paréntesis, p. ej. VARCHAR(50).");
+      }
+      if (!toks[pRef.p]) throw err("Falta el paréntesis de cierre en el tipo de dato.");
+      pRef.p++;
+      type += "(" + nums.join(",") + ")";
+    }
+    return type;
+  }
+
+  // Definición de columna: nombre tipo [NOT NULL|NULL] [PRIMARY KEY] [UNIQUE] [DEFAULT valor]
+  function parseColumnDef(toks, pRef) {
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Se esperaba el nombre de una columna.");
+    const name = toks[pRef.p++].v;
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    const type = parseDataType(toks, pRef);
+    const col = { name, type, notNull: false, pk: false, unique: false, def: undefined };
+    for (;;) {
+      const tk = toks[pRef.p];
+      if (!tk) break;
+      const w = upv(tk);
+      if (w === "NOT" && upv(toks[pRef.p + 1]) === "NULL") { col.notNull = true; pRef.p += 2; continue; }
+      if (w === "NULL") { col.notNull = false; pRef.p += 1; continue; }
+      if (w === "PRIMARY" && upv(toks[pRef.p + 1]) === "KEY") { col.pk = true; col.notNull = true; pRef.p += 2; continue; }
+      if (w === "UNIQUE") { col.unique = true; pRef.p += 1; continue; }
+      if (w === "DEFAULT") {
+        pRef.p += 1;
+        const vt = toks[pRef.p];
+        if (!vt) throw err("Falta el valor después de DEFAULT.");
+        if (vt.t === "num" || vt.t === "str") { col.def = vt.v; pRef.p += 1; }
+        else if (vt.t === "id" && vt.v.toUpperCase() === "NULL") { col.def = null; pRef.p += 1; }
+        else throw err("El valor de DEFAULT no es válido.");
+        continue;
+      }
+      break;
+    }
+    return col;
+  }
+
+  function parseIdentList(toks, pRef) {
+    if (!toks[pRef.p] || toks[pRef.p].t !== "(") throw err("Se esperaba una lista de columnas entre paréntesis.");
+    pRef.p++;
+    const cols = [];
+    for (;;) {
+      if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Se esperaba el nombre de una columna.");
+      cols.push(toks[pRef.p++].v);
+      if (toks[pRef.p] && toks[pRef.p].t === ",") { pRef.p++; continue; }
+      break;
+    }
+    if (!toks[pRef.p] || toks[pRef.p].t !== ")") throw err("Falta el paréntesis de cierre ')'.");
+    pRef.p++;
+    return cols;
+  }
+
+  function newTableMeta() { return { types: {}, notNull: [], pk: [], unique: [], fks: [] }; }
+
+  function parseCreateTable(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "TABLE") throw err("Se esperaba TABLE después de CREATE.");
+    pRef.p++;
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la tabla después de CREATE TABLE.");
+    const name = toks[pRef.p++].v;
+    if (db.data[name]) throw err("La tabla '" + name + "' ya existe.");
+    if (!toks[pRef.p] || toks[pRef.p].t !== "(") throw err("Falta la lista de columnas entre paréntesis después del nombre de la tabla.");
+    pRef.p++;
+    const cols = [];
+    const meta = newTableMeta();
+    for (;;) {
+      const w = upv(toks[pRef.p]);
+      if (w === "PRIMARY" && upv(toks[pRef.p + 1]) === "KEY") {
+        pRef.p += 2;
+        meta.pk = meta.pk.concat(parseIdentList(toks, pRef));
+      } else if (w === "FOREIGN" && upv(toks[pRef.p + 1]) === "KEY") {
+        pRef.p += 2;
+        const fcols = parseIdentList(toks, pRef);
+        if (upv(toks[pRef.p]) !== "REFERENCES") throw err("Se esperaba REFERENCES después de FOREIGN KEY (...).");
+        pRef.p++;
+        if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la tabla referenciada después de REFERENCES.");
+        const refTable = toks[pRef.p++].v;
+        const refCols = parseIdentList(toks, pRef);
+        meta.fks.push({ cols: fcols, refTable, refCols });
+      } else if (w === "UNIQUE") {
+        pRef.p += 1;
+        meta.unique = meta.unique.concat(parseIdentList(toks, pRef));
+      } else {
+        const col = parseColumnDef(toks, pRef);
+        cols.push(col.name);
+        meta.types[col.name] = col.type;
+        if (col.notNull) meta.notNull.push(col.name);
+        if (col.pk) meta.pk.push(col.name);
+        if (col.unique) meta.unique.push(col.name);
+      }
+      if (toks[pRef.p] && toks[pRef.p].t === ",") { pRef.p++; continue; }
+      break;
+    }
+    if (!toks[pRef.p] || toks[pRef.p].t !== ")") throw err("Falta el paréntesis de cierre ')' de CREATE TABLE.");
+    pRef.p++;
+    if (pRef.p < toks.length) throw err("Sobra texto al final de la sentencia CREATE TABLE.");
+    db.schema[name] = cols;
+    db.data[name] = [];
+    db.meta[name] = meta;
+    return { ddl: true, action: "CREATE", table: name, message: "Tabla '" + name + "' creada con " + cols.length + " columna(s)." };
+  }
+
+  function requireTable(db, name, verb) {
+    if (!db.data[name]) throw err("No encuentro la tabla '" + name + "'" + (verb ? " para " + verb : "") + ". Tablas disponibles: " + Object.keys(db.data).join(", ") + ".");
+  }
+  function requireColumn(db, table, col) {
+    if (db.schema[table].indexOf(col) === -1) throw err("La columna '" + col + "' no existe en la tabla '" + table + "'.");
+  }
+  function removeFromArr(arr, v) { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); }
+
+  function parseAlterTable(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "TABLE") throw err("Se esperaba TABLE después de ALTER.");
+    pRef.p++;
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la tabla después de ALTER TABLE.");
+    const name = toks[pRef.p++].v;
+    requireTable(db, name, "ALTER TABLE");
+    const meta = db.meta[name] || (db.meta[name] = newTableMeta());
+    const action = upv(toks[pRef.p]);
+
+    if (action === "ADD") {
+      pRef.p++;
+      const w = upv(toks[pRef.p]);
+      if (w === "PRIMARY" && upv(toks[pRef.p + 1]) === "KEY") {
+        pRef.p += 2; meta.pk = meta.pk.concat(parseIdentList(toks, pRef));
+        return { ddl: true, action: "ALTER", table: name, message: "Clave primaria agregada a '" + name + "'." };
+      }
+      if (w === "FOREIGN" && upv(toks[pRef.p + 1]) === "KEY") {
+        pRef.p += 2; const fcols = parseIdentList(toks, pRef);
+        if (upv(toks[pRef.p]) !== "REFERENCES") throw err("Se esperaba REFERENCES después de FOREIGN KEY (...).");
+        pRef.p++;
+        const refTable = toks[pRef.p++].v;
+        const refCols = parseIdentList(toks, pRef);
+        meta.fks.push({ cols: fcols, refTable, refCols });
+        return { ddl: true, action: "ALTER", table: name, message: "Clave foránea agregada a '" + name + "'." };
+      }
+      if (w === "UNIQUE") { pRef.p += 1; meta.unique = meta.unique.concat(parseIdentList(toks, pRef)); return { ddl: true, action: "ALTER", table: name, message: "Restricción UNIQUE agregada a '" + name + "'." }; }
+      if (w === "COLUMN") pRef.p++;
+      const col = parseColumnDef(toks, pRef);
+      if (db.schema[name].indexOf(col.name) !== -1) throw err("La columna '" + col.name + "' ya existe en la tabla '" + name + "'.");
+      db.schema[name].push(col.name);
+      (db.data[name] || []).forEach(r => { r[col.name] = col.def !== undefined ? col.def : null; });
+      meta.types[col.name] = col.type;
+      if (col.notNull) meta.notNull.push(col.name);
+      if (col.pk) meta.pk.push(col.name);
+      if (col.unique) meta.unique.push(col.name);
+      return { ddl: true, action: "ALTER", table: name, message: "Columna '" + col.name + "' agregada a '" + name + "'." };
+    }
+
+    if (action === "DROP") {
+      pRef.p++;
+      if (upv(toks[pRef.p]) === "COLUMN") pRef.p++;
+      if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la columna después de DROP COLUMN.");
+      const colName = toks[pRef.p++].v;
+      requireColumn(db, name, colName);
+      removeFromArr(db.schema[name], colName);
+      (db.data[name] || []).forEach(r => { delete r[colName]; });
+      delete meta.types[colName];
+      removeFromArr(meta.notNull, colName); removeFromArr(meta.pk, colName); removeFromArr(meta.unique, colName);
+      return { ddl: true, action: "ALTER", table: name, message: "Columna '" + colName + "' eliminada de '" + name + "'." };
+    }
+
+    if (action === "MODIFY" || action === "ALTER") {
+      pRef.p++;
+      if (upv(toks[pRef.p]) === "COLUMN") pRef.p++;
+      const col = parseColumnDef(toks, pRef);
+      requireColumn(db, name, col.name);
+      meta.types[col.name] = col.type;
+      removeFromArr(meta.notNull, col.name); if (col.notNull) meta.notNull.push(col.name);
+      if (col.pk && meta.pk.indexOf(col.name) === -1) meta.pk.push(col.name);
+      if (col.unique && meta.unique.indexOf(col.name) === -1) meta.unique.push(col.name);
+      return { ddl: true, action: "ALTER", table: name, message: "Columna '" + col.name + "' modificada en '" + name + "'." };
+    }
+
+    throw err("Después de ALTER TABLE se esperaba ADD, DROP o MODIFY.");
+  }
+
+  function parseDropTable(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "TABLE") throw err("Se esperaba TABLE después de DROP.");
+    pRef.p++;
+    let ifExists = false;
+    if (upv(toks[pRef.p]) === "IF" && upv(toks[pRef.p + 1]) === "EXISTS") { ifExists = true; pRef.p += 2; }
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la tabla después de DROP TABLE.");
+    const name = toks[pRef.p++].v;
+    if (!db.data[name]) {
+      if (ifExists) return { ddl: true, action: "DROP", table: name, message: "La tabla '" + name + "' no existía; no se hizo nada." };
+      throw err("No se puede eliminar: la tabla '" + name + "' no existe.");
+    }
+    delete db.schema[name]; delete db.data[name]; delete db.meta[name];
+    return { ddl: true, action: "DROP", table: name, message: "Tabla '" + name + "' eliminada." };
+  }
+
+  function parseTruncateTable(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) === "TABLE") pRef.p++;
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la tabla después de TRUNCATE TABLE.");
+    const name = toks[pRef.p++].v;
+    requireTable(db, name, "TRUNCATE TABLE");
+    db.data[name] = [];
+    return { ddl: true, action: "TRUNCATE", table: name, message: "Se vaciaron los datos de '" + name + "' (la tabla sigue existiendo)." };
+  }
+
+  /* ---------- VIEW: CREATE VIEW / ALTER VIEW / DROP VIEW ---------- */
+
+  // Reconstruye una sub-lista de tokens como texto SQL válido (no preserva el
+  // formato original, pero el tokenizer no distingue espacios: alcanza para
+  // volver a parsear el SELECT que define la vista).
+  function tokensToSQL(toks, from) {
+    const parts = [];
+    for (let i = from; i < toks.length; i++) {
+      const t = toks[i];
+      if (t.t === "id") parts.push(t.v);
+      else if (t.t === "num") parts.push(String(t.v));
+      else if (t.t === "str") parts.push("'" + String(t.v).replace(/'/g, "''") + "'");
+      else if (t.t === "star") parts.push("*");
+      else if (t.t === "op") parts.push(t.v);
+      else parts.push(t.t); // "," "(" ")"
+    }
+    return parts.join(" ");
+  }
+
+  function parseCreateView(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "VIEW") throw err("Se esperaba VIEW después de CREATE.");
+    pRef.p++;
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la vista después de CREATE VIEW.");
+    const name = toks[pRef.p++].v;
+    if (db.data[name]) throw err("Ya existe una tabla llamada '" + name + "'; no puedes crear una vista con el mismo nombre.");
+    if (db.views && db.views[name]) throw err("La vista '" + name + "' ya existe. Usa ALTER VIEW para redefinirla o DROP VIEW para eliminarla primero.");
+    if (upv(toks[pRef.p]) !== "AS") throw err("Falta AS después del nombre de la vista (CREATE VIEW nombre AS SELECT ...).");
+    pRef.p++;
+    const selectSQL = tokensToSQL(toks, pRef.p);
+    if (!selectSQL.trim()) throw err("Falta la sentencia SELECT después de AS.");
+    executeSelect(selectSQL, db); // valida que el SELECT sea correcto antes de guardar la vista
+    if (!db.views) db.views = {};
+    db.views[name] = selectSQL;
+    pRef.p = toks.length;
+    return { ddl: true, action: "CREATE_VIEW", table: name, message: "Vista '" + name + "' creada." };
+  }
+
+  function parseAlterView(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "VIEW") throw err("Se esperaba VIEW después de ALTER.");
+    pRef.p++;
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la vista después de ALTER VIEW.");
+    const name = toks[pRef.p++].v;
+    if (!db.views || !db.views[name]) throw err("No se puede modificar: la vista '" + name + "' no existe. Usa CREATE VIEW para crearla primero.");
+    if (upv(toks[pRef.p]) !== "AS") throw err("Falta AS después del nombre de la vista (ALTER VIEW nombre AS SELECT ...).");
+    pRef.p++;
+    const selectSQL = tokensToSQL(toks, pRef.p);
+    if (!selectSQL.trim()) throw err("Falta la sentencia SELECT después de AS.");
+    executeSelect(selectSQL, db);
+    db.views[name] = selectSQL;
+    pRef.p = toks.length;
+    return { ddl: true, action: "ALTER_VIEW", table: name, message: "Vista '" + name + "' modificada." };
+  }
+
+  function parseDropView(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "VIEW") throw err("Se esperaba VIEW después de DROP.");
+    pRef.p++;
+    let ifExists = false;
+    if (upv(toks[pRef.p]) === "IF" && upv(toks[pRef.p + 1]) === "EXISTS") { ifExists = true; pRef.p += 2; }
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la vista después de DROP VIEW.");
+    const name = toks[pRef.p++].v;
+    if (!db.views || !db.views[name]) {
+      if (ifExists) return { ddl: true, action: "DROP_VIEW", table: name, message: "La vista '" + name + "' no existía; no se hizo nada." };
+      throw err("No se puede eliminar: la vista '" + name + "' no existe.");
+    }
+    delete db.views[name];
+    return { ddl: true, action: "DROP_VIEW", table: name, message: "Vista '" + name + "' eliminada." };
+  }
+
+  function executeDDL(sql, db) {
+    if (!db.meta) db.meta = {};
+    if (!db.views) db.views = {};
+    const toks = ddlTokens(sql);
+    const pRef = { p: 0 };
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    const kw = upv(toks[pRef.p]);
+    if (!kw) throw err("Sentencia vacía o no reconocida.");
+    pRef.p++;
+    const sub = upv(toks[pRef.p]);
+    let res;
+    if (kw === "CREATE") {
+      if (sub === "TABLE") res = parseCreateTable(toks, pRef, db);
+      else if (sub === "VIEW") res = parseCreateView(toks, pRef, db);
+      else throw err("Después de CREATE se esperaba TABLE o VIEW.");
+    } else if (kw === "ALTER") {
+      if (sub === "TABLE") res = parseAlterTable(toks, pRef, db);
+      else if (sub === "VIEW") res = parseAlterView(toks, pRef, db);
+      else throw err("Después de ALTER se esperaba TABLE o VIEW.");
+    } else if (kw === "DROP") {
+      if (sub === "TABLE") res = parseDropTable(toks, pRef, db);
+      else if (sub === "VIEW") res = parseDropView(toks, pRef, db);
+      else throw err("Después de DROP se esperaba TABLE o VIEW.");
+    } else if (kw === "TRUNCATE") res = parseTruncateTable(toks, pRef, db);
+    else throw err("No entiendo la sentencia: debe empezar con SELECT, CREATE, ALTER, DROP o TRUNCATE.");
+    if (pRef.p < toks.length) throw err("Sobra texto al final de la sentencia cerca de '" + (toks[pRef.p].v || toks[pRef.p].t) + "'.");
+    return res;
+  }
+
+  function cloneDB(db) {
+    return {
+      schema: JSON.parse(JSON.stringify(db.schema)),
+      data: JSON.parse(JSON.stringify(db.data)),
+      meta: JSON.parse(JSON.stringify(db.meta || {})),
+      views: JSON.parse(JSON.stringify(db.views || {})),
+    };
+  }
+
+  function splitStatements(sql) {
+    const out = []; let cur = "", inStr = false;
+    for (let i = 0; i < sql.length; i++) {
+      const c = sql[i];
+      if (c === "'" ) { inStr = !inStr; cur += c; continue; }
+      if (c === ";" && !inStr) { if (cur.trim()) out.push(cur.trim()); cur = ""; continue; }
+      cur += c;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
+  function executeScript(sql, db) {
+    const stmts = splitStatements(sql);
+    if (!stmts.length) throw err("Escribe al menos una sentencia SQL.");
+    let last = null;
+    for (const s of stmts) last = execute(s, db);
+    return last;
+  }
+
+  function execute(sql, db) {
+    const trimmed = sql.trim();
+    const m = /^([A-Za-z]+)/.exec(trimmed);
+    const first = m ? m[1].toUpperCase() : "";
+    if (first === "SELECT") return executeSelect(sql, db);
+    if (["CREATE", "ALTER", "DROP", "TRUNCATE"].includes(first)) return executeDDL(sql, db);
+    throw err("No entiendo la sentencia: debe empezar con SELECT, CREATE, ALTER, DROP o TRUNCATE.");
+  }
+
+  const api = { execute, executeScript, executeSelect, executeDDL, cloneDB, parse, tokenize };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.SQLMini = api;
 })(typeof window !== "undefined" ? window : globalThis);

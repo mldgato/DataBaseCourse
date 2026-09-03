@@ -48,14 +48,18 @@
       '<button class="btn soft reset" type="button">Restaurar</button>' +
       '<span class="hint">Ctrl/Cmd + Enter</span></div><div class="out"></div>';
     const ta = $("textarea", el), out = $(".out", el);
+    let localDB = SQL.cloneDB(DB);
     function run() {
       const sql = ta.value.trim();
       if (!sql) { out.innerHTML = '<div class="msg bad"><span class="ic">✗</span>Escribe una consulta.</div>'; return; }
-      try { out.innerHTML = renderTable(SQL.execute(sql, DB)); }
-      catch (e) { out.innerHTML = '<div class="msg err"><span class="ic">⚠</span>' + esc(e.message) + "</div>"; }
+      try {
+        const res = SQL.executeScript(sql, localDB);
+        if (res && res.ddl) out.innerHTML = '<div class="msg ok"><span class="ic">✓</span>' + esc(res.message) + "</div>" + renderTableState(tableState(localDB, res.table), res.table);
+        else out.innerHTML = renderTable(res);
+      } catch (e) { out.innerHTML = '<div class="msg err"><span class="ic">⚠</span>' + esc(e.message) + "</div>"; }
     }
     $(".run", el).addEventListener("click", run);
-    $(".reset", el).addEventListener("click", () => { ta.value = initialSQL || ""; out.innerHTML = ""; });
+    $(".reset", el).addEventListener("click", () => { ta.value = initialSQL || ""; out.innerHTML = ""; localDB = SQL.cloneDB(DB); });
     ta.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") run(); });
   };
 
@@ -82,6 +86,129 @@
     $(".check", el).addEventListener("click", check);
     $(".sol", el).addEventListener("click", () => {
       out.innerHTML = '<pre><code>' + esc(opts.solution) + "</code></pre>" + renderTable(expected);
+    });
+    ta.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") check(); });
+  };
+
+  // ---------- Ejercicios de DDL (CREATE / ALTER / DROP TABLE) ----------
+  function tableState(db, table) {
+    const schema = db.schema[table]; if (!schema) return null;
+    return { schema, meta: db.meta[table] || { types: {}, notNull: [], pk: [], unique: [], fks: [] } };
+  }
+  function canonState(s) {
+    if (!s) return "null";
+    const m = s.meta;
+    const fks = (m.fks || []).map(f => ({ cols: f.cols.slice().sort(), refTable: f.refTable, refCols: f.refCols.slice().sort() }))
+      .sort((a, b) => JSON.stringify(a) < JSON.stringify(b) ? -1 : 1);
+    return JSON.stringify({
+      schema: s.schema, types: m.types || {},
+      notNull: (m.notNull || []).slice().sort(),
+      pk: (m.pk || []).slice().sort(),
+      unique: (m.unique || []).slice().sort(),
+      fks,
+    });
+  }
+  function renderTableState(state, table) {
+    if (!state) return '<div class="msg bad"><span class="ic">✗</span>La tabla <code>' + esc(table) + "</code> no existe.</div>";
+    const m = state.meta;
+    let h = '<div class="tablebox"><table class="data"><thead><tr><th>Columna</th><th>Tipo</th><th>Restricciones</th></tr></thead><tbody>';
+    state.schema.forEach(c => {
+      const badges = [];
+      if ((m.pk || []).includes(c)) badges.push("PK");
+      if ((m.notNull || []).includes(c) && !(m.pk || []).includes(c)) badges.push("NOT NULL");
+      if ((m.unique || []).includes(c)) badges.push("UNIQUE");
+      (m.fks || []).forEach(f => { if (f.cols.includes(c)) badges.push("FK → " + f.refTable + "(" + f.refCols.join(",") + ")"); });
+      h += "<tr><td>" + esc(c) + "</td><td>" + esc(m.types[c] || "") + "</td><td>" + esc(badges.join(", ")) + "</td></tr>";
+    });
+    h += "</tbody></table></div>";
+    return h;
+  }
+
+  window.makeExerciseDDL = function (sel, opts) {
+    const el = $(sel); if (!el) return;
+    if (window.Xp) window.Xp.declare(sel);
+    const baseDB = opts.baseDB ? SQL.cloneDB(opts.baseDB) : SQL.cloneDB(DB);
+    el.innerHTML =
+      '<textarea class="sql" spellcheck="false">' + esc(opts.starter || "") + "</textarea>" +
+      '<div class="row"><button class="btn check" type="button">Comprobar</button>' +
+      '<button class="btn soft reset" type="button">Reiniciar</button>' +
+      '<button class="btn ghost sol" type="button">Ver solución</button></div><div class="out"></div>';
+    const ta = $("textarea", el), out = $(".out", el);
+    function check() {
+      const sql = ta.value.trim();
+      if (!sql) { out.innerHTML = '<div class="msg bad"><span class="ic">✗</span>Escribe tu sentencia SQL.</div>'; return; }
+      let db1 = SQL.cloneDB(baseDB), got;
+      try { SQL.executeScript(sql, db1); got = tableState(db1, opts.table); }
+      catch (e) { out.innerHTML = '<div class="msg err"><span class="ic">⚠</span>' + esc(e.message) + "</div>"; return; }
+      let dbE = SQL.cloneDB(baseDB), expected;
+      try { SQL.executeScript(opts.solution, dbE); expected = tableState(dbE, opts.table); } catch (e) { expected = undefined; }
+      const ok = expected !== undefined && canonState(got) === canonState(expected);
+      if (window.Xp) window.Xp.record(sel, ok);
+      out.innerHTML = (ok
+        ? '<div class="msg ok"><span class="ic">✓</span>¡Correcto! La estructura resultante coincide con lo esperado.</div>'
+        : '<div class="msg bad"><span class="ic">✗</span>Aún no coincide.' + (opts.hint ? " " + esc(opts.hint) : "") + "</div>") + renderTableState(got, opts.table);
+    }
+    $(".check", el).addEventListener("click", check);
+    $(".reset", el).addEventListener("click", () => { ta.value = opts.starter || ""; out.innerHTML = ""; });
+    $(".sol", el).addEventListener("click", () => {
+      let dbE = SQL.cloneDB(baseDB), expected;
+      try { SQL.executeScript(opts.solution, dbE); expected = tableState(dbE, opts.table); } catch (e) { expected = null; }
+      out.innerHTML = '<pre><code>' + esc(opts.solution) + "</code></pre>" + renderTableState(expected, opts.table);
+    });
+    ta.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") check(); });
+  };
+
+  // ---------- Ejercicios de VISTAS (CREATE / ALTER / DROP VIEW) ----------
+  // Se evalúa por RESULTADO, no por texto: tras correr el script del alumno,
+  // se consulta "SELECT * FROM <viewName>" (o se comprueba que la vista ya no
+  // exista, si opts.expectDropped) y se compara contra la misma consulta sobre
+  // el resultado de opts.solution. Así, dos SELECT distintos pero equivalentes
+  // dentro de la vista cuentan como correctos.
+  window.makeExerciseView = function (sel, opts) {
+    const el = $(sel); if (!el) return;
+    if (window.Xp) window.Xp.declare(sel);
+    const baseDB = opts.baseDB ? SQL.cloneDB(opts.baseDB) : SQL.cloneDB(DB);
+    el.innerHTML =
+      '<textarea class="sql" spellcheck="false">' + esc(opts.starter || "") + "</textarea>" +
+      '<div class="row"><button class="btn check" type="button">Comprobar</button>' +
+      '<button class="btn soft reset" type="button">Reiniciar</button>' +
+      '<button class="btn ghost sol" type="button">Ver solución</button></div><div class="out"></div>';
+    const ta = $("textarea", el), out = $(".out", el);
+    function viewOutcome(db1) {
+      if (opts.expectDropped) return { dropped: !(db1.views && opts.viewName in db1.views) };
+      return { rows: SQL.execute("SELECT * FROM " + opts.viewName, db1) };
+    }
+    function check() {
+      const sql = ta.value.trim();
+      if (!sql) { out.innerHTML = '<div class="msg bad"><span class="ic">✗</span>Escribe tu sentencia SQL.</div>'; return; }
+      let db1 = SQL.cloneDB(baseDB), got;
+      try { SQL.executeScript(sql, db1); got = viewOutcome(db1); }
+      catch (e) { out.innerHTML = '<div class="msg err"><span class="ic">⚠</span>' + esc(e.message) + "</div>"; return; }
+      let dbE = SQL.cloneDB(baseDB), expected;
+      try { SQL.executeScript(opts.solution, dbE); expected = viewOutcome(dbE); } catch (e) { expected = undefined; }
+      let ok = false;
+      if (expected !== undefined) {
+        ok = opts.expectDropped ? (got.dropped === expected.dropped && got.dropped === true)
+          : canon(got.rows, opts.orderSensitive) === canon(expected.rows, opts.orderSensitive);
+      }
+      if (window.Xp) window.Xp.record(sel, ok);
+      let bodyHtml;
+      if (opts.expectDropped) {
+        bodyHtml = got.dropped ? "<p class='hint'>La vista ya no existe.</p>" : "<p class='hint'>La vista todavía existe.</p>";
+      } else {
+        bodyHtml = renderTable(got.rows);
+      }
+      out.innerHTML = (ok
+        ? '<div class="msg ok"><span class="ic">✓</span>¡Correcto!</div>'
+        : '<div class="msg bad"><span class="ic">✗</span>Aún no coincide.' + (opts.hint ? " " + esc(opts.hint) : "") + "</div>") + bodyHtml;
+    }
+    $(".check", el).addEventListener("click", check);
+    $(".reset", el).addEventListener("click", () => { ta.value = opts.starter || ""; out.innerHTML = ""; });
+    $(".sol", el).addEventListener("click", () => {
+      let dbE = SQL.cloneDB(baseDB), expected, ok2 = true;
+      try { SQL.executeScript(opts.solution, dbE); expected = viewOutcome(dbE); } catch (e) { ok2 = false; }
+      const bodyHtml = !ok2 ? "" : (opts.expectDropped ? (expected.dropped ? "<p class='hint'>La vista queda eliminada.</p>" : "") : renderTable(expected.rows));
+      out.innerHTML = '<pre><code>' + esc(opts.solution) + "</code></pre>" + bodyHtml;
     });
     ta.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") check(); });
   };

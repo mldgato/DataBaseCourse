@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NULL frente a NOT NULL</title>
+<style>
+/* =====================================================================
+   Sistema de diseño (inspirado en Tailwind: paleta slate + índigo).
+   Actividades en formato "deck" de pasos, sin scroll vertical de página.
+   ===================================================================== */
+:root{
+  --slate-50:#f8fafc; --slate-100:#f1f5f9; --slate-200:#e2e8f0; --slate-300:#cbd5e1;
+  --slate-400:#94a3b8; --slate-500:#64748b; --slate-600:#475569; --slate-700:#334155;
+  --slate-800:#1e293b; --slate-900:#0f172a; --slate-950:#020617;
+  --indigo-50:#eef2ff; --indigo-100:#e0e7ff; --indigo-500:#6366f1; --indigo-600:#4f46e5; --indigo-700:#4338ca;
+  --emerald-50:#ecfdf5; --emerald-500:#10b981; --emerald-600:#059669; --emerald-700:#047857;
+  --rose-50:#fff1f2; --rose-500:#f43f5e; --rose-600:#e11d48; --rose-700:#be123c;
+  --amber-50:#fffbeb; --amber-500:#f59e0b; --amber-600:#d97706; --amber-700:#b45309;
+
+  --bg:var(--slate-100); --surface:#ffffff; --surface-2:var(--slate-50);
+  --ink:var(--slate-800); --ink-strong:var(--slate-900); --muted:var(--slate-500);
+  --line:var(--slate-200); --line-2:var(--slate-300);
+  --brand:var(--indigo-600); --brand-strong:var(--indigo-700); --brand-soft:var(--indigo-50); --brand-soft-ink:var(--indigo-700);
+  --ok:var(--emerald-600); --ok-soft:var(--emerald-50); --bad:var(--rose-600); --bad-soft:var(--rose-50);
+  --warn:var(--amber-600); --warn-soft:var(--amber-50);
+  --code-bg:var(--slate-900); --code-ink:#e2e8f0; --kw:#a5b4fc; --str:#6ee7b7; --num:#fcd34d; --cmt:#64748b;
+
+  --ring:0 0 0 3px rgba(99,102,241,.35);
+  --shadow-sm:0 1px 2px rgba(15,23,42,.06);
+  --shadow:0 4px 6px -1px rgba(15,23,42,.07),0 2px 4px -2px rgba(15,23,42,.05);
+  --shadow-lg:0 20px 45px -15px rgba(15,23,42,.25);
+  --r-sm:8px; --r:12px; --r-lg:16px; --r-xl:22px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:var(--slate-950); --surface:var(--slate-900); --surface-2:#111a2e;
+    --ink:var(--slate-100); --ink-strong:#ffffff; --muted:var(--slate-400);
+    --line:var(--slate-700); --line-2:#3d4c66;
+    --brand:var(--indigo-500); --brand-strong:#818cf8; --brand-soft:#1e2547; --brand-soft-ink:#c7d2fe;
+    --ok:var(--emerald-500); --ok-soft:#0c2a20; --bad:var(--rose-500); --bad-soft:#3a1420;
+    --warn:var(--amber-500); --warn-soft:#33260c;
+    --code-bg:#0b1424; --code-ink:#e2e8f0;
+    --shadow:0 4px 6px -1px rgba(0,0,0,.4),0 2px 4px -2px rgba(0,0,0,.3);
+    --shadow-lg:0 25px 55px -15px rgba(0,0,0,.65);
+  }
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:
+    radial-gradient(1200px 600px at 100% -10%, color-mix(in srgb,var(--brand) 10%, transparent), transparent 60%),
+    var(--bg);
+  color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+}
+
+/* ---------- App frame (no page scroll) ---------- */
+.app{height:100dvh;display:flex;flex-direction:column;padding:clamp(10px,2.5vh,26px) clamp(10px,3vw,26px)}
+.frame{
+  width:100%;max-width:960px;margin:auto;flex:1;min-height:0;display:flex;flex-direction:column;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--shadow-lg);overflow:hidden;
+}
+
+/* ---------- Header ---------- */
+.head{display:flex;align-items:center;gap:14px;padding:16px clamp(16px,3vw,30px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.head .crumb{font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.head .crumb b{color:var(--brand-strong)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.03em;
+  padding:5px 11px;border-radius:999px;border:1px solid transparent}
+.badge.practica{background:var(--brand-soft);color:var(--brand-soft-ink);border-color:color-mix(in srgb,var(--brand) 25%,transparent)}
+.badge.analogia{background:var(--amber-soft,var(--amber-50));color:var(--amber-700);border-color:color-mix(in srgb,var(--amber-600) 30%,transparent)}
+.head .spacer{flex:1}
+.steplabel{font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+
+/* ---------- Progress dots ---------- */
+.dots{display:flex;gap:7px;align-items:center}
+.dot{width:9px;height:9px;padding:0;border:none;border-radius:999px;background:var(--line-2);cursor:pointer;transition:all .2s}
+.dot.done{background:color-mix(in srgb,var(--brand) 55%,var(--line-2))}
+.dot.on{background:var(--brand);width:26px}
+
+/* ---------- Deck / steps ---------- */
+.deck{position:relative;flex:1;min-height:0}
+.step{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;
+  padding:clamp(16px,3vh,30px) clamp(18px,3.5vw,42px);
+  opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease;
+  overflow:auto}
+.step.active{opacity:1;visibility:visible;transform:none}
+.step::-webkit-scrollbar{width:8px}
+.step::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:99px}
+.step-body{margin:auto 0;display:flex;flex-direction:column;gap:14px;width:100%}
+
+h1,h2,h3{margin:0;color:var(--ink-strong);line-height:1.2;letter-spacing:-.02em}
+.step h2{font-size:clamp(20px,3.4vw,27px);font-weight:800}
+.step h3{font-size:16px;font-weight:700;color:var(--brand-strong)}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--brand)}
+p{margin:0;color:var(--ink)}
+.step p{font-size:clamp(14.5px,1.6vw,16.5px)}
+.muted{color:var(--muted)}
+ul.clean{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+ul.clean li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+ul.clean li::before{content:"";flex:none;width:7px;height:7px;margin-top:8px;border-radius:99px;background:var(--brand)}
+
+code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1.5px 6px;color:var(--brand-strong)}
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:var(--r);padding:14px 16px;overflow:auto;
+  font-family:var(--mono);font-size:13.5px;line-height:1.6;box-shadow:inset 0 0 0 1px rgba(148,163,184,.12)}
+pre code{background:none;border:none;padding:0;color:inherit}
+.kw{color:var(--kw);font-weight:600}.str{color:var(--str)}.num{color:var(--num)}.cmt{color:var(--cmt);font-style:italic}
+
+/* ---------- Callout ---------- */
+.callout{display:flex;gap:12px;padding:14px 16px;border-radius:var(--r);background:var(--surface-2);border:1px solid var(--line);font-size:14.5px}
+.callout .ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;background:var(--brand-soft);color:var(--brand-soft-ink)}
+.callout.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.callout.warn .ic{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.callout b{color:var(--ink-strong)}
+
+/* ---------- Data table ---------- */
+.tablebox{border:1px solid var(--line);border-radius:var(--r);overflow:auto;max-height:34vh;box-shadow:var(--shadow-sm)}
+table.data{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
+table.data th{position:sticky;top:0;background:var(--slate-800);color:#f8fafc;text-align:left;padding:8px 12px;font-weight:600;white-space:nowrap}
+table.data td{padding:7px 12px;border-top:1px solid var(--line);white-space:nowrap;color:var(--ink)}
+table.data tbody tr:nth-child(even) td{background:var(--surface-2)}
+table.data td.null{color:var(--muted);font-style:italic}
+table.data td.bad{background:var(--bad-soft)!important;color:var(--bad);font-weight:700}
+
+/* ---------- Schema cards ---------- */
+.schema{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.tcard{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.tcard .h{background:var(--surface-2);padding:7px 11px;font-weight:700;color:var(--ink-strong);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px}
+.tcard ul{list-style:none;margin:0;padding:7px 11px;display:flex;flex-direction:column;gap:2px}
+.tcard li{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.tcard li .pk{color:var(--brand-strong);font-weight:700}
+.tcard li .fk{color:var(--amber-700);font-weight:700}
+
+/* ---------- Controls / editor ---------- */
+textarea.sql,.editor{width:100%;min-height:84px;max-height:26vh;font-family:var(--mono);font-size:14px;line-height:1.55;
+  padding:12px 14px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface-2);color:var(--ink);resize:vertical;transition:box-shadow .15s,border-color .15s}
+textarea.sql:focus{outline:none;border-color:var(--brand);box-shadow:var(--ring)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-weight:650;font-size:14px;cursor:pointer;border:1px solid transparent;border-radius:10px;padding:9px 16px;
+  background:var(--brand);color:#fff;box-shadow:var(--shadow-sm);transition:filter .15s,transform .05s,background .15s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--brand-strong);border-color:var(--line-2)}
+.btn.ghost:hover{background:var(--brand-soft)}
+.btn.soft{background:var(--surface-2);color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.chip{font:inherit;font-size:13.5px;font-weight:650;cursor:pointer;border:1px solid var(--line-2);border-radius:999px;padding:7px 14px;background:var(--surface);color:var(--ink);transition:all .15s}
+.chip:hover{border-color:var(--brand)}
+.chip.sel{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* ---------- Feedback ---------- */
+.msg{padding:11px 14px;border-radius:var(--r);font-size:14px;font-weight:550;display:flex;gap:9px;align-items:flex-start;border:1px solid transparent}
+.msg .ic{flex:none;font-weight:800}
+.msg.ok{background:var(--ok-soft);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.msg.bad{background:var(--bad-soft);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.msg.err{background:var(--bad-soft);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,transparent);font-family:var(--mono);font-size:13px}
+.hint{font-size:13px;color:var(--muted)}
+.out{display:flex;flex-direction:column;gap:10px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:620px){.grid2{grid-template-columns:1fr}}
+
+/* ---------- Footer nav ---------- */
+.nav{display:flex;align-items:center;gap:12px;padding:12px clamp(16px,3vw,30px);border-top:1px solid var(--line);background:var(--surface-2)}
+.nav .spacer{flex:1}
+.nav .count{font-size:12.5px;color:var(--muted);font-weight:600}
+
+/* subtle entrance */
+.step.active .step-body>*{animation:rise .4s ease both}
+.step.active .step-body>*:nth-child(2){animation-delay:.04s}
+.step.active .step-body>*:nth-child(3){animation-delay:.08s}
+.step.active .step-body>*:nth-child(4){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Integración Xperienceed: botón Finalizar + banner ---------- */
+.btn.finish{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.finish:hover{filter:brightness(1.06)}
+.btn.finish:disabled{opacity:.7;cursor:default;filter:none}
+@media (prefers-color-scheme:dark){.btn.finish{color:#062012}}
+.xp-banner{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;
+  background:var(--ok);color:#fff;font-weight:700;font-size:15px;
+  padding:12px 22px;border-radius:999px;box-shadow:var(--shadow-lg);display:none}
+@media (prefers-color-scheme:dark){.xp-banner{color:#062012}}
+
+</style>
+</head>
+<body>
+<div class="app"><div class="frame">
+
+  <div class="head">
+    <span class="crumb">Unidad 2 · <b>Lección 2.1</b> › Tema 2.1.2</span>
+    <span class="badge practica">● Práctica con datos</span>
+    <span class="spacer"></span>
+    <span class="steplabel" data-steplabel></span>
+    <div class="dots" data-dots></div>
+  </div>
+
+  <div class="deck">
+    <section class="step"><div class="step-body">
+      <span class="kicker">DDL · Restricciones</span>
+      <h2>¿Es obligatorio, o puede quedar en blanco?</h2>
+      <p><b>NULL</b> representa la ausencia de valor: no es cero, ni una cadena vacía. <b>NOT NULL</b> obliga a que la columna siempre reciba un dato.</p>
+      <div class="callout"><div class="ic">📝</div><div>En un formulario de papel, un campo en blanco no es lo mismo que escribir "0" o "ninguno": nadie lo llenó. Así es <code>NULL</code> en la base de datos.</div></div>
+    </div></section>
+    <section class="step"><div class="step-body">
+      <span class="kicker">Explóralo</span>
+      <h2>Un cliente sin correo</h2>
+      <p>En AutoPrisma, <code>clientes.email</code> admite <code>NULL</code>: no todos los clientes lo proporcionan. Ejecuta la consulta y ubica la fila con <code>NULL</code>.</p>
+      <div id="pg"></div>
+    </div></section>
+    <section class="step"><div class="step-body">
+      <span class="kicker">Compruébalo tú</span>
+      <h2>Crea la tabla <code>resenas</code></h2>
+      <p>Crea la tabla <code>resenas</code> con: <code>id_resena</code> (INTEGER, clave primaria), <code>comentario</code> (VARCHAR(200), obligatorio) y <code>calificacion</code> (INTEGER, obligatorio). Deja el diseño lo más ajustado posible a lo que realmente es obligatorio.</p>
+      <div id="ex1"></div>
+      <h3 style="margin-top:6px">¿Cuál de estas columnas de AutoPrisma NO debería ser NOT NULL?</h3>
+      <div id="q1"></div>
+    </div></section>
+    <section class="step"><div class="step-body">
+      <span class="kicker">Lo esencial</span>
+      <h2>Para recordar</h2>
+      <ul class="clean">
+        <li><code>NULL</code> = ausencia de valor conocido; no equivale a cero ni a texto vacío.</li>
+        <li><code>NOT NULL</code> obliga a que la columna siempre tenga dato; si falta, el motor rechaza la operación.</li>
+        <li>Una clave primaria es siempre, de forma implícita, <code>NOT NULL</code>.</li>
+        <li>Pregunta clave: ¿puede existir una fila válida donde este dato todavía no se conozca?</li>
+      </ul>
+      <div class="callout"><div class="ic">🎯</div><div><b>Siguiente:</b> Tema 2.1.3 — ALTER TABLE.</div></div>
+    </div></section>
+  </div>
+
+  <div class="nav">
+    <button class="btn soft" data-prev type="button">← Anterior</button>
+    <span class="count" data-count></span>
+    <span class="spacer"></span>
+    <button class="btn" data-next type="button">Siguiente →</button>
+  </div>
+
+</div></div>
+<script>
+/* ============================================================
+   Integración con la plataforma Xperienceed (iframe + postMessage).
+   Contrato:
+     - Entrada:  { type:"html-task-start",  payload:{...estado guardado...} }
+     - Salida:   { type:"html-task-result", payload:{ score:{max,raw}, list:[{id,title,correct,userResponse,attempt}] } }
+   Puntaje por desempeño: max = ejercicios evaluables; raw = correctos.
+   ============================================================ */
+(function (w) {
+  "use strict";
+  var Xp = {
+    meta: { id: "tarea-html", title: "Actividad" },
+    items: {},            // id -> {answered, correct, attempts}
+    step: 0,
+    completed: false,
+    _deck: null,
+    _pending: null,
+    _ready: false,
+
+    init: function (meta) {
+      if (meta) {
+        if (meta.id) this.meta.id = meta.id;
+        if (meta.title) this.meta.title = meta.title;
+      }
+      return this;
+    },
+    // Un ejercicio evaluable se declara (cuenta para el total aunque no se responda).
+    declare: function (id) {
+      if (!this.items[id]) this.items[id] = { answered: false, correct: false, attempts: 0 };
+    },
+    // Registra (o actualiza) el resultado de un ejercicio evaluable.
+    record: function (id, correct) {
+      this.declare(id);
+      var it = this.items[id];
+      it.answered = true;
+      it.correct = !!correct;
+      it.attempts++;
+    },
+    setStep: function (n) { this.step = n; },
+
+    // El deck se registra al terminar de construirse.
+    attachDeck: function (api) {
+      this._deck = api;
+      this._ready = true;
+      if (this._pending) { this._applyRestore(this._pending); this._pending = null; }
+    },
+
+    _score: function () {
+      var ids = Object.keys(this.items);
+      if (!ids.length) return { max: 1, raw: this.completed ? 1 : 0 };
+      var raw = 0, self = this;
+      ids.forEach(function (k) { if (self.items[k].correct) raw++; });
+      return { max: ids.length, raw: raw };
+    },
+
+    finalizar: function () {
+      if (this.completed) return;
+      this.completed = true;
+      var s = this._score();
+      var result = {
+        type: "html-task-result",
+        payload: {
+          score: { max: s.max, raw: s.raw },
+          list: [{
+            id: this.meta.id,
+            title: this.meta.title,
+            correct: (s.max > 0 && s.raw === s.max) ? "true" : "false",
+            userResponse: "completed",
+            attempt: 1
+          }]
+        }
+      };
+      try { w.parent.postMessage(JSON.stringify(result), "*"); } catch (e) {}
+      if (this._deck && this._deck.onFinished) this._deck.onFinished(s);
+      this._banner(s);
+    },
+
+    _applyRestore: function (p) {
+      if (!p) return;
+      var st = (p.step !== undefined) ? p.step : (p.screen !== undefined ? p.screen : null);
+      if (st !== null && this._deck && typeof this._deck.go === "function") this._deck.go(st);
+      if (p.items && typeof p.items === "object") { for (var k in p.items) this.items[k] = p.items[k]; }
+      if (p.completed || p.moduleCompleted) {
+        this.completed = true;
+        if (this._deck && this._deck.markDone) this._deck.markDone();
+      }
+    },
+
+    _banner: function (s) {
+      var el = document.getElementById("xp-banner");
+      if (!el) {
+        el = document.createElement("div");
+        el.id = "xp-banner"; el.className = "xp-banner";
+        document.body.appendChild(el);
+      }
+      var txt = "Actividad completada";
+      if (s && s.max > 0) txt += " · " + s.raw + " / " + s.max + " correctas";
+      el.textContent = "✓ " + txt;
+      el.style.display = "block";
+      setTimeout(function () { el.style.display = "none"; }, 4000);
+    }
+  };
+
+  // Escuchar html-task-start desde el primer momento (antes de que el deck exista).
+  w.addEventListener("message", function (e) {
+    var data = e.data;
+    if (typeof data === "string") { try { data = JSON.parse(data); } catch (err) { return; } }
+    if (!data || data.type !== "html-task-start") return;
+    var payload = data.payload || {};
+    if (Xp._ready) Xp._applyRestore(payload); else Xp._pending = payload;
+  });
+
+  w.Xp = Xp;
+})(window);
+
+</script>
+<script>
+/* ============================================================
+   Mini-motor SQL (SELECT) para el curso ITS Databases.
+   Soporta: SELECT (col, t.col, *, t.*, AS), FROM t [alias],
+   [INNER|LEFT|RIGHT|FULL [OUTER]|CROSS] JOIN t [alias] ON cond,
+   WHERE (=, <>, !=, <, >, <=, >=, AND, OR, NOT, paréntesis),
+   ORDER BY col [ASC|DESC], ...
+   Devuelve { columns:[], rows:[[...]] } o lanza Error con mensaje amistoso.
+   ============================================================ */
+(function (global) {
+  "use strict";
+
+  function err(msg) { const e = new Error(msg); e.friendly = true; return e; }
+
+  // ---------- tokenizer ----------
+  function tokenize(sql) {
+    const toks = [];
+    let i = 0, n = sql.length;
+    const isW = c => /\s/.test(c);
+    const isD = c => /[0-9]/.test(c);
+    const isIdS = c => /[A-Za-z_]/.test(c);
+    const isId = c => /[A-Za-z0-9_.]/.test(c);
+    while (i < n) {
+      const c = sql[i];
+      if (isW(c)) { i++; continue; }
+      if (c === "'") { // string literal
+        let j = i + 1, s = "";
+        while (j < n) {
+          if (sql[j] === "'" && sql[j + 1] === "'") { s += "'"; j += 2; continue; }
+          if (sql[j] === "'") break;
+          s += sql[j++];
+        }
+        if (j >= n) throw err("Cadena de texto sin cerrar: falta una comilla simple (').");
+        toks.push({ t: "str", v: s }); i = j + 1; continue;
+      }
+      if (isD(c) || (c === "." && isD(sql[i + 1]))) {
+        let j = i, s = "";
+        while (j < n && /[0-9.]/.test(sql[j])) s += sql[j++];
+        toks.push({ t: "num", v: parseFloat(s) }); i = j; continue;
+      }
+      if (isIdS(c)) {
+        let j = i, s = "";
+        while (j < n && isId(sql[j])) s += sql[j++];
+        toks.push({ t: "id", v: s }); i = j; continue;
+      }
+      // operators
+      const two = sql.substr(i, 2);
+      if (two === "<=" || two === ">=" || two === "<>" || two === "!=") { toks.push({ t: "op", v: two === "!=" ? "<>" : two }); i += 2; continue; }
+      if ("=<>".includes(c)) { toks.push({ t: "op", v: c }); i++; continue; }
+      if (c === "(" || c === ")") { toks.push({ t: c }); i++; continue; }
+      if (c === ",") { toks.push({ t: "," }); i++; continue; }
+      if (c === "*") { toks.push({ t: "star" }); i++; continue; }
+      if (c === ";") { i++; continue; }
+      if (c === '"') throw err("En SQL el texto va entre comillas simples, no dobles. Escribe 'Toyota' en lugar de \"Toyota\".");
+      throw err("No entiendo el símbolo '" + c + "'.");
+    }
+    return toks;
+  }
+
+  const KW = new Set(["SELECT", "FROM", "WHERE", "INNER", "LEFT", "RIGHT", "FULL", "OUTER", "CROSS", "JOIN", "ON", "ORDER", "BY", "AS", "AND", "OR", "NOT", "ASC", "DESC", "IS", "NULL"]);
+  const up = s => (s || "").toUpperCase();
+
+  // ---------- parser ----------
+  function parse(sql) {
+    const toks = tokenize(sql);
+    let p = 0;
+    const peek = () => toks[p];
+    const next = () => toks[p++];
+    const isKw = (w) => peek() && peek().t === "id" && up(peek().v) === w;
+    const eatKw = (w) => { if (!isKw(w)) throw err("Se esperaba '" + w + "'."); p++; };
+
+    if (!isKw("SELECT")) throw err("La consulta debe comenzar con SELECT.");
+    eatKw("SELECT");
+
+    // select list
+    const selectList = [];
+    do {
+      if (peek() && peek().t === "star") { next(); selectList.push({ kind: "star" }); }
+      else if (peek() && peek().t === "id") {
+        const idv = next().v;
+        // t.* ?
+        if (idv.endsWith(".*")) { selectList.push({ kind: "tstar", table: idv.slice(0, -2) }); }
+        else {
+          let alias = null;
+          if (isKw("AS")) { eatKw("AS"); if (!peek() || peek().t !== "id") throw err("Falta el nombre del alias después de AS."); alias = next().v; }
+          else if (peek() && peek().t === "id" && !KW.has(up(peek().v))) { alias = next().v; }
+          selectList.push({ kind: "col", ref: idv, alias });
+        }
+      } else throw err("No entiendo un elemento de la lista del SELECT.");
+    } while (peek() && peek().t === "," && next());
+
+    if (!isKw("FROM")) throw err("Falta la cláusula FROM (¿de qué tabla quieres leer?).");
+    eatKw("FROM");
+
+    // from + joins
+    function readTableRef() {
+      if (!peek() || peek().t !== "id") throw err("Falta el nombre de la tabla después de FROM/JOIN.");
+      const name = next().v;
+      let alias = name;
+      if (isKw("AS")) { eatKw("AS"); alias = next().v; }
+      else if (peek() && peek().t === "id" && !KW.has(up(peek().v))) alias = next().v;
+      return { name, alias };
+    }
+    const from = readTableRef();
+    const joins = [];
+    while (peek() && peek().t === "id" && ["INNER", "LEFT", "RIGHT", "FULL", "CROSS", "JOIN"].includes(up(peek().v))) {
+      let type = "INNER";
+      if (isKw("INNER")) { eatKw("INNER"); type = "INNER"; }
+      else if (isKw("LEFT")) { eatKw("LEFT"); if (isKw("OUTER")) eatKw("OUTER"); type = "LEFT"; }
+      else if (isKw("RIGHT")) { eatKw("RIGHT"); if (isKw("OUTER")) eatKw("OUTER"); type = "RIGHT"; }
+      else if (isKw("FULL")) { eatKw("FULL"); if (isKw("OUTER")) eatKw("OUTER"); type = "FULL"; }
+      else if (isKw("CROSS")) { eatKw("CROSS"); type = "CROSS"; }
+      eatKw("JOIN");
+      const tr = readTableRef();
+      let on = null;
+      if (type !== "CROSS") {
+        if (!isKw("ON")) throw err("El " + type + " JOIN necesita una condición ON (por ejemplo: ON a.id = b.id).");
+        eatKw("ON");
+        on = parseExpr();
+      }
+      joins.push({ type, table: tr, on });
+    }
+
+    let where = null;
+    if (isKw("WHERE")) { eatKw("WHERE"); where = parseExpr(); }
+
+    let orderBy = [];
+    if (isKw("ORDER")) {
+      eatKw("ORDER"); eatKw("BY");
+      do {
+        if (!peek() || peek().t !== "id") throw err("Falta la columna después de ORDER BY.");
+        const ref = next().v; let dir = "ASC";
+        if (isKw("ASC")) { eatKw("ASC"); } else if (isKw("DESC")) { eatKw("DESC"); dir = "DESC"; }
+        orderBy.push({ ref, dir });
+      } while (peek() && peek().t === "," && next());
+    }
+
+    if (p < toks.length) throw err("Sobra texto al final de la consulta cerca de '" + (toks[p].v || toks[p].t) + "'.");
+    return { selectList, from, joins, where, orderBy };
+
+    // ---- expression parser (boolean) ----
+    function parseExpr() { return parseOr(); }
+    function parseOr() { let l = parseAnd(); while (isKw("OR")) { eatKw("OR"); const r = parseAnd(); l = { op: "OR", l, r }; } return l; }
+    function parseAnd() { let l = parseNot(); while (isKw("AND")) { eatKw("AND"); const r = parseNot(); l = { op: "AND", l, r }; } return l; }
+    function parseNot() { if (isKw("NOT")) { eatKw("NOT"); return { op: "NOT", l: parseNot() }; } return parseCmp(); }
+    function parseCmp() {
+      if (peek() && peek().t === "(") { next(); const e = parseOr(); if (!peek() || peek().t !== ")") throw err("Falta un paréntesis de cierre ')'."); next(); return e; }
+      const l = parseVal();
+      // IS NULL / IS NOT NULL
+      if (isKw("IS")) {
+        eatKw("IS"); let neg = false;
+        if (isKw("NOT")) { eatKw("NOT"); neg = true; }
+        eatKw("NULL");
+        return { op: neg ? "ISNOTNULL" : "ISNULL", l };
+      }
+      if (!peek() || peek().t !== "op") throw err("Falta un operador de comparación (=, <>, <, >, <=, >=).");
+      const o = next().v;
+      const r = parseVal();
+      return { op: o, l, r };
+    }
+    function parseVal() {
+      const tk = peek();
+      if (!tk) throw err("Se esperaba un valor o una columna.");
+      if (tk.t === "num") { next(); return { v: "lit", value: tk.v }; }
+      if (tk.t === "str") { next(); return { v: "lit", value: tk.v }; }
+      if (tk.t === "id") {
+        if (up(tk.v) === "NULL") { next(); return { v: "lit", value: null }; }
+        next(); return { v: "col", ref: tk.v };
+      }
+      throw err("Se esperaba un valor o una columna, pero apareció '" + (tk.v || tk.t) + "'.");
+    }
+  }
+
+  // ---------- executor ----------
+  function resolve(ctx, ref) {
+    if (ref.indexOf(".") >= 0) {
+      const [a, c] = ref.split(".");
+      if (!(a in ctx)) throw err("No reconozco la tabla/alias '" + a + "'. Alias disponibles: " + Object.keys(ctx).join(", ") + ".");
+      const row = ctx[a];
+      if (row && !(c in row.__cols)) throw err("La tabla '" + a + "' no tiene la columna '" + c + "'.");
+      return row ? row.data[c] : null;
+    }
+    // unqualified
+    let found = null, count = 0;
+    for (const a in ctx) { const row = ctx[a]; if (row && c_in(row, ref)) { found = row ? row.data[ref] : null; count++; } }
+    function c_in(row, col) { return col in row.__cols; }
+    if (count === 0) throw err("No existe la columna '" + ref + "' en ninguna tabla de la consulta.");
+    if (count > 1) throw err("La columna '" + ref + "' es ambigua (existe en varias tablas). Usa alias.columna, p. ej. v." + ref + ".");
+    return found;
+  }
+
+  function evalExpr(node, ctx) {
+    switch (node.op) {
+      case "OR": return evalExpr(node.l, ctx) || evalExpr(node.r, ctx);
+      case "AND": return evalExpr(node.l, ctx) && evalExpr(node.r, ctx);
+      case "NOT": return !evalExpr(node.l, ctx);
+      case "ISNULL": return valOf(node.l, ctx) === null;
+      case "ISNOTNULL": return valOf(node.l, ctx) !== null;
+      default: {
+        const a = valOf(node.l, ctx), b = valOf(node.r, ctx);
+        if (a === null || b === null) return false;
+        switch (node.op) {
+          case "=": return a === b;
+          case "<>": return a !== b;
+          case "<": return a < b;
+          case ">": return a > b;
+          case "<=": return a <= b;
+          case ">=": return a >= b;
+        }
+      }
+    }
+    throw err("Operador no soportado.");
+  }
+  function valOf(v, ctx) { return v.v === "lit" ? v.value : resolve(ctx, v.ref); }
+
+  function nullRow(table, schema) { const data = {}, cols = {}; schema[table].forEach(c => { data[c] = null; cols[c] = true; }); return { data, __cols: cols, __table: table }; }
+  function mkRow(table, obj, schema) { const cols = {}; schema[table].forEach(c => cols[c] = true); return { data: obj, __cols: cols, __table: table }; }
+
+  function executeSelect(sql, db) {
+    const ast = parse(sql);
+    const schema = db.schema, data = db.data;
+    const tables = {}; // alias -> {name}
+    function reg(ref) {
+      if (!(ref.name in data)) throw err("No encuentro la tabla '" + ref.name + "'. Tablas disponibles: " + Object.keys(data).join(", ") + ".");
+      if (ref.alias in tables) throw err("El alias '" + ref.alias + "' está repetido.");
+      tables[ref.alias] = ref.name;
+    }
+    reg(ast.from);
+    ast.joins.forEach(j => reg(j.table));
+
+    // start contexts
+    let ctxs = data[ast.from.name].map(r => ({ [ast.from.alias]: mkRow(ast.from.name, r, schema) }));
+
+    for (const j of ast.joins) {
+      const rAlias = j.table.alias, rName = j.table.name;
+      const rightRows = data[rName];
+      const out = [];
+      if (j.type === "CROSS") {
+        ctxs.forEach(c => rightRows.forEach(rr => out.push(Object.assign({}, c, { [rAlias]: mkRow(rName, rr, schema) }))));
+      } else if (j.type === "INNER" || j.type === "LEFT" || j.type === "FULL") {
+        const rightMatched = new Set();
+        ctxs.forEach(c => {
+          let matched = false;
+          rightRows.forEach((rr, ri) => {
+            const ctx = Object.assign({}, c, { [rAlias]: mkRow(rName, rr, schema) });
+            if (evalExpr(j.on, ctx)) { out.push(ctx); matched = true; rightMatched.add(ri); }
+          });
+          if (!matched && (j.type === "LEFT" || j.type === "FULL")) out.push(Object.assign({}, c, { [rAlias]: nullRow(rName, schema) }));
+        });
+        if (j.type === "FULL") rightRows.forEach((rr, ri) => { if (!rightMatched.has(ri)) { const c = {}; for (const a in tables) if (a !== rAlias) c[a] = nullRow(tables[a], schema); c[rAlias] = mkRow(rName, rr, schema); out.push(c); } });
+      } else if (j.type === "RIGHT") {
+        rightRows.forEach(rr => {
+          let matched = false;
+          ctxs.forEach(c => { const ctx = Object.assign({}, c, { [rAlias]: mkRow(rName, rr, schema) }); if (evalExpr(j.on, ctx)) { out.push(ctx); matched = true; } });
+          if (!matched) { const c = {}; for (const a in tables) if (a !== rAlias) c[a] = nullRow(tables[a], schema); c[rAlias] = mkRow(rName, rr, schema); out.push(c); }
+        });
+      }
+      ctxs = out;
+    }
+
+    // WHERE
+    if (ast.where) ctxs = ctxs.filter(c => evalExpr(ast.where, c));
+
+    // projection
+    const aliasesInOrder = [ast.from.alias, ...ast.joins.map(j => j.table.alias)];
+    const columns = [];
+    const getters = [];
+    function pushCol(name, getter) { columns.push(name); getters.push(getter); }
+    // detect duplicate simple names for star
+    ast.selectList.forEach(item => {
+      if (item.kind === "star") {
+        const simpleCount = {};
+        aliasesInOrder.forEach(a => schema[tables[a]].forEach(c => simpleCount[c] = (simpleCount[c] || 0) + 1));
+        aliasesInOrder.forEach(a => schema[tables[a]].forEach(c => { const nm = simpleCount[c] > 1 ? a + "." + c : c; pushCol(nm, ctx => ctx[a] ? ctx[a].data[c] : null); }));
+      } else if (item.kind === "tstar") {
+        const a = item.table;
+        if (!(a in tables)) throw err("No reconozco la tabla/alias '" + a + "' en '" + a + ".*'.");
+        schema[tables[a]].forEach(c => pushCol(a + "." + c, ctx => ctx[a] ? ctx[a].data[c] : null));
+      } else {
+        const ref = item.ref;
+        const name = item.alias || (ref.indexOf(".") >= 0 ? ref.split(".")[1] : ref);
+        pushCol(name, ctx => resolve(ctx, ref));
+      }
+    });
+
+    let rows = ctxs.map(ctx => getters.map(g => g(ctx)));
+
+    // ORDER BY
+    if (ast.orderBy.length) {
+      const keyG = ast.orderBy.map(o => ({ g: ctx => resolve(ctx, o.ref), dir: o.dir }));
+      const paired = ctxs.map((ctx, idx) => ({ ctx, row: rows[idx] }));
+      paired.sort((A, B) => {
+        for (const k of keyG) {
+          let a = k.g(A.ctx), b = k.g(B.ctx);
+          if (a === null && b === null) continue;
+          if (a === null) return 1; if (b === null) return -1;
+          if (a < b) return k.dir === "DESC" ? 1 : -1;
+          if (a > b) return k.dir === "DESC" ? -1 : 1;
+        }
+        return 0;
+      });
+      rows = paired.map(x => x.row);
+    }
+
+    return { columns, rows };
+  }
+
+  /* ============================================================
+     Extensión DDL: CREATE TABLE / ALTER TABLE / DROP TABLE / TRUNCATE TABLE.
+     Cada sentencia opera sobre el objeto db { schema, data, meta } que se le
+     pase (mutándolo in-place). Usa cloneDB() para no tocar AUTOPRISMA global.
+     ============================================================ */
+
+  function ddlTokens(sql) { return tokenize(sql); }
+
+  function parseDataType(toks, pRef) {
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el tipo de dato de la columna.");
+    let type = toks[pRef.p++].v.toUpperCase();
+    if (toks[pRef.p] && toks[pRef.p].t === "(") {
+      pRef.p++;
+      const nums = [];
+      while (toks[pRef.p] && toks[pRef.p].t !== ")") {
+        if (toks[pRef.p].t === "num") { nums.push(toks[pRef.p].v); pRef.p++; }
+        else if (toks[pRef.p].t === ",") { pRef.p++; }
+        else throw err("Tipo de dato mal formado: se esperaba un número entre paréntesis, p. ej. VARCHAR(50).");
+      }
+      if (!toks[pRef.p]) throw err("Falta el paréntesis de cierre en el tipo de dato.");
+      pRef.p++;
+      type += "(" + nums.join(",") + ")";
+    }
+    return type;
+  }
+
+  // Definición de columna: nombre tipo [NOT NULL|NULL] [PRIMARY KEY] [UNIQUE] [DEFAULT valor]
+  function parseColumnDef(toks, pRef) {
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Se esperaba el nombre de una columna.");
+    const name = toks[pRef.p++].v;
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    const type = parseDataType(toks, pRef);
+    const col = { name, type, notNull: false, pk: false, unique: false, def: undefined };
+    for (;;) {
+      const tk = toks[pRef.p];
+      if (!tk) break;
+      const w = upv(tk);
+      if (w === "NOT" && upv(toks[pRef.p + 1]) === "NULL") { col.notNull = true; pRef.p += 2; continue; }
+      if (w === "NULL") { col.notNull = false; pRef.p += 1; continue; }
+      if (w === "PRIMARY" && upv(toks[pRef.p + 1]) === "KEY") { col.pk = true; col.notNull = true; pRef.p += 2; continue; }
+      if (w === "UNIQUE") { col.unique = true; pRef.p += 1; continue; }
+      if (w === "DEFAULT") {
+        pRef.p += 1;
+        const vt = toks[pRef.p];
+        if (!vt) throw err("Falta el valor después de DEFAULT.");
+        if (vt.t === "num" || vt.t === "str") { col.def = vt.v; pRef.p += 1; }
+        else if (vt.t === "id" && vt.v.toUpperCase() === "NULL") { col.def = null; pRef.p += 1; }
+        else throw err("El valor de DEFAULT no es válido.");
+        continue;
+      }
+      break;
+    }
+    return col;
+  }
+
+  function parseIdentList(toks, pRef) {
+    if (!toks[pRef.p] || toks[pRef.p].t !== "(") throw err("Se esperaba una lista de columnas entre paréntesis.");
+    pRef.p++;
+    const cols = [];
+    for (;;) {
+      if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Se esperaba el nombre de una columna.");
+      cols.push(toks[pRef.p++].v);
+      if (toks[pRef.p] && toks[pRef.p].t === ",") { pRef.p++; continue; }
+      break;
+    }
+    if (!toks[pRef.p] || toks[pRef.p].t !== ")") throw err("Falta el paréntesis de cierre ')'.");
+    pRef.p++;
+    return cols;
+  }
+
+  function newTableMeta() { return { types: {}, notNull: [], pk: [], unique: [], fks: [] }; }
+
+  function parseCreateTable(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "TABLE") throw err("Se esperaba TABLE después de CREATE.");
+    pRef.p++;
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la tabla después de CREATE TABLE.");
+    const name = toks[pRef.p++].v;
+    if (db.data[name]) throw err("La tabla '" + name + "' ya existe.");
+    if (!toks[pRef.p] || toks[pRef.p].t !== "(") throw err("Falta la lista de columnas entre paréntesis después del nombre de la tabla.");
+    pRef.p++;
+    const cols = [];
+    const meta = newTableMeta();
+    for (;;) {
+      const w = upv(toks[pRef.p]);
+      if (w === "PRIMARY" && upv(toks[pRef.p + 1]) === "KEY") {
+        pRef.p += 2;
+        meta.pk = meta.pk.concat(parseIdentList(toks, pRef));
+      } else if (w === "FOREIGN" && upv(toks[pRef.p + 1]) === "KEY") {
+        pRef.p += 2;
+        const fcols = parseIdentList(toks, pRef);
+        if (upv(toks[pRef.p]) !== "REFERENCES") throw err("Se esperaba REFERENCES después de FOREIGN KEY (...).");
+        pRef.p++;
+        if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la tabla referenciada después de REFERENCES.");
+        const refTable = toks[pRef.p++].v;
+        const refCols = parseIdentList(toks, pRef);
+        meta.fks.push({ cols: fcols, refTable, refCols });
+      } else if (w === "UNIQUE") {
+        pRef.p += 1;
+        meta.unique = meta.unique.concat(parseIdentList(toks, pRef));
+      } else {
+        const col = parseColumnDef(toks, pRef);
+        cols.push(col.name);
+        meta.types[col.name] = col.type;
+        if (col.notNull) meta.notNull.push(col.name);
+        if (col.pk) meta.pk.push(col.name);
+        if (col.unique) meta.unique.push(col.name);
+      }
+      if (toks[pRef.p] && toks[pRef.p].t === ",") { pRef.p++; continue; }
+      break;
+    }
+    if (!toks[pRef.p] || toks[pRef.p].t !== ")") throw err("Falta el paréntesis de cierre ')' de CREATE TABLE.");
+    pRef.p++;
+    if (pRef.p < toks.length) throw err("Sobra texto al final de la sentencia CREATE TABLE.");
+    db.schema[name] = cols;
+    db.data[name] = [];
+    db.meta[name] = meta;
+    return { ddl: true, action: "CREATE", table: name, message: "Tabla '" + name + "' creada con " + cols.length + " columna(s)." };
+  }
+
+  function requireTable(db, name, verb) {
+    if (!db.data[name]) throw err("No encuentro la tabla '" + name + "'" + (verb ? " para " + verb : "") + ". Tablas disponibles: " + Object.keys(db.data).join(", ") + ".");
+  }
+  function requireColumn(db, table, col) {
+    if (db.schema[table].indexOf(col) === -1) throw err("La columna '" + col + "' no existe en la tabla '" + table + "'.");
+  }
+  function removeFromArr(arr, v) { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); }
+
+  function parseAlterTable(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "TABLE") throw err("Se esperaba TABLE después de ALTER.");
+    pRef.p++;
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la tabla después de ALTER TABLE.");
+    const name = toks[pRef.p++].v;
+    requireTable(db, name, "ALTER TABLE");
+    const meta = db.meta[name] || (db.meta[name] = newTableMeta());
+    const action = upv(toks[pRef.p]);
+
+    if (action === "ADD") {
+      pRef.p++;
+      const w = upv(toks[pRef.p]);
+      if (w === "PRIMARY" && upv(toks[pRef.p + 1]) === "KEY") {
+        pRef.p += 2; meta.pk = meta.pk.concat(parseIdentList(toks, pRef));
+        return { ddl: true, action: "ALTER", table: name, message: "Clave primaria agregada a '" + name + "'." };
+      }
+      if (w === "FOREIGN" && upv(toks[pRef.p + 1]) === "KEY") {
+        pRef.p += 2; const fcols = parseIdentList(toks, pRef);
+        if (upv(toks[pRef.p]) !== "REFERENCES") throw err("Se esperaba REFERENCES después de FOREIGN KEY (...).");
+        pRef.p++;
+        const refTable = toks[pRef.p++].v;
+        const refCols = parseIdentList(toks, pRef);
+        meta.fks.push({ cols: fcols, refTable, refCols });
+        return { ddl: true, action: "ALTER", table: name, message: "Clave foránea agregada a '" + name + "'." };
+      }
+      if (w === "UNIQUE") { pRef.p += 1; meta.unique = meta.unique.concat(parseIdentList(toks, pRef)); return { ddl: true, action: "ALTER", table: name, message: "Restricción UNIQUE agregada a '" + name + "'." }; }
+      if (w === "COLUMN") pRef.p++;
+      const col = parseColumnDef(toks, pRef);
+      if (db.schema[name].indexOf(col.name) !== -1) throw err("La columna '" + col.name + "' ya existe en la tabla '" + name + "'.");
+      db.schema[name].push(col.name);
+      (db.data[name] || []).forEach(r => { r[col.name] = col.def !== undefined ? col.def : null; });
+      meta.types[col.name] = col.type;
+      if (col.notNull) meta.notNull.push(col.name);
+      if (col.pk) meta.pk.push(col.name);
+      if (col.unique) meta.unique.push(col.name);
+      return { ddl: true, action: "ALTER", table: name, message: "Columna '" + col.name + "' agregada a '" + name + "'." };
+    }
+
+    if (action === "DROP") {
+      pRef.p++;
+      if (upv(toks[pRef.p]) === "COLUMN") pRef.p++;
+      if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la columna después de DROP COLUMN.");
+      const colName = toks[pRef.p++].v;
+      requireColumn(db, name, colName);
+      removeFromArr(db.schema[name], colName);
+      (db.data[name] || []).forEach(r => { delete r[colName]; });
+      delete meta.types[colName];
+      removeFromArr(meta.notNull, colName); removeFromArr(meta.pk, colName); removeFromArr(meta.unique, colName);
+      return { ddl: true, action: "ALTER", table: name, message: "Columna '" + colName + "' eliminada de '" + name + "'." };
+    }
+
+    if (action === "MODIFY" || action === "ALTER") {
+      pRef.p++;
+      if (upv(toks[pRef.p]) === "COLUMN") pRef.p++;
+      const col = parseColumnDef(toks, pRef);
+      requireColumn(db, name, col.name);
+      meta.types[col.name] = col.type;
+      removeFromArr(meta.notNull, col.name); if (col.notNull) meta.notNull.push(col.name);
+      if (col.pk && meta.pk.indexOf(col.name) === -1) meta.pk.push(col.name);
+      if (col.unique && meta.unique.indexOf(col.name) === -1) meta.unique.push(col.name);
+      return { ddl: true, action: "ALTER", table: name, message: "Columna '" + col.name + "' modificada en '" + name + "'." };
+    }
+
+    throw err("Después de ALTER TABLE se esperaba ADD, DROP o MODIFY.");
+  }
+
+  function parseDropTable(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "TABLE") throw err("Se esperaba TABLE después de DROP.");
+    pRef.p++;
+    let ifExists = false;
+    if (upv(toks[pRef.p]) === "IF" && upv(toks[pRef.p + 1]) === "EXISTS") { ifExists = true; pRef.p += 2; }
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la tabla después de DROP TABLE.");
+    const name = toks[pRef.p++].v;
+    if (!db.data[name]) {
+      if (ifExists) return { ddl: true, action: "DROP", table: name, message: "La tabla '" + name + "' no existía; no se hizo nada." };
+      throw err("No se puede eliminar: la tabla '" + name + "' no existe.");
+    }
+    delete db.schema[name]; delete db.data[name]; delete db.meta[name];
+    return { ddl: true, action: "DROP", table: name, message: "Tabla '" + name + "' eliminada." };
+  }
+
+  function parseTruncateTable(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) === "TABLE") pRef.p++;
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la tabla después de TRUNCATE TABLE.");
+    const name = toks[pRef.p++].v;
+    requireTable(db, name, "TRUNCATE TABLE");
+    db.data[name] = [];
+    return { ddl: true, action: "TRUNCATE", table: name, message: "Se vaciaron los datos de '" + name + "' (la tabla sigue existiendo)." };
+  }
+
+  function executeDDL(sql, db) {
+    if (!db.meta) db.meta = {};
+    const toks = ddlTokens(sql);
+    const pRef = { p: 0 };
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    const kw = upv(toks[pRef.p]);
+    if (!kw) throw err("Sentencia vacía o no reconocida.");
+    pRef.p++;
+    let res;
+    if (kw === "CREATE") res = parseCreateTable(toks, pRef, db);
+    else if (kw === "ALTER") res = parseAlterTable(toks, pRef, db);
+    else if (kw === "DROP") res = parseDropTable(toks, pRef, db);
+    else if (kw === "TRUNCATE") res = parseTruncateTable(toks, pRef, db);
+    else throw err("No entiendo la sentencia: debe empezar con SELECT, CREATE, ALTER, DROP o TRUNCATE.");
+    if (pRef.p < toks.length) throw err("Sobra texto al final de la sentencia cerca de '" + (toks[pRef.p].v || toks[pRef.p].t) + "'.");
+    return res;
+  }
+
+  function cloneDB(db) {
+    return {
+      schema: JSON.parse(JSON.stringify(db.schema)),
+      data: JSON.parse(JSON.stringify(db.data)),
+      meta: JSON.parse(JSON.stringify(db.meta || {})),
+    };
+  }
+
+  function splitStatements(sql) {
+    const out = []; let cur = "", inStr = false;
+    for (let i = 0; i < sql.length; i++) {
+      const c = sql[i];
+      if (c === "'" ) { inStr = !inStr; cur += c; continue; }
+      if (c === ";" && !inStr) { if (cur.trim()) out.push(cur.trim()); cur = ""; continue; }
+      cur += c;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
+  function executeScript(sql, db) {
+    const stmts = splitStatements(sql);
+    if (!stmts.length) throw err("Escribe al menos una sentencia SQL.");
+    let last = null;
+    for (const s of stmts) last = execute(s, db);
+    return last;
+  }
+
+  function execute(sql, db) {
+    const trimmed = sql.trim();
+    const m = /^([A-Za-z]+)/.exec(trimmed);
+    const first = m ? m[1].toUpperCase() : "";
+    if (first === "SELECT") return executeSelect(sql, db);
+    if (["CREATE", "ALTER", "DROP", "TRUNCATE"].includes(first)) return executeDDL(sql, db);
+    throw err("No entiendo la sentencia: debe empezar con SELECT, CREATE, ALTER, DROP o TRUNCATE.");
+  }
+
+  const api = { execute, executeScript, executeSelect, executeDDL, cloneDB, parse, tokenize };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  global.SQLMini = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* Escenario base del curso: Concesionaria "AutoPrisma". */
+(function (global) {
+  const schema = {
+    sucursales: ["id_sucursal", "nombre", "ciudad"],
+    empleados: ["id_empleado", "nombre", "puesto", "id_sucursal", "comision_pct"],
+    clientes: ["id_cliente", "nombre", "ciudad", "email"],
+    vehiculos: ["id_vehiculo", "marca", "modelo", "anio", "precio", "id_sucursal", "disponible"],
+    ventas: ["id_venta", "id_vehiculo", "id_cliente", "id_empleado", "fecha", "precio_venta"],
+  };
+  const data = {
+    sucursales: [
+      { id_sucursal: 1, nombre: "AutoPrisma Centro", ciudad: "Guatemala" },
+      { id_sucursal: 2, nombre: "AutoPrisma Norte", ciudad: "Quetzaltenango" },
+      { id_sucursal: 3, nombre: "AutoPrisma Sur", ciudad: "Escuintla" },
+    ],
+    empleados: [
+      { id_empleado: 1, nombre: "Ana López", puesto: "Vendedor", id_sucursal: 1, comision_pct: 4.0 },
+      { id_empleado: 2, nombre: "Bruno Díaz", puesto: "Vendedor", id_sucursal: 1, comision_pct: 3.5 },
+      { id_empleado: 3, nombre: "Carla Ruiz", puesto: "Vendedor", id_sucursal: 2, comision_pct: 5.0 },
+      { id_empleado: 4, nombre: "Diego Mena", puesto: "Gerente", id_sucursal: 2, comision_pct: 2.0 },
+      { id_empleado: 5, nombre: "Elsa Peña", puesto: "Vendedor", id_sucursal: 3, comision_pct: 4.5 },
+      { id_empleado: 6, nombre: "Frank Soto", puesto: "Vendedor", id_sucursal: 1, comision_pct: 3.0 },
+    ],
+    clientes: [
+      { id_cliente: 1, nombre: "María Gómez", ciudad: "Guatemala", email: "maria@correo.com" },
+      { id_cliente: 2, nombre: "Luis Toc", ciudad: "Mixco", email: "luis@correo.com" },
+      { id_cliente: 3, nombre: "Sara Cano", ciudad: "Quetzaltenango", email: "sara@correo.com" },
+      { id_cliente: 4, nombre: "Iván Roca", ciudad: "Escuintla", email: null },
+      { id_cliente: 5, nombre: "Nora Vela", ciudad: "Guatemala", email: "nora@correo.com" },
+    ],
+    vehiculos: [
+      { id_vehiculo: 1, marca: "Toyota", modelo: "Corolla", anio: 2022, precio: 145000, id_sucursal: 1, disponible: 0 },
+      { id_vehiculo: 2, marca: "Toyota", modelo: "Hilux", anio: 2023, precio: 280000, id_sucursal: 1, disponible: 1 },
+      { id_vehiculo: 3, marca: "Honda", modelo: "Civic", anio: 2021, precio: 150000, id_sucursal: 2, disponible: 0 },
+      { id_vehiculo: 4, marca: "Honda", modelo: "CR-V", anio: 2023, precio: 245000, id_sucursal: 2, disponible: 1 },
+      { id_vehiculo: 5, marca: "Kia", modelo: "Sportage", anio: 2022, precio: 210000, id_sucursal: 3, disponible: 0 },
+      { id_vehiculo: 6, marca: "Kia", modelo: "Rio", anio: 2020, precio: 98000, id_sucursal: 3, disponible: 1 },
+      { id_vehiculo: 7, marca: "Nissan", modelo: "Sentra", anio: 2022, precio: 135000, id_sucursal: 1, disponible: 0 },
+      { id_vehiculo: 8, marca: "Mazda", modelo: "CX-5", anio: 2023, precio: 260000, id_sucursal: 2, disponible: 1 },
+    ],
+    ventas: [
+      { id_venta: 1, id_vehiculo: 1, id_cliente: 1, id_empleado: 1, fecha: "2025-01-15", precio_venta: 142000 },
+      { id_venta: 2, id_vehiculo: 3, id_cliente: 3, id_empleado: 3, fecha: "2025-02-03", precio_venta: 148000 },
+      { id_venta: 3, id_vehiculo: 5, id_cliente: 4, id_empleado: 5, fecha: "2025-02-20", precio_venta: 205000 },
+      { id_venta: 4, id_vehiculo: 7, id_cliente: 2, id_empleado: 1, fecha: "2025-03-11", precio_venta: 133000 },
+      { id_venta: 5, id_vehiculo: 1, id_cliente: 5, id_empleado: 2, fecha: "2025-03-18", precio_venta: 141000 },
+    ],
+  };
+  const db = { schema, data };
+  if (typeof module !== "undefined" && module.exports) module.exports = db;
+  global.AUTOPRISMA = db;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* Widgets SQL del curso: esquema, playground y ejercicios autoevaluados.
+   Requiere motor-sql.js (SQLMini) y datos.js (AUTOPRISMA). */
+(function () {
+  "use strict";
+  const DB = window.AUTOPRISMA, SQL = window.SQLMini;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+  function renderTable(res) {
+    if (!res || !res.columns) return "";
+    let h = '<div class="tablebox"><table class="data"><thead><tr>';
+    res.columns.forEach(c => h += "<th>" + esc(c) + "</th>");
+    h += "</tr></thead><tbody>";
+    if (!res.rows.length) h += '<tr><td colspan="' + res.columns.length + '" style="text-align:center;color:var(--muted)">(sin filas)</td></tr>';
+    res.rows.forEach(r => { h += "<tr>"; r.forEach(v => h += (v === null || v === undefined) ? '<td class="null">NULL</td>' : "<td>" + esc(v) + "</td>"); h += "</tr>"; });
+    h += "</tbody></table></div><div class='hint'>" + res.rows.length + " fila(s)</div>";
+    return h;
+  }
+  function canon(res, orderSensitive) {
+    const idx = res.columns.map((c, i) => [c.toLowerCase(), i]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+    const cols = idx.map(x => x[0]);
+    let rows = res.rows.map(r => idx.map(x => r[x[1]]));
+    const key = r => JSON.stringify(r);
+    if (!orderSensitive) rows = rows.slice().sort((a, b) => key(a) < key(b) ? -1 : 1);
+    return JSON.stringify({ cols, rows });
+  }
+
+  window.renderSchema = function (sel, tables, meta) {
+    const el = $(sel); if (!el) return; meta = meta || {};
+    let h = '<div class="schema">';
+    tables.forEach(t => {
+      h += '<div class="tcard"><div class="h">' + esc(t) + "</div><ul>";
+      DB.schema[t].forEach(col => {
+        const m = meta[t] || {}; let cls = "";
+        if (m.pk && m.pk.includes(col)) cls = "pk"; else if (m.fk && m.fk.includes(col)) cls = "fk";
+        h += "<li><span class='" + cls + "'>" + esc(col) + "</span></li>";
+      });
+      h += "</ul></div>";
+    });
+    el.innerHTML = h + "</div>";
+  };
+
+  window.makePlayground = function (sel, initialSQL) {
+    const el = $(sel); if (!el) return;
+    el.innerHTML =
+      '<textarea class="sql" spellcheck="false">' + esc(initialSQL || "") + "</textarea>" +
+      '<div class="row"><button class="btn run" type="button">▶ Ejecutar</button>' +
+      '<button class="btn soft reset" type="button">Restaurar</button>' +
+      '<span class="hint">Ctrl/Cmd + Enter</span></div><div class="out"></div>';
+    const ta = $("textarea", el), out = $(".out", el);
+    let localDB = SQL.cloneDB(DB);
+    function run() {
+      const sql = ta.value.trim();
+      if (!sql) { out.innerHTML = '<div class="msg bad"><span class="ic">✗</span>Escribe una consulta.</div>'; return; }
+      try {
+        const res = SQL.executeScript(sql, localDB);
+        if (res && res.ddl) out.innerHTML = '<div class="msg ok"><span class="ic">✓</span>' + esc(res.message) + "</div>" + renderTableState(tableState(localDB, res.table), res.table);
+        else out.innerHTML = renderTable(res);
+      } catch (e) { out.innerHTML = '<div class="msg err"><span class="ic">⚠</span>' + esc(e.message) + "</div>"; }
+    }
+    $(".run", el).addEventListener("click", run);
+    $(".reset", el).addEventListener("click", () => { ta.value = initialSQL || ""; out.innerHTML = ""; localDB = SQL.cloneDB(DB); });
+    ta.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") run(); });
+  };
+
+  window.makeExercise = function (sel, opts) {
+    const el = $(sel); if (!el) return;
+    if (window.Xp) window.Xp.declare(sel);
+    el.innerHTML =
+      '<textarea class="sql" spellcheck="false">' + esc(opts.starter || "") + "</textarea>" +
+      '<div class="row"><button class="btn check" type="button">Comprobar</button>' +
+      '<button class="btn ghost sol" type="button">Ver solución</button></div><div class="out"></div>';
+    const ta = $("textarea", el), out = $(".out", el);
+    let expected = null; try { expected = SQL.execute(opts.solution, DB); } catch (e) { expected = null; }
+    function check() {
+      const sql = ta.value.trim();
+      if (!sql) { out.innerHTML = '<div class="msg bad"><span class="ic">✗</span>Escribe tu consulta.</div>'; return; }
+      let res; try { res = SQL.execute(sql, DB); }
+      catch (e) { out.innerHTML = '<div class="msg err"><span class="ic">⚠</span>' + esc(e.message) + "</div>"; return; }
+      let ok = false; try { ok = expected && canon(res, opts.orderSensitive) === canon(expected, opts.orderSensitive); } catch (e) { ok = false; }
+      if (window.Xp) window.Xp.record(sel, ok);
+      out.innerHTML = (ok
+        ? '<div class="msg ok"><span class="ic">✓</span>¡Correcto! Devuelve exactamente el resultado esperado.</div>'
+        : '<div class="msg bad"><span class="ic">✗</span>Aún no coincide.' + (opts.hint ? " " + esc(opts.hint) : "") + "</div>") + renderTable(res);
+    }
+    $(".check", el).addEventListener("click", check);
+    $(".sol", el).addEventListener("click", () => {
+      out.innerHTML = '<pre><code>' + esc(opts.solution) + "</code></pre>" + renderTable(expected);
+    });
+    ta.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") check(); });
+  };
+
+  // ---------- Ejercicios de DDL (CREATE / ALTER / DROP TABLE) ----------
+  function tableState(db, table) {
+    const schema = db.schema[table]; if (!schema) return null;
+    return { schema, meta: db.meta[table] || { types: {}, notNull: [], pk: [], unique: [], fks: [] } };
+  }
+  function canonState(s) {
+    if (!s) return "null";
+    const m = s.meta;
+    const fks = (m.fks || []).map(f => ({ cols: f.cols.slice().sort(), refTable: f.refTable, refCols: f.refCols.slice().sort() }))
+      .sort((a, b) => JSON.stringify(a) < JSON.stringify(b) ? -1 : 1);
+    return JSON.stringify({
+      schema: s.schema, types: m.types || {},
+      notNull: (m.notNull || []).slice().sort(),
+      pk: (m.pk || []).slice().sort(),
+      unique: (m.unique || []).slice().sort(),
+      fks,
+    });
+  }
+  function renderTableState(state, table) {
+    if (!state) return '<div class="msg bad"><span class="ic">✗</span>La tabla <code>' + esc(table) + "</code> no existe.</div>";
+    const m = state.meta;
+    let h = '<div class="tablebox"><table class="data"><thead><tr><th>Columna</th><th>Tipo</th><th>Restricciones</th></tr></thead><tbody>';
+    state.schema.forEach(c => {
+      const badges = [];
+      if ((m.pk || []).includes(c)) badges.push("PK");
+      if ((m.notNull || []).includes(c) && !(m.pk || []).includes(c)) badges.push("NOT NULL");
+      if ((m.unique || []).includes(c)) badges.push("UNIQUE");
+      (m.fks || []).forEach(f => { if (f.cols.includes(c)) badges.push("FK → " + f.refTable + "(" + f.refCols.join(",") + ")"); });
+      h += "<tr><td>" + esc(c) + "</td><td>" + esc(m.types[c] || "") + "</td><td>" + esc(badges.join(", ")) + "</td></tr>";
+    });
+    h += "</tbody></table></div>";
+    return h;
+  }
+
+  window.makeExerciseDDL = function (sel, opts) {
+    const el = $(sel); if (!el) return;
+    if (window.Xp) window.Xp.declare(sel);
+    const baseDB = opts.baseDB ? SQL.cloneDB(opts.baseDB) : SQL.cloneDB(DB);
+    el.innerHTML =
+      '<textarea class="sql" spellcheck="false">' + esc(opts.starter || "") + "</textarea>" +
+      '<div class="row"><button class="btn check" type="button">Comprobar</button>' +
+      '<button class="btn soft reset" type="button">Reiniciar</button>' +
+      '<button class="btn ghost sol" type="button">Ver solución</button></div><div class="out"></div>';
+    const ta = $("textarea", el), out = $(".out", el);
+    function check() {
+      const sql = ta.value.trim();
+      if (!sql) { out.innerHTML = '<div class="msg bad"><span class="ic">✗</span>Escribe tu sentencia SQL.</div>'; return; }
+      let db1 = SQL.cloneDB(baseDB), got;
+      try { SQL.executeScript(sql, db1); got = tableState(db1, opts.table); }
+      catch (e) { out.innerHTML = '<div class="msg err"><span class="ic">⚠</span>' + esc(e.message) + "</div>"; return; }
+      let dbE = SQL.cloneDB(baseDB), expected;
+      try { SQL.executeScript(opts.solution, dbE); expected = tableState(dbE, opts.table); } catch (e) { expected = undefined; }
+      const ok = expected !== undefined && canonState(got) === canonState(expected);
+      if (window.Xp) window.Xp.record(sel, ok);
+      out.innerHTML = (ok
+        ? '<div class="msg ok"><span class="ic">✓</span>¡Correcto! La estructura resultante coincide con lo esperado.</div>'
+        : '<div class="msg bad"><span class="ic">✗</span>Aún no coincide.' + (opts.hint ? " " + esc(opts.hint) : "") + "</div>") + renderTableState(got, opts.table);
+    }
+    $(".check", el).addEventListener("click", check);
+    $(".reset", el).addEventListener("click", () => { ta.value = opts.starter || ""; out.innerHTML = ""; });
+    $(".sol", el).addEventListener("click", () => {
+      let dbE = SQL.cloneDB(baseDB), expected;
+      try { SQL.executeScript(opts.solution, dbE); expected = tableState(dbE, opts.table); } catch (e) { expected = null; }
+      out.innerHTML = '<pre><code>' + esc(opts.solution) + "</code></pre>" + renderTableState(expected, opts.table);
+    });
+    ta.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") check(); });
+  };
+})();
+
+</script>
+<script>
+/* Widgets de evaluación conceptual (sin SQL): elección y clasificación.
+   Reportan su resultado a Xperienceed (window.Xp) usando el selector como id. */
+(function () {
+  "use strict";
+  const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  const $ = (s, r) => (r || document).querySelector(s);
+  const declare = id => { if (window.Xp) window.Xp.declare(id); };
+  const record = (id, ok) => { if (window.Xp) window.Xp.record(id, ok); };
+
+  /* Elección simple. opts:{options:[{label,ok,fb}]} */
+  window.QuizChoice = function (sel, opts) {
+    const el = $(sel); if (!el) return;
+    declare(sel);
+    const box = document.createElement("div"); box.className = "row";
+    const out = document.createElement("div"); out.className = "out"; out.style.marginTop = "10px";
+    opts.options.forEach(o => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.innerHTML = o.label;
+      b.addEventListener("click", () => {
+        Array.from(box.children).forEach(x => x.classList.remove("sel")); b.classList.add("sel");
+        out.innerHTML = '<div class="msg ' + (o.ok ? "ok" : "bad") + '"><span class="ic">' + (o.ok ? "✓" : "✗") + "</span>" + o.fb + "</div>";
+        record(sel, o.ok);
+      });
+      box.appendChild(b);
+    });
+    el.appendChild(box); el.appendChild(out);
+  };
+
+  /* Clasificación. opts:{items:[{label,cat}], cats:[{id,label}], hint} */
+  window.QuizSort = function (sel, opts) {
+    const el = $(sel); if (!el) return;
+    declare(sel);
+    const state = {};
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "display:flex;flex-direction:column;gap:8px";
+    opts.items.forEach((it, i) => {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap";
+      const tag = document.createElement("span");
+      tag.innerHTML = it.label; tag.style.cssText = "flex:1;min-width:150px;font-weight:600";
+      row.appendChild(tag);
+      opts.cats.forEach(cat => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = cat.label;
+        b.style.padding = "5px 12px";
+        b.addEventListener("click", () => {
+          state[i] = cat.id;
+          Array.from(row.querySelectorAll("button")).forEach(x => x.classList.remove("sel"));
+          b.classList.add("sel");
+        });
+        row.appendChild(b);
+      });
+      wrap.appendChild(row);
+    });
+    const bar = document.createElement("div"); bar.className = "row"; bar.style.marginTop = "6px";
+    const check = document.createElement("button"); check.type = "button"; check.className = "btn"; check.textContent = "Comprobar";
+    bar.appendChild(check);
+    const out = document.createElement("div"); out.className = "out"; out.style.marginTop = "10px";
+    check.addEventListener("click", () => {
+      let ok = 0, done = 0;
+      opts.items.forEach((it, i) => {
+        if (state[i] != null) done++;
+        if (state[i] === it.cat) ok++;
+      });
+      if (done < opts.items.length) { out.innerHTML = '<div class="msg bad"><span class="ic">!</span>Clasifica todos los elementos antes de comprobar.</div>'; return; }
+      const allOk = ok === opts.items.length;
+      out.innerHTML = allOk
+        ? '<div class="msg ok"><span class="ic">✓</span>¡Perfecto! Clasificaste correctamente los ' + ok + " elementos.</div>"
+        : '<div class="msg bad"><span class="ic">✗</span>Acertaste ' + ok + " de " + opts.items.length + ". " + (opts.hint || "Revisa e inténtalo de nuevo.") + "</div>";
+      record(sel, allOk);
+    });
+    el.appendChild(wrap); el.appendChild(bar); el.appendChild(out);
+  };
+})();
+
+</script>
+<script>
+/* Controlador de pasos (deck) sin scroll de página + integración Xperienceed.
+   Estructura: .deck > .step ; [data-dots] [data-steplabel] [data-count] [data-prev] [data-next].
+   En el último paso muestra el botón "Finalizar actividad" (envía el resultado vía Xp). */
+(function (global) {
+  "use strict";
+  function init(rootSel) {
+    const root = (rootSel ? document.querySelector(rootSel) : document) || document;
+    const steps = Array.from(root.querySelectorAll(".step"));
+    if (!steps.length) return null;
+    const dotsWrap = root.querySelector("[data-dots]");
+    const label = root.querySelector("[data-steplabel]");
+    const count = root.querySelector("[data-count]");
+    const prev = root.querySelector("[data-prev]");
+    const next = root.querySelector("[data-next]");
+    let i = 0;
+
+    // Botón "Finalizar actividad" (solo visible en el último paso).
+    let finishBtn = null;
+    if (next && next.parentNode) {
+      finishBtn = document.createElement("button");
+      finishBtn.type = "button";
+      finishBtn.className = "btn finish";
+      finishBtn.textContent = "Finalizar actividad";
+      finishBtn.style.display = "none";
+      next.parentNode.insertBefore(finishBtn, next.nextSibling);
+      finishBtn.addEventListener("click", function () {
+        if (global.Xp) global.Xp.finalizar();
+      });
+    }
+    function markDone() {
+      if (finishBtn) { finishBtn.disabled = true; finishBtn.textContent = "Completado ✓"; }
+    }
+
+    let dots = [];
+    if (dotsWrap) {
+      steps.forEach((_, idx) => {
+        const d = document.createElement("button");
+        d.className = "dot"; d.type = "button";
+        d.setAttribute("aria-label", "Ir al paso " + (idx + 1));
+        d.addEventListener("click", () => go(idx));
+        dotsWrap.appendChild(d);
+      });
+      dots = Array.from(dotsWrap.children);
+    }
+
+    function go(n) {
+      i = Math.max(0, Math.min(steps.length - 1, n));
+      const last = i === steps.length - 1;
+      steps.forEach((s, idx) => s.classList.toggle("active", idx === i));
+      dots.forEach((d, idx) => { d.classList.toggle("on", idx === i); d.classList.toggle("done", idx < i); });
+      if (label) label.textContent = "Paso " + (i + 1) + " de " + steps.length;
+      if (count) count.textContent = (i + 1) + " / " + steps.length;
+      if (prev) prev.disabled = i === 0;
+      if (next) next.style.display = last ? "none" : "";
+      if (finishBtn) finishBtn.style.display = last ? "" : "none";
+      const active = steps[i]; if (active) active.scrollTop = 0;
+      if (global.Xp) global.Xp.setStep(i);
+    }
+
+    if (prev) prev.addEventListener("click", () => go(i - 1));
+    if (next) next.addEventListener("click", () => { if (i < steps.length - 1) go(i + 1); });
+    document.addEventListener("keydown", e => {
+      if (e.target && /^(TEXTAREA|INPUT)$/.test(e.target.tagName)) return;
+      if (e.key === "ArrowRight") go(i + 1);
+      if (e.key === "ArrowLeft") go(i - 1);
+    });
+    go(0);
+
+    // Registrar el deck en Xp (para restaurar paso/estado y marcar completado).
+    if (global.Xp) global.Xp.attachDeck({ go: go, markDone: markDone, onFinished: markDone });
+
+    return { go, current: () => i };
+  }
+  global.Deck = { init };
+})(window);
+
+</script>
+<script>
+window.Xp.init({id:"its-bd-2.1.2", title:"NULL vs NOT NULL"});
+makePlayground("#pg", "SELECT nombre, email FROM clientes;");
+makeExerciseDDL("#ex1", {
+  table: "resenas",
+  starter: "CREATE TABLE resenas (\n    -- escribe aquí las columnas\n);",
+  solution: "CREATE TABLE resenas (\n    id_resena INTEGER PRIMARY KEY,\n    comentario VARCHAR(200) NOT NULL,\n    calificacion INTEGER NOT NULL\n);",
+  hint: "Los tres datos son obligatorios en esta reseña: usa NOT NULL en comentario y calificacion."
+});
+QuizChoice('#q1', { options: [
+  {label:'clientes.email', ok:true, fb:'Correcto: no todos los clientes registran correo, así que admite NULL.'},
+  {label:'clientes.nombre', ok:false, fb:'El nombre siempre debería conocerse: debería ser NOT NULL.'},
+  {label:'ventas.fecha', ok:false, fb:'Toda venta ocurre en una fecha conocida: debería ser NOT NULL.'}
+]});
+Deck.init(".frame");
+</script>
+</body>
+</html>

@@ -173,5 +173,94 @@ def convert(docx_path, out_path):
     open(out_path, "w", encoding="utf-8").write(frag)
     print("OK", out_path.split("/")[-1], len(frag), "bytes")
 
+def render_group(bl_group):
+    """Aplica a un sub-grupo de bloques el mismo render + agrupado de <li> que convert()."""
+    items = []
+    for kind, xml in bl_group:
+        if kind == "tbl":
+            items.append(("blk", render_table(xml)))
+        else:
+            role, _, out = render_para(xml)
+            items.append((role, out))
+    html_parts = []; run = []
+    def flush():
+        if run: html_parts.append('<ul style="margin:0 0 12px;padding-left:22px;">' + "".join(run) + "</ul>"); run.clear()
+    for role, out in items:
+        if not out: continue
+        if role == "li" and out.startswith("<li"):
+            run.append(out)
+        else:
+            flush(); html_parts.append(out)
+    flush()
+    return "\n".join(html_parts) + "\n"
+
+def convert_split(docx_path, out_dir, lesson_label):
+    """Genera el Contenido HTML DIVIDIDO POR TEMA (estándar del curso, ver CLAUDE.md §5b):
+       - 'Lección <lesson_label> - Introducción.html'  -> Descripción/Objetivos/Palabras clave
+       - '<nombre del archivo de la actividad>.html'   -> un archivo por cada tema (Heading1)
+       - 'Lección <lesson_label> - Resumen.html'        -> el cierre "Resumen de la lección"
+       Los nombres de los archivos por tema se toman de Actividades/ (carpeta hermana de
+       Contenido HTML dentro de la misma Unidad), emparejando por orden, para que
+       Contenido HTML y Actividades usen siempre el mismo nombre de archivo por tema."""
+    import os, glob
+    x = zipfile.ZipFile(docx_path).read("word/document.xml").decode("utf-8")
+    body = re.search(r"<w:body>(.*)</w:body>", x, re.S).group(1)
+    bl = blocks(body)
+    start = 0
+    for idx, (kind, xml) in enumerate(bl):
+        if kind == "p" and para_props(xml)[0] in ("Heading1", "Heading2"):
+            start = idx; break
+    bl = bl[start:]
+
+    # Partir en grupos: el primero (intro) termina en el primer Heading1;
+    # cada Heading1 posterior abre un grupo nuevo e incluye su propio encabezado
+    # como primer bloque del grupo (para que cada archivo lleve su <h2>).
+    groups = []  # lista de (heading_text_or_None, [bloques])
+    cur_heading = None
+    cur = []
+    for kind, xml in bl:
+        if kind == "p" and para_props(xml)[0] == "Heading1":
+            groups.append((cur_heading, cur))
+            cur_heading = run_text(xml).strip()
+            cur = [(kind, xml)]
+        else:
+            cur.append((kind, xml))
+    groups.append((cur_heading, cur))
+    # groups[0] es la intro (heading=None); groups[1:] son un heading1 por tema,
+    # y el último de esos debe ser "Resumen de la lección".
+
+    activities_dir = os.path.join(os.path.dirname(os.path.normpath(out_dir)), "Actividades")
+    prefix = lesson_label + "."
+    act_files = sorted(
+        (f for f in glob.glob(os.path.join(activities_dir, prefix + "*.html"))),
+        key=lambda f: [int(n) for n in re.match(r".*?(\d+)\.(\d+)\.(\d+)", os.path.basename(f)).groups()]
+    )
+    topic_groups = groups[1:-1]
+    resumen_group = groups[-1]
+    if len(act_files) != len(topic_groups):
+        print("AVISO: %d temas en el .docx pero %d actividades en %s — revisa el emparejamiento." %
+              (len(topic_groups), len(act_files), activities_dir))
+
+    os.makedirs(out_dir, exist_ok=True)
+    intro_path = os.path.join(out_dir, "Lección %s - Introducción.html" % lesson_label)
+    open(intro_path, "w", encoding="utf-8").write(render_group(groups[0][1]))
+    print("OK", os.path.basename(intro_path))
+
+    for i, (heading, blks) in enumerate(topic_groups):
+        name = os.path.splitext(os.path.basename(act_files[i]))[0] if i < len(act_files) else heading
+        topic_path = os.path.join(out_dir, name + ".html")
+        open(topic_path, "w", encoding="utf-8").write(render_group(blks))
+        print("OK", os.path.basename(topic_path))
+
+    resumen_path = os.path.join(out_dir, "Lección %s - Resumen.html" % lesson_label)
+    open(resumen_path, "w", encoding="utf-8").write(render_group(resumen_group[1]))
+    print("OK", os.path.basename(resumen_path))
+    if resumen_group[0] and "resumen" not in resumen_group[0].lower():
+        print("AVISO: el último bloque Heading1 se llama '%s', no 'Resumen de la lección'. Revisa el .docx." % resumen_group[0])
+
 if __name__ == "__main__":
-    convert(sys.argv[1], sys.argv[2])
+    if len(sys.argv) >= 4 and sys.argv[1] == "--split":
+        # python3 docx2html.py --split "entrada.docx" "carpeta Contenido HTML" "X.Y"
+        convert_split(sys.argv[2], sys.argv[3], sys.argv[4])
+    else:
+        convert(sys.argv[1], sys.argv[2])

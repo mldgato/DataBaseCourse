@@ -18,7 +18,18 @@ Estructura pedagógica: **Unidades** (= los 5 dominios oficiales) → **Leccione
 ## 2. Archivos de referencia (en esta carpeta)
 
 - **`ITS OD 201 Databases 0525.pdf`** — objetivos oficiales (5 dominios, 19 sub-objetivos). Fuente de verdad del examen.
-- **`218759776-...MTA-98-364.pdf`** — libro antiguo; cantera de contenido a reescribir (no copiar literal).
+- **`218759776-...MTA-98-364.pdf`** — libro antiguo (160 páginas, sin TOC embebido); cantera de contenido a reescribir (no copiar literal). **Consulta OBLIGATORIA antes de escribir cada `leccionXY.js`** (decisión del usuario, 2026-09-03): busca y lee con `fitz` las páginas de la lección MTA correspondiente (mapeo abajo) y úsalas como referencia de contenido/orden pedagógico y ejemplos a adaptar — nunca copiar literal; siempre reescribir con el escenario AutoPrisma, en ANSI SQL, y acoplado al sub-objetivo ITS vigente (que puede no coincidir 1:1 con el objetivo MTA original). No existe (ni hace falta crear) una versión `.md` del libro: se consulta el PDF directamente, sección por sección, cada vez que se necesita.
+
+  **Mapeo aproximado MTA → ITS** (páginas en índice `fitz` 0-based; el libro no tiene divisiones más finas que "Lección N", así que dentro de cada rango hay que ubicar el sub-tema por el título de sección):
+  | Lección MTA (páginas) | Contenido MTA | Unidad/Lección ITS relacionada |
+  |---|---|---|
+  | Lección 1 (20–45) | Tipos de BD (plana/jerárquica/relacional), hojas de cálculo vs. tablas, SQL Server Management Studio, DML, **DDL: USE/CREATE/GO/ALTER/DROP/TRUNCATE/DELETE**, tablas del sistema | U1.0 (intro), **U2.1** (CREATE/ALTER/DROP) |
+  | Lección 2 (46–73) | Tipos de datos, crear y usar tablas, **vistas**, **procedimientos almacenados y funciones** | U1.3 (tipos de datos), **U2.2** (vistas), **U2.3** (procedimientos/funciones) |
+  | Lección 3 (74–95) | Consultas SELECT y joins, INSERT, UPDATE, DELETE, integridad referencial | **U3.1–3.2** (recuperación), **U4.1–4.3** (DML) |
+  | Lección 4 (96–125) | Normalización (1FN–4FN), claves principales/externas/compuestas, **índices agrupados y no agrupados** | U1.4 (relaciones/claves), U1.5 (normalización), **U2.4** (índices) |
+  | Lección 5 (126–153) | Seguridad de bases de datos, cuentas/roles, respaldos y restauración | U1.6 (protección de datos) |
+
+  Ejemplo de consulta puntual: `python3 -c "import fitz; d=fitz.open('218759776-...pdf'); print(d[47].get_text())"` para leer una página concreta, o iterar el rango de la lección buscando el título de sección con `re.search`.
 - **`Temario-Curso-ITS-Databases.md`** y **`.docx`** — TEMARIO COMPLETO (todas las unidades/lecciones/temas). **Léelo para el mapa del curso.**
 - **`Nueva documentación/Xperienceed_HTML_Task_Content_Manager_Guide_ES.docx`** + **`task.html`** — contrato técnico de la plataforma (ver §7).
 - **`Matriz_Trazabilidad_AutoPrisma.xlsx`** — matriz de trazabilidad NUESTRA. **`Matriz_Trazabilidad_ITS.xlsx`** — la de un compañero (cubre los 19 objetivos oficiales; lo único que le falta frente a nuestro plan son los fundamentos de la Lección 1.0, que no son objetivos oficiales).
@@ -80,20 +91,27 @@ Cada unidad cierra con **un proyecto INDEPENDIENTE** (autoconclusivo, no evoluti
 
 ## 5b. Versión HTML del contenido de teoría (para el editor de la plataforma)
 
-Además del Word, **cada lección tiene una versión HTML de su contenido teórico** (una por lección, NO por tema, y NO es una página web: es un **fragmento** sin `<html>`/`<head>`/`<body>`). Se pega en el editor HTML de la plataforma (es un TinyMCE; hay que activar la casilla **"Allow html styles"** para que respete los estilos).
+Además del Word, **cada lección tiene una versión HTML de su contenido teórico**, que NO es una página web: son **fragmentos** sin `<html>`/`<head>`/`<body>`, para pegar en el editor HTML de la plataforma (es un TinyMCE; hay que activar la casilla **"Allow html styles"** para que respete los estilos).
 
-Reglas del fragmento:
+**Estándar (decisión del usuario, 2026-09-03): DIVIDIDO POR TEMA, no un solo archivo por lección.** Así quedó ya la Unidad 1 (se tuvo que partir a mano porque originalmente se generaba un único fragmento por lección) y así se generan automáticamente todas las lecciones desde la 2.1 en adelante. Por cada lección, en `Contenido HTML/` van **N + 2 archivos**, donde N = nº de temas de la lección:
+- `Lección X.Y - Introducción.html` → la cabecera: Descripción de la lección + Objetivos generales + Palabras clave.
+- **un archivo por tema**, con **el mismo nombre de archivo (sin la extensión) que su actividad** en `Actividades/` (p. ej. `2.1.1 CREATE TABLE con sintaxis ANSI SQL.html`), para que Contenido HTML y Actividades siempre estén emparejados 1 a 1.
+- `Lección X.Y - Resumen.html` → el cierre "Resumen de la lección".
+
+Reglas de cada fragmento (igual en los tres tipos):
 - **CSS EN LÍNEA en cada etiqueta** con el atributo `style`. NADA de `<style>`, hoja aparte ni JavaScript.
-- Es solo el contenido: **empieza en "Descripción de la lección"** (se omite la portada del Word: rótulo de unidad, título y línea de objetivo).
 - Mismo look sobrio del Word: encabezados navy `#1f3864` / steel `#2e5496`, texto `#1e293b`, tablas con cabecera navy, recuadros con barra izquierda steel sobre `#eaf0f8`, bloque de código oscuro, código en línea con chip gris. **Sin emojis.**
-- Mapeo de encabezados: título de tema (`el.h1`)→`<h2>`; subtítulo (`el.h2`)→`<h3>`; sub-subtítulo (`el.h3`)→`<h4>`.
+- Mapeo de encabezados: título de tema (`el.h1`)→`<h2>` (SÍ se incluye en el archivo del tema, a diferencia de la versión de un solo fragmento); subtítulo (`el.h2`)→`<h3>`; sub-subtítulo (`el.h3`)→`<h4>`.
+- El archivo de Introducción y el de cada tema empiezan sin nada de portada del Word (se omite el rótulo de unidad, título y línea de objetivo de la primera página).
 
 **Cómo generarlo (recomendado, desde el Word ya hecho):**
 ```bash
 cd _generadores
-python3 docx2html.py "../Unidad N - .../Teoría/Lección X.Y - Título.docx" "../Unidad N - .../Contenido HTML/Lección X.Y - Título.html"
+python3 docx2html.py --split "../Unidad N - .../Teoría/Lección X.Y - Título.docx" "../Unidad N - .../Contenido HTML" "X.Y"
 ```
-`docx2html.py` convierte el `.docx` (fuente autoritativa) al fragmento, así **HTML y Word nunca se desincronizan**. Funciona aunque se haya perdido el script `leccionXY.js` (a las Lecciones 1.0–1.3 les pasó: solo quedaba el `.docx`). Alternativa desde el código fuente: `lib-leccion-html.js` (mismo API `el` que `lib-leccion.js` pero devuelve HTML) — úsalo solo si prefieres regenerar desde `leccionXY.js`.
+`docx2html.py --split` lee el `.docx` (fuente autoritativa, así HTML y Word nunca se desincronizan), separa el contenido en cada encabezado de nivel de tema (`Heading1`), y para nombrar cada archivo de tema **lee la carpeta `Actividades/` hermana** (mismo Unidad N, ya debe existir con sus 5 —o N— actividades generadas primero) y empareja por orden; si el número de temas del `.docx` no coincide con el número de actividades en disco, el script imprime un `AVISO` — revísalo antes de dar la lección por terminada. Por eso el orden correcto es: generar primero las Actividades (paso 4 del checklist §10) y luego correr `docx2html.py --split` (o volver a correrlo si Actividades cambió después).
+
+El modo de un solo fragmento sigue existiendo (`python3 docx2html.py "entrada.docx" "salida.html"`, sin `--split`) solo como utilidad de bajo nivel; **no lo uses como entregable final**, el estándar del curso es el modo `--split`. Alternativa desde el código fuente: `lib-leccion-html.js` (mismo API `el` que `lib-leccion.js` pero devuelve HTML) — úsalo solo si prefieres regenerar desde `leccionXY.js`.
 
 ## 6. Estándar de PREGUNTAS (Word)
 
@@ -171,13 +189,22 @@ Datos: 3 sucursales, 6 empleados, 5 clientes (uno con email NULL, y dos "Luis To
 - ✅ **Lección 1.2** Claves primarias (OD 1.2) — teoría + preguntas + 4 actividades.
 - ✅ **Lección 1.3** Tipos de datos (OD 1.3) — teoría + preguntas + 6 actividades.
 - ✅ **Lección 1.4** Relaciones (OD 1.4) — teoría + preguntas + 4 actividades (1.4.1 claves foráneas, 1.4.2 tipos de relación, 1.4.3 ERD [con SVG], 1.4.4 integridad referencial). Verificada.
-- ✅ **Lección 1.5** Normalización (OD 1.5) — teoría + preguntas + 5 actividades (1.5.1 por qué, 1.5.2 1FN, 1.5.3 2FN, 1.5.4 3FN, 1.5.5 taller).
+- ✅ **Lección 1.5** Normalización (OD 1.5) — teoría + preguntas + 5 actividades (1.5.1 por qué, 1.5.2 1FN, 1.5.3 2FN, 1.5.4 3FN, 1.5.5 taller). 1.5.1 faltaba en disco pese a estar documentada; se generó y verificó en vivo (quiz de clasificación + quiz de elección, botón Finalizar, restauración de estado) el 2026-09-02.
 - ✅ **Lección 1.6** Protección de datos (OD 1.6) — teoría + preguntas + 6 actividades. **UNIDAD 1 COMPLETA** (7 lecciones, 35 actividades).
 - ✅ **Proyecto integrador Unidad 1** — carpeta `Proyecto/`: enunciado Word ("Clínica Vitalis"), `arranque.sql` (andamiaje MySQL) y `solucion.sql` (referencia docente).
 - ✅ **Contenido HTML Unidad 1** — carpeta `Contenido HTML/`: los 7 fragmentos HTML de teoría (uno por lección) para el editor de la plataforma (§5b).
 
-**Unidades 2–5:** ⬜ pendientes. Ver el temario para sus lecciones/temas. **SIGUIENTE: Unidad 2 (DDL), Lección 2.1.** Nota: la U2+ ya puede usar de verdad el motor SQL (`SQLMini`) para CREATE/ALTER/DROP y consultas; considerar ampliar `motor-sql.js` si se necesitan sentencias que hoy no soporta (solo hace SELECT). Resumen:
-- U2 Objetos con DDL: 2.1 crear/alterar/eliminar tablas, 2.2 vistas, 2.3 procedimientos/funciones, 2.4 índices.
+**Unidad 2 — Gestión de Objetos con DDL:**
+- ✅ **Lección 2.1** CREATE, ALTER y DROP de tablas (OD 2.1) — teoría + preguntas + 5 actividades (2.1.1 CREATE TABLE, 2.1.2 NULL vs NOT NULL, 2.1.3 ALTER TABLE, 2.1.4 DROP/TRUNCATE/DELETE, 2.1.5 PK/FK/UNIQUE). Generadores: `_generadores/leccion21.js`, `_generadores/preguntas21.js`, `_generadores/build_21_activities.js`. Verificada en headless (jsdom, ver `_generadores/test_activity_21.js`): las 5 pasan sin errores de consola, evalúan correcto/incorrecto, envían `html-task-result` con el contrato correcto y restauran el paso desde `html-task-start`. **Contenido HTML regenerado en modo dividido por tema** (`docx2html.py --split`, ver §5b) el 2026-09-03: 7 archivos (Introducción + 5 temas + Resumen), emparejados por nombre con las 5 actividades; se creó ese modo del script porque originalmente generaba un solo fragmento por lección (así había quedado mal esta misma lección al principio) y el estándar real, ya usado en toda la Unidad 1, es un archivo por tema.
+- **`_fuente-assets/motor-sql.js` (SQLMini) ampliado**: ahora soporta `CREATE TABLE`, `ALTER TABLE` (`ADD/DROP/MODIFY COLUMN`, restricciones), `DROP TABLE` y `TRUNCATE TABLE`, además del `SELECT` original. Nuevas funciones: `SQLMini.cloneDB(db)` (clona schema/data/meta para no mutar `AUTOPRISMA`), `SQLMini.executeScript(sql, db)` (varias sentencias separadas por `;`). `db.meta[tabla]` guarda `{types, notNull, pk, unique, fks}`.
+- **`_fuente-assets/sql-ui.js` ampliado**: nuevo `makeExerciseDDL(sel, opts)` para ejercicios de DDL (compara la estructura resultante contra la solución, sobre clones aislados); `makePlayground` ahora también acepta DDL y muestra la estructura resultante.
+- Las actividades de Unidad 1 **no se tocaron** (cada una lleva su propia copia embebida del motor viejo); las de 2.1 embeben el motor ampliado directamente.
+- ✅ **Lección 2.2** Vistas (OD 2.2) — teoría + preguntas + 4 actividades (2.2.1 qué es una vista, 2.2.2 CREATE VIEW, 2.2.3 ALTER/DROP VIEW, 2.2.4 casos de uso seguridad/simplificación). Generadores: `_generadores/leccion22.js`, `_generadores/preguntas22.js`, `_generadores/build_22_activities.js`. Contenido HTML generado directamente en modo `--split` (6 archivos, sin AVISO de descuadre). Verificada en headless (jsdom, `_generadores/test_activity_22.js` + comprobaciones ad-hoc de los widgets QuizChoice/QuizSort de 2.2.1 y 2.2.4): las 4 pasan sin errores de consola, evalúan correcto/incorrecto, envían `html-task-result` con el contrato correcto y restauran el paso desde `html-task-start`.
+- **`_fuente-assets/motor-sql.js` (SQLMini) ampliado con VISTAS**: `CREATE VIEW nombre AS <select>`, `ALTER VIEW` (redefine), `DROP VIEW [IF EXISTS]`. Las vistas se guardan como texto SQL en `db.views[nombre]` (no materializan filas) y se resuelven de forma perezosa y recursiva dentro de `executeSelect` cuando aparecen en `FROM`/`JOIN` (con detección de referencia circular); `cloneDB` ahora también clona `views`. `_fuente-assets/sql-ui.js` gana `makeExerciseView(sel, opts)`, que evalúa por **resultado** (consultando `SELECT * FROM` la vista, o comprobando que ya no exista si `opts.expectDropped`), no por comparación de texto SQL.
+- Las actividades de 2.1 y de Unidad 1 **no se tocaron** y se probaron de nuevo tras el cambio (siguen embebiendo su propia copia del motor). Las de 2.2 embeben el motor con soporte de vistas.
+- ⬜ Lecciones 2.3 (procedimientos/funciones), 2.4 (índices) pendientes.
+
+**Unidades 3–5:** ⬜ pendientes. Ver el temario para sus lecciones/temas. **SIGUIENTE: Unidad 2, Lección 2.3 (Procedimientos almacenados y funciones).** Resumen:
 - U3 Recuperación: 3.1 SELECT+JOINs (11 temas), 3.2 ordenar/filtrar (9 temas), 3.3 agregación.
 - U4 DML: 4.1 INSERT, 4.2 UPDATE, 4.3 DELETE.
 - U5 Solución de problemas: 5.1 DDL, 5.2 recuperación, 5.3 DML (+ cierre/simulacro).
@@ -188,13 +215,13 @@ Datos: 3 sucursales, 6 empleados, 5 clientes (uno con email NULL, y dos "Luis To
 
 ## 10. Cómo producir una lección completa (checklist)
 
-1. Leer los sub-objetivos de esa lección en `ITS OD 201 Databases 0525.pdf` y sus temas en el Temario.
+1. Leer los sub-objetivos de esa lección en `ITS OD 201 Databases 0525.pdf` y sus temas en el Temario. **Leer también, con `fitz`, las páginas del libro MTA correspondientes (mapeo en §2)** y usarlas de referencia de contenido/orden — nunca copiar literal, siempre adaptado a AutoPrisma/ANSI SQL y al sub-objetivo ITS vigente.
 2. **Teoría:** `leccionXY.js` con `lib-leccion.js` → generar el `.docx` en `Teoría/`. Verificar extensión (~40k) y ausencia de emojis.
-2b. **Versión HTML de la teoría (§5b):** `python3 docx2html.py` sobre el `.docx` → fragmento en `Contenido HTML/`. Verificar que sea fragmento (sin `<body>`), que empiece en "Descripción de la lección" y sin emojis.
 3. **Preguntas:** `preguntasXY.js` con `lib-preguntas.js` → `.docx` en `Preguntas/` (2–5 por tema, 3 tipos).
 4. **Actividades:** una por tema. Copiar la plantilla de HTML del tipo adecuado (§7.5), adaptar contenido, poner `Xp.init` con `id: its-bd-X.Y.Z`. Verificar EN VIVO (§7.7): responde, Finaliza, confirma el `html-task-result`, prueba la restauración.
-5. Actualizar el **estado** en §9 y, si el usuario lo pide, la matriz de trazabilidad.
-6. Enviar al usuario los `.docx` con `SendUserFile` y reportar.
+5. **Versión HTML de la teoría (§5b), DESPUÉS de las Actividades:** `python3 docx2html.py --split "Teoría/Lección X.Y - Título.docx" "Contenido HTML" "X.Y"` → genera Introducción + un archivo por tema (nombrado igual que su Actividad) + Resumen. Revisar que no haya salido ningún `AVISO` de descuadre entre nº de temas del .docx y nº de actividades en disco, que cada fragmento empiece en su propio `<h2>`/"Descripción de la lección" y que no haya emojis.
+6. Actualizar el **estado** en §9 y, si el usuario lo pide, la matriz de trazabilidad.
+7. Enviar al usuario los `.docx` con `SendUserFile` y reportar.
 
 ---
 
