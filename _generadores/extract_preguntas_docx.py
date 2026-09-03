@@ -14,6 +14,10 @@ TYPE_BY_LABEL = {
     "Opción múltiple · una respuesta": "mc",
     "Selección múltiple · varias respuestas": "ms",
     "Arrastrar y soltar · completar el párrafo": "cloze",
+    "Clasificación · agrupar en categorías": "sort",
+    "Emparejar · relaciona los elementos": "match",
+    "Ordenar secuencia · arrastra en el orden correcto": "order",
+    "Arrastrar y emparejar · une cada palabra con su definición": "dragmatch",
 }
 
 
@@ -91,6 +95,63 @@ def parse_topics(paragraphs):
                 cur_topic["questions"].append({
                     "type": "cloze", "stem": stem, "paragraph": template,
                     "bank": bank, "answers": answers,
+                })
+                continue
+            elif qtype == "sort":
+                cats = []
+                if i < n and paragraphs[i]["text"].strip().startswith("Categorías:"):
+                    raw = paragraphs[i]["text"].split("Categorías:", 1)[1]
+                    cats = [w.strip() for w in raw.split("·") if w.strip()]
+                    i += 1
+                items = []
+                while i < n:
+                    t = paragraphs[i]["text"].strip()
+                    im = re.match(r"^-\s+(.*?)\s+→\s+(.*)$", t)
+                    if not im:
+                        break
+                    items.append({"t": im.group(1).strip(), "cat": im.group(2).strip()})
+                    i += 1
+                cur_topic["questions"].append({
+                    "type": "sort", "stem": stem, "cats": cats, "items": items,
+                })
+                continue
+            elif qtype == "match":
+                pairs = []
+                while i < n:
+                    t = paragraphs[i]["text"].strip()
+                    pm = re.match(r"^\d+\)\s+(.*?)\s+→\s+(.*)$", t)
+                    if not pm:
+                        break
+                    pairs.append({"l": pm.group(1).strip(), "r": pm.group(2).strip()})
+                    i += 1
+                cur_topic["questions"].append({
+                    "type": "match", "stem": stem, "pairs": pairs,
+                })
+                continue
+            elif qtype == "order":
+                items = []
+                while i < n:
+                    t = paragraphs[i]["text"].strip()
+                    om = re.match(r"^\d+\)\s+(.*)$", t)
+                    if not om:
+                        break
+                    items.append(om.group(1).strip())
+                    i += 1
+                cur_topic["questions"].append({
+                    "type": "order", "stem": stem, "items": items,
+                })
+                continue
+            elif qtype == "dragmatch":
+                pairs = []
+                while i < n:
+                    t = paragraphs[i]["text"].strip()
+                    pm = re.match(r"^\d+\)\s+(.*?)\s+→\s+(.*)$", t)
+                    if not pm:
+                        break
+                    pairs.append({"l": pm.group(1).strip(), "r": pm.group(2).strip()})
+                    i += 1
+                cur_topic["questions"].append({
+                    "type": "dragmatch", "stem": stem, "pairs": pairs,
                 })
                 continue
             else:

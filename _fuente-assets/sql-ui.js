@@ -212,4 +212,126 @@
     });
     ta.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") check(); });
   };
+
+  // ---------- Ejercicios de PROCEDIMIENTOS y FUNCIONES (CREATE PROCEDURE/FUNCTION + CALL) ----------
+  // El alumno escribe el script completo (CREATE ... + una sentencia final de
+  // prueba: CALL para procedimientos, o SELECT fn(...) para funciones) en un
+  // solo textarea; se evalúa por el RESULTADO de esa última sentencia, igual
+  // que makeExercise, no por comparación de texto SQL.
+  function renderRoutineResult(res) {
+    if (!res) return "";
+    if (res.call) {
+      let h = '<p class="hint">' + esc(res.message) + "</p>";
+      if (res.resultSet) h += renderTable(res.resultSet);
+      const outKeys = Object.keys(res.outParams || {});
+      if (outKeys.length) {
+        h += '<div class="tablebox"><table class="data"><thead><tr><th>Parámetro OUT</th><th>Valor</th></tr></thead><tbody>';
+        outKeys.forEach(k => { const v = res.outParams[k]; h += "<tr><td>" + esc(k) + "</td><td>" + (v === null || v === undefined ? '<span class="null">NULL</span>' : esc(v)) + "</td></tr>"; });
+        h += "</tbody></table></div>";
+      }
+      return h;
+    }
+    if (res.columns) return renderTable(res);
+    if (res.ddl) return '<p class="hint">' + esc(res.message) + "</p>";
+    return "";
+  }
+  function canonRoutine(res, orderSensitive) {
+    if (!res) return "null";
+    if (res.call) {
+      const outSorted = {};
+      Object.keys(res.outParams || {}).sort().forEach(k => { outSorted[k] = res.outParams[k]; });
+      return JSON.stringify({ call: true, result: res.resultSet ? canon(res.resultSet, orderSensitive) : null, out: outSorted });
+    }
+    if (res.columns) return JSON.stringify({ sel: canon(res, orderSensitive) });
+    return JSON.stringify({ ddl: true, message: res.message });
+  }
+
+  // ---------- Ejercicios de ÍNDICES (CREATE / DROP INDEX) ----------
+  // Se evalúa por el ESTADO final del índice con nombre opts.indexName: tabla,
+  // tipo (CLUSTERED/NONCLUSTERED), UNIQUE y columnas (con dirección ASC/DESC).
+  function indexState(db, name) {
+    const idx = db.indexes && db.indexes[name];
+    if (!idx) return null;
+    return { table: idx.table, type: idx.type, unique: !!idx.unique, columns: idx.columns.map(c => ({ name: c.name, dir: c.dir })) };
+  }
+  function canonIndex(s) {
+    if (!s) return "null";
+    return JSON.stringify({ table: s.table, type: s.type, unique: s.unique, columns: s.columns });
+  }
+  function renderIndexState(state, name) {
+    if (!state) return '<div class="msg bad"><span class="ic">✗</span>El índice <code>' + esc(name) + "</code> no existe.</div>";
+    let h = '<div class="tablebox"><table class="data"><thead><tr><th>Índice</th><th>Tabla</th><th>Tipo</th><th>Columnas</th></tr></thead><tbody>';
+    h += "<tr><td>" + esc(name) + "</td><td>" + esc(state.table) + "</td><td>" + esc(state.type) + (state.unique ? " · UNIQUE" : "") + "</td><td>" + esc(state.columns.map(c => c.name + " " + c.dir).join(", ")) + "</td></tr>";
+    h += "</tbody></table></div>";
+    return h;
+  }
+
+  window.makeExerciseIndex = function (sel, opts) {
+    const el = $(sel); if (!el) return;
+    if (window.Xp) window.Xp.declare(sel);
+    const baseDB = opts.baseDB ? SQL.cloneDB(opts.baseDB) : SQL.cloneDB(DB);
+    el.innerHTML =
+      '<textarea class="sql" spellcheck="false">' + esc(opts.starter || "") + "</textarea>" +
+      '<div class="row"><button class="btn check" type="button">Comprobar</button>' +
+      '<button class="btn soft reset" type="button">Reiniciar</button>' +
+      '<button class="btn ghost sol" type="button">Ver solución</button></div><div class="out"></div>';
+    const ta = $("textarea", el), out = $(".out", el);
+    function check() {
+      const sql = ta.value.trim();
+      if (!sql) { out.innerHTML = '<div class="msg bad"><span class="ic">✗</span>Escribe tu sentencia SQL.</div>'; return; }
+      let db1 = SQL.cloneDB(baseDB), got;
+      try { SQL.executeScript(sql, db1); got = indexState(db1, opts.indexName); }
+      catch (e) { out.innerHTML = '<div class="msg err"><span class="ic">⚠</span>' + esc(e.message) + "</div>"; return; }
+      let dbE = SQL.cloneDB(baseDB), expected;
+      try { SQL.executeScript(opts.solution, dbE); expected = indexState(dbE, opts.indexName); } catch (e) { expected = undefined; }
+      const ok = expected !== undefined && canonIndex(got) === canonIndex(expected);
+      if (window.Xp) window.Xp.record(sel, ok);
+      out.innerHTML = (ok
+        ? '<div class="msg ok"><span class="ic">✓</span>¡Correcto! El índice resultante coincide con lo esperado.</div>'
+        : '<div class="msg bad"><span class="ic">✗</span>Aún no coincide.' + (opts.hint ? " " + esc(opts.hint) : "") + "</div>") + renderIndexState(got, opts.indexName);
+    }
+    $(".check", el).addEventListener("click", check);
+    $(".reset", el).addEventListener("click", () => { ta.value = opts.starter || ""; out.innerHTML = ""; });
+    $(".sol", el).addEventListener("click", () => {
+      let dbE = SQL.cloneDB(baseDB), expected;
+      try { SQL.executeScript(opts.solution, dbE); expected = indexState(dbE, opts.indexName); } catch (e) { expected = null; }
+      out.innerHTML = '<pre><code>' + esc(opts.solution) + "</code></pre>" + renderIndexState(expected, opts.indexName);
+    });
+    ta.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") check(); });
+  };
+
+  window.makeExerciseRoutine = function (sel, opts) {
+    const el = $(sel); if (!el) return;
+    if (window.Xp) window.Xp.declare(sel);
+    const baseDB = opts.baseDB ? SQL.cloneDB(opts.baseDB) : SQL.cloneDB(DB);
+    el.innerHTML =
+      '<textarea class="sql" spellcheck="false">' + esc(opts.starter || "") + "</textarea>" +
+      '<div class="row"><button class="btn check" type="button">Comprobar</button>' +
+      '<button class="btn soft reset" type="button">Reiniciar</button>' +
+      '<button class="btn ghost sol" type="button">Ver solución</button></div><div class="out"></div>';
+    const ta = $("textarea", el), out = $(".out", el);
+    function check() {
+      const sql = ta.value.trim();
+      if (!sql) { out.innerHTML = '<div class="msg bad"><span class="ic">✗</span>Escribe tu código SQL.</div>'; return; }
+      let db1 = SQL.cloneDB(baseDB), got;
+      try { got = SQL.executeScript(sql, db1); }
+      catch (e) { out.innerHTML = '<div class="msg err"><span class="ic">⚠</span>' + esc(e.message) + "</div>"; return; }
+      let dbE = SQL.cloneDB(baseDB), expected;
+      try { expected = SQL.executeScript(opts.solution, dbE); } catch (e) { expected = undefined; }
+      let ok = false;
+      try { ok = expected !== undefined && canonRoutine(got, opts.orderSensitive) === canonRoutine(expected, opts.orderSensitive); } catch (e) { ok = false; }
+      if (window.Xp) window.Xp.record(sel, ok);
+      out.innerHTML = (ok
+        ? '<div class="msg ok"><span class="ic">✓</span>¡Correcto! El resultado coincide con lo esperado.</div>'
+        : '<div class="msg bad"><span class="ic">✗</span>Aún no coincide.' + (opts.hint ? " " + esc(opts.hint) : "") + "</div>") + renderRoutineResult(got);
+    }
+    $(".check", el).addEventListener("click", check);
+    $(".reset", el).addEventListener("click", () => { ta.value = opts.starter || ""; out.innerHTML = ""; });
+    $(".sol", el).addEventListener("click", () => {
+      let dbE = SQL.cloneDB(baseDB), expected;
+      try { expected = SQL.executeScript(opts.solution, dbE); } catch (e) { expected = null; }
+      out.innerHTML = '<pre><code>' + esc(opts.solution) + "</code></pre>" + renderRoutineResult(expected);
+    });
+    ta.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") check(); });
+  };
 })();

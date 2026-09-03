@@ -23,8 +23,18 @@ from extract_preguntas_docx import get_paragraphs, parse_topics
 MARK_BEGIN = "<!-- PREGUNTAS-LECCION:BEGIN -->"
 MARK_END = "<!-- PREGUNTAS-LECCION:END -->"
 WIDGETS_MARK = "/* Widgets de evaluacion -- preguntas de la leccion"
+INV_BEGIN = "  /* PREGUNTAS-LECCION:INVOCATIONS:BEGIN */"
+INV_END = "  /* PREGUNTAS-LECCION:INVOCATIONS:END */"
 
-TYPE_LABEL_DISPLAY = {"mc": "Opción múltiple", "ms": "Selección múltiple", "cloze": "Completa el párrafo"}
+TYPE_LABEL_DISPLAY = {
+    "mc": "Opción múltiple",
+    "ms": "Selección múltiple",
+    "cloze": "Completa el párrafo",
+    "sort": "Clasificación",
+    "match": "Emparejar elementos",
+    "order": "Ordenar secuencia",
+    "dragmatch": "Arrastrar y emparejar",
+}
 
 WIDGETS_BLOCK = '''<script>
 /* Widgets de evaluacion -- preguntas de la leccion (inyectadas automaticamente
@@ -116,6 +126,211 @@ WIDGETS_BLOCK = '''<script>
     });
     el.appendChild(p); el.appendChild(bar); el.appendChild(out);
   };
+
+  /* Emparejar elementos de dos columnas (un <select> por elemento izquierdo). opts:{pairs:[{l,r}], hint}.
+     No se redefine aqui QuizSort: ya viene embebido en la plantilla de la actividad (_fuente-assets/quiz.js)
+     y su firma (items/cats/hint) ya es la que necesita el tipo 'sort'. */
+  window.QuizMatch = function (sel, opts) {
+    const el = $(sel); if (!el) return;
+    declare(sel);
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "display:flex;flex-direction:column;gap:10px";
+    const selects = [];
+    opts.pairs.forEach((p, i) => {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;gap:10px;align-items:center;flex-wrap:wrap";
+      const label = document.createElement("span");
+      label.innerHTML = p.l; label.style.cssText = "flex:1;min-width:150px;font-weight:600";
+      const s = document.createElement("select");
+      s.style.cssText = "font:inherit;font-weight:650;padding:4px 8px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface-2);color:var(--ink);min-width:160px";
+      const blank = document.createElement("option"); blank.value = ""; blank.textContent = "— elige —";
+      s.appendChild(blank);
+      opts.pairs.forEach(pp => { const o = document.createElement("option"); o.value = pp.r; o.textContent = pp.r; s.appendChild(o); });
+      selects.push(s);
+      row.appendChild(label); row.appendChild(s);
+      wrap.appendChild(row);
+    });
+    const bar = document.createElement("div"); bar.className = "row"; bar.style.marginTop = "6px";
+    const check = document.createElement("button"); check.type = "button"; check.className = "btn"; check.textContent = "Comprobar";
+    bar.appendChild(check);
+    const out = document.createElement("div"); out.className = "out"; out.style.marginTop = "10px";
+    check.addEventListener("click", () => {
+      let ok = 0, done = 0;
+      selects.forEach((s, i) => { if (s.value) done++; if (s.value === opts.pairs[i].r) ok++; });
+      if (done < selects.length) { out.innerHTML = '<div class="msg bad"><span class="ic">!</span>Empareja todos los elementos antes de comprobar.</div>'; return; }
+      const allOk = ok === selects.length;
+      out.innerHTML = allOk
+        ? '<div class="msg ok"><span class="ic">✓</span>¡Perfecto! Emparejaste correctamente los ' + ok + " elementos.</div>"
+        : '<div class="msg bad"><span class="ic">✗</span>Acertaste ' + ok + " de " + selects.length + ". " + (opts.hint || "Revisa e inténtalo de nuevo.") + "</div>";
+      record(sel, allOk);
+    });
+    el.appendChild(wrap); el.appendChild(bar); el.appendChild(out);
+  };
+
+  /* Ordenar secuencia arrastrando y soltando (Pointer Events). opts:{items:[...orden correcto...], hint}. */
+  window.QuizOrder = function (sel, opts) {
+    const el = $(sel); if (!el) return;
+    declare(sel);
+    const list = document.createElement("div");
+    list.style.cssText = "display:flex;flex-direction:column;gap:8px";
+    const shuffled = opts.items.map((label, idx) => ({ label, idx }));
+    for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = t; }
+    shuffled.forEach(it => {
+      const row = document.createElement("div");
+      row.className = "orditem";
+      row.dataset.idx = it.idx;
+      row.style.cssText = "display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);cursor:grab;touch-action:none;user-select:none";
+      const grip = document.createElement("span"); grip.textContent = "⠿"; grip.style.cssText = "color:var(--muted);font-weight:700";
+      const txt = document.createElement("span"); txt.style.flex = "1"; txt.textContent = it.label;
+      row.appendChild(grip); row.appendChild(txt);
+      list.appendChild(row);
+    });
+    el.appendChild(list);
+
+    let dragEl = null, startY = 0;
+    function onDown(e) {
+      const row = e.target.closest(".orditem");
+      if (!row || !list.contains(row)) return;
+      dragEl = row; startY = e.clientY;
+      dragEl.setPointerCapture(e.pointerId);
+      dragEl.style.position = "relative"; dragEl.style.zIndex = "10"; dragEl.style.boxShadow = "var(--shadow-lg)";
+    }
+    function onMove(e) {
+      if (!dragEl) return;
+      const dy = e.clientY - startY;
+      dragEl.style.transform = "translateY(" + dy + "px)";
+      const dragRect = dragEl.getBoundingClientRect();
+      const dragCenter = dragRect.top + dragRect.height / 2;
+      const siblings = Array.from(list.children).filter(c => c !== dragEl);
+      for (const sib of siblings) {
+        const r = sib.getBoundingClientRect();
+        const sibCenter = r.top + r.height / 2;
+        const dragIsAfterSib = !!(sib.compareDocumentPosition(dragEl) & Node.DOCUMENT_POSITION_FOLLOWING);
+        if (dragIsAfterSib && dragCenter < sibCenter) { list.insertBefore(dragEl, sib); startY = e.clientY; dragEl.style.transform = "translateY(0px)"; break; }
+        if (!dragIsAfterSib && dragCenter > sibCenter) { list.insertBefore(dragEl, sib.nextSibling); startY = e.clientY; dragEl.style.transform = "translateY(0px)"; break; }
+      }
+    }
+    function onUp() {
+      if (!dragEl) return;
+      dragEl.style.position = ""; dragEl.style.zIndex = ""; dragEl.style.boxShadow = ""; dragEl.style.transform = "";
+      dragEl = null;
+    }
+    list.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+
+    const bar = document.createElement("div"); bar.className = "row"; bar.style.marginTop = "10px";
+    const check = document.createElement("button"); check.type = "button"; check.className = "btn"; check.textContent = "Comprobar";
+    bar.appendChild(check);
+    const out = document.createElement("div"); out.className = "out"; out.style.marginTop = "10px";
+    check.addEventListener("click", () => {
+      const currentOrder = Array.from(list.children).map(c => parseInt(c.dataset.idx, 10));
+      const allOk = currentOrder.every((v, i) => v === i);
+      out.innerHTML = allOk
+        ? '<div class="msg ok"><span class="ic">✓</span>¡Perfecto! El orden es correcto.</div>'
+        : '<div class="msg bad"><span class="ic">✗</span>El orden todavía no es correcto. ' + (opts.hint || "Revisa e inténtalo de nuevo.") + '</div>';
+      record(sel, allOk);
+    });
+    el.appendChild(bar); el.appendChild(out);
+  };
+
+  /* Emparejar arrastrando: palabras (izquierda) se arrastran hacia su definición
+     (derecha), con Pointer Events. opts:{pairs:[{l,r}], hint}. */
+  window.QuizDragMatch = function (sel, opts) {
+    const el = $(sel); if (!el) return;
+    declare(sel);
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start";
+    const tray = document.createElement("div");
+    tray.style.cssText = "display:flex;flex-direction:column;gap:8px";
+    const slotsWrap = document.createElement("div");
+    slotsWrap.style.cssText = "display:flex;flex-direction:column;gap:8px";
+
+    const order = opts.pairs.map((p, i) => i);
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = order[i]; order[i] = order[j]; order[j] = t; }
+    order.forEach(i => {
+      const chip = document.createElement("div");
+      chip.className = "dmchip";
+      chip.dataset.term = String(i);
+      chip.textContent = opts.pairs[i].l;
+      chip.style.cssText = "padding:9px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);cursor:grab;touch-action:none;user-select:none;font-weight:650";
+      tray.appendChild(chip);
+    });
+
+    const slots = [];
+    opts.pairs.forEach((p, i) => {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;gap:8px;align-items:stretch";
+      const target = document.createElement("div");
+      target.className = "dmslot";
+      target.dataset.correct = String(i);
+      target.style.cssText = "min-width:110px;min-height:40px;border:2px dashed var(--line-2);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:4px";
+      const def = document.createElement("div");
+      def.style.cssText = "flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:14px";
+      def.textContent = p.r;
+      row.appendChild(target); row.appendChild(def);
+      slotsWrap.appendChild(row);
+      slots.push(target);
+    });
+
+    wrap.appendChild(tray); wrap.appendChild(slotsWrap);
+    el.appendChild(wrap);
+
+    let dragChip = null, offsetX = 0, offsetY = 0;
+    function onDown(e) {
+      const chip = e.target.closest(".dmchip");
+      if (!chip) return;
+      dragChip = chip;
+      const r = chip.getBoundingClientRect();
+      offsetX = e.clientX - r.left; offsetY = e.clientY - r.top;
+      chip.setPointerCapture(e.pointerId);
+      chip.style.position = "fixed"; chip.style.zIndex = "1000"; chip.style.width = r.width + "px";
+      chip.style.left = r.left + "px"; chip.style.top = r.top + "px"; chip.style.boxShadow = "var(--shadow-lg)";
+      document.body.appendChild(chip);
+    }
+    function onMove(e) {
+      if (!dragChip) return;
+      dragChip.style.left = (e.clientX - offsetX) + "px";
+      dragChip.style.top = (e.clientY - offsetY) + "px";
+    }
+    function onUp(e) {
+      if (!dragChip) return;
+      const chip = dragChip; dragChip = null;
+      chip.style.position = ""; chip.style.zIndex = ""; chip.style.width = ""; chip.style.left = ""; chip.style.top = ""; chip.style.boxShadow = "";
+      const under = document.elementFromPoint(e.clientX, e.clientY);
+      const slot = under && under.closest(".dmslot");
+      if (slot) {
+        const existing = slot.querySelector(".dmchip");
+        if (existing && existing !== chip) tray.appendChild(existing);
+        slot.appendChild(chip);
+      } else {
+        tray.appendChild(chip);
+      }
+    }
+    wrap.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+
+    const bar = document.createElement("div"); bar.className = "row"; bar.style.marginTop = "10px";
+    const check = document.createElement("button"); check.type = "button"; check.className = "btn"; check.textContent = "Comprobar";
+    bar.appendChild(check);
+    const out = document.createElement("div"); out.className = "out"; out.style.marginTop = "10px";
+    check.addEventListener("click", () => {
+      let ok = 0, done = 0;
+      slots.forEach(s => {
+        const chip = s.querySelector(".dmchip");
+        if (chip) done++;
+        if (chip && chip.dataset.term === s.dataset.correct) ok++;
+      });
+      if (done < slots.length) { out.innerHTML = '<div class="msg bad"><span class="ic">!</span>Coloca una palabra en cada definición antes de comprobar.</div>'; return; }
+      const allOk = ok === slots.length;
+      out.innerHTML = allOk
+        ? '<div class="msg ok"><span class="ic">✓</span>¡Perfecto! Emparejaste correctamente los ' + ok + " elementos.</div>"
+        : '<div class="msg bad"><span class="ic">✗</span>Acertaste ' + ok + " de " + slots.length + ". " + (opts.hint || "Revisa e inténtalo de nuevo.") + "</div>";
+      record(sel, allOk);
+    });
+    el.appendChild(bar); el.appendChild(out);
+  };
 })();
 </script>
 '''
@@ -168,6 +383,27 @@ def build_invocations(questions):
             hint = "Revisa el tema y vuelve a intentarlo."
             out.append("  QuizCloze(%s, { paragraph: %s, bank: [%s], answers: [%s], hint: %s });" % (
                 js_str(sel), js_str(q["paragraph"]), bank, answers, js_str(hint)))
+        elif q["type"] == "sort":
+            cats = ", ".join("{id:%s, label:%s}" % (js_str(c), js_str(c)) for c in q["cats"])
+            items = ", ".join("{label:%s, cat:%s}" % (js_str(it["t"]), js_str(it["cat"])) for it in q["items"])
+            hint = "Revisa el tema y vuelve a intentarlo."
+            out.append("  QuizSort(%s, { items: [%s], cats: [%s], hint: %s });" % (
+                js_str(sel), items, cats, js_str(hint)))
+        elif q["type"] == "match":
+            pairs = ", ".join("{l:%s, r:%s}" % (js_str(p["l"]), js_str(p["r"])) for p in q["pairs"])
+            hint = "Revisa el tema y vuelve a intentarlo."
+            out.append("  QuizMatch(%s, { pairs: [%s], hint: %s });" % (
+                js_str(sel), pairs, js_str(hint)))
+        elif q["type"] == "order":
+            items = ", ".join(js_str(it) for it in q["items"])
+            hint = "Revisa el tema y vuelve a intentarlo."
+            out.append("  QuizOrder(%s, { items: [%s], hint: %s });" % (
+                js_str(sel), items, js_str(hint)))
+        elif q["type"] == "dragmatch":
+            pairs = ", ".join("{l:%s, r:%s}" % (js_str(p["l"]), js_str(p["r"])) for p in q["pairs"])
+            hint = "Revisa el tema y vuelve a intentarlo."
+            out.append("  QuizDragMatch(%s, { pairs: [%s], hint: %s });" % (
+                js_str(sel), pairs, js_str(hint)))
     return "\n".join(out)
 
 
@@ -217,7 +453,8 @@ def process_unit(unit_dir, force=False):
             continue
         if already and force:
             content = re.sub(re.escape(MARK_BEGIN) + r".*?" + re.escape(MARK_END), "", content, flags=re.S)
-            content = re.sub(re.escape(WIDGETS_MARK) + r".*?</script>\s*", "", content, flags=re.S)
+            content = re.sub(r"<script>\s*" + re.escape(WIDGETS_MARK) + r".*?</script>\s*", "", content, flags=re.S)
+            content = re.sub(re.escape(INV_BEGIN) + r".*?" + re.escape(INV_END) + r"\n?", "", content, flags=re.S)
 
         step_html = build_step(code, questions)
         invocations = build_invocations(questions)
@@ -245,7 +482,8 @@ def process_unit(unit_dir, force=False):
             report.append((base, "ERROR: Deck.init call not found"))
             continue
         indent = mdi.group(1)
-        content = deckinit_re.sub(lambda mm: (invocations + "\n" + indent + "Deck.init(\".frame\");"), content, count=1)
+        wrapped_inv = "%s\n%s\n%s" % (INV_BEGIN, invocations, INV_END)
+        content = deckinit_re.sub(lambda mm: (wrapped_inv + "\n" + indent + "Deck.init(\".frame\");"), content, count=1)
 
         with open(fp, "w", encoding="utf-8") as f:
             f.write(content)

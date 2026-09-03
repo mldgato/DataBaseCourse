@@ -17,8 +17,8 @@
     let i = 0, n = sql.length;
     const isW = c => /\s/.test(c);
     const isD = c => /[0-9]/.test(c);
-    const isIdS = c => /[A-Za-z_]/.test(c);
-    const isId = c => /[A-Za-z0-9_.]/.test(c);
+    const isIdS = c => /[A-Za-z_@]/.test(c);
+    const isId = c => /[A-Za-z0-9_.@]/.test(c);
     while (i < n) {
       const c = sql[i];
       if (isW(c)) { i++; continue; }
@@ -45,7 +45,7 @@
       // operators
       const two = sql.substr(i, 2);
       if (two === "<=" || two === ">=" || two === "<>" || two === "!=") { toks.push({ t: "op", v: two === "!=" ? "<>" : two }); i += 2; continue; }
-      if ("=<>".includes(c)) { toks.push({ t: "op", v: c }); i++; continue; }
+      if ("=<>+-/".includes(c)) { toks.push({ t: "op", v: c }); i++; continue; }
       if (c === "(" || c === ")") { toks.push({ t: c }); i++; continue; }
       if (c === ",") { toks.push({ t: "," }); i++; continue; }
       if (c === "*") { toks.push({ t: "star" }); i++; continue; }
@@ -79,7 +79,26 @@
         const idv = next().v;
         // t.* ?
         if (idv.endsWith(".*")) { selectList.push({ kind: "tstar", table: idv.slice(0, -2) }); }
-        else {
+        else if (peek() && peek().t === "(") {
+          // llamada a función escalar: nombre(arg1, arg2, ...)
+          next();
+          const args = [];
+          if (!(peek() && peek().t === ")")) {
+            do {
+              const at = peek();
+              if (!at) throw err("Argumento no válido en la llamada a la función '" + idv + "'.");
+              if (at.t === "num" || at.t === "str") { args.push({ kind: "lit", value: at.v }); next(); }
+              else if (at.t === "id") { args.push({ kind: "colref", ref: at.v }); next(); }
+              else throw err("Argumento no válido en la llamada a la función '" + idv + "'.");
+            } while (peek() && peek().t === "," && next());
+          }
+          if (!peek() || peek().t !== ")") throw err("Falta el paréntesis de cierre ')' en la llamada a la función '" + idv + "'.");
+          next();
+          let alias = null;
+          if (isKw("AS")) { eatKw("AS"); if (!peek() || peek().t !== "id") throw err("Falta el nombre del alias después de AS."); alias = next().v; }
+          else if (peek() && peek().t === "id" && !KW.has(up(peek().v))) { alias = next().v; }
+          selectList.push({ kind: "func", name: idv, args, alias });
+        } else {
           let alias = null;
           if (isKw("AS")) { eatKw("AS"); if (!peek() || peek().t !== "id") throw err("Falta el nombre del alias después de AS."); alias = next().v; }
           else if (peek() && peek().t === "id" && !KW.has(up(peek().v))) { alias = next().v; }
@@ -88,10 +107,8 @@
       } else throw err("No entiendo un elemento de la lista del SELECT.");
     } while (peek() && peek().t === "," && next());
 
-    if (!isKw("FROM")) throw err("Falta la cláusula FROM (¿de qué tabla quieres leer?).");
-    eatKw("FROM");
-
-    // from + joins
+    // FROM es opcional: permite SELECT solo con funciones/literales, p. ej.
+    // SELECT fn_precio_descuento(200000, 10). Si no hay FROM, no hay JOIN/WHERE/ORDER BY.
     function readTableRef() {
       if (!peek() || peek().t !== "id") throw err("Falta el nombre de la tabla después de FROM/JOIN.");
       const name = next().v;
@@ -100,8 +117,11 @@
       else if (peek() && peek().t === "id" && !KW.has(up(peek().v))) alias = next().v;
       return { name, alias };
     }
-    const from = readTableRef();
+    let from = null;
     const joins = [];
+    if (isKw("FROM")) {
+    eatKw("FROM");
+    from = readTableRef();
     while (peek() && peek().t === "id" && ["INNER", "LEFT", "RIGHT", "FULL", "CROSS", "JOIN"].includes(up(peek().v))) {
       let type = "INNER";
       if (isKw("INNER")) { eatKw("INNER"); type = "INNER"; }
@@ -118,6 +138,7 @@
         on = parseExpr();
       }
       joins.push({ type, table: tr, on });
+    }
     }
 
     let where = null;
@@ -239,11 +260,11 @@
       if (ref.alias in tables) throw err("El alias '" + ref.alias + "' está repetido.");
       tables[ref.alias] = ref.name;
     }
-    reg(ast.from);
+    if (ast.from) reg(ast.from);
     ast.joins.forEach(j => reg(j.table));
 
-    // start contexts
-    let ctxs = data[ast.from.name].map(r => ({ [ast.from.alias]: mkRow(ast.from.name, r, schema) }));
+    // start contexts (sin FROM: una única fila de contexto vacío, p. ej. SELECT fn(1))
+    let ctxs = ast.from ? data[ast.from.name].map(r => ({ [ast.from.alias]: mkRow(ast.from.name, r, schema) })) : [{}];
 
     for (const j of ast.joins) {
       const rAlias = j.table.alias, rName = j.table.name;
@@ -276,7 +297,7 @@
     if (ast.where) ctxs = ctxs.filter(c => evalExpr(ast.where, c));
 
     // projection
-    const aliasesInOrder = [ast.from.alias, ...ast.joins.map(j => j.table.alias)];
+    const aliasesInOrder = ast.from ? [ast.from.alias, ...ast.joins.map(j => j.table.alias)] : [];
     const columns = [];
     const getters = [];
     function pushCol(name, getter) { columns.push(name); getters.push(getter); }
@@ -290,6 +311,19 @@
         const a = item.table;
         if (!(a in tables)) throw err("No reconozco la tabla/alias '" + a + "' en '" + a + ".*'.");
         schema[tables[a]].forEach(c => pushCol(a + "." + c, ctx => ctx[a] ? ctx[a].data[c] : null));
+      } else if (item.kind === "func") {
+        const fn = db.functions && db.functions[item.name];
+        if (!fn) throw err("No encuentro la función '" + item.name + "'. Funciones disponibles: " + Object.keys(db.functions || {}).join(", ") + ".");
+        if (item.args.length !== fn.params.length) throw err("La función '" + item.name + "' espera " + fn.params.length + " argumento(s), se recibieron " + item.args.length + ".");
+        const name = item.alias || (item.name + "(" + fn.params.map(p => p.name).join(",") + ")");
+        pushCol(name, ctx => {
+          const scope = {};
+          fn.params.forEach((p, i) => {
+            const a = item.args[i];
+            scope[p.name] = a.kind === "lit" ? a.value : resolve(ctx, a.ref);
+          });
+          return callFunction(fn, scope, db);
+        });
       } else {
         const ref = item.ref;
         const name = item.alias || (ref.indexOf(".") >= 0 ? ref.split(".")[1] : ref);
@@ -611,9 +645,364 @@
     return { ddl: true, action: "DROP_VIEW", table: name, message: "Vista '" + name + "' eliminada." };
   }
 
+  /* ---------- INDEX: CREATE INDEX / DROP INDEX ----------
+     CREATE [UNIQUE] [CLUSTERED|NONCLUSTERED] INDEX nombre ON tabla (col [ASC|DESC], ...)
+     DROP INDEX [IF EXISTS] nombre ON tabla
+     No acelera nada de verdad (es un simulador didáctico): solo valida sintaxis,
+     guarda metadatos en db.indexes[nombre] = {table, columns:[{name,dir}], type, unique}
+     y hace cumplir la regla real "solo un índice CLUSTERED por tabla". Si no se
+     indica CLUSTERED/NONCLUSTERED, se asume NONCLUSTERED (igual que en SQL Server). */
+
+  function parseIndexColumnList(toks, pRef) {
+    if (!toks[pRef.p] || toks[pRef.p].t !== "(") throw err("Se esperaba la lista de columnas del índice entre paréntesis.");
+    pRef.p++;
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    const cols = [];
+    for (;;) {
+      if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Se esperaba el nombre de una columna en la lista del índice.");
+      const name = toks[pRef.p++].v;
+      let dir = "ASC";
+      if (upv(toks[pRef.p]) === "ASC") { dir = "ASC"; pRef.p++; }
+      else if (upv(toks[pRef.p]) === "DESC") { dir = "DESC"; pRef.p++; }
+      cols.push({ name, dir });
+      if (toks[pRef.p] && toks[pRef.p].t === ",") { pRef.p++; continue; }
+      break;
+    }
+    if (!toks[pRef.p] || toks[pRef.p].t !== ")") throw err("Falta el paréntesis de cierre ')' en la lista de columnas del índice.");
+    pRef.p++;
+    return cols;
+  }
+
+  function parseCreateIndex(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    let unique = false, type = "NONCLUSTERED";
+    if (upv(toks[pRef.p]) === "UNIQUE") { unique = true; pRef.p++; }
+    if (upv(toks[pRef.p]) === "CLUSTERED") { type = "CLUSTERED"; pRef.p++; }
+    else if (upv(toks[pRef.p]) === "NONCLUSTERED") { type = "NONCLUSTERED"; pRef.p++; }
+    if (upv(toks[pRef.p]) !== "INDEX") throw err("Se esperaba INDEX después de CREATE [UNIQUE] [CLUSTERED|NONCLUSTERED].");
+    pRef.p++;
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre del índice después de CREATE INDEX.");
+    const name = toks[pRef.p++].v;
+    if (db.indexes && db.indexes[name]) throw err("El índice '" + name + "' ya existe.");
+    if (upv(toks[pRef.p]) !== "ON") throw err("Falta ON <tabla> después del nombre del índice.");
+    pRef.p++;
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la tabla después de ON.");
+    const table = toks[pRef.p++].v;
+    requireTable(db, table, "CREATE INDEX");
+    const columns = parseIndexColumnList(toks, pRef);
+    columns.forEach(c => requireColumn(db, table, c.name));
+    if (type === "CLUSTERED") {
+      const already = Object.keys(db.indexes || {}).find(k => db.indexes[k].table === table && db.indexes[k].type === "CLUSTERED");
+      if (already) throw err("La tabla '" + table + "' ya tiene un índice CLUSTERED ('" + already + "'); solo se permite uno por tabla. Usa NONCLUSTERED o elimina primero el índice existente.");
+    }
+    if (!db.indexes) db.indexes = {};
+    db.indexes[name] = { table, columns, type, unique };
+    return { ddl: true, action: "CREATE_INDEX", table: name, message: "Índice '" + name + "' (" + type + (unique ? ", UNIQUE" : "") + ") creado sobre '" + table + "'." };
+  }
+
+  function parseDropIndex(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "INDEX") throw err("Se esperaba INDEX después de DROP.");
+    pRef.p++;
+    let ifExists = false;
+    if (upv(toks[pRef.p]) === "IF" && upv(toks[pRef.p + 1]) === "EXISTS") { ifExists = true; pRef.p += 2; }
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre del índice después de DROP INDEX.");
+    const name = toks[pRef.p++].v;
+    if (upv(toks[pRef.p]) === "ON") { pRef.p++; if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la tabla después de ON."); pRef.p++; }
+    if (!db.indexes || !db.indexes[name]) {
+      if (ifExists) return { ddl: true, action: "DROP_INDEX", table: name, message: "El índice '" + name + "' no existía; no se hizo nada." };
+      throw err("No se puede eliminar: el índice '" + name + "' no existe.");
+    }
+    delete db.indexes[name];
+    return { ddl: true, action: "DROP_INDEX", table: name, message: "Índice '" + name + "' eliminado." };
+  }
+
+  /* ---------- PROCEDURE / FUNCTION / CALL ----------
+     Gramática aislada del resto del motor (SELECT/WHERE no se tocan):
+       CREATE PROCEDURE nombre ([IN|OUT|INOUT] p TIPO, ...) BEGIN <sentencias> END
+       CREATE FUNCTION  nombre ([IN] p TIPO, ...) RETURNS TIPO BEGIN <sentencias> END
+       DROP PROCEDURE|FUNCTION [IF EXISTS] nombre
+       CALL nombre(arg1, arg2, ...)
+     Dentro del cuerpo solo se admiten: SELECT (el último es el resultado del
+     procedimiento), SET out_param = <expr | (SELECT ...)> y, en funciones,
+     RETURN <expr | (SELECT ...)>. No hay IF/WHILE/variables locales en esta
+     versión del simulador — alcanza para los sub-objetivos de la Lección 2.3
+     (qué son, parámetros IN/OUT, valores de retorno, procedimiento vs función). */
+
+  // Expresión aritmética escalar (+,-,*,/, paréntesis, identificadores de
+  // parámetro, literales). No interviene en absoluto en el WHERE/SELECT
+  // normal: se usa solo para RETURN/SET dentro de procedimientos y funciones.
+  function parseArithExpr(toks, pRef) {
+    function factor() {
+      const tk = toks[pRef.p];
+      if (!tk) throw err("Se esperaba un valor o una expresión.");
+      if (tk.t === "op" && tk.v === "-") { pRef.p++; return { op: "neg", l: factor() }; }
+      if (tk.t === "(") { pRef.p++; const e = expr(); if (!toks[pRef.p] || toks[pRef.p].t !== ")") throw err("Falta el paréntesis de cierre ')' en la expresión."); pRef.p++; return e; }
+      if (tk.t === "num" || tk.t === "str") { pRef.p++; return { op: "lit", value: tk.v }; }
+      if (tk.t === "id") { pRef.p++; return { op: "ref", ref: tk.v }; }
+      throw err("Expresión no válida cerca de '" + (tk.v || tk.t) + "'.");
+    }
+    function term() {
+      let l = factor();
+      for (;;) {
+        const tk = toks[pRef.p];
+        if (tk && tk.t === "star") { pRef.p++; l = { op: "*", l, r: factor() }; continue; }
+        if (tk && tk.t === "op" && tk.v === "/") { pRef.p++; l = { op: "/", l, r: factor() }; continue; }
+        break;
+      }
+      return l;
+    }
+    function expr() {
+      let l = term();
+      for (;;) {
+        const tk = toks[pRef.p];
+        if (tk && tk.t === "op" && (tk.v === "+" || tk.v === "-")) { pRef.p++; l = { op: tk.v, l, r: term() }; continue; }
+        break;
+      }
+      return l;
+    }
+    return expr();
+  }
+  function evalArith(node, scope) {
+    switch (node.op) {
+      case "lit": return node.value;
+      case "ref":
+        if (!(node.ref in scope)) throw err("No reconozco el identificador '" + node.ref + "' dentro de la expresión.");
+        return scope[node.ref];
+      case "neg": return -evalArith(node.l, scope);
+      case "+": return evalArith(node.l, scope) + evalArith(node.r, scope);
+      case "-": return evalArith(node.l, scope) - evalArith(node.r, scope);
+      case "*": return evalArith(node.l, scope) * evalArith(node.r, scope);
+      case "/": { const b = evalArith(node.r, scope); if (b === 0) throw err("División entre cero."); return evalArith(node.l, scope) / b; }
+    }
+    throw err("Operador no soportado en la expresión.");
+  }
+
+  // Reemplaza, a nivel de token, los identificadores que coincidan con un
+  // parámetro del procedimiento/función por su valor literal, para poder
+  // reutilizar executeSelect() tal cual en el cuerpo (SELECT ... WHERE col = p_param).
+  function substituteParams(sqlText, scope) {
+    const toks = tokenize(sqlText);
+    const out = toks.map(t => {
+      if (t.t === "id" && Object.prototype.hasOwnProperty.call(scope, t.v)) {
+        const val = scope[t.v];
+        if (val === null || val === undefined) return { t: "id", v: "NULL" };
+        if (typeof val === "number") return { t: "num", v: val };
+        return { t: "str", v: String(val) };
+      }
+      return t;
+    });
+    return tokensToSQL(out, 0);
+  }
+
+  // Evalúa el lado derecho de un RETURN o un SET: puede ser "(SELECT ...)"
+  // (subconsulta escalar: se toma la primera fila/primera columna) o una
+  // expresión aritmética sobre los parámetros en scope.
+  function evalRHS(rhs, db, scope) {
+    const stripped = rhs.trim().replace(/^\((.*)\)$/s, "$1").trim();
+    if (/^SELECT\b/i.test(stripped)) {
+      const subst = substituteParams(stripped, scope);
+      const r = executeSelect(subst, db);
+      if (!r.rows.length) return null;
+      return r.rows[0][0];
+    }
+    const toks = tokenize(rhs);
+    const pRef = { p: 0 };
+    const ast = parseArithExpr(toks, pRef);
+    if (pRef.p < toks.length) throw err("Expresión no válida cerca de '" + (toks[pRef.p].v || toks[pRef.p].t) + "'.");
+    return evalArith(ast, scope);
+  }
+
+  function callFunction(fn, scope, db) {
+    const stmts = splitStatements(fn.body);
+    if (!stmts.length) throw err("La función no tiene ninguna sentencia en su cuerpo.");
+    let ret;
+    stmts.forEach(stmt => {
+      const trimmed = stmt.trim();
+      const mReturn = /^RETURN\s+(.*)$/is.exec(trimmed);
+      if (mReturn) { ret = evalRHS(mReturn[1].trim(), db, scope); return; }
+      throw err("Dentro del cuerpo de una función solo se admite RETURN en esta versión del simulador (sentencia no reconocida: '" + trimmed + "').");
+    });
+    if (ret === undefined) throw err("La función '" + (fn.name || "") + "' no ejecutó ningún RETURN.");
+    return ret;
+  }
+
+  function parseParamList(toks, pRef) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (!toks[pRef.p] || toks[pRef.p].t !== "(") throw err("Se esperaba la lista de parámetros entre paréntesis.");
+    pRef.p++;
+    const params = [];
+    if (toks[pRef.p] && toks[pRef.p].t === ")") { pRef.p++; return params; }
+    for (;;) {
+      let mode = "IN";
+      const w = upv(toks[pRef.p]);
+      if (w === "IN") { mode = "IN"; pRef.p++; }
+      else if (w === "OUT") { mode = "OUT"; pRef.p++; }
+      else if (w === "INOUT") { mode = "INOUT"; pRef.p++; }
+      if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Se esperaba el nombre de un parámetro.");
+      const name = toks[pRef.p++].v;
+      const type = parseDataType(toks, pRef);
+      params.push({ name, mode, type });
+      if (toks[pRef.p] && toks[pRef.p].t === ",") { pRef.p++; continue; }
+      break;
+    }
+    if (!toks[pRef.p] || toks[pRef.p].t !== ")") throw err("Falta el paréntesis de cierre ')' en la lista de parámetros.");
+    pRef.p++;
+    return params;
+  }
+
+  function extractBody(toks, pRef) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "BEGIN") throw err("Se esperaba BEGIN para iniciar el cuerpo del procedimiento/función.");
+    pRef.p++;
+    const start = pRef.p;
+    let depth = 1;
+    while (pRef.p < toks.length) {
+      const w = upv(toks[pRef.p]);
+      if (w === "BEGIN") depth++;
+      else if (w === "END") { depth--; if (depth === 0) break; }
+      pRef.p++;
+    }
+    if (depth !== 0) throw err("Falta END para cerrar el bloque BEGIN...END.");
+    const bodyToks = toks.slice(start, pRef.p);
+    pRef.p++; // consume END
+    return tokensToSQL(bodyToks, 0);
+  }
+
+  function parseCreateProcedure(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "PROCEDURE") throw err("Se esperaba PROCEDURE después de CREATE.");
+    pRef.p++;
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre del procedimiento después de CREATE PROCEDURE.");
+    const name = toks[pRef.p++].v;
+    if (db.procedures && db.procedures[name]) throw err("El procedimiento '" + name + "' ya existe.");
+    const params = parseParamList(toks, pRef);
+    const body = extractBody(toks, pRef);
+    if (pRef.p < toks.length) throw err("Sobra texto al final de CREATE PROCEDURE.");
+    if (!db.procedures) db.procedures = {};
+    db.procedures[name] = { name, params, body };
+    return { ddl: true, action: "CREATE_PROC", table: name, message: "Procedimiento '" + name + "' creado." };
+  }
+
+  function parseCreateFunction(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "FUNCTION") throw err("Se esperaba FUNCTION después de CREATE.");
+    pRef.p++;
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la función después de CREATE FUNCTION.");
+    const name = toks[pRef.p++].v;
+    if (db.functions && db.functions[name]) throw err("La función '" + name + "' ya existe.");
+    const params = parseParamList(toks, pRef);
+    params.forEach(p => { if (p.mode !== "IN") throw err("Las funciones solo admiten parámetros de entrada: quita '" + p.mode + "' antes de '" + p.name + "' (usa procedimientos para parámetros OUT)."); });
+    if (upv(toks[pRef.p]) !== "RETURNS") throw err("Falta RETURNS <tipo> después de los parámetros de CREATE FUNCTION.");
+    pRef.p++;
+    const returns = parseDataType(toks, pRef);
+    const body = extractBody(toks, pRef);
+    if (pRef.p < toks.length) throw err("Sobra texto al final de CREATE FUNCTION.");
+    if (!db.functions) db.functions = {};
+    db.functions[name] = { name, params, returns, body };
+    return { ddl: true, action: "CREATE_FUNC", table: name, message: "Función '" + name + "' creada." };
+  }
+
+  function parseDropProcedure(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "PROCEDURE") throw err("Se esperaba PROCEDURE después de DROP.");
+    pRef.p++;
+    let ifExists = false;
+    if (upv(toks[pRef.p]) === "IF" && upv(toks[pRef.p + 1]) === "EXISTS") { ifExists = true; pRef.p += 2; }
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre del procedimiento después de DROP PROCEDURE.");
+    const name = toks[pRef.p++].v;
+    if (!db.procedures || !db.procedures[name]) {
+      if (ifExists) return { ddl: true, action: "DROP_PROC", table: name, message: "El procedimiento '" + name + "' no existía; no se hizo nada." };
+      throw err("No se puede eliminar: el procedimiento '" + name + "' no existe.");
+    }
+    delete db.procedures[name];
+    return { ddl: true, action: "DROP_PROC", table: name, message: "Procedimiento '" + name + "' eliminado." };
+  }
+
+  function parseDropFunction(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "FUNCTION") throw err("Se esperaba FUNCTION después de DROP.");
+    pRef.p++;
+    let ifExists = false;
+    if (upv(toks[pRef.p]) === "IF" && upv(toks[pRef.p + 1]) === "EXISTS") { ifExists = true; pRef.p += 2; }
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la función después de DROP FUNCTION.");
+    const name = toks[pRef.p++].v;
+    if (!db.functions || !db.functions[name]) {
+      if (ifExists) return { ddl: true, action: "DROP_FUNC", table: name, message: "La función '" + name + "' no existía; no se hizo nada." };
+      throw err("No se puede eliminar: la función '" + name + "' no existe.");
+    }
+    delete db.functions[name];
+    return { ddl: true, action: "DROP_FUNC", table: name, message: "Función '" + name + "' eliminada." };
+  }
+
+  function parseCallArgs(toks, pRef) {
+    if (!toks[pRef.p] || toks[pRef.p].t !== "(") throw err("Se esperaba la lista de argumentos entre paréntesis después de CALL nombre.");
+    pRef.p++;
+    const args = [];
+    if (toks[pRef.p] && toks[pRef.p].t === ")") { pRef.p++; return args; }
+    for (;;) {
+      const tk = toks[pRef.p];
+      if (!tk) throw err("Falta un argumento en la llamada.");
+      if (tk.t === "num" || tk.t === "str") { args.push({ kind: "lit", value: tk.v }); pRef.p++; }
+      else if (tk.t === "id") { args.push({ kind: "ref", name: tk.v }); pRef.p++; }
+      else throw err("Argumento no válido en la llamada.");
+      if (toks[pRef.p] && toks[pRef.p].t === ",") { pRef.p++; continue; }
+      break;
+    }
+    if (!toks[pRef.p] || toks[pRef.p].t !== ")") throw err("Falta el paréntesis de cierre ')' en la llamada.");
+    pRef.p++;
+    return args;
+  }
+
+  function executeCall(toks, pRef, db) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "CALL") throw err("Se esperaba CALL.");
+    pRef.p++;
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre del procedimiento después de CALL.");
+    const name = toks[pRef.p++].v;
+    if (!db.procedures || !db.procedures[name]) throw err("No encuentro el procedimiento '" + name + "'. Procedimientos disponibles: " + Object.keys(db.procedures || {}).join(", ") + ".");
+    const proc = db.procedures[name];
+    const args = parseCallArgs(toks, pRef);
+    if (pRef.p < toks.length) throw err("Sobra texto al final de la sentencia CALL.");
+    if (args.length !== proc.params.length) throw err("El procedimiento '" + name + "' espera " + proc.params.length + " argumento(s), se recibieron " + args.length + ".");
+
+    const scope = {};
+    proc.params.forEach((p, i) => {
+      if (p.mode === "IN" || p.mode === "INOUT") {
+        const a = args[i];
+        scope[p.name] = a.kind === "lit" ? a.value : null;
+      }
+    });
+
+    const outNames = proc.params.filter(p => p.mode === "OUT" || p.mode === "INOUT").map(p => p.name);
+    const outValues = {};
+    let resultSet = null;
+
+    const bodyStmts = splitStatements(proc.body);
+    if (!bodyStmts.length) throw err("El procedimiento no tiene ninguna sentencia en su cuerpo.");
+    bodyStmts.forEach(stmt => {
+      const trimmed = stmt.trim();
+      const mSet = /^SET\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/is.exec(trimmed);
+      if (mSet) {
+        const varName = mSet[1];
+        if (outNames.indexOf(varName) === -1) throw err("SET solo puede asignar un parámetro OUT/INOUT del procedimiento; '" + varName + "' no lo es.");
+        outValues[varName] = evalRHS(mSet[2].trim(), db, scope);
+        return;
+      }
+      if (!/^SELECT\b/i.test(trimmed)) throw err("Dentro del cuerpo de un procedimiento solo se admiten SELECT y SET en esta versión del simulador (sentencia no reconocida: '" + trimmed + "').");
+      const subst = substituteParams(trimmed, scope);
+      resultSet = executeSelect(subst, db);
+    });
+
+    return { ddl: false, call: true, procedure: name, message: "Procedimiento '" + name + "' ejecutado.", resultSet, outParams: outValues };
+  }
+
   function executeDDL(sql, db) {
     if (!db.meta) db.meta = {};
     if (!db.views) db.views = {};
+    if (!db.procedures) db.procedures = {};
+    if (!db.functions) db.functions = {};
+    if (!db.indexes) db.indexes = {};
     const toks = ddlTokens(sql);
     const pRef = { p: 0 };
     const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
@@ -621,11 +1010,15 @@
     if (!kw) throw err("Sentencia vacía o no reconocida.");
     pRef.p++;
     const sub = upv(toks[pRef.p]);
+    const isIndexStart = sub === "INDEX" || sub === "UNIQUE" || sub === "CLUSTERED" || sub === "NONCLUSTERED";
     let res;
     if (kw === "CREATE") {
       if (sub === "TABLE") res = parseCreateTable(toks, pRef, db);
       else if (sub === "VIEW") res = parseCreateView(toks, pRef, db);
-      else throw err("Después de CREATE se esperaba TABLE o VIEW.");
+      else if (sub === "PROCEDURE") res = parseCreateProcedure(toks, pRef, db);
+      else if (sub === "FUNCTION") res = parseCreateFunction(toks, pRef, db);
+      else if (isIndexStart) res = parseCreateIndex(toks, pRef, db);
+      else throw err("Después de CREATE se esperaba TABLE, VIEW, PROCEDURE, FUNCTION o [UNIQUE] [CLUSTERED|NONCLUSTERED] INDEX.");
     } else if (kw === "ALTER") {
       if (sub === "TABLE") res = parseAlterTable(toks, pRef, db);
       else if (sub === "VIEW") res = parseAlterView(toks, pRef, db);
@@ -633,9 +1026,12 @@
     } else if (kw === "DROP") {
       if (sub === "TABLE") res = parseDropTable(toks, pRef, db);
       else if (sub === "VIEW") res = parseDropView(toks, pRef, db);
-      else throw err("Después de DROP se esperaba TABLE o VIEW.");
+      else if (sub === "PROCEDURE") res = parseDropProcedure(toks, pRef, db);
+      else if (sub === "FUNCTION") res = parseDropFunction(toks, pRef, db);
+      else if (sub === "INDEX") res = parseDropIndex(toks, pRef, db);
+      else throw err("Después de DROP se esperaba TABLE, VIEW, PROCEDURE, FUNCTION o INDEX.");
     } else if (kw === "TRUNCATE") res = parseTruncateTable(toks, pRef, db);
-    else throw err("No entiendo la sentencia: debe empezar con SELECT, CREATE, ALTER, DROP o TRUNCATE.");
+    else throw err("No entiendo la sentencia: debe empezar con SELECT, CREATE, ALTER, DROP, TRUNCATE o CALL.");
     if (pRef.p < toks.length) throw err("Sobra texto al final de la sentencia cerca de '" + (toks[pRef.p].v || toks[pRef.p].t) + "'.");
     return res;
   }
@@ -646,16 +1042,30 @@
       data: JSON.parse(JSON.stringify(db.data)),
       meta: JSON.parse(JSON.stringify(db.meta || {})),
       views: JSON.parse(JSON.stringify(db.views || {})),
+      procedures: JSON.parse(JSON.stringify(db.procedures || {})),
+      functions: JSON.parse(JSON.stringify(db.functions || {})),
+      indexes: JSON.parse(JSON.stringify(db.indexes || {})),
     };
   }
 
+  // Divide en sentencias por ";" de nivel superior, respetando cadenas y sin
+  // partir dentro de un bloque BEGIN...END (necesario para CREATE PROCEDURE/
+  // FUNCTION, cuyo cuerpo trae sus propios ";" internos).
   function splitStatements(sql) {
-    const out = []; let cur = "", inStr = false;
-    for (let i = 0; i < sql.length; i++) {
+    const out = []; let cur = "", inStr = false, depth = 0, i = 0, n = sql.length;
+    while (i < n) {
       const c = sql[i];
-      if (c === "'" ) { inStr = !inStr; cur += c; continue; }
-      if (c === ";" && !inStr) { if (cur.trim()) out.push(cur.trim()); cur = ""; continue; }
-      cur += c;
+      if (c === "'") { inStr = !inStr; cur += c; i++; continue; }
+      if (!inStr && /[A-Za-z_]/.test(c)) {
+        let j = i, w = "";
+        while (j < n && /[A-Za-z0-9_]/.test(sql[j])) w += sql[j++];
+        const uw = w.toUpperCase();
+        if (uw === "BEGIN") depth++;
+        else if (uw === "END") depth = Math.max(0, depth - 1);
+        cur += w; i = j; continue;
+      }
+      if (c === ";" && !inStr && depth === 0) { if (cur.trim()) out.push(cur.trim()); cur = ""; i++; continue; }
+      cur += c; i++;
     }
     if (cur.trim()) out.push(cur.trim());
     return out;
@@ -675,7 +1085,12 @@
     const first = m ? m[1].toUpperCase() : "";
     if (first === "SELECT") return executeSelect(sql, db);
     if (["CREATE", "ALTER", "DROP", "TRUNCATE"].includes(first)) return executeDDL(sql, db);
-    throw err("No entiendo la sentencia: debe empezar con SELECT, CREATE, ALTER, DROP o TRUNCATE.");
+    if (first === "CALL") {
+      if (!db.procedures) db.procedures = {};
+      const toks = tokenize(sql);
+      return executeCall(toks, { p: 0 }, db);
+    }
+    throw err("No entiendo la sentencia: debe empezar con SELECT, CREATE, ALTER, DROP, TRUNCATE o CALL.");
   }
 
   const api = { execute, executeScript, executeSelect, executeDDL, cloneDB, parse, tokenize };

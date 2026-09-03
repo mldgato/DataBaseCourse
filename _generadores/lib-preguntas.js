@@ -4,18 +4,34 @@
      'mc'    -> opción múltiple (una correcta)
      'ms'    -> selección múltiple (varias correctas)
      'cloze' -> arrastrar y soltar palabras en un párrafo (huecos {1},{2}... + banco + respuestas)
+     'sort'      -> clasificación: agrupar elementos en categorías (agregado 2026-09-03, desde 2.3)
+     'match'     -> emparejar elementos de dos columnas, con <select> (agregado 2026-09-03, desde 2.3)
+     'order'     -> ordenar una secuencia arrastrando y soltando (agregado 2026-09-03, para lecciones futuras)
+     'dragmatch' -> emparejar arrastrando palabras hacia sus definiciones (agregado 2026-09-03, para lecciones futuras)
    Uso: buildQuestions(meta, topics, outPath)
      meta   = {unit, title, objective, runningHead}
      topics = [{ code:"1.4.1", title:"...", questions:[ q, ... ] }]
-     q (mc/ms)  = { type, stem, options:[{t, ok?}] }
-     q (cloze)  = { type:'cloze', stem, paragraph:"...{1}...{2}...", bank:[...], answers:[...] }
+     q (mc/ms)      = { type, stem, options:[{t, ok?}] }
+     q (cloze)      = { type:'cloze', stem, paragraph:"...{1}...{2}...", bank:[...], answers:[...] }
+     q (sort)       = { type:'sort', stem, cats:["Cat A","Cat B",...], items:[{t:"...", cat:"Cat A"}, ...] }
+     q (match)      = { type:'match', stem, pairs:[{l:"Izquierda 1", r:"Derecha 1"}, ...] }
+     q (order)      = { type:'order', stem, items:["Paso 1...", "Paso 2...", ...] }  (en el ORDEN correcto)
+     q (dragmatch)  = { type:'dragmatch', stem, pairs:[{l:"Palabra", r:"Definición"}, ...] }
 */
 const { el, pack, C } = require("./lib-leccion.js");
 const { Paragraph, TextRun, ShadingType, BorderStyle } = require("docx");
 const { NAVY, STEEL, GREY, OK, OKBG, CODECHIP } = C;
 
 const LETTERS = ["a", "b", "c", "d", "e", "f"];
-const TYPE_LABEL = { mc: "Opción múltiple · una respuesta", ms: "Selección múltiple · varias respuestas", cloze: "Arrastrar y soltar · completar el párrafo" };
+const TYPE_LABEL = {
+  mc: "Opción múltiple · una respuesta",
+  ms: "Selección múltiple · varias respuestas",
+  cloze: "Arrastrar y soltar · completar el párrafo",
+  sort: "Clasificación · agrupar en categorías",
+  match: "Emparejar · relaciona los elementos",
+  order: "Ordenar secuencia · arrastra en el orden correcto",
+  dragmatch: "Arrastrar y emparejar · une cada palabra con su definición",
+};
 
 function inline(t) {
   const runs = []; const re = /(\*\*[^*]+\*\*|`[^`]+`)/g; let last = 0, m;
@@ -56,6 +72,36 @@ function renderQuestion(q, n) {
       new TextRun({ text: "Respuestas:  ", bold: true, size: 19, color: OK }),
       new TextRun({ text: q.answers.map((a, i) => "(" + (i + 1) + ") " + a).join("    "), size: 19, color: OK }),
     ] }));
+  } else if (q.type === "sort") {
+    out.push(new Paragraph({ spacing: { after: 60 }, indent: { left: 260 }, children: [
+      new TextRun({ text: "Categorías:  ", bold: true, size: 20, color: NAVY }),
+      new TextRun({ text: q.cats.join("   ·   "), size: 20 }),
+    ] }));
+    q.items.forEach(it => out.push(new Paragraph({ spacing: { after: 30 }, indent: { left: 260 }, children: [
+      new TextRun({ text: "-  ", size: 21 }),
+      new TextRun({ text: it.t, size: 21 }),
+      new TextRun({ text: "  →  ", size: 21 }),
+      new TextRun({ text: it.cat, bold: true, size: 21, color: OK, shading: { type: ShadingType.CLEAR, fill: OKBG } }),
+    ] })));
+  } else if (q.type === "match") {
+    q.pairs.forEach((p, i) => out.push(new Paragraph({ spacing: { after: 30 }, indent: { left: 260 }, children: [
+      new TextRun({ text: (i + 1) + ")  ", size: 21 }),
+      new TextRun({ text: p.l, size: 21 }),
+      new TextRun({ text: "  →  ", size: 21 }),
+      new TextRun({ text: p.r, bold: true, size: 21, color: OK, shading: { type: ShadingType.CLEAR, fill: OKBG } }),
+    ] })));
+  } else if (q.type === "order") {
+    q.items.forEach((it, i) => out.push(new Paragraph({ spacing: { after: 30 }, indent: { left: 260 }, children: [
+      new TextRun({ text: (i + 1) + ")  ", bold: true, size: 21, color: OK, shading: { type: ShadingType.CLEAR, fill: OKBG } }),
+      new TextRun({ text: it, size: 21 }),
+    ] })));
+  } else if (q.type === "dragmatch") {
+    q.pairs.forEach((p, i) => out.push(new Paragraph({ spacing: { after: 30 }, indent: { left: 260 }, children: [
+      new TextRun({ text: (i + 1) + ")  ", size: 21 }),
+      new TextRun({ text: p.l, size: 21 }),
+      new TextRun({ text: "  →  ", size: 21 }),
+      new TextRun({ text: p.r, bold: true, size: 21, color: OK, shading: { type: ShadingType.CLEAR, fill: OKBG } }),
+    ] })));
   }
   return out;
 }
