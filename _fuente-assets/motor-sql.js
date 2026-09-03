@@ -56,7 +56,7 @@
     return toks;
   }
 
-  const KW = new Set(["SELECT", "FROM", "WHERE", "INNER", "LEFT", "RIGHT", "FULL", "OUTER", "CROSS", "JOIN", "ON", "ORDER", "BY", "AS", "AND", "OR", "NOT", "ASC", "DESC", "IS", "NULL"]);
+  const KW = new Set(["SELECT", "DISTINCT", "FROM", "WHERE", "INNER", "LEFT", "RIGHT", "FULL", "OUTER", "CROSS", "JOIN", "ON", "ORDER", "BY", "AS", "AND", "OR", "NOT", "ASC", "DESC", "IS", "NULL", "UNION", "INTERSECT", "ALL"]);
   const up = s => (s || "").toUpperCase();
 
   // ---------- parser ----------
@@ -70,41 +70,75 @@
 
     if (!isKw("SELECT")) throw err("La consulta debe comenzar con SELECT.");
     eatKw("SELECT");
+    let distinct = false;
+    if (isKw("DISTINCT")) { eatKw("DISTINCT"); distinct = true; }
+
+    // ---- expresión escalar (aritmética + - * /, paréntesis, columnas,
+    // literales, llamadas a función CONCAT/NULLIF/funciones de usuario).
+    // Se usa tanto en la lista del SELECT (columnas calculadas) como en
+    // WHERE/ON (ver parseVal más abajo, que delega aquí).
+    function parseScalarExpr() { return parseSAdd(); }
+    function parseSAdd() {
+      let l = parseSMul();
+      for (;;) {
+        const tk = peek();
+        if (tk && tk.t === "op" && (tk.v === "+" || tk.v === "-")) { next(); const r = parseSMul(); l = { op: tk.v, l, r }; continue; }
+        break;
+      }
+      return l;
+    }
+    function parseSMul() {
+      let l = parseSUnary();
+      for (;;) {
+        const tk = peek();
+        if (tk && tk.t === "star") { next(); const r = parseSUnary(); l = { op: "*", l, r }; continue; }
+        if (tk && tk.t === "op" && tk.v === "/") { next(); const r = parseSUnary(); l = { op: "/", l, r }; continue; }
+        break;
+      }
+      return l;
+    }
+    function parseSUnary() {
+      const tk = peek();
+      if (tk && tk.t === "op" && tk.v === "-") { next(); return { op: "neg", l: parseSUnary() }; }
+      return parseSAtom();
+    }
+    function parseSAtom() {
+      const tk = peek();
+      if (!tk) throw err("Se esperaba un valor o una expresión.");
+      if (tk.t === "(") { next(); const e = parseScalarExpr(); if (!peek() || peek().t !== ")") throw err("Falta el paréntesis de cierre ')'."); next(); return e; }
+      if (tk.t === "num" || tk.t === "str") { next(); return { op: "lit", value: tk.v }; }
+      if (tk.t === "id") {
+        if (up(tk.v) === "NULL") { next(); return { op: "lit", value: null }; }
+        const idv = next().v;
+        if (peek() && peek().t === "(") {
+          next();
+          const args = [];
+          if (!(peek() && peek().t === ")")) {
+            do { args.push(parseScalarExpr()); } while (peek() && peek().t === "," && next());
+          }
+          if (!peek() || peek().t !== ")") throw err("Falta el paréntesis de cierre ')' en la llamada a '" + idv + "'.");
+          next();
+          return { op: "call", name: idv, args };
+        }
+        return { op: "ref", ref: idv };
+      }
+      throw err("Se esperaba un valor o una expresión, pero apareció '" + (tk.v || tk.t) + "'.");
+    }
 
     // select list
     const selectList = [];
     do {
       if (peek() && peek().t === "star") { next(); selectList.push({ kind: "star" }); }
-      else if (peek() && peek().t === "id") {
-        const idv = next().v;
-        // t.* ?
-        if (idv.endsWith(".*")) { selectList.push({ kind: "tstar", table: idv.slice(0, -2) }); }
-        else if (peek() && peek().t === "(") {
-          // llamada a función escalar: nombre(arg1, arg2, ...)
-          next();
-          const args = [];
-          if (!(peek() && peek().t === ")")) {
-            do {
-              const at = peek();
-              if (!at) throw err("Argumento no válido en la llamada a la función '" + idv + "'.");
-              if (at.t === "num" || at.t === "str") { args.push({ kind: "lit", value: at.v }); next(); }
-              else if (at.t === "id") { args.push({ kind: "colref", ref: at.v }); next(); }
-              else throw err("Argumento no válido en la llamada a la función '" + idv + "'.");
-            } while (peek() && peek().t === "," && next());
-          }
-          if (!peek() || peek().t !== ")") throw err("Falta el paréntesis de cierre ')' en la llamada a la función '" + idv + "'.");
-          next();
-          let alias = null;
-          if (isKw("AS")) { eatKw("AS"); if (!peek() || peek().t !== "id") throw err("Falta el nombre del alias después de AS."); alias = next().v; }
-          else if (peek() && peek().t === "id" && !KW.has(up(peek().v))) { alias = next().v; }
-          selectList.push({ kind: "func", name: idv, args, alias });
-        } else {
-          let alias = null;
-          if (isKw("AS")) { eatKw("AS"); if (!peek() || peek().t !== "id") throw err("Falta el nombre del alias después de AS."); alias = next().v; }
-          else if (peek() && peek().t === "id" && !KW.has(up(peek().v))) { alias = next().v; }
-          selectList.push({ kind: "col", ref: idv, alias });
-        }
-      } else throw err("No entiendo un elemento de la lista del SELECT.");
+      else if (peek() && peek().t === "id" && peek().v.endsWith(".") && toks[p + 1] && toks[p + 1].t === "star") {
+        const idv = next().v; next();
+        selectList.push({ kind: "tstar", table: idv.slice(0, -1) });
+      } else {
+        const node = parseScalarExpr();
+        let alias = null;
+        if (isKw("AS")) { eatKw("AS"); if (!peek() || peek().t !== "id") throw err("Falta el nombre del alias después de AS."); alias = next().v; }
+        else if (peek() && peek().t === "id" && !KW.has(up(peek().v))) { alias = next().v; }
+        selectList.push({ kind: "expr", node, alias });
+      }
     } while (peek() && peek().t === "," && next());
 
     // FROM es opcional: permite SELECT solo con funciones/literales, p. ej.
@@ -156,7 +190,7 @@
     }
 
     if (p < toks.length) throw err("Sobra texto al final de la consulta cerca de '" + (toks[p].v || toks[p].t) + "'.");
-    return { selectList, from, joins, where, orderBy };
+    return { selectList, from, joins, where, orderBy, distinct };
 
     // ---- expression parser (boolean) ----
     function parseExpr() { return parseOr(); }
@@ -178,17 +212,7 @@
       const r = parseVal();
       return { op: o, l, r };
     }
-    function parseVal() {
-      const tk = peek();
-      if (!tk) throw err("Se esperaba un valor o una columna.");
-      if (tk.t === "num") { next(); return { v: "lit", value: tk.v }; }
-      if (tk.t === "str") { next(); return { v: "lit", value: tk.v }; }
-      if (tk.t === "id") {
-        if (up(tk.v) === "NULL") { next(); return { v: "lit", value: null }; }
-        next(); return { v: "col", ref: tk.v };
-      }
-      throw err("Se esperaba un valor o una columna, pero apareció '" + (tk.v || tk.t) + "'.");
-    }
+    function parseVal() { return parseScalarExpr(); }
   }
 
   // ---------- executor ----------
@@ -209,15 +233,15 @@
     return found;
   }
 
-  function evalExpr(node, ctx) {
+  function evalExpr(node, ctx, db) {
     switch (node.op) {
-      case "OR": return evalExpr(node.l, ctx) || evalExpr(node.r, ctx);
-      case "AND": return evalExpr(node.l, ctx) && evalExpr(node.r, ctx);
-      case "NOT": return !evalExpr(node.l, ctx);
-      case "ISNULL": return valOf(node.l, ctx) === null;
-      case "ISNOTNULL": return valOf(node.l, ctx) !== null;
+      case "OR": return evalExpr(node.l, ctx, db) || evalExpr(node.r, ctx, db);
+      case "AND": return evalExpr(node.l, ctx, db) && evalExpr(node.r, ctx, db);
+      case "NOT": return !evalExpr(node.l, ctx, db);
+      case "ISNULL": return evalScalar(node.l, ctx, db) === null;
+      case "ISNOTNULL": return evalScalar(node.l, ctx, db) !== null;
       default: {
-        const a = valOf(node.l, ctx), b = valOf(node.r, ctx);
+        const a = evalScalar(node.l, ctx, db), b = evalScalar(node.r, ctx, db);
         if (a === null || b === null) return false;
         switch (node.op) {
           case "=": return a === b;
@@ -231,12 +255,48 @@
     }
     throw err("Operador no soportado.");
   }
-  function valOf(v, ctx) { return v.v === "lit" ? v.value : resolve(ctx, v.ref); }
+
+  // Expresión escalar: literal, columna, aritmética +-*/, o llamada a
+  // función (CONCAT/NULLIF integradas, o una función de usuario CREATE
+  // FUNCTION). '+' con cualquier operando string concatena (JS nativo);
+  // con NULL de por medio, el resultado es NULL (igual que en SQL real),
+  // salvo dentro de CONCAT(), que trata NULL como cadena vacía.
+  function evalScalar(node, ctx, db) {
+    switch (node.op) {
+      case "lit": return node.value;
+      case "ref": return resolve(ctx, node.ref);
+      case "neg": { const v = evalScalar(node.l, ctx, db); return v === null ? null : -v; }
+      case "+": { const a = evalScalar(node.l, ctx, db), b = evalScalar(node.r, ctx, db); return (a === null || b === null) ? null : a + b; }
+      case "-": { const a = evalScalar(node.l, ctx, db), b = evalScalar(node.r, ctx, db); return (a === null || b === null) ? null : a - b; }
+      case "*": { const a = evalScalar(node.l, ctx, db), b = evalScalar(node.r, ctx, db); return (a === null || b === null) ? null : a * b; }
+      case "/": { const a = evalScalar(node.l, ctx, db), b = evalScalar(node.r, ctx, db); if (a === null || b === null) return null; if (b === 0) throw err("División entre cero."); return a / b; }
+      case "call": return evalCall(node.name, node.args.map(a => evalScalar(a, ctx, db)), db);
+    }
+    throw err("Expresión no soportada.");
+  }
+
+  function evalCall(name, args, db) {
+    const upper = name.toUpperCase();
+    if (upper === "CONCAT") return args.map(a => (a === null || a === undefined) ? "" : String(a)).join("");
+    if (upper === "NULLIF") {
+      if (args.length !== 2) throw err("NULLIF necesita exactamente 2 argumentos: NULLIF(valor1, valor2).");
+      return args[0] === args[1] ? null : args[0];
+    }
+    const fn = db.functions && db.functions[name];
+    if (!fn) {
+      const userFns = db.functions ? Object.keys(db.functions) : [];
+      throw err("No encuentro la función '" + name + "'. Disponibles: CONCAT, NULLIF" + (userFns.length ? ", " + userFns.join(", ") : "") + ".");
+    }
+    if (args.length !== fn.params.length) throw err("La función '" + name + "' espera " + fn.params.length + " argumento(s), se recibieron " + args.length + ".");
+    const scope = {};
+    fn.params.forEach((p, i) => { scope[p.name] = args[i]; });
+    return callFunction(fn, scope, db);
+  }
 
   function nullRow(table, schema) { const data = {}, cols = {}; schema[table].forEach(c => { data[c] = null; cols[c] = true; }); return { data, __cols: cols, __table: table }; }
   function mkRow(table, obj, schema) { const cols = {}; schema[table].forEach(c => cols[c] = true); return { data: obj, __cols: cols, __table: table }; }
 
-  function executeSelect(sql, db, _resolving) {
+  function executeSingleSelect(sql, db, _resolving) {
     _resolving = _resolving || new Set();
     const ast = parse(sql);
     // schema/data locales (copia superficial): permiten resolver vistas sin mutar
@@ -278,7 +338,7 @@
           let matched = false;
           rightRows.forEach((rr, ri) => {
             const ctx = Object.assign({}, c, { [rAlias]: mkRow(rName, rr, schema) });
-            if (evalExpr(j.on, ctx)) { out.push(ctx); matched = true; rightMatched.add(ri); }
+            if (evalExpr(j.on, ctx, db)) { out.push(ctx); matched = true; rightMatched.add(ri); }
           });
           if (!matched && (j.type === "LEFT" || j.type === "FULL")) out.push(Object.assign({}, c, { [rAlias]: nullRow(rName, schema) }));
         });
@@ -286,7 +346,7 @@
       } else if (j.type === "RIGHT") {
         rightRows.forEach(rr => {
           let matched = false;
-          ctxs.forEach(c => { const ctx = Object.assign({}, c, { [rAlias]: mkRow(rName, rr, schema) }); if (evalExpr(j.on, ctx)) { out.push(ctx); matched = true; } });
+          ctxs.forEach(c => { const ctx = Object.assign({}, c, { [rAlias]: mkRow(rName, rr, schema) }); if (evalExpr(j.on, ctx, db)) { out.push(ctx); matched = true; } });
           if (!matched) { const c = {}; for (const a in tables) if (a !== rAlias) c[a] = nullRow(tables[a], schema); c[rAlias] = mkRow(rName, rr, schema); out.push(c); }
         });
       }
@@ -294,7 +354,7 @@
     }
 
     // WHERE
-    if (ast.where) ctxs = ctxs.filter(c => evalExpr(ast.where, c));
+    if (ast.where) ctxs = ctxs.filter(c => evalExpr(ast.where, c, db));
 
     // projection
     const aliasesInOrder = ast.from ? [ast.from.alias, ...ast.joins.map(j => j.table.alias)] : [];
@@ -311,23 +371,15 @@
         const a = item.table;
         if (!(a in tables)) throw err("No reconozco la tabla/alias '" + a + "' en '" + a + ".*'.");
         schema[tables[a]].forEach(c => pushCol(a + "." + c, ctx => ctx[a] ? ctx[a].data[c] : null));
-      } else if (item.kind === "func") {
-        const fn = db.functions && db.functions[item.name];
-        if (!fn) throw err("No encuentro la función '" + item.name + "'. Funciones disponibles: " + Object.keys(db.functions || {}).join(", ") + ".");
-        if (item.args.length !== fn.params.length) throw err("La función '" + item.name + "' espera " + fn.params.length + " argumento(s), se recibieron " + item.args.length + ".");
-        const name = item.alias || (item.name + "(" + fn.params.map(p => p.name).join(",") + ")");
-        pushCol(name, ctx => {
-          const scope = {};
-          fn.params.forEach((p, i) => {
-            const a = item.args[i];
-            scope[p.name] = a.kind === "lit" ? a.value : resolve(ctx, a.ref);
-          });
-          return callFunction(fn, scope, db);
-        });
       } else {
-        const ref = item.ref;
-        const name = item.alias || (ref.indexOf(".") >= 0 ? ref.split(".")[1] : ref);
-        pushCol(name, ctx => resolve(ctx, ref));
+        // kind === "expr": columna simple, expresión calculada, concatenación o
+        // llamada a función (CONCAT/NULLIF/función de usuario) — todo vía evalScalar.
+        const node = item.node;
+        let name;
+        if (item.alias) name = item.alias;
+        else if (node.op === "ref") name = node.ref.indexOf(".") >= 0 ? node.ref.split(".")[1] : node.ref;
+        else name = "col" + (columns.length + 1);
+        pushCol(name, ctx => evalScalar(node, ctx, db));
       }
     });
 
@@ -350,6 +402,66 @@
       rows = paired.map(x => x.row);
     }
 
+    // DISTINCT: se aplica al final sobre las filas ya proyectadas (y ya
+    // ordenadas, si hay ORDER BY) — el resultado sigue ordenado porque
+    // quitar duplicados de una lista ordenada preserva el orden relativo.
+    if (ast.distinct) rows = dedupeRows(rows);
+
+    return { columns, rows };
+  }
+
+  function dedupeRows(rows) {
+    const seen = new Set(); const out = [];
+    rows.forEach(r => { const k = JSON.stringify(r); if (!seen.has(k)) { seen.add(k); out.push(r); } });
+    return out;
+  }
+
+  // Divide el stream de tokens en segmentos por UNION / UNION ALL / INTERSECT
+  // de nivel superior (fuera de cualquier paréntesis), para combinar varios
+  // SELECT en un solo resultado.
+  function splitSetOps(toks) {
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    const segments = []; const ops = [];
+    let depth = 0, start = 0;
+    for (let i = 0; i < toks.length; i++) {
+      const t = toks[i];
+      if (t.t === "(") depth++;
+      else if (t.t === ")") depth--;
+      else if (depth === 0 && (upv(t) === "UNION" || upv(t) === "INTERSECT")) {
+        segments.push(toks.slice(start, i));
+        let op = upv(t), consumeTo = i + 1;
+        if (op === "UNION" && upv(toks[i + 1]) === "ALL") { op = "UNION ALL"; consumeTo = i + 2; }
+        ops.push(op);
+        start = consumeTo; i = consumeTo - 1;
+      }
+    }
+    segments.push(toks.slice(start));
+    return { segments, ops };
+  }
+
+  // Punto de entrada público de SELECT: soporta un único SELECT (delega en
+  // executeSingleSelect) o varios combinados con UNION/UNION ALL/INTERSECT.
+  // UNION elimina duplicados; UNION ALL los conserva; INTERSECT deja solo las
+  // filas presentes en TODOS los SELECT combinados. Todas las consultas deben
+  // proyectar el mismo número de columnas (se usan los nombres del primer SELECT).
+  function executeSelect(sql, db, _resolving) {
+    const toks = tokenize(sql);
+    const { segments, ops } = splitSetOps(toks);
+    if (segments.length === 1) return executeSingleSelect(sql, db, _resolving);
+    const results = segments.map(segToks => executeSingleSelect(tokensToSQL(segToks, 0), db, _resolving));
+    const ncols = results[0].columns.length;
+    results.forEach(r => { if (r.columns.length !== ncols) throw err("Todas las consultas combinadas con UNION/INTERSECT deben tener el mismo número de columnas."); });
+    const columns = results[0].columns;
+    let rows = results[0].rows.slice();
+    for (let i = 0; i < ops.length; i++) {
+      const nextRows = results[i + 1].rows;
+      if (ops[i] === "UNION ALL") rows = rows.concat(nextRows);
+      else if (ops[i] === "UNION") rows = dedupeRows(rows.concat(nextRows));
+      else if (ops[i] === "INTERSECT") {
+        const nextSet = new Set(nextRows.map(r => JSON.stringify(r)));
+        rows = dedupeRows(rows).filter(r => nextSet.has(JSON.stringify(r)));
+      }
+    }
     return { columns, rows };
   }
 
