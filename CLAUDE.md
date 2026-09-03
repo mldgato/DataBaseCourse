@@ -148,7 +148,7 @@ El modo de un solo fragmento sigue existiendo (`python3 docx2html.py "entrada.do
 ### 7.4 Runtime compartido (`_fuente-assets/`) — ya implementa todo el contrato
 - `xperienceed.js` → global **`Xp`**: `Xp.init({id,title})`, `Xp.declare(id)`, `Xp.record(id,correcto)`, `Xp.finalizar()`, listener de `html-task-start`, banner de completado.
 - `deck.js` → stepper; reporta el paso a `Xp` y crea el botón **Finalizar** en el último paso.
-- `quiz.js` → **`QuizChoice(sel,{options:[{label,ok,fb}]})`** y **`QuizSort(sel,{items:[{label,cat}],cats:[{id,label}],hint})`**. Reportan a `Xp` usando el selector como id.
+- `quiz.js` → **`QuizChoice(sel,{options:[{label,ok,fb}]})`**, **`QuizSort(sel,{items:[{label,cat}],cats:[{id,label}],hint})`**, **`QuizMulti(sel,{options:[{label,ok}],hint})`** (varias correctas) y **`QuizCloze(sel,{paragraph,bank,answers,hint})`** (huecos `{1}{2}...` con `<select>` por banco de palabras). Reportan a `Xp` usando el selector como id. `QuizMulti`/`QuizCloze` se agregaron el 2026-09-03 para el paso de "Evaluación" del §7.8.
 - `sql-ui.js` → **`renderSchema(sel,tablas,meta)`**, **`makePlayground(sel,sqlInicial)`** (no evaluable), **`makeExercise(sel,{starter,solution,hint,orderSensitive})`** (evaluable). Usa `SQLMini` + `AUTOPRISMA`.
 - `motor-sql.js` → global **`SQLMini.execute(sql, db)`**: mini-motor SQL propio. Soporta SELECT con alias, INNER/LEFT/RIGHT/FULL/CROSS JOIN, WHERE (=,<>,<,>,<=,>=,AND,OR,NOT,IS NULL), ORDER BY, `*`, `t.*`. Cadenas en comilla simple. Errores en español.
 - `datos.js` → global **`AUTOPRISMA`** = `{schema, data}` (ver §8).
@@ -165,6 +165,26 @@ Edita `_fuente-assets/*` y re-genera. El inliner `_fuente-assets/build_single.py
 
 ### 7.7 Verificar una actividad EN VIVO
 El visor de esta herramienta muestra archivos FUERA del proyecto como snapshot (no ejecuta JS) al usar `navigate`. Para verlos ejecutándose: **editar el `.html` con Write/Edit** (el hook lo carga como `data:` y corre el JS), luego probar con `javascript_tool` **sin volver a navegar**. Prueba: (1) responder ejercicios, (2) ir al último paso, pulsar Finalizar, (3) capturar el mensaje con un listener de `message` (es asíncrono: léelo en una llamada posterior), (4) restaurar enviando `window.postMessage(JSON.stringify({type:'html-task-start',payload:{screen:1}}),'*')`.
+
+Alternativa headless (sin navegador, recomendada para verificar MUCHAS actividades de una vez): `node _generadores/test_activity_smoke.js "ruta/actividad.html"` — carga el archivo con `jsdom`, interactúa con todos los widgets (incluida la sección de preguntas del §7.8), va al último paso, pulsa Finalizar y devuelve un JSON con errores de consola, `steps`, `pregCount` y el `html-task-result` capturado. También existe `test_activity_21.js`/`test_activity_22.js` (variante con soluciones SQL explícitas) como referencia.
+
+### 7.8 Preguntas de evaluación embebidas en cada actividad (decisión del usuario, 2026-09-03)
+**Toda actividad interactiva debe incluir, como ÚLTIMO paso del deck, las preguntas de evaluación de su propio tema**, tomadas 1:1 del Word de `Preguntas/Lección X.Y - Preguntas.docx` de esa lección (el mismo documento que ya se genera por el estándar del §6 — **no se inventan preguntas nuevas para el HTML**, son las mismas, así que el Word y el interactivo nunca quedan desincronizados en contenido). Esto es obligatorio y se aplica retroactivamente: ya se hizo para **toda la Unidad 1 y la Unidad 2 (lecciones 2.1 y 2.2)** el 2026-09-03.
+
+**Cómo se genera (automático, no a mano):**
+1. Generar primero Teoría y Preguntas (Word) como de costumbre (§5/§6) y las Actividades (§7.5) — el pipeline necesita que ambas carpetas ya existan.
+2. Correr, desde `_generadores/`:
+   ```bash
+   python3 inject_preguntas.py "../Unidad N - Nombre"          # inyecta en toda la unidad
+   python3 inject_preguntas.py "../Unidad N - Nombre" --force  # re-inyecta si ya existía (reemplaza el paso viejo)
+   ```
+   El script (`inject_preguntas.py`, apoyado en `extract_preguntas_docx.py`) por cada actividad `X.Y.Z ....html`: abre `Preguntas/Lección X.Y - Preguntas.docx`, extrae el tema `X.Y.Z` (parseando `word/document.xml` — funciona tanto si la lección tiene fuente JS en `preguntasXY.js` como si no, ya que lee directamente el Word empaquetado) y agrega:
+   - Un nuevo `<section class="step">` "Evaluación · Tema X.Y.Z" con una tarjeta `.callout` por pregunta (enunciado + contenedor `id="pregN"`), delimitado por comentarios `<!-- PREGUNTAS-LECCION:BEGIN/END -->` (así el script es **idempotente**: si ya existe, se salta salvo `--force`).
+   - Un `<script>` con `QuizChoice` (redefinido con retroalimentación por defecto), `QuizMulti` (nuevo: varias correctas, checkboxes tipo chip + botón Comprobar) y `QuizCloze` (nuevo: complemento de huecos con `<select>` por cada `{n}`, poblado con el banco de palabras del Word) — insertado antes del bloque de `deck.js`.
+   - Las llamadas `QuizChoice('#preg1', …)` / `QuizMulti('#preg2', …)` / `QuizCloze('#preg3', …)` al final del script de configuración, antes de `Deck.init(".frame")`, para que cada pregunta cuente en `score.max`/`score.raw` igual que cualquier otro ejercicio (§7.2).
+3. Verificar en lote con el harness headless del §7.7 (`test_activity_smoke.js`) sobre todos los archivos de la unidad: sin errores de consola y `html-task-result` válido.
+4. Tipos de pregunta → widget: `mc`→`QuizChoice`, `ms`→`QuizMulti`, `cloze`→`QuizCloze`. Los tres viven en el `<script>` inyectado (no en `_fuente-assets/quiz.js`, aunque **`quiz.js` también se actualizó** con `QuizMulti`/`QuizCloze` como fuente canónica para actividades nuevas que ya nazcan con preguntas incluidas).
+5. Este paso pasa a ser **parte obligatoria del checklist de producción de una lección** (ver §10, paso 4b) para todas las lecciones futuras (2.3 en adelante).
 
 ---
 
@@ -193,6 +213,7 @@ Datos: 3 sucursales, 6 empleados, 5 clientes (uno con email NULL, y dos "Luis To
 - ✅ **Lección 1.6** Protección de datos (OD 1.6) — teoría + preguntas + 6 actividades. **UNIDAD 1 COMPLETA** (7 lecciones, 35 actividades).
 - ✅ **Proyecto integrador Unidad 1** — carpeta `Proyecto/`: enunciado Word ("Clínica Vitalis"), `arranque.sql` (andamiaje MySQL) y `solucion.sql` (referencia docente).
 - ✅ **Contenido HTML Unidad 1** — carpeta `Contenido HTML/`: los 7 fragmentos HTML de teoría (uno por lección) para el editor de la plataforma (§5b).
+- ✅ **Preguntas embebidas en las 35 actividades** (§7.8) el 2026-09-03, vía `python3 _generadores/inject_preguntas.py "../Unidad 1 - Diseño de Bases de Datos"`. Las preguntas de las lecciones 1.0–1.3 se extrajeron directamente del `.docx` (no hay `preguntasXY.js` fuente para esas 4 lecciones, se perdió/no se generó); 1.4–1.6 se extrajeron igual por Word (mismo camino que 1.0–1.3, aunque para esas si existe el `.js` fuente) para mantener un solo pipeline. Verificado en headless con `test_activity_smoke.js` sobre las 35: sin errores de consola, `html-task-result` válido con `score.max` incluyendo las preguntas nuevas; verificación adicional de corrección real (clics en la respuesta correcta ⇒ `Xp.items[...].correct === true`) en 1.4.1 (mc + ms + cloze).
 
 **Unidad 2 — Gestión de Objetos con DDL:**
 - ✅ **Lección 2.1** CREATE, ALTER y DROP de tablas (OD 2.1) — teoría + preguntas + 5 actividades (2.1.1 CREATE TABLE, 2.1.2 NULL vs NOT NULL, 2.1.3 ALTER TABLE, 2.1.4 DROP/TRUNCATE/DELETE, 2.1.5 PK/FK/UNIQUE). Generadores: `_generadores/leccion21.js`, `_generadores/preguntas21.js`, `_generadores/build_21_activities.js`. Verificada en headless (jsdom, ver `_generadores/test_activity_21.js`): las 5 pasan sin errores de consola, evalúan correcto/incorrecto, envían `html-task-result` con el contrato correcto y restauran el paso desde `html-task-start`. **Contenido HTML regenerado en modo dividido por tema** (`docx2html.py --split`, ver §5b) el 2026-09-03: 7 archivos (Introducción + 5 temas + Resumen), emparejados por nombre con las 5 actividades; se creó ese modo del script porque originalmente generaba un solo fragmento por lección (así había quedado mal esta misma lección al principio) y el estándar real, ya usado en toda la Unidad 1, es un archivo por tema.
@@ -202,7 +223,8 @@ Datos: 3 sucursales, 6 empleados, 5 clientes (uno con email NULL, y dos "Luis To
 - ✅ **Lección 2.2** Vistas (OD 2.2) — teoría + preguntas + 4 actividades (2.2.1 qué es una vista, 2.2.2 CREATE VIEW, 2.2.3 ALTER/DROP VIEW, 2.2.4 casos de uso seguridad/simplificación). Generadores: `_generadores/leccion22.js`, `_generadores/preguntas22.js`, `_generadores/build_22_activities.js`. Contenido HTML generado directamente en modo `--split` (6 archivos, sin AVISO de descuadre). Verificada en headless (jsdom, `_generadores/test_activity_22.js` + comprobaciones ad-hoc de los widgets QuizChoice/QuizSort de 2.2.1 y 2.2.4): las 4 pasan sin errores de consola, evalúan correcto/incorrecto, envían `html-task-result` con el contrato correcto y restauran el paso desde `html-task-start`.
 - **`_fuente-assets/motor-sql.js` (SQLMini) ampliado con VISTAS**: `CREATE VIEW nombre AS <select>`, `ALTER VIEW` (redefine), `DROP VIEW [IF EXISTS]`. Las vistas se guardan como texto SQL en `db.views[nombre]` (no materializan filas) y se resuelven de forma perezosa y recursiva dentro de `executeSelect` cuando aparecen en `FROM`/`JOIN` (con detección de referencia circular); `cloneDB` ahora también clona `views`. `_fuente-assets/sql-ui.js` gana `makeExerciseView(sel, opts)`, que evalúa por **resultado** (consultando `SELECT * FROM` la vista, o comprobando que ya no exista si `opts.expectDropped`), no por comparación de texto SQL.
 - Las actividades de 2.1 y de Unidad 1 **no se tocaron** y se probaron de nuevo tras el cambio (siguen embebiendo su propia copia del motor). Las de 2.2 embeben el motor con soporte de vistas.
-- ⬜ Lecciones 2.3 (procedimientos/funciones), 2.4 (índices) pendientes.
+- ✅ **Preguntas embebidas en las 9 actividades de 2.1 y 2.2** (§7.8) el 2026-09-03, vía `python3 _generadores/inject_preguntas.py "../Unidad 2 - Gestión de Objetos con DDL"`. Verificado en headless con `test_activity_smoke.js`: sin errores de consola, `html-task-result` válido.
+- ⬜ Lecciones 2.3 (procedimientos/funciones), 2.4 (índices) pendientes. **Deben nacer ya con el paso de Evaluación incluido** (correr `inject_preguntas.py` como parte del checklist, §10 paso 4b).
 
 **Unidades 3–5:** ⬜ pendientes. Ver el temario para sus lecciones/temas. **SIGUIENTE: Unidad 2, Lección 2.3 (Procedimientos almacenados y funciones).** Resumen:
 - U3 Recuperación: 3.1 SELECT+JOINs (11 temas), 3.2 ordenar/filtrar (9 temas), 3.3 agregación.
@@ -218,7 +240,8 @@ Datos: 3 sucursales, 6 empleados, 5 clientes (uno con email NULL, y dos "Luis To
 1. Leer los sub-objetivos de esa lección en `ITS OD 201 Databases 0525.pdf` y sus temas en el Temario. **Leer también, con `fitz`, las páginas del libro MTA correspondientes (mapeo en §2)** y usarlas de referencia de contenido/orden — nunca copiar literal, siempre adaptado a AutoPrisma/ANSI SQL y al sub-objetivo ITS vigente.
 2. **Teoría:** `leccionXY.js` con `lib-leccion.js` → generar el `.docx` en `Teoría/`. Verificar extensión (~40k) y ausencia de emojis.
 3. **Preguntas:** `preguntasXY.js` con `lib-preguntas.js` → `.docx` en `Preguntas/` (2–5 por tema, 3 tipos).
-4. **Actividades:** una por tema. Copiar la plantilla de HTML del tipo adecuado (§7.5), adaptar contenido, poner `Xp.init` con `id: its-bd-X.Y.Z`. Verificar EN VIVO (§7.7): responde, Finaliza, confirma el `html-task-result`, prueba la restauración.
+4. **Actividades:** una por tema. Copiar la plantilla de HTML del tipo adecuado (§7.5), adaptar contenido, poner `Xp.init` con `id: its-bd-X.Y.Z`. Verificar EN VIVO (§7.7) o con el harness headless (`test_activity_smoke.js`): responde, Finaliza, confirma el `html-task-result`, prueba la restauración.
+4b. **Preguntas embebidas en la actividad (§7.8), obligatorio, justo después de tener Preguntas Y Actividades de la lección:** `python3 _generadores/inject_preguntas.py "../Unidad N - Nombre"` → agrega el paso final "Evaluación" a cada actividad de la unidad con las preguntas de su tema (tomadas del `.docx` del paso 3, sin reescribirlas). Verificar en lote con `test_activity_smoke.js` sobre cada archivo tocado.
 5. **Versión HTML de la teoría (§5b), DESPUÉS de las Actividades:** `python3 docx2html.py --split "Teoría/Lección X.Y - Título.docx" "Contenido HTML" "X.Y"` → genera Introducción + un archivo por tema (nombrado igual que su Actividad) + Resumen. Revisar que no haya salido ningún `AVISO` de descuadre entre nº de temas del .docx y nº de actividades en disco, que cada fragmento empiece en su propio `<h2>`/"Descripción de la lección" y que no haya emojis.
 6. Actualizar el **estado** en §9 y, si el usuario lo pide, la matriz de trazabilidad.
 7. Enviar al usuario los `.docx` con `SendUserFile` y reportar.
@@ -232,6 +255,7 @@ Datos: 3 sucursales, 6 empleados, 5 clientes (uno con email NULL, y dos "Luis To
 - Actividades: **archivo único**, **puntaje por desempeño**, **botón Finalizar en el último paso**, id `its-bd-X.Y.Z`.
 - Un archivo `.html` por tema, sueltos dentro de `Actividades/` (sin subcarpeta).
 - Teoría y Preguntas: **un Word por lección**.
+- **Las preguntas del Word de Preguntas se embeben SIEMPRE en la actividad interactiva** (paso final "Evaluación", vía `inject_preguntas.py`, §7.8) — no son un documento aparte sin relación con el HTML.
 - Memoria persistente adicional del proyecto en el directorio de memoria de Claude (se carga sola); este `CLAUDE.md` es la fuente portable y editable por el usuario.
 
 ## 12. Notas de entorno

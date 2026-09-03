@@ -233,6 +233,24 @@ textarea.sql:focus{outline:none;border-color:var(--brand);box-shadow:var(--ring)
       <div class="callout"><div class="ic">🎯</div><div><b>Siguiente:</b> Tema 1.0.5 — las familias de comandos de SQL.</div></div>
     </div></section>
 
+<!-- PREGUNTAS-LECCION:BEGIN -->
+    <section class="step"><div class="step-body">
+      <span class="kicker">Evaluación · Tema 1.0.4</span>
+      <h2>Pon a prueba lo aprendido</h2>
+      <p class="muted">Responde estas preguntas para comprobar lo que aprendiste en este tema.</p>
+      <div class="callout" style="flex-direction:column;align-items:stretch;gap:6px">
+        <div><b>Pregunta 1</b> <span class="hint">· Opción múltiple</span></div>
+        <p style="margin:0">¿Qué es el DBMS?</p>
+        <div id="preg1"></div>
+      </div>
+      <div class="callout" style="flex-direction:column;align-items:stretch;gap:6px">
+        <div><b>Pregunta 2</b> <span class="hint">· Opción múltiple</span></div>
+        <p style="margin:0">En el modelo cliente/servidor, ¿quién procesa la consulta y devuelve el resultado?</p>
+        <div id="preg2"></div>
+      </div>
+    </div></section>
+<!-- PREGUNTAS-LECCION:END -->
+
   </div>
 
   <div class="nav">
@@ -433,6 +451,99 @@ textarea.sql:focus{outline:none;border-color:var(--brand);box-shadow:var(--ring)
 })();
 </script>
 <script>
+/* Widgets de evaluacion -- preguntas de la leccion (inyectadas automaticamente
+   desde el Word de Preguntas de esta leccion; ver CLAUDE.md §7.8).
+   Redefine QuizChoice (con retroalimentacion por defecto) y agrega QuizMulti
+   (varias correctas) y QuizCloze (completar huecos con banco de palabras). */
+(function () {
+  "use strict";
+  const $ = (s, r) => (r || document).querySelector(s);
+  const declare = id => { if (window.Xp) window.Xp.declare(id); };
+  const record = (id, ok) => { if (window.Xp) window.Xp.record(id, ok); };
+
+  window.QuizChoice = function (sel, opts) {
+    const el = $(sel); if (!el) return;
+    declare(sel);
+    const box = document.createElement("div"); box.className = "row";
+    const out = document.createElement("div"); out.className = "out"; out.style.marginTop = "10px";
+    opts.options.forEach(o => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.innerHTML = o.label;
+      b.addEventListener("click", () => {
+        Array.from(box.children).forEach(x => x.classList.remove("sel")); b.classList.add("sel");
+        const fb = o.fb || (o.ok ? "¡Correcto! Es la respuesta correcta." : "No es correcto. Revisa el tema e inténtalo de nuevo.");
+        out.innerHTML = '<div class="msg ' + (o.ok ? "ok" : "bad") + '"><span class="ic">' + (o.ok ? "✓" : "✗") + "</span>" + fb + "</div>";
+        record(sel, o.ok);
+      });
+      box.appendChild(b);
+    });
+    el.appendChild(box); el.appendChild(out);
+  };
+
+  window.QuizMulti = function (sel, opts) {
+    const el = $(sel); if (!el) return;
+    declare(sel);
+    const state = {};
+    const wrap = document.createElement("div"); wrap.style.cssText = "display:flex;flex-direction:column;gap:8px;align-items:flex-start";
+    opts.options.forEach((o, i) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.innerHTML = o.label;
+      b.style.textAlign = "left";
+      b.addEventListener("click", () => { state[i] = !state[i]; b.classList.toggle("sel", state[i]); });
+      wrap.appendChild(b);
+    });
+    const bar = document.createElement("div"); bar.className = "row"; bar.style.marginTop = "6px";
+    const check = document.createElement("button"); check.type = "button"; check.className = "btn"; check.textContent = "Comprobar";
+    bar.appendChild(check);
+    const out = document.createElement("div"); out.className = "out"; out.style.marginTop = "10px";
+    check.addEventListener("click", () => {
+      let allOk = true;
+      opts.options.forEach((o, i) => { if (!!state[i] !== !!o.ok) allOk = false; });
+      out.innerHTML = allOk
+        ? '<div class="msg ok"><span class="ic">✓</span>¡Correcto! Marcaste exactamente las opciones correctas.</div>'
+        : '<div class="msg bad"><span class="ic">✗</span>No es correcto. ' + (opts.hint || "Revisa tu selección e inténtalo de nuevo.") + '</div>';
+      record(sel, allOk);
+    });
+    el.appendChild(wrap); el.appendChild(bar); el.appendChild(out);
+  };
+
+  window.QuizCloze = function (sel, opts) {
+    const el = $(sel); if (!el) return;
+    declare(sel);
+    const p = document.createElement("p");
+    const parts = String(opts.paragraph).split(/\{(\d+)\}/);
+    const selects = [];
+    for (let i = 0; i < parts.length; i++) {
+      if (i % 2 === 0) { if (parts[i]) p.appendChild(document.createTextNode(parts[i])); }
+      else {
+        const idx = parseInt(parts[i], 10) - 1;
+        const s = document.createElement("select");
+        s.style.cssText = "font:inherit;font-weight:650;margin:0 3px;padding:4px 8px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface-2);color:var(--ink)";
+        const blank = document.createElement("option"); blank.value = ""; blank.textContent = "— elige —";
+        s.appendChild(blank);
+        opts.bank.forEach(w => { const o = document.createElement("option"); o.value = w; o.textContent = w; s.appendChild(o); });
+        selects[idx] = s;
+        p.appendChild(s);
+      }
+    }
+    const bar = document.createElement("div"); bar.className = "row"; bar.style.marginTop = "10px";
+    const check = document.createElement("button"); check.type = "button"; check.className = "btn"; check.textContent = "Comprobar";
+    bar.appendChild(check);
+    const out = document.createElement("div"); out.className = "out"; out.style.marginTop = "10px";
+    check.addEventListener("click", () => {
+      let ok = 0, done = 0;
+      selects.forEach((s, i) => { if (s.value) done++; if (s.value === opts.answers[i]) ok++; });
+      if (done < selects.length) { out.innerHTML = '<div class="msg bad"><span class="ic">!</span>Completa todos los huecos antes de comprobar.</div>'; return; }
+      const allOk = ok === selects.length;
+      out.innerHTML = allOk
+        ? '<div class="msg ok"><span class="ic">✓</span>¡Perfecto! Completaste correctamente el párrafo.</div>'
+        : '<div class="msg bad"><span class="ic">✗</span>Acertaste ' + ok + " de " + selects.length + ". " + (opts.hint || "Revisa e inténtalo de nuevo.") + '</div>';
+      record(sel, allOk);
+    });
+    el.appendChild(p); el.appendChild(bar); el.appendChild(out);
+  };
+})();
+</script>
+
+<script>
 /* Controlador de pasos (deck) sin scroll de página + integración Xperienceed.
    Estructura: .deck > .step ; [data-dots] [data-steplabel] [data-count] [data-prev] [data-next].
    En el último paso muestra el botón "Finalizar actividad" (envía el resultado vía Xp). */
@@ -522,6 +633,8 @@ QuizSort('#quiz', {
     ],
     hint: 'El que pide = cliente; el que procesa/responde = servidor; la petición SQL = consulta.'
   });
+  QuizChoice("#preg1", { options: [{label:"Una tabla especial que guarda contraseñas.", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}, {label:"El programa que administra la base de datos y responde a las peticiones.", ok:true, fb:"¡Correcto! Es la respuesta correcta."}, {label:"El cable que conecta el cliente con el servidor.", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}, {label:"Un tipo de consulta SQL.", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}] });
+  QuizChoice("#preg2", { options: [{label:"El cliente.", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}, {label:"El servidor (donde vive el DBMS).", ok:true, fb:"¡Correcto! Es la respuesta correcta."}, {label:"La consulta.", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}, {label:"El usuario final.", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}] });
   Deck.init(".frame");
 </script>
 </body>
