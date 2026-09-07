@@ -1,16 +1,89 @@
-<h2 style="margin:26px 0 10px;color:#1f3864;font-size:22px;font-weight:700;line-height:1.25;">1.0.2  De la hoja de cálculo a la base de datos</h2>
-<p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Casi todo el mundo ha usado una hoja de cálculo (como Excel) para llevar una lista: gastos, contactos, inventario. Y funciona bien… hasta que la lista crece. Entender <strong style="color:#1f3864;font-weight:700;">por qué</strong> una hoja de cálculo se queda corta es la mejor motivación para aprender bases de datos.</p>
-<h3 style="margin:22px 0 8px;color:#2e5496;font-size:18px;font-weight:700;">El problema de la “hoja gigante”</h3>
-<p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Imagina que AutoPrisma registra todas sus ventas en <strong style="color:#1f3864;font-weight:700;">una sola hoja</strong>, donde en cada fila anota, junto a la venta, el nombre completo del cliente, su ciudad y el nombre de la sucursal. Como un cliente compra varias veces, sus datos se escriben una y otra vez. Aparecen entonces tres males clásicos:</p>
-<h4 style="margin:18px 0 6px;color:#1f3864;font-size:16px;font-weight:700;">Redundancia</h4>
-<p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">El nombre y la ciudad del cliente se repiten en cada una de sus compras. Esto desperdicia espacio y, sobre todo, esfuerzo: cada vez que se registra una venta hay que volver a escribir todo.</p>
-<h4 style="margin:18px 0 6px;color:#1f3864;font-size:16px;font-weight:700;">Inconsistencia</h4>
-<p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Si una persona escribe *“Guatemala”* y otra *“Guatemla”* o *“guatemala”*, la computadora las trata como ciudades <strong style="color:#1f3864;font-weight:700;">distintas</strong>. Al contar ventas por ciudad, los totales saldrán mal, y nadie entenderá por qué.</p>
-<h4 style="margin:18px 0 6px;color:#1f3864;font-size:16px;font-weight:700;">Anomalías de actualización</h4>
-<p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Si el cliente cambia de correo, hay que corregirlo en <strong style="color:#1f3864;font-weight:700;">todas</strong> sus filas. Si se olvida una, la hoja se contradice a sí misma: el mismo cliente aparece con dos correos distintos y no se sabe cuál es el correcto.</p>
-<h3 style="margin:22px 0 8px;color:#2e5496;font-size:18px;font-weight:700;">La solución: separar en tablas relacionadas</h3>
-<p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Una base de datos resuelve todo esto <strong style="color:#1f3864;font-weight:700;">dividiendo la información en tablas conectadas</strong>. En lugar de una hoja gigante, AutoPrisma tiene una tabla <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#2e5496;font-size:0.92em;">clientes</code>, una tabla <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#2e5496;font-size:0.92em;">sucursales</code> y una tabla <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#2e5496;font-size:0.92em;">ventas</code> que las enlaza mediante identificadores:</p>
-<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#1f3864;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #1f3864;font-weight:700;"><strong>Antes (una hoja)</strong></th><th style="background:#1f3864;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #1f3864;font-weight:700;"><strong>Después (tablas relacionadas)</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Nombre del cliente repetido en cada venta</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>El cliente se escribe una sola vez en `clientes`</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Ciudad escrita a mano cada vez</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>La ciudad vive junto al cliente, sin repetir</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Corregir un dato = editar muchas filas</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Corregir un dato = editar una sola fila</strong></td></tr></table>
-<p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Cada dato se escribe <strong style="color:#1f3864;font-weight:700;">una sola vez</strong> y las ventas simplemente lo <strong style="color:#1f3864;font-weight:700;">referencian</strong> por su identificador (<code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#2e5496;font-size:0.92em;">id_cliente</code>). Así desaparecen la redundancia, la inconsistencia y las anomalías. Este principio de “no repetir” se estudia a fondo en la Lección 1.5 (Normalización).</p>
-<div style="margin:14px 0;border-left:4px solid #2e5496;background:#eaf0f8;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#2e5496;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Buena práctica</p><p style="margin:0;color:#1e293b;font-size:14.5px;line-height:1.6;">La regla de oro del diseño relacional es: <strong style="color:#1f3864;font-weight:700;">cada hecho se guarda una sola vez, en un solo lugar</strong>. Si te encuentras copiando el mismo dato en muchas filas, casi siempre es señal de que falta separar esa información en su propia tabla.</p></div>
-<div style="margin:14px 0;border-left:4px solid #2e5496;background:#eaf0f8;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#2e5496;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Actividad interactiva</p><p style="margin:0;color:#1e293b;font-size:14.5px;line-height:1.6;">Tema 1.0.2 — el alumno actúa como “detective de datos” y localiza los problemas (duplicados y errores de escritura) en una hoja de cálculo desordenada de AutoPrisma.</p></div>
+<div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;">
+    <h2 style="margin:26px 0 10px;color:#1f3864;font-size:22px;font-weight:700;line-height:1.25;">1.0.2 De la hoja de
+        cálculo a la base de datos</h2>
+    <p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Casi todo el mundo ha
+        usado una hoja de cálculo (como Excel) para llevar una lista: gastos, contactos, inventario. Y funciona bien…
+        hasta que la lista crece. Entender <strong style="color:#1f3864;font-weight:700;">por qué</strong> una hoja de
+        cálculo se queda corta es la mejor motivación para aprender bases de datos.</p>
+    <h3 style="margin:22px 0 8px;color:#2e5496;font-size:18px;font-weight:700;">El problema de la “hoja gigante”</h3>
+    <p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Imagina que AutoPrisma
+        registra todas sus ventas en <strong style="color:#1f3864;font-weight:700;">una sola hoja</strong>, donde en
+        cada fila anota, junto a la venta, el nombre completo del cliente, su ciudad y el nombre de la sucursal. Como un
+        cliente compra varias veces, sus datos se escriben una y otra vez. Aparecen entonces tres males clásicos:</p>
+    <h4 style="margin:18px 0 6px;color:#1f3864;font-size:16px;font-weight:700;">Redundancia</h4>
+    <p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">El nombre y la ciudad
+        del cliente se repiten en cada una de sus compras. Esto desperdicia espacio y, sobre todo, esfuerzo: cada vez
+        que se registra una venta hay que volver a escribir todo.</p>
+    <h4 style="margin:18px 0 6px;color:#1f3864;font-size:16px;font-weight:700;">Inconsistencia</h4>
+    <p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Si una persona escribe
+        *“Guatemala”* y otra *“Guatemla”* o *“guatemala”*, la computadora las trata como ciudades <strong
+            style="color:#1f3864;font-weight:700;">distintas</strong>. Al contar ventas por ciudad, los totales saldrán
+        mal, y nadie entenderá por qué.</p>
+    <h4 style="margin:18px 0 6px;color:#1f3864;font-size:16px;font-weight:700;">Anomalías de actualización</h4>
+    <p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Si el cliente cambia de
+        correo, hay que corregirlo en <strong style="color:#1f3864;font-weight:700;">todas</strong> sus filas. Si se
+        olvida una, la hoja se contradice a sí misma: el mismo cliente aparece con dos correos distintos y no se sabe
+        cuál es el correcto.</p>
+    <h3 style="margin:22px 0 8px;color:#2e5496;font-size:18px;font-weight:700;">La solución: separar en tablas
+        relacionadas</h3>
+    <p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Una base de datos
+        resuelve todo esto <strong style="color:#1f3864;font-weight:700;">dividiendo la información en tablas
+            conectadas</strong>. En lugar de una hoja gigante, AutoPrisma tiene una tabla <code
+            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#2e5496;font-size:0.92em;">clientes</code>,
+        una tabla <code
+            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#2e5496;font-size:0.92em;">sucursales</code>
+        y una tabla <code
+            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#2e5496;font-size:0.92em;">ventas</code>
+        que las enlaza mediante identificadores:</p>
+    <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;">
+        <tr>
+            <th
+                style="background:#1f3864;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #1f3864;font-weight:700;">
+                <strong>Antes (una hoja)</strong></th>
+            <th
+                style="background:#1f3864;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #1f3864;font-weight:700;">
+                <strong>Después (tablas relacionadas)</strong></th>
+        </tr>
+        <tr>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Nombre del
+                    cliente repetido en cada venta</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>El cliente
+                    se escribe una sola vez en `clientes`</strong></td>
+        </tr>
+        <tr>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Ciudad
+                    escrita a mano cada vez</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>La ciudad
+                    vive junto al cliente, sin repetir</strong></td>
+        </tr>
+        <tr>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Corregir un
+                    dato = editar muchas filas</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Corregir un
+                    dato = editar una sola fila</strong></td>
+        </tr>
+    </table>
+    <p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Cada dato se escribe
+        <strong style="color:#1f3864;font-weight:700;">una sola vez</strong> y las ventas simplemente lo <strong
+            style="color:#1f3864;font-weight:700;">referencian</strong> por su identificador (<code
+            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#2e5496;font-size:0.92em;">id_cliente</code>).
+        Así desaparecen la redundancia, la inconsistencia y las anomalías. Este principio de “no repetir” se estudia a
+        fondo en la Lección 1.5 (Normalización).</p>
+    <div style="margin:14px 0;border-left:4px solid #2e5496;background:#eaf0f8;border-radius:8px;padding:12px 16px;">
+        <p
+            style="margin:0 0 4px;color:#2e5496;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+            Buena práctica</p>
+        <p style="margin:0;color:#1e293b;font-size:14.5px;line-height:1.6;">La regla de oro del diseño relacional es:
+            <strong style="color:#1f3864;font-weight:700;">cada hecho se guarda una sola vez, en un solo lugar</strong>.
+            Si te encuentras copiando el mismo dato en muchas filas, casi siempre es señal de que falta separar esa
+            información en su propia tabla.</p>
+    </div>
+    <div style="margin:14px 0;border-left:4px solid #2e5496;background:#eaf0f8;border-radius:8px;padding:12px 16px;">
+        <p
+            style="margin:0 0 4px;color:#2e5496;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+            Actividad interactiva</p>
+        <p style="margin:0;color:#1e293b;font-size:14.5px;line-height:1.6;">Tema 1.0.2 — el alumno actúa como “detective
+            de datos” y localiza los problemas (duplicados y errores de escritura) en una hoja de cálculo desordenada de
+            AutoPrisma.</p>
+    </div>
+</div>

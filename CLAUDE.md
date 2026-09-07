@@ -103,6 +103,7 @@ Reglas de cada fragmento (igual en los tres tipos):
 - Mismo look sobrio del Word: encabezados navy `#1f3864` / steel `#2e5496`, texto `#1e293b`, tablas con cabecera navy, recuadros con barra izquierda steel sobre `#eaf0f8`, bloque de código oscuro, código en línea con chip gris. **Sin emojis.**
 - Mapeo de encabezados: título de tema (`el.h1`)→`<h2>` (SÍ se incluye en el archivo del tema, a diferencia de la versión de un solo fragmento); subtítulo (`el.h2`)→`<h3>`; sub-subtítulo (`el.h3`)→`<h4>`.
 - El archivo de Introducción y el de cada tema empiezan sin nada de portada del Word (se omite el rótulo de unidad, título y línea de objetivo de la primera página).
+- **Todo el fragmento va envuelto en un contenedor** `<div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;">...</div>` (decisión del usuario, 2026-09-05). Motivo: sin este contenedor, el texto queda pegado a los bordes del área de contenido de la plataforma al publicarse (los fragmentos son una secuencia plana de `<h2>/<h3>/<p>/<div>` sin margen horizontal propio). `max-width:900px` fija un ancho de lectura cómodo (~70-80 caracteres/línea) que no depende de qué tan ancho sea el contenedor de la plataforma; `padding:0 24px` + `box-sizing:border-box` garantizan un margen mínimo también en pantallas angostas. Se descartó `width:90%; margin:0 auto` (alternativa evaluada primero) porque en contenedores muy anchos deja líneas de texto demasiado largas. **`_generadores/docx2html.py` ya lo aplica automáticamente** (función `wrap_container`, usada tanto en el modo simple `convert()` como en `--split`) — no requiere ningún paso manual adicional al generar lecciones nuevas.
 
 **Cómo generarlo (recomendado, desde el Word ya hecho):**
 ```bash
@@ -112,6 +113,77 @@ python3 docx2html.py --split "../Unidad N - .../Teoría/Lección X.Y - Título.d
 `docx2html.py --split` lee el `.docx` (fuente autoritativa, así HTML y Word nunca se desincronizan), separa el contenido en cada encabezado de nivel de tema (`Heading1`), y para nombrar cada archivo de tema **lee la carpeta `Actividades/` hermana** (mismo Unidad N, ya debe existir con sus 5 —o N— actividades generadas primero) y empareja por orden; si el número de temas del `.docx` no coincide con el número de actividades en disco, el script imprime un `AVISO` — revísalo antes de dar la lección por terminada. Por eso el orden correcto es: generar primero las Actividades (paso 4 del checklist §10) y luego correr `docx2html.py --split` (o volver a correrlo si Actividades cambió después).
 
 El modo de un solo fragmento sigue existiendo (`python3 docx2html.py "entrada.docx" "salida.html"`, sin `--split`) solo como utilidad de bajo nivel; **no lo uses como entregable final**, el estándar del curso es el modo `--split`. Alternativa desde el código fuente: `lib-leccion-html.js` (mismo API `el` que `lib-leccion.js` pero devuelve HTML) — úsalo solo si prefieres regenerar desde `leccionXY.js`.
+
+**Retrofit ya aplicado (2026-09-05):** los 87 fragmentos ya generados de las Unidades 1, 2 y 3 (todas las Introducción/tema/Resumen existentes a esa fecha) se envolvieron a mano en el contenedor de arriba con un script de una sola vez; no hace falta repetirlo sobre esas unidades. Solo las lecciones generadas **después** de este cambio salen con el contenedor de forma automática vía `docx2html.py`; si algún archivo viejo llegara a regenerarse desde cero (no debería, ver §5b arriba), saldría igual gracias al `wrap_container` ya integrado.
+
+## 5c. Subir el Contenido HTML a la plataforma (Smart C3 content manager)
+
+Además de generarse localmente (§5b), el Contenido HTML debe **subirse manualmente a la plataforma real** donde lo ve el alumno. Esto se hace controlando el navegador Chrome del usuario (herramientas `mcp__claude-in-chrome__*` / skill `claude-in-chrome`), nunca por API. Flujo validado en sesión del 2026-09-05, con el que se subieron las Unidades 1 y 2 completas (63 temas).
+
+**Plataforma:** `https://smartc3.co/content-manager/ebook` (el usuario ya tiene sesión iniciada en su Chrome; Claude opera esa sesión, no crea una propia). Producto: **Databases**.
+
+**Navegación:** menú lateral eBook → árbol de Unidad → Lección → Tema. El árbol de la plataforma usa **nombres de lección en español** que no siempre coinciden literalmente con las carpetas locales (p. ej. la Unidad 2 aparece como "Gestión de Objetos con DDL", la Lección 2.1 como "CREATE, ALTER y DROP de tablas"), pero el orden y el contenido sí corresponden 1:1. El nodo de introducción de cada lección se llama **"X.Y Descripción"** en el árbol (no "Introducción") y corresponde a `Lección X.Y - Introducción.html`. **Los archivos `... - Resumen.html` NO se suben** (decisión del usuario, 2026-09-05) — no existe nodo para ellos en el árbol.
+
+**El editor tiene dos modos:**
+1. Por defecto, un WYSIWYG (TinyMCE) — no usar para pegar HTML crudo.
+2. Al marcar la casilla **"Allow html styles"**, aparece un editor de código real (**Monaco**, el motor de VS Code) con pestañas "HTML EDITOR" / "HTML VIEWER". Este es el que hay que usar.
+
+**⚠️ Bug de la plataforma — contenido obsoleto al cambiar de tema:** tanto el modal flotante antiguo "Source Code" (icono `<>` dentro del "···" del toolbar) como, a veces, el propio editor Monaco recién montado pueden mostrar el HTML del **tema anteriormente abierto**, no el del tema actual, incluso aunque el título de la pantalla ya diga el tema correcto. **Nunca te fíes de lo que se ve en pantalla para decidir si un tema "ya está actualizado".** La forma segura de trabajar es: siempre hacer un **reemplazo completo** del valor (`model.setValue(...)`) con el HTML que corresponde según el nombre del archivo local — nunca editar/parchear lo que aparece, y nunca usar el modal `<>` para verificar. Como es un reemplazo total, el contenido viejo que se ve en pantalla es irrelevante. Después de guardar, si quieres verificar, navega a otro tema y regresa: si el HTML mostrado en ese segundo vistazo coincide con el archivo local, quedó bien guardado.
+
+**Flujo por tema (repetible):**
+1. Clic en el tema en el árbol (confirmar con una captura que el título de la pantalla dice el tema correcto).
+2. Leer el archivo local exacto en `Unidad N .../Contenido HTML/`.
+3. Ejecutar con `javascript_tool` (o `mcp__claude-in-chrome__javascript_tool`) un único script que: marca "Allow html styles" si no está marcada → espera a que monte Monaco → fija el HTML exacto → guarda. Plantilla (sustituir solo `newVal`, con comillas dobles escapadas como `\"` y saltos de línea como `\n`, igual que un string JS):
+   ```js
+   var newVal = "...HTML EXACTO del archivo local, con \" y \n escapados...";
+   var cbs = Array.from(document.querySelectorAll('input[type=checkbox]')).filter(function(el){var r=el.getBoundingClientRect();return r.width>0&&r.height>0;});
+   if (cbs[0] && !cbs[0].checked) cbs[0].click();
+   await new Promise(function(r){setTimeout(r,600);});
+   var editors = window.monaco.editor.getEditors();
+   var model = editors[0].getModel();
+   model.setValue(newVal);
+   await new Promise(function(r){setTimeout(r,300);});
+   var btns = Array.from(document.querySelectorAll('button')).filter(function(b){return b.textContent.trim().toUpperCase()==='SAVE';});
+   btns[btns.length-1].click();
+   "done"
+   ```
+4. Repetir con el siguiente tema. Cada 5-10 temas, o al terminar una lección, conviene verificar con una captura que el guardado persistió (navegar a otro tema y volver).
+
+**Intentos descartados (no reintentar):**
+- **Servidor HTTP local + `fetch()`** para traer el HTML sin pegarlo manualmente en el script: Chrome bloquea la petición desde el sitio público `https://smartc3.co` hacia `localhost` por la política **Private Network Access**, y el permiso que lo desbloquearía requiere una interacción humana real en el navegador — la llamada se queda colgada indefinidamente (~45s de timeout) sin que Claude pueda resolverlo. No sirve ni siquiera agregando los headers CORS/PNA en el servidor.
+- **El modal flotante "Source Code"** (`···` → `<>` en el toolbar de TinyMCE): confirmado que muestra contenido del tema anterior, no del actual. No usarlo para leer ni para escribir.
+
+**Estado (actualizar conforme se avance):** Unidad 1 (42 temas) y Unidad 2 (21 temas) completas en la plataforma al 2026-09-05 — 63/63, sin contar los Resumen. Próximo: subir Unidad 3 en adelante cuando esas lecciones estén listas, con este mismo flujo.
+
+## 5d. Crear el outline (Unidad → Lección → Tema) en la plataforma (Smart C3 outline builder)
+
+Antes de poder subir Contenido HTML (§5c) a una Unidad/Lección/Tema, esos nodos deben **existir primero** en el árbol de la plataforma. Se crean con el mismo enfoque de Claude in Chrome (nunca por API). Flujo validado en sesión del 2026-09-05, con el que se creó el outline completo de las Unidades 3, 4 y 5 basándose únicamente en `Temario-Curso-ITS-Databases.md` — sin necesidad de tener aún Teoría/Preguntas/Actividades producidas para esas lecciones.
+
+**Plataforma:** `https://smartc3.co/content-manager/outline` (misma sesión de Chrome del usuario). Producto: **Databases**.
+
+**Estructura del árbol:** Unidad (`Unit`) → Lección (`Lesson`) → Tema (`Topic`), más un nodo `"X.Y Descripción"` (también tipo `Topic`) al inicio de cada lección, para la introducción. **No existe nodo para "Resumen"** — igual que en el contenido (§5c), no se sube ni se crea.
+
+**"IMPORT OUTLINE" NO es un importador de archivo** — es en realidad "Clone Outline" (clona la estructura completa de otro producto). No sirve para generar el outline desde el Temario; hay que crear cada nodo a mano con "ADD OUTLINE ITEM".
+
+**Convención de nombres** (deducida de cómo ya estaba armado el outline de las Unidades 1 y 2 — no es una copia mecánica del Temario, requiere el mismo criterio al crear unidades nuevas):
+- **Unidad**: numeral romano + punto + título corto, sin "(Objetivo ITS N)" — p. ej. `"III. Recuperación de Datos"`.
+- **Lección**: título corto, tipo sustantivo. A veces se abrevia respecto al Temario (p. ej. "Elegir la clave primaria" → "Claves primarias", "Agregar datos (funciones de agregación)" → "Funciones de agregación"); otras veces se deja igual si ya es un sustantivo corto (p. ej. "CREATE, ALTER y DROP de tablas"). Es un juicio editorial, no una transformación mecánica.
+- **Tema**: `"X.Y.Z <título>"`, tomado del título del Temario pero **sin el emoji ni el paréntesis de analogía/ejemplo** al final (p. ej. "¿Qué es una vista y para qué sirve? — 🌍 (ventana / resumen filtrado)" → `"2.2.1 ¿Qué es una vista y para qué sirve?"`). Si el título del Temario trae una cláusula descriptiva larga después de los dos puntos, se puede acortar (p. ej. "De la hoja de cálculo a la base de datos: por qué Excel no basta" → "1.0.2 De la hoja de cálculo a la base de datos").
+
+**Flujo para crear un nodo:**
+1. Seleccionar el nodo padre en el árbol (el modal "Add Outline Item" toma como `Parent` lo que esté seleccionado en ese momento). Para crear una **Unidad** nueva, en cambio, marcar la casilla **"Create at root level"** (deja el Parent en root; el "Outline Type" pasa a mostrar `Benchmark`/`Capstone Project`/`Summary Assessment`/`Unit`).
+2. Clic en **"ADD OUTLINE ITEM"**.
+3. Abrir el dropdown **"Outline Type"** y elegir el tipo correspondiente al nivel: `Unit` (root), `Lesson` (dentro de una Unit), `Topic` (dentro de una Lesson). **⚠️ El dropdown muestra siempre las mismas 4-6 opciones, pero su posición vertical en pantalla varía de una apertura a otra** (según el estado previo del modal) — **nunca asumas una coordenada fija: toma una captura del dropdown recién abierto antes de hacer clic en la opción**, o puedes seleccionar por error un tipo equivocado (pasó una vez: se creó — a tiempo de corregirlo — un ítem tipo "Practice Exercise" en vez de "Topic" por confiar en una coordenada de una apertura anterior).
+4. Escribir el nombre en el campo (su etiqueta cambia según el tipo elegido: "Unit"/"Lesson"/"Topic").
+5. Guardar con **"SAVE & CREATE NEW"** si el siguiente nodo es HERMANO del mismo padre y mismo tipo (mantiene Parent y Outline Type, solo limpia el campo de nombre — permite encadenar creaciones rápido) o con **"SAVE"** si es el último de ese grupo (cierra el modal).
+6. **Verificar cada bloque de creaciones** (por lección, o al terminar una unidad) recargando la página (F5) y expandiendo el árbol — no basta con confiar en el toast de "successfully saved": un clic mal calculado en el dropdown puede resultar en 0 nodos creados, o en un nodo del tipo equivocado, sin que se note en la captura inmediata.
+
+**Errores encontrados y cómo se evitaron:**
+- **El checkbox "Create at root level" y el resto de los campos comparten filas muy próximas** — un clic pensado para descartar el dropdown desplegado a veces cae sobre ese checkbox y lo activa/desactiva sin querer, cambiando el `Parent` a "root" de golpe. Revisar siempre el campo `Parent:` en la parte superior del modal antes de guardar.
+- **Un `SAVE & CREATE NEW` que en apariencia no limpió el campo** (mismo texto seguía visible en la captura inmediatamente posterior) resultó, en un caso, en que el guardado NO se había ejecutado realmente (el clic había caído en otro punto por el dropdown superpuesto) — el nodo simplemente no apareció después. La única forma confiable de confirmarlo es recargar y expandir el árbol, no fiarse del toast visible en la captura inmediata.
+- **Pulsar Escape para cerrar un dropdown abierto en realidad cierra el modal COMPLETO** (se pierde todo lo tecleado) — en su lugar, hacer clic en cualquier área neutra del modal (p. ej. el título "Add Outline Item") para descartar el overlay del dropdown sin perder el formulario.
+
+**Estado (actualizar conforme se avance):** Unidades **III** (Recuperación de Datos: 3 lecciones, 27 temas + descripciones), **IV** (Manipulación de Datos con DML: 3 lecciones, 11 temas + descripciones) y **V** (Solución de Problemas: 3 lecciones, 9 temas + descripciones) creadas en el outline el 2026-09-05, basándose únicamente en el Temario (antes de que existiera Teoría/Preguntas/Actividades de esas lecciones, salvo 3.1 que ya estaba). **No se incluyó un nodo para el "Cierre — Repaso y simulacro"** del Temario (decisión del usuario, 2026-09-05) por no pertenecer a un objetivo ITS específico. Próximo: subir Contenido HTML (§5c) a estos nodos conforme cada lección tenga su Teoría/Actividades producidas.
 
 ## 6. Estándar de PREGUNTAS (Word)
 
@@ -254,7 +326,11 @@ Datos: 3 sucursales, 6 empleados, 5 clientes (uno con email NULL, y dos "Luis To
   - Las 21 actividades de 2.1–2.4 **no se tocaron** (cada una embebe su propia copia congelada del motor); las 11 de 3.1 embeben el motor con SELECT extendido.
   - ⬜ Lecciones 3.2 (ordenar y filtrar, 9 temas: WHERE, AND/OR/NOT, ORDER BY, LIKE, BETWEEN, IN/NOT IN, TOP/LIMIT, IS NULL, ANY/ALL) y 3.3 (agregación: COUNT/SUM/AVG/MIN/MAX, GROUP BY, HAVING) pendientes. **3.3 va a necesitar ampliar el motor de nuevo** (funciones de agregación y GROUP BY no existen todavía). 3.2 necesita IN/NOT IN, LIKE, BETWEEN, TOP/LIMIT, ANY/ALL — tampoco existen aún en `WHERE`.
 
-**Unidades 4–5:** ⬜ pendientes. Ver el temario para sus lecciones/temas. **SIGUIENTE: Unidad 3, Lección 3.2 (Ordenar y filtrar datos).** Resumen:
+**Unidades 4–5:** ⬜ contenido (Teoría/Preguntas/Actividades) pendiente. Ver el temario para sus lecciones/temas. **SIGUIENTE: Unidad 3, Lección 3.2 (Ordenar y filtrar datos).**
+
+✅ **Outline (estructura de nodos) de las Unidades III, IV y V ya creado en la plataforma** (§5d) el 2026-09-05 — Unit/Lesson/Topic + "X.Y Descripción" para las 9 lecciones nuevas (3.2, 3.3, 4.1–4.3, 5.1–5.3), listo para recibir Contenido HTML (§5c) en cuanto cada lección tenga su Teoría/Actividades. Sin nodo de "Cierre — Repaso y simulacro" (decisión del usuario).
+
+Resumen:
 - U3 Recuperación: 3.1 ✅ SELECT+JOINs (11 temas), 3.2 ⬜ ordenar/filtrar (9 temas), 3.3 ⬜ agregación.
 - U4 DML: 4.1 INSERT, 4.2 UPDATE, 4.3 DELETE.
 - U5 Solución de problemas: 5.1 DDL, 5.2 recuperación, 5.3 DML (+ cierre/simulacro).
@@ -271,6 +347,8 @@ Datos: 3 sucursales, 6 empleados, 5 clientes (uno con email NULL, y dos "Luis To
 4. **Actividades:** una por tema. Copiar la plantilla de HTML del tipo adecuado (§7.5), adaptar contenido, poner `Xp.init` con `id: its-bd-X.Y.Z`. Verificar EN VIVO (§7.7) o con el harness headless (`test_activity_smoke.js`): responde, Finaliza, confirma el `html-task-result`, prueba la restauración.
 4b. **Preguntas embebidas en la actividad (§7.8), obligatorio, justo después de tener Preguntas Y Actividades de la lección:** `python3 _generadores/inject_preguntas.py "../Unidad N - Nombre"` → agrega el paso final "Evaluación" a cada actividad de la unidad con las preguntas de su tema (tomadas del `.docx` del paso 3, sin reescribirlas). Verificar en lote con `test_activity_smoke.js` sobre cada archivo tocado.
 5. **Versión HTML de la teoría (§5b), DESPUÉS de las Actividades:** `python3 docx2html.py --split "Teoría/Lección X.Y - Título.docx" "Contenido HTML" "X.Y"` → genera Introducción + un archivo por tema (nombrado igual que su Actividad) + Resumen. Revisar que no haya salido ningún `AVISO` de descuadre entre nº de temas del .docx y nº de actividades en disco, que cada fragmento empiece en su propio `<h2>`/"Descripción de la lección" y que no haya emojis.
+5a. **Si la Unidad/Lección/Tema aún no existen en el outline de la plataforma, crearlos primero (§5d)** — es un prerrequisito de 5b, no se puede subir contenido a un nodo que no existe.
+5b. **Subir el Contenido HTML a la plataforma (§5c), si el usuario lo pide:** solo Introducción + temas (nunca el Resumen), siguiendo el flujo de §5c (Claude in Chrome + script de Monaco). Verificar cada tantos temas navegando a otro y regresando, por el bug de contenido obsoleto descrito en §5c.
 6. Actualizar el **estado** en §9 y, si el usuario lo pide, la matriz de trazabilidad.
 7. Enviar al usuario los `.docx` con `SendUserFile` y reportar.
 

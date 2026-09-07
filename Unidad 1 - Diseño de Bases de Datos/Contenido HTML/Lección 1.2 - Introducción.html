@@ -1,7 +1,79 @@
-<h3 style="margin:22px 0 8px;color:#2e5496;font-size:18px;font-weight:700;">Descripción de la lección</h3>
-<p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Toda la potencia del modelo relacional descansa sobre la capacidad de identificar cada fila sin ambigüedad. Esta lección desarrolla en profundidad qué es una clave primaria, qué condiciones debe cumplir, sus variantes (natural, sustituta y compuesta) y cómo elegir la más adecuada en cada escenario. Todos los ejemplos usan la concesionaria <strong style="color:#1f3864;font-weight:700;">AutoPrisma</strong>, y cada tema cuenta con una <strong style="color:#1f3864;font-weight:700;">actividad interactiva</strong> y con preguntas de evaluación (en el documento de preguntas de la lección).</p>
-<h3 style="margin:22px 0 8px;color:#2e5496;font-size:18px;font-weight:700;">Objetivos generales</h3>
-<p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Al finalizar esta lección, el participante será capaz de:</p>
-<ul style="margin:0 0 12px;padding-left:22px;"><li style="margin:5px 0;color:#1e293b;font-size:15px;line-height:1.6;">Explicar qué es una clave primaria y por qué toda tabla la necesita.</li><li style="margin:5px 0;color:#1e293b;font-size:15px;line-height:1.6;">Enumerar y aplicar las tres condiciones de una clave primaria (única, no nula y estable).</li><li style="margin:5px 0;color:#1e293b;font-size:15px;line-height:1.6;">Distinguir entre claves naturales, sustitutas y compuestas, y reconocer cuándo usar cada una.</li><li style="margin:5px 0;color:#1e293b;font-size:15px;line-height:1.6;">Evaluar columnas candidatas y elegir la clave primaria más adecuada en un escenario dado.</li></ul>
-<h3 style="margin:22px 0 8px;color:#2e5496;font-size:18px;font-weight:700;">Palabras clave</h3>
-<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#1f3864;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #1f3864;font-weight:700;"><strong>Palabra clave</strong></th><th style="background:#1f3864;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #1f3864;font-weight:700;"><strong>Significado</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Clave primaria (PK)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Columna o conjunto de columnas que identifican de forma única cada fila de una tabla.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Clave natural</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Dato del mundo real que ya es único por sí mismo, como el VIN de un vehículo o el DPI de una persona.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Clave sustituta (surrogate)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Identificador generado por el sistema, sin significado de negocio, normalmente un entero autoincremental.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Clave compuesta (compound)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Clave primaria formada por dos o más columnas; la unicidad se exige a la combinación.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Autoincremento</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Mecanismo por el que la base de datos asigna automáticamente el siguiente número a cada nuevo registro.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>NOT NULL</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Restricción que obliga a que una columna siempre tenga un valor; nunca puede quedar vacía.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>UNIQUE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Restricción que impide valores repetidos en una columna, sin ser necesariamente la clave primaria.</strong></td></tr></table>
+<div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;">
+    <h3 style="margin:22px 0 8px;color:#2e5496;font-size:18px;font-weight:700;">Descripción de la lección</h3>
+    <p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Toda la potencia del
+        modelo relacional descansa sobre la capacidad de identificar cada fila sin ambigüedad. Esta lección desarrolla
+        en profundidad qué es una clave primaria, qué condiciones debe cumplir, sus variantes (natural, sustituta y
+        compuesta) y cómo elegir la más adecuada en cada escenario. Todos los ejemplos usan la concesionaria <strong
+            style="color:#1f3864;font-weight:700;">AutoPrisma</strong>, y cada tema cuenta con una <strong
+            style="color:#1f3864;font-weight:700;">actividad interactiva</strong> y con preguntas de evaluación (en el
+        documento de preguntas de la lección).</p>
+    <h3 style="margin:22px 0 8px;color:#2e5496;font-size:18px;font-weight:700;">Objetivos generales</h3>
+    <p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Al finalizar esta
+        lección, el participante será capaz de:</p>
+    <ul style="margin:0 0 12px;padding-left:22px;">
+        <li style="margin:5px 0;color:#1e293b;font-size:15px;line-height:1.6;">Explicar qué es una clave primaria y por
+            qué toda tabla la necesita.</li>
+        <li style="margin:5px 0;color:#1e293b;font-size:15px;line-height:1.6;">Enumerar y aplicar las tres condiciones
+            de una clave primaria (única, no nula y estable).</li>
+        <li style="margin:5px 0;color:#1e293b;font-size:15px;line-height:1.6;">Distinguir entre claves naturales,
+            sustitutas y compuestas, y reconocer cuándo usar cada una.</li>
+        <li style="margin:5px 0;color:#1e293b;font-size:15px;line-height:1.6;">Evaluar columnas candidatas y elegir la
+            clave primaria más adecuada en un escenario dado.</li>
+    </ul>
+    <h3 style="margin:22px 0 8px;color:#2e5496;font-size:18px;font-weight:700;">Palabras clave</h3>
+    <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;">
+        <tr>
+            <th
+                style="background:#1f3864;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #1f3864;font-weight:700;">
+                <strong>Palabra clave</strong></th>
+            <th
+                style="background:#1f3864;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #1f3864;font-weight:700;">
+                <strong>Significado</strong></th>
+        </tr>
+        <tr>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Clave
+                    primaria (PK)</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Columna o
+                    conjunto de columnas que identifican de forma única cada fila de una tabla.</strong></td>
+        </tr>
+        <tr>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Clave
+                    natural</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Dato del
+                    mundo real que ya es único por sí mismo, como el VIN de un vehículo o el DPI de una
+                    persona.</strong></td>
+        </tr>
+        <tr>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Clave
+                    sustituta (surrogate)</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;">
+                <strong>Identificador generado por el sistema, sin significado de negocio, normalmente un entero
+                    autoincremental.</strong></td>
+        </tr>
+        <tr>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Clave
+                    compuesta (compound)</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Clave
+                    primaria formada por dos o más columnas; la unicidad se exige a la combinación.</strong></td>
+        </tr>
+        <tr>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;">
+                <strong>Autoincremento</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Mecanismo
+                    por el que la base de datos asigna automáticamente el siguiente número a cada nuevo
+                    registro.</strong></td>
+        </tr>
+        <tr>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>NOT
+                    NULL</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Restricción
+                    que obliga a que una columna siempre tenga un valor; nunca puede quedar vacía.</strong></td>
+        </tr>
+        <tr>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;">
+                <strong>UNIQUE</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;color:#1e293b;vertical-align:top;"><strong>Restricción
+                    que impide valores repetidos en una columna, sin ser necesariamente la clave primaria.</strong></td>
+        </tr>
+    </table>
+</div>

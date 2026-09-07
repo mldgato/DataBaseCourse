@@ -1,11 +1,69 @@
-<h2 style="margin:26px 0 10px;color:#1f3864;font-size:22px;font-weight:700;line-height:1.25;">1.1.1  Entidades: identificar las cosas del mundo real</h2>
-<p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Diseñar una base de datos empieza mucho antes de escribir la primera línea de SQL. Empieza con una pregunta sencilla: <strong style="color:#1f3864;font-weight:700;">¿sobre qué cosas necesito guardar información?</strong> Esas “cosas” son las <strong style="color:#1f3864;font-weight:700;">entidades</strong>, y cada una se convertirá en una tabla.</p>
-<h3 style="margin:22px 0 8px;color:#2e5496;font-size:18px;font-weight:700;">¿Qué es una entidad?</h3>
-<p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Una <strong style="color:#1f3864;font-weight:700;">entidad</strong> es un objeto o concepto del mundo real, distinguible de los demás, sobre el que queremos almacenar datos. Casi siempre corresponde a un <strong style="color:#1f3864;font-weight:700;">sustantivo</strong> importante del negocio. En la concesionaria <strong style="color:#1f3864;font-weight:700;">AutoPrisma</strong>, las entidades son claras: el <strong style="color:#1f3864;font-weight:700;">cliente</strong>, el <strong style="color:#1f3864;font-weight:700;">vehículo</strong>, la <strong style="color:#1f3864;font-weight:700;">venta</strong>, el <strong style="color:#1f3864;font-weight:700;">empleado</strong> y la <strong style="color:#1f3864;font-weight:700;">sucursal</strong>.</p>
-<p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">La regla básica es directa: <strong style="color:#1f3864;font-weight:700;">cada entidad se convierte en una tabla</strong>. La entidad *cliente* se convierte en la tabla <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#2e5496;font-size:0.92em;">clientes</code>; la entidad *vehículo*, en la tabla <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#2e5496;font-size:0.92em;">vehiculos</code>. Una tabla debe describir <strong style="color:#1f3864;font-weight:700;">una sola</strong> clase de cosa; mezclar dos entidades en una misma tabla es el origen de muchos problemas de diseño.</p>
-<div style="margin:14px 0;border-left:4px solid #2e5496;background:#eaf0f8;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#2e5496;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Ejemplo cotidiano</p><p style="margin:0;color:#1e293b;font-size:14.5px;line-height:1.6;">Piensa en una biblioteca. Las “cosas” importantes son los <strong style="color:#1f3864;font-weight:700;">libros</strong>, los <strong style="color:#1f3864;font-weight:700;">socios</strong> que los piden y los <strong style="color:#1f3864;font-weight:700;">préstamos</strong>. Cada una es una entidad y cada una sería una tabla distinta. No guardarías los datos del socio dentro de la ficha del libro: son entidades diferentes.</p></div>
-<h3 style="margin:22px 0 8px;color:#2e5496;font-size:18px;font-weight:700;">Cómo descubrir las entidades de un escenario</h3>
-<p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Un método práctico es leer la descripción del negocio y <strong style="color:#1f3864;font-weight:700;">subrayar los sustantivos</strong> que representan cosas sobre las que se acumula información. Si de un sustantivo se puede decir “tengo muchos de estos y de cada uno guardo varios datos”, es muy probable que sea una entidad.</p>
-<p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Por ejemplo, en la frase: *“AutoPrisma vende vehículos a sus clientes; cada venta la realiza un empleado de una sucursal”*, los sustantivos clave —vehículos, clientes, venta, empleado, sucursal— son precisamente las cinco entidades del sistema.</p>
-<div style="margin:14px 0;border-left:4px solid #2e5496;background:#eaf0f8;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#2e5496;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Error común</p><p style="margin:0;color:#1e293b;font-size:14.5px;line-height:1.6;">Confundir un <strong style="color:#1f3864;font-weight:700;">atributo</strong> o una <strong style="color:#1f3864;font-weight:700;">acción</strong> con una entidad. El *color* de un vehículo no es una entidad: es un dato <strong style="color:#1f3864;font-weight:700;">de</strong> la entidad vehículo (un atributo). *Vender* no es una entidad: es una acción; lo que se guarda es la <strong style="color:#1f3864;font-weight:700;">venta</strong> (el hecho, con su fecha y su precio). Pregúntate: “¿guardo varios datos de esta cosa?”. Del color, no; de la venta, sí.</p></div>
-<div style="margin:14px 0;border-left:4px solid #2e5496;background:#eaf0f8;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#2e5496;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Listo para la certificación</p><p style="margin:0;color:#1e293b;font-size:14.5px;line-height:1.6;">El objetivo ITS 1.1 pide <strong style="color:#1f3864;font-weight:700;">identificar entidades, filas/registros y columnas/campos</strong> a partir de un escenario. Reconocer las entidades (los sustantivos-cosa) es el primer paso del diseño.</p></div>
+<div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;">
+    <h2 style="margin:26px 0 10px;color:#1f3864;font-size:22px;font-weight:700;line-height:1.25;">1.1.1 Entidades:
+        identificar las cosas del mundo real</h2>
+    <p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Diseñar una base de
+        datos empieza mucho antes de escribir la primera línea de SQL. Empieza con una pregunta sencilla: <strong
+            style="color:#1f3864;font-weight:700;">¿sobre qué cosas necesito guardar información?</strong> Esas “cosas”
+        son las <strong style="color:#1f3864;font-weight:700;">entidades</strong>, y cada una se convertirá en una
+        tabla.</p>
+    <h3 style="margin:22px 0 8px;color:#2e5496;font-size:18px;font-weight:700;">¿Qué es una entidad?</h3>
+    <p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Una <strong
+            style="color:#1f3864;font-weight:700;">entidad</strong> es un objeto o concepto del mundo real, distinguible
+        de los demás, sobre el que queremos almacenar datos. Casi siempre corresponde a un <strong
+            style="color:#1f3864;font-weight:700;">sustantivo</strong> importante del negocio. En la concesionaria
+        <strong style="color:#1f3864;font-weight:700;">AutoPrisma</strong>, las entidades son claras: el <strong
+            style="color:#1f3864;font-weight:700;">cliente</strong>, el <strong
+            style="color:#1f3864;font-weight:700;">vehículo</strong>, la <strong
+            style="color:#1f3864;font-weight:700;">venta</strong>, el <strong
+            style="color:#1f3864;font-weight:700;">empleado</strong> y la <strong
+            style="color:#1f3864;font-weight:700;">sucursal</strong>.</p>
+    <p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">La regla básica es
+        directa: <strong style="color:#1f3864;font-weight:700;">cada entidad se convierte en una tabla</strong>. La
+        entidad *cliente* se convierte en la tabla <code
+            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#2e5496;font-size:0.92em;">clientes</code>;
+        la entidad *vehículo*, en la tabla <code
+            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#2e5496;font-size:0.92em;">vehiculos</code>.
+        Una tabla debe describir <strong style="color:#1f3864;font-weight:700;">una sola</strong> clase de cosa; mezclar
+        dos entidades en una misma tabla es el origen de muchos problemas de diseño.</p>
+    <div style="margin:14px 0;border-left:4px solid #2e5496;background:#eaf0f8;border-radius:8px;padding:12px 16px;">
+        <p
+            style="margin:0 0 4px;color:#2e5496;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+            Ejemplo cotidiano</p>
+        <p style="margin:0;color:#1e293b;font-size:14.5px;line-height:1.6;">Piensa en una biblioteca. Las “cosas”
+            importantes son los <strong style="color:#1f3864;font-weight:700;">libros</strong>, los <strong
+                style="color:#1f3864;font-weight:700;">socios</strong> que los piden y los <strong
+                style="color:#1f3864;font-weight:700;">préstamos</strong>. Cada una es una entidad y cada una sería una
+            tabla distinta. No guardarías los datos del socio dentro de la ficha del libro: son entidades diferentes.
+        </p>
+    </div>
+    <h3 style="margin:22px 0 8px;color:#2e5496;font-size:18px;font-weight:700;">Cómo descubrir las entidades de un
+        escenario</h3>
+    <p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Un método práctico es
+        leer la descripción del negocio y <strong style="color:#1f3864;font-weight:700;">subrayar los
+            sustantivos</strong> que representan cosas sobre las que se acumula información. Si de un sustantivo se
+        puede decir “tengo muchos de estos y de cada uno guardo varios datos”, es muy probable que sea una entidad.</p>
+    <p style="margin:0 0 12px;color:#1e293b;font-size:15px;line-height:1.6;text-align:justify;">Por ejemplo, en la
+        frase: *“AutoPrisma vende vehículos a sus clientes; cada venta la realiza un empleado de una sucursal”*, los
+        sustantivos clave —vehículos, clientes, venta, empleado, sucursal— son precisamente las cinco entidades del
+        sistema.</p>
+    <div style="margin:14px 0;border-left:4px solid #2e5496;background:#eaf0f8;border-radius:8px;padding:12px 16px;">
+        <p
+            style="margin:0 0 4px;color:#2e5496;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+            Error común</p>
+        <p style="margin:0;color:#1e293b;font-size:14.5px;line-height:1.6;">Confundir un <strong
+                style="color:#1f3864;font-weight:700;">atributo</strong> o una <strong
+                style="color:#1f3864;font-weight:700;">acción</strong> con una entidad. El *color* de un vehículo no es
+            una entidad: es un dato <strong style="color:#1f3864;font-weight:700;">de</strong> la entidad vehículo (un
+            atributo). *Vender* no es una entidad: es una acción; lo que se guarda es la <strong
+                style="color:#1f3864;font-weight:700;">venta</strong> (el hecho, con su fecha y su precio). Pregúntate:
+            “¿guardo varios datos de esta cosa?”. Del color, no; de la venta, sí.</p>
+    </div>
+    <div style="margin:14px 0;border-left:4px solid #2e5496;background:#eaf0f8;border-radius:8px;padding:12px 16px;">
+        <p
+            style="margin:0 0 4px;color:#2e5496;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+            Listo para la certificación</p>
+        <p style="margin:0;color:#1e293b;font-size:14.5px;line-height:1.6;">El objetivo ITS 1.1 pide <strong
+                style="color:#1f3864;font-weight:700;">identificar entidades, filas/registros y columnas/campos</strong>
+            a partir de un escenario. Reconocer las entidades (los sustantivos-cosa) es el primer paso del diseño.</p>
+    </div>
+</div>

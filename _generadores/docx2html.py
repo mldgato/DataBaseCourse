@@ -7,6 +7,13 @@ import sys, re, html, zipfile
 
 NAVY="#1f3864"; STEEL="#2e5496"; INK="#1e293b"; LINE="#e2e8f0"; LIGHT="#eaf0f8"; CHIP="#f1f5f9"; CODEBG="#0f172a"; CODEINK="#e2e8f0"; OK="#1f7a3d"
 
+def wrap_container(frag):
+    """Envuelve un fragmento en un contenedor de ancho legible y márgenes,
+    para que el texto no quede pegado a los bordes del área de contenido
+    de la plataforma (decisión del usuario, 2026-09-05)."""
+    return ('<div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;">\n'
+            + frag.rstrip("\n") + '\n</div>\n')
+
 def esc(s): return s.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
 def unesc(s): return html.unescape(s)
 
@@ -170,6 +177,7 @@ def convert(docx_path, out_path):
             flush(); html_parts.append(out)
     flush()
     frag = "\n".join(html_parts) + "\n"
+    frag = wrap_container(frag)
     open(out_path, "w", encoding="utf-8").write(frag)
     print("OK", out_path.split("/")[-1], len(frag), "bytes")
 
@@ -243,17 +251,17 @@ def convert_split(docx_path, out_dir, lesson_label):
 
     os.makedirs(out_dir, exist_ok=True)
     intro_path = os.path.join(out_dir, "Lección %s - Introducción.html" % lesson_label)
-    open(intro_path, "w", encoding="utf-8").write(render_group(groups[0][1]))
+    open(intro_path, "w", encoding="utf-8").write(wrap_container(render_group(groups[0][1])))
     print("OK", os.path.basename(intro_path))
 
     for i, (heading, blks) in enumerate(topic_groups):
         name = os.path.splitext(os.path.basename(act_files[i]))[0] if i < len(act_files) else heading
         topic_path = os.path.join(out_dir, name + ".html")
-        open(topic_path, "w", encoding="utf-8").write(render_group(blks))
+        open(topic_path, "w", encoding="utf-8").write(wrap_container(render_group(blks)))
         print("OK", os.path.basename(topic_path))
 
     resumen_path = os.path.join(out_dir, "Lección %s - Resumen.html" % lesson_label)
-    open(resumen_path, "w", encoding="utf-8").write(render_group(resumen_group[1]))
+    open(resumen_path, "w", encoding="utf-8").write(wrap_container(render_group(resumen_group[1])))
     print("OK", os.path.basename(resumen_path))
     if resumen_group[0] and "resumen" not in resumen_group[0].lower():
         print("AVISO: el último bloque Heading1 se llama '%s', no 'Resumen de la lección'. Revisa el .docx." % resumen_group[0])
