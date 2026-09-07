@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- Declara que este documento es HTML5. -->
+<html lang="es">
+<!-- Elemento raíz del documento; lang="es" solo indica el idioma para accesibilidad, no afecta el contrato. -->
+
+<head>
+  <!-- Metadatos del documento, no visibles en pantalla. -->
+  <meta charset="UTF-8">
+  <!-- Fija la codificación de caracteres a UTF-8 (necesario por los acentos/ñ del texto). -->
+  <title>Prueba simple de botón - Xperienceed</title>
+  <!-- Título de la pestaña del navegador; sin efecto sobre la comunicación con la plataforma. -->
+</head>
+
+<body>
+  <!-- Cuerpo visible del documento. -->
+
+  <button id="btnPrueba">Disparar prueba de comunicación</button>
+  <!-- Único elemento de interfaz: un botón con id "btnPrueba" para poder ubicarlo desde JavaScript. -->
+
+  <script>
+    // Todo el JavaScript va en este único bloque <script>, dentro del mismo archivo HTML
+    // (nada de archivos .js externos: la actividad debe ser un solo archivo autocontenido).
+
+    // 1) LISTENER DE ENTRADA: escucha mensajes que la plataforma (página padre) envíe a este iframe.
+    window.addEventListener('message', function (e) {
+      // 'e' es el evento recibido; e.data es el contenido que envió quien nos mandó el mensaje.
+      // Esta función se ejecuta automáticamente cada vez que llega CUALQUIER mensaje al iframe.
+
+      var data = e.data;
+      // Copiamos e.data a una variable local 'data' para poder modificarla sin tocar el evento original.
+
+      if (typeof data === 'string') {
+        // La guía indica que el mensaje puede llegar como texto (JSON) o como objeto ya construido.
+        // Si llegó como string, hay que convertirlo a objeto antes de poder leer sus propiedades.
+        try {
+          data = JSON.parse(data);
+          // Intenta convertir el string JSON en un objeto JavaScript real.
+        } catch (err) {
+          // Si el string no es JSON válido, JSON.parse lanza un error.
+          console.log('Mensaje recibido no es JSON válido, se ignora:', e.data);
+          // Se registra en consola para diagnóstico y se aborta esta ejecución del listener.
+          return;
+          // 'return' aquí termina la función sin seguir procesando un dato inválido.
+        }
+      }
+
+      console.log('Mensaje recibido del padre (evento "message"):', data);
+      // Log de diagnóstico: muestra en la consola TODO mensaje que llegue, sea o no html-task-start.
+      // Esto sirve para confirmar si la plataforma está enviando algo, aunque no sea el tipo esperado.
+
+      if (data && data.type === 'html-task-start') {
+        // Comprueba que el objeto exista y que su propiedad "type" sea exactamente "html-task-start",
+        // que es el nombre de evento que exige el contrato de Xperienceed para el mensaje de inicio.
+        console.log('Es un evento html-task-start. Payload recibido:', data.payload);
+        // Muestra específicamente el "payload" (el estado guardado que la plataforma nos manda restaurar).
+      }
+    });
+    // Fin del listener de mensajes entrantes. Se registra una sola vez, al cargar la página,
+    // por eso queda "escuchando" desde antes de que el alumno haga clic en el botón.
+
+    // 2) REFERENCIA AL BOTÓN: se busca el elemento <button> por su id para poder engancharle un evento.
+    var boton = document.getElementById('btnPrueba');
+    // 'boton' ahora apunta al elemento <button id="btnPrueba"> definido arriba en el HTML.
+
+    // 3) LISTENER DE SALIDA: al hacer clic en el botón, se construye y envía el mensaje de resultado.
+    boton.addEventListener('click', function () {
+      // Esta función se ejecuta cada vez que el usuario hace clic en el botón.
+
+      var resultado = {
+        // Objeto JavaScript que representa el mensaje de finalización exigido por el contrato.
+        type: 'html-task-result',
+        // 'type' identifica ante la plataforma que este mensaje es un RESULTADO de la actividad.
+        payload: {
+          // 'payload' contiene los datos concretos del resultado.
+          score: { max: 1, raw: 1 },
+          // 'score.max' = puntaje máximo posible; 'score.raw' = puntaje obtenido (aquí, prueba fija 1/1).
+          list: [
+            {
+              // 'list' es un arreglo con un objeto por cada resultado individual reportado.
+              id: 'prueba-boton-1',
+              // Identificador único de este resultado dentro de la actividad.
+              title: 'Prueba simple de botón',
+              // Nombre legible de lo que se está reportando.
+              correct: 'true',
+              // OJO: debe ser el texto "true" (string), no el booleano true, según exige la guía.
+              userResponse: 'completed',
+              // Qué reportamos como respuesta del usuario; aquí simplemente "completed".
+              attempt: 1
+              // Número de intento que se está reportando.
+            }
+          ]
+        }
+      };
+
+      var mensajeSerializado = JSON.stringify(resultado);
+      // Convierte el objeto 'resultado' en un string JSON, porque el contrato exige enviarlo así
+      // (window.parent.postMessage recibe texto, no el objeto directamente).
+
+      console.log('Enviando html-task-result al padre. Mensaje serializado:', mensajeSerializado);
+      // Log de diagnóstico: muestra exactamente el texto que se va a enviar, antes de enviarlo.
+
+      window.parent.postMessage(mensajeSerializado, '*');
+      // Envía el mensaje a la ventana padre (la plataforma que carga este HTML en un iframe).
+      // El segundo argumento '*' significa "enviar sin restringir el origen destino" (igual que el
+      // ejemplo de referencia task.html de la guía).
+
+      console.log('Mensaje enviado. Si la plataforma escucha "message", debería recibir este resultado.');
+      // Log final de confirmación de que la línea de postMessage ya se ejecutó.
+    });
+    // Fin del listener de clic del botón.
+  </script>
+  <!-- Fin del único bloque de JavaScript. -->
+
+</body>
+<!-- Fin del cuerpo del documento. -->
+</html>
+<!-- Fin del documento HTML. -->

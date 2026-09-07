@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prueba de validación de contrato Xperienceed</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+  h1 {
+    font-size: 20px;
+    color: #1f3864;
+    margin: 0 0 4px;
+  }
+  .sub {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0 0 20px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #2e5496;
+    margin: 0 0 10px;
+  }
+  .row { display: flex; gap: 8px; align-items: center; margin: 6px 0; font-size: 14px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; flex: none; }
+  .dot.ok { background: #16a34a; }
+  .dot.pending { background: #f59e0b; }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-size: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+    min-height: 20px;
+  }
+  button {
+    background: #2e5496;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+  }
+  button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+  }
+  .opciones label {
+    display: block;
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin: 6px 0;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .opciones label:hover { border-color: #2e5496; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Prueba de validación de contrato Xperienceed</h1>
+  <p class="sub">Archivo de diagnóstico. No forma parte del contenido del curso: sirve únicamente para verificar
+  si la plataforma reconoce correctamente los eventos <code>html-task-start</code> / <code>html-task-result</code>
+  descritos en la guía del Content Manager.</p>
+
+  <div class="card">
+    <h2>Estado del contrato</h2>
+    <div class="row"><span class="dot ok" id="dot-listener"></span><span id="txt-listener">Listener de "message" activo desde la carga del documento.</span></div>
+    <div class="row"><span class="dot pending" id="dot-start"></span><span id="txt-start">Esperando evento html-task-start...</span></div>
+    <div class="row"><span class="dot pending" id="dot-result"></span><span id="txt-result">html-task-result aún no enviado.</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Ejercicio de prueba (1 pregunta)</h2>
+    <p id="pregunta-texto" style="font-size:14px;margin:0 0 8px;">¿Este mensaje llegó desde la página padre mediante <code>postMessage</code>?</p>
+    <div class="opciones" id="opciones">
+      <label><input type="radio" name="resp" value="true"> Sí</label>
+      <label><input type="radio" name="resp" value="false"> No</label>
+    </div>
+  </div>
+
+  <button id="btn-finalizar">Finalizar actividad</button>
+
+  <div class="card" style="margin-top:16px;">
+    <h2>Último payload recibido (html-task-start)</h2>
+    <pre id="log-in">(ninguno todavía)</pre>
+  </div>
+
+  <div class="card">
+    <h2>Último payload enviado (html-task-result)</h2>
+    <pre id="log-out">(ninguno todavía)</pre>
+  </div>
+</div>
+
+<script>
+  // Estado persistible de este ejercicio de prueba.
+  var state = {
+    completed: false,
+    screen: 1,
+    respuesta: null
+  };
+
+  var enviado = false;
+
+  function render() {
+    if (state.respuesta) {
+      var input = document.querySelector('input[name="resp"][value="' + state.respuesta + '"]');
+      if (input) input.checked = true;
+    }
+    if (state.completed) {
+      document.getElementById('btn-finalizar').disabled = true;
+      document.getElementById('btn-finalizar').textContent = 'Actividad ya completada';
+    }
+  }
+
+  // 1) Escuchar el evento "message" del navegador (debe existir antes de que sea necesario restaurar estado).
+  window.addEventListener('message', function (e) {
+    var data = e.data;
+    if (typeof data === 'string') {
+      try { data = JSON.parse(data); }
+      catch (err) { return; }
+    }
+    if (!data || data.type !== 'html-task-start') return;
+
+    document.getElementById('dot-start').className = 'dot ok';
+    document.getElementById('txt-start').textContent = 'html-task-start recibido correctamente.';
+    document.getElementById('log-in').textContent = JSON.stringify(data, null, 2);
+
+    var saved = data.payload || {};
+    if (saved.moduleCompleted !== undefined) {
+      state.completed = !!saved.moduleCompleted;
+    }
+    if (saved.screen !== undefined) {
+      state.screen = saved.screen;
+    }
+    if (saved.respuesta !== undefined) {
+      state.respuesta = saved.respuesta;
+    }
+    render();
+  });
+
+  document.getElementById('opciones').addEventListener('change', function (e) {
+    state.respuesta = e.target.value;
+  });
+
+  // 2) Enviar html-task-result al finalizar, sin permitir envíos duplicados.
+  document.getElementById('btn-finalizar').addEventListener('click', function () {
+    if (enviado) return;
+    enviado = true;
+    state.completed = true;
+
+    var esCorrecta = state.respuesta === 'true';
+
+    var result = {
+      type: 'html-task-result',
+      payload: {
+        score: { max: 1, raw: esCorrecta ? 1 : 0 },
+        list: [{
+          id: 'test-validacion-1',
+          title: 'Prueba de validación de contrato',
+          correct: esCorrecta ? 'true' : 'false',
+          userResponse: state.respuesta || 'sin-respuesta',
+          attempt: 1
+        }]
+      }
+    };
+
+    var serializado = JSON.stringify(result);
+    window.parent.postMessage(serializado, '*');
+
+    document.getElementById('dot-result').className = 'dot ok';
+    document.getElementById('txt-result').textContent = 'html-task-result enviado a window.parent.';
+    document.getElementById('log-out').textContent = JSON.stringify(result, null, 2);
+
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
