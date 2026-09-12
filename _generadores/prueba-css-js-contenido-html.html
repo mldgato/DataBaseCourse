@@ -1,0 +1,109 @@
+<style>
+  .prueba-wrap{
+    max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;
+    font-family:helvetica,arial,sans-serif;color:#1e2f3f;
+  }
+  .prueba-card{
+    background:#ffffff;border:2px solid #bfe0f0;border-radius:10px;
+    padding:14px 16px;margin:12px 0;box-shadow:0 1px 3px rgba(18,58,92,0.10);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .prueba-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 18px rgba(18,58,92,0.22);
+    border-color:#21a8d8;
+  }
+  @keyframes prueba-pulso{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.04);}
+    100%{transform:scale(1);}
+  }
+  .prueba-badge{
+    display:inline-block;background:#123a5c;color:#eaf4fb;font-weight:700;
+    font-size:13px;padding:6px 12px;border-radius:999px;margin:6px 0 14px;
+    animation:prueba-pulso 1.6s ease-in-out infinite;
+  }
+  .prueba-btn{
+    background:#1a6fa3;color:#ffffff;border:none;border-radius:8px;
+    padding:10px 16px;font-size:14.5px;font-weight:700;cursor:pointer;
+    font-family:helvetica,arial,sans-serif;
+  }
+  .prueba-btn:hover{background:#123a5c;}
+</style>
+
+<div class="prueba-wrap">
+  <h2 style="margin:26px 0 6px;color:#123a5c;font-size:20px;font-weight:700;">Prueba de campo: &lt;style&gt; y &lt;script&gt; separados</h2>
+  <p style="margin:0 0 14px;font-size:14px;line-height:1.6;">Esta plantilla NO sigue el estándar normal de Contenido HTML (que exige todo en línea, sin <code style="font-family:Consolas,monospace;background:#eef6fb;border:1px solid #bfe0f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;">&lt;style&gt;</code> ni <code style="font-family:Consolas,monospace;background:#eef6fb;border:1px solid #bfe0f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;">&lt;script&gt;</code>). Es a propósito: sirve para comprobar en la plataforma real si esos bloques sobreviven al pegarlos y al publicarse. Pégala en el tema de prueba, guarda, y revisa el resultado tanto en el editor como en la vista de alumno (pueden sanear el HTML distinto en cada una).</p>
+
+  <div class="prueba-card" id="prueba-css-card">
+    <strong style="color:#123a5c;">1. &#9989; Bloque &lt;style&gt;</strong>
+    <p style="margin:6px 0 0;font-size:14px;line-height:1.55;">Si esta tarjeta se ve con fondo blanco, borde redondeado y sombra (no como texto plano pegado al margen), el bloque <code style="font-family:Consolas,monospace;background:#eef6fb;border:1px solid #bfe0f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;">&lt;style&gt;</code> SÍ se está aplicando.</p>
+  </div>
+
+  <div class="prueba-card">
+    <strong style="color:#123a5c;">2. &#9989; Selector <code style="font-family:Consolas,monospace;background:#eef6fb;border:1px solid #bfe0f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;">:hover</code></strong>
+    <p style="margin:6px 0 0;font-size:14px;line-height:1.55;">Pasa el cursor sobre esta tarjeta. Si se levanta un poco y el borde se pone azul cian, el <code style="font-family:Consolas,monospace;background:#eef6fb;border:1px solid #bfe0f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;">:hover</code> del &lt;style&gt; funciona — esto es imposible de lograr solo con atributos <code style="font-family:Consolas,monospace;background:#eef6fb;border:1px solid #bfe0f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;">style=""</code> en línea.</p>
+  </div>
+
+  <div>
+    <span class="prueba-badge">3. Insignia con @keyframes</span>
+    <p style="margin:0 0 4px;font-size:14px;line-height:1.55;">Si la insignia de arriba "pulsa" (crece y encoge suavemente sola), la animación CSS del &lt;style&gt; sobrevivió.</p>
+  </div>
+
+  <div class="prueba-card" id="prueba-js-panel" style="border-color:#e08a8a;">
+    <strong style="color:#123a5c;">4. Bloque &lt;script&gt; al cargar</strong>
+    <p id="prueba-js-indicador" style="margin:6px 0 0;font-size:14px;line-height:1.55;color:#b23b3b;font-weight:700;">
+      &#10060; JS NO se ha ejecutado todavía. Si este texto no cambia solo a verde en cuanto carga la página, el &lt;script&gt; fue bloqueado o eliminado.
+    </p>
+  </div>
+
+  <div class="prueba-card">
+    <strong style="color:#123a5c;">5. Interacción con JS (clic y reloj en vivo)</strong>
+    <p style="margin:6px 0 10px;font-size:14px;line-height:1.55;">Si el botón responde y el reloj avanza solo cada segundo, el &lt;script&gt; no solo se ejecutó una vez: sigue funcionando con normalidad dentro de la página.</p>
+    <button type="button" class="prueba-btn" id="prueba-contador-btn">Toca aquí (contador: <span id="prueba-contador">0</span>)</button>
+    <p id="prueba-reloj" style="margin:10px 0 0;font-size:13.5px;color:#5b6b7c;font-family:Consolas,monospace;">Reloj en vivo (JS): --:--:--</p>
+  </div>
+
+  <div class="prueba-card" style="background:#eaf4fb;border-color:#bfe0f0;">
+    <strong style="color:#123a5c;">Cómo leer el resultado</strong>
+    <ul style="margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:1.6;">
+      <li><strong>Todo funciona</strong> (tarjetas con estilo, hover, insignia pulsando, texto en verde, botón y reloj activos): la plataforma permite &lt;style&gt;/&lt;script&gt; sueltos — podríamos simplificar el estándar de Contenido HTML.</li>
+      <li><strong>Los estilos se ven pero nada de JS funciona</strong> (texto sigue en rojo, botón y reloj muertos): el editor sanea &lt;script&gt; pero respeta &lt;style&gt; — seguimos sin JS, pero podríamos dejar de poner <code style="font-family:Consolas,monospace;">style=""</code> en cada etiqueta.</li>
+      <li><strong>Nada de esto funciona</strong> (todo se ve como texto plano sin formato): el editor sanea ambos bloques — se confirma que el estándar actual (todo en línea, sin JS) sigue siendo obligatorio.</li>
+      <li>Revisa el resultado <strong>dos veces</strong>: justo después de guardar en el editor, y de nuevo en la vista real de alumno — a veces el saneamiento es distinto entre una y otra.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function(){
+  var ind = document.getElementById('prueba-js-indicador');
+  var panel = document.getElementById('prueba-js-panel');
+  if (ind) {
+    ind.innerHTML = '&#9989; JS SÍ se ejecutó automáticamente al cargar la página.';
+    ind.style.color = '#0a7a3d';
+  }
+  if (panel) { panel.style.borderColor = '#7dc79a'; }
+
+  var count = 0;
+  var btn = document.getElementById('prueba-contador-btn');
+  var span = document.getElementById('prueba-contador');
+  if (btn) {
+    btn.addEventListener('click', function(){
+      count += 1;
+      if (span) span.textContent = String(count);
+    });
+  }
+
+  var reloj = document.getElementById('prueba-reloj');
+  function actualizarReloj(){
+    if (!reloj) return;
+    var d = new Date();
+    reloj.textContent = 'Reloj en vivo (JS): ' + d.toLocaleTimeString();
+  }
+  if (reloj) {
+    actualizarReloj();
+    setInterval(actualizarReloj, 1000);
+  }
+})();
+</script>

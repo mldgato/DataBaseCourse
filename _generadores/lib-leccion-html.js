@@ -10,8 +10,8 @@
    recibe makeBody(el) y arma el fragmento. */
 const fs = require("fs");
 
-const NAVY = "#1f3864", STEEL = "#2e5496", INK = "#1e293b", MUTED = "#64748b",
-      LINE = "#e2e8f0", LIGHT = "#eaf0f8", CHIP = "#f1f5f9", CODEBG = "#0f172a", CODEINK = "#e2e8f0";
+const NAVY = "#123a5c", STEEL = "#1a6fa3", INK = "#1e2f3f", MUTED = "#64748b",
+      LINE = "#e2e8f0", LIGHT = "#eaf4fb", CHIP = "#f1f5f9", CODEBG = "#0f172a", CODEINK = "#e2e8f0";
 
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 

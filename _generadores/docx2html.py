@@ -5,14 +5,22 @@
 #   Uso:  python3 docx2html.py "entrada.docx" "salida.html"
 import sys, re, html, zipfile
 
-NAVY="#1f3864"; STEEL="#2e5496"; INK="#1e293b"; LINE="#e2e8f0"; LIGHT="#eaf0f8"; CHIP="#f1f5f9"; CODEBG="#0f172a"; CODEINK="#e2e8f0"; OK="#1f7a3d"
+NAVY="#123a5c"; STEEL="#1a6fa3"; INK="#1e2f3f"; LINE="#e2e8f0"; LIGHT="#eaf4fb"; CHIP="#f1f5f9"; CODEBG="#0f172a"; CODEINK="#e2e8f0"; OK="#1f7a3d"
 
 def wrap_container(frag):
-    """Envuelve un fragmento en un contenedor de ancho legible y márgenes,
-    para que el texto no quede pegado a los bordes del área de contenido
-    de la plataforma (decisión del usuario, 2026-09-05)."""
-    return ('<div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;">\n'
-            + frag.rstrip("\n") + '\n</div>\n')
+    """Envuelve un fragmento en un contenedor de ancho legible y márgenes, con
+    fondo de cuadrícula sutil de borde a borde (el div externo no lleva
+    max-width, así la cuadrícula llena el ancho real del contenedor de la
+    plataforma) y tipografía Helvetica/Arial aplicada por herencia desde el
+    div interno (decisión del usuario, 2026-09-05; paleta azul del logo IT
+    Specialist, tipografía y fondo de cuadrícula, decisión del usuario, 2026-09-10)."""
+    return ('<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;'
+            'background-image:linear-gradient(#e3edf5 1px, transparent 1px),'
+            'linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;'
+            'padding:28px 0 32px;">\n'
+            '<div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;'
+            'font-family:helvetica,arial,sans-serif;">\n'
+            + frag.rstrip("\n") + '\n</div>\n</div>\n')
 
 def esc(s): return s.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
 def unesc(s): return html.unescape(s)
@@ -126,7 +134,7 @@ def render_table(tbl):
             if header:
                 out += '<th style="background:%s;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid %s;font-weight:700;">%s</th>' % (NAVY, NAVY, txt)
             else:
-                out += '<td style="padding:7px 12px;border:1px solid %s;color:%s;vertical-align:top;">%s</td>' % (LINE, INK, txt)
+                out += '<td style="padding:7px 12px;border:1px solid %s;background:#ffffff;color:%s;vertical-align:top;">%s</td>' % (LINE, INK, txt)
         out += "</tr>"
     out += "</table>"
     return out
