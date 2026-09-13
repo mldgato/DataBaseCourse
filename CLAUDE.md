@@ -127,6 +127,17 @@ El modo de un solo fragmento sigue existiendo (`python3 docx2html.py "entrada.do
 
 **Retrofit ya aplicado (2026-09-05):** los 87 fragmentos ya generados de las Unidades 1, 2 y 3 (todas las Introducción/tema/Resumen existentes a esa fecha) se envolvieron a mano en el contenedor de arriba con un script de una sola vez; no hace falta repetirlo sobre esas unidades. Solo las lecciones generadas **después** de este cambio salen con el contenedor de forma automática vía `docx2html.py`; si algún archivo viejo llegara a regenerarse desde cero (no debería, ver §5b arriba), saldría igual gracias al `wrap_container` ya integrado.
 
+## Dos subidas distintas e independientes a la plataforma (no confundir)
+
+Smart C3 tiene **dos secciones separadas** donde se sube contenido del curso, cada una con su propia URL, su propio flujo, y que normalmente se hacen en momentos distintos (Contenido HTML primero, Actividades después o el mismo día pero como tarea aparte):
+
+| | Qué se sube | Sección de Smart C3 | Detalle |
+|---|---|---|---|
+| **"ebook"** | Contenido HTML — los fragmentos de teoría (`Contenido HTML/`), Introducción + un archivo por tema | `content-manager/ebook` | §5c |
+| **"Tasks"** | Actividades interactivas — el `.html` autocontenido de cada tema (`Actividades/`) | `content-manager/tasks` | §5e |
+
+Ambas requieren que el outline (Unidad → Lección → Tema, §5d) ya exista de antemano. Si el usuario pide "subir la lección X" sin más, **preguntar cuál de las dos** (o si son ambas) antes de empezar, salvo que el contexto de la conversación ya lo deje claro.
+
 ## 5c. Subir el Contenido HTML a la plataforma (Smart C3 content manager)
 
 Además de generarse localmente (§5b), el Contenido HTML debe **subirse manualmente a la plataforma real** donde lo ve el alumno. Esto se hace controlando el navegador Chrome del usuario (herramientas `mcp__claude-in-chrome__*` / skill `claude-in-chrome`), nunca por API. Flujo validado en sesión del 2026-09-05, con el que se subieron las Unidades 1 y 2 completas (63 temas).
