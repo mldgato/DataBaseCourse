@@ -203,6 +203,36 @@ Antes de poder subir Contenido HTML (§5c) a una Unidad/Lección/Tema, esos nodo
 
 **Estado (actualizar conforme se avance):** Unidades **III** (Recuperación de Datos: 3 lecciones, 27 temas + descripciones), **IV** (Manipulación de Datos con DML: 3 lecciones, 11 temas + descripciones) y **V** (Solución de Problemas: 3 lecciones, 9 temas + descripciones) creadas en el outline el 2026-09-05, basándose únicamente en el Temario (antes de que existiera Teoría/Preguntas/Actividades de esas lecciones, salvo 3.1 que ya estaba). **No se incluyó un nodo para el "Cierre — Repaso y simulacro"** del Temario (decisión del usuario, 2026-09-05) por no pertenecer a un objetivo ITS específico. Próximo: subir Contenido HTML (§5c) a estos nodos conforme cada lección tenga su Teoría/Actividades producidas.
 
+## 5e. Subir las Actividades interactivas a la plataforma (Smart C3 — sección Tasks)
+
+Además del Contenido HTML (§5c, que va en el editor "ebook") y del árbol de temas (§5d, "outline"), cada tema interactivo de `Actividades/` se sube **también, por separado**, a la sección **Tasks** del content manager — es la pieza que realmente conecta la actividad HTML autocontenida con el curso para que el alumno la vea como ejercicio calificable. Flujo validado en sesión del 2026-09-13, con el que se subieron las 9 actividades de la Lección 3.2 y las 4 de la Lección 3.3 (13 en total).
+
+**Plataforma:** `https://smartc3.co/content-manager/tasks` (misma sesión de Chrome del usuario). Producto: **Databases**.
+
+**Navegación:** selector **"Assessment or Unit"** → elegir la Unidad (p. ej. "III. Recuperación de Datos", con nombres romanos como en §5d). Selector **"Courses"** → marcar el checkbox **"Databases Fundamentals (DB-FULL-01)"** (esto agrega una columna `DB-FULL-01` a la tabla, necesaria para el paso final de cada tema). Se despliega un árbol Unidad → Lección → Tema; el nodo de introducción de cada lección se llama **"X.Y Descripción"** igual que en §5c, y — igual que ahí — **no lleva Task** (no hay archivo de introducción en `Actividades/`, solo en `Contenido HTML/`), así que se empieza directo en el primer tema numerado (X.Y.1).
+
+**Flujo por tema (repetible):**
+1. En la fila del tema (p. ej. "3.2.1 WHERE y operadores de comparación"), clic en el botón **"+"** de la columna Actions → se abre el modal **"Add Task"** con varias opciones de tipo de task (Live In-App, XML, WordPress, H5P Content, Code Check, Captivate, iFrame, External Link, **HTML**, Custom Task...).
+2. Clic en **HTML** → se abre un segundo modal, también llamado "Add Task", con: campo **Title**, campo **Topic** (ya viene prellenado con el tema correcto — no tocar), pestañas **HTML EDITOR** / **HTML VIEWER** (mismo editor Monaco que en §5c), y más abajo Description/Minutes/**"Is Task Visible?"** (toggle, viene ya en ON por defecto — no hace falta tocarlo).
+3. En **Title**, escribir el nombre del archivo de la actividad **sin la extensión `.html`** (p. ej. `3.2.1 WHERE y operadores de comparación`), exactamente igual a como se ve en la carpeta `Actividades/`.
+4. Pegar el contenido completo del archivo `.html` de la actividad en el editor Monaco (ver método recomendado más abajo — los archivos de actividad pesan 130-160 KB, demasiado para escribirlos o para embeberlos como string literal en una llamada de `javascript_tool`).
+5. Bajar hasta el fondo del modal y pulsar **SAVE**.
+6. Tras guardar, el botón "+" de esa fila se reemplaza por un grupo de iconos de acción: lápiz (Edit), un icono de cámara/ojo (Preview), un icono de pizarra/monitor (**Certification Parameters** — confirmar con `hover` antes de hacer clic la primera vez, el tooltip lo confirma), un basurero (Delete) y un icono de notas (otro más). Clic en el icono de **Certification Parameters**.
+7. Se abre el modal **"Certification Values - <nombre del tema>"** con un único select **Level**. Desplegarlo — solo tiene una opción, **Default** — seleccionarla y pulsar **SAVE** (botón junto al select, dentro del mismo modal).
+8. Cerrar el modal (clic en el título o fuera del cuadro, no usar Escape — igual que en §5d, Escape puede comportarse de forma inesperada en estos modales de Smart C3).
+9. **Marcar el checkbox de la columna `DB-FULL-01`** en la fila del tema (el mismo checkbox que se activó arriba de la tabla para el curso, pero aquí es por-tema). Este paso **no lo describió originalmente el usuario** al explicar el flujo, pero se descubrió en esta sesión comparando contra temas de la Lección 3.1 ya subidos anteriormente: sin este checkbox marcado, la task queda creada pero visualmente "sin marcar" en esa columna, mientras que todas las tasks de 3.1 ya subidas SÍ lo tenían marcado — así que se volvió parte obligatoria del flujo, después de Certification Parameters, para dejar el tema en el mismo estado que los ya confirmados. El clic guarda solo (aparece el toast de "successfully saved"), no hace falta un botón Save aparte.
+10. Repetir con el siguiente tema.
+
+**Cómo pegar el contenido de forma confiable (sin escribirlo ni embeberlo en el script):** dado el tamaño de los archivos de actividad, la forma robusta es usar el portapapeles del sistema en vez de `model.setValue(...)` vía `javascript_tool` (que sí se usa en §5c para los fragmentos de Contenido HTML, mucho más chicos):
+```bash
+cat "Unidad N .../Actividades/X.Y.Z Título.html" | pbcopy
+```
+Luego, en el navegador: clic dentro del editor Monaco (línea 1) y `key` con `cmd+v`. **Aviso:** el primer intento de pegar justo después de abrir el modal a veces no toma efecto (el editor visualmente sigue en blanco) — tomar una captura después de pegar para confirmar que el contenido apareció (buscar la línea final con `window.Xp.init({id:"its-bd-X.Y.Z", ...})` cerca del principio del bloque de script, y `</html>` al final); si sigue vacío, repetir el clic + `cmd+v` una vez más, normalmente basta con el segundo intento.
+
+**Verificación:** después de guardar cada task, una captura de pantalla de la fila del tema debe mostrar: el ícono `HTML` junto al nombre del sub-nodo (confirma que el tipo de task quedó bien), el ícono de ojo bajo "Is Visible" (visible), y el checkbox bajo `DB-FULL-01` marcado. Verificar esto en cada tema antes de pasar al siguiente evita descubrir errores solo hasta el final.
+
+**Estado (actualizar conforme se avance):** Lección 3.1 (11 temas) ya estaba subida de una sesión anterior. Lecciones **3.2 (9 temas)** y **3.3 (4 temas)** subidas completas el 2026-09-13 — 13/13, siguiendo este flujo. Pendiente: Unidades 4 y 5 cuando tengan Actividades producidas.
+
 ## 6. Estándar de PREGUNTAS (Word)
 
 - **2 a 5 preguntas POR TEMA** (según el contenido). **Siete tipos** (decisión del usuario, 2026-09-03: diversificar más allá de `mc`/`ms`/`cloze`, que dominaban ~60% de las preguntas del curso; `sort`/`match` se agregan desde la Lección 2.3 en adelante, `order`/`dragmatch` quedan listos desde la Lección 2.5/Unidad 3 en adelante — **no tocar las preguntas ya generadas de 1.0–2.4**):
@@ -375,6 +405,7 @@ Resumen:
 5. **Versión HTML de la teoría (§5b), DESPUÉS de las Actividades:** `python3 docx2html.py --split "Teoría/Lección X.Y - Título.docx" "Contenido HTML" "X.Y"` → genera Introducción + un archivo por tema (nombrado igual que su Actividad) + Resumen. Revisar que no haya salido ningún `AVISO` de descuadre entre nº de temas del .docx y nº de actividades en disco, que cada fragmento empiece en su propio `<h2>`/"Descripción de la lección" y que no haya emojis.
 5a. **Si la Unidad/Lección/Tema aún no existen en el outline de la plataforma, crearlos primero (§5d)** — es un prerrequisito de 5b, no se puede subir contenido a un nodo que no existe.
 5b. **Subir el Contenido HTML a la plataforma (§5c), si el usuario lo pide:** solo Introducción + temas (nunca el Resumen), siguiendo el flujo de §5c (Claude in Chrome + script de Monaco). Verificar cada tantos temas navegando a otro y regresando, por el bug de contenido obsoleto descrito en §5c.
+5c'. **Subir las Actividades a la plataforma, sección Tasks (§5e), si el usuario lo pide** — es un proceso aparte del anterior (otra sección de Smart C3, "Tasks" no "ebook"): un tema a la vez, Add Task → HTML → título = nombre de archivo sin extensión → pegar el `.html` completo (vía portapapeles, no `javascript_tool`, por el tamaño) → Save → Certification Parameters → Default → Save → marcar el checkbox de la columna del curso (`DB-FULL-01`). Ver §5e para el detalle completo y los pasos que no son obvios a la primera.
 6. Actualizar el **estado** en §9 y, si el usuario lo pide, la matriz de trazabilidad.
 7. Enviar al usuario los `.docx` con `SendUserFile` y reportar.
 
