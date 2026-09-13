@@ -1,0 +1,198 @@
+<div
+    style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+    <div
+        style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
+        <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">3.2.4 LIKE y
+            comodines</h2>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Los operadores de
+            comparación (<code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">=</code>,
+            <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">&lt;&gt;</code>,
+            etc.) solo sirven para coincidencias exactas. Cuando la necesidad es buscar un <strong
+                style="color:#123a5c;font-weight:700;">patrón</strong> dentro de un texto — nombres que empiezan con
+            cierta letra, correos que contienen cierto dominio — la herramienta es <strong
+                style="color:#123a5c;font-weight:700;">LIKE</strong>, junto con dos símbolos comodín.</p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Los dos comodines de LIKE</h3>
+        <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;">
+            <tr>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>Comodín</strong></th>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>Significa</strong></th>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`%`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Cualquier cantidad de caracteres, incluido ninguno.</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`_`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Exactamente un carácter, cualquiera que sea.</strong></td>
+            </tr>
+        </table>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Clientes cuyo nombre empieza con 'L'
+SELECT nombre FROM clientes WHERE nombre LIKE 'L%';
+
+-- Clientes cuyo nombre contiene 'toc' en cualquier parte
+SELECT nombre FROM clientes WHERE nombre LIKE '%toc%';
+
+-- Modelos de exactamente 4 caracteres que empiezan con C y terminan en V
+SELECT modelo FROM vehiculos WHERE modelo LIKE 'C__V';</code></pre>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">En el último
+            ejemplo, cada <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">_</code>
+            representa exactamente un carácter: <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">'C__V'</code>
+            tiene 4 posiciones (C, cualquiera, cualquiera, V) y coincide con <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">'CR-V'</code>,
+            pero no con un modelo de 3 o 5 caracteres.</p>
+        <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;">
+            <tr>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>Patrón LIKE</strong></th>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>¿Qué busca?</strong></th>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>Ejemplo que coincide</strong></th>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`'Toyota%'`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Empieza con 'Toyota'.</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>'Toyota Corolla'</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`'%Civic'`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Termina en 'Civic'.</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>'Honda Civic'</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`'%Sport%'`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Contiene 'Sport' en cualquier parte.</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>'Kia Sportage'</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`'_ia'`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Exactamente 3 caracteres, terminando en 'ia'.</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>'Kia'</strong></td>
+            </tr>
+        </table>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">NOT LIKE</h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Anteponer NOT
+            invierte la coincidencia: selecciona las filas donde el patrón <strong
+                style="color:#123a5c;font-weight:700;">no</strong> coincide.</p>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Clientes cuyo nombre NO contiene la letra 'a'
+SELECT nombre FROM clientes WHERE nombre NOT LIKE '%a%';</code></pre>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Ejemplo cotidiano</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Es como buscar en el buscador de un
+                celular escribiendo solo parte de un nombre de contacto: no hace falta escribir el nombre completo para
+                encontrarlo, con que el patrón coincida en algún lado alcanza. Eso es exactamente lo que hace <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">%patrón%</code>.
+            </p>
+        </div>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Por convención, en
+            este curso LIKE no distingue mayúsculas de minúsculas — <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">'toc'</code>
+            encuentra <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">'Toc'</code>
+            igual que <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">'TOC'</code>
+            — que es el comportamiento por defecto en SQL Server con su configuración de idioma más común.</p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">LIKE combinado con otras condiciones
+        </h3>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Vehículos Toyota cuyo modelo empieza con 'C'
+SELECT marca, modelo FROM vehiculos
+WHERE marca = 'Toyota' AND modelo LIKE 'C%';</code></pre>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Error común</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Olvidar el signo <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">%</code>
+                cuando se busca 'que contenga' en vez de 'que sea exactamente'. <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">WHERE nombre LIKE 'Luis'</code>
+                es equivalente a <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">WHERE nombre = 'Luis'</code>
+                (coincidencia exacta): sin comodines, LIKE no hace ninguna búsqueda parcial.</p>
+        </div>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Buena práctica</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Usar <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">%patrón%</code>
+                (comodín a ambos lados) cuando el patrón puede estar en cualquier parte del texto; usar <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">patrón%</code>
+                cuando se sabe que debe estar al inicio (por ejemplo, buscar por las primeras letras de un nombre) — es
+                una búsqueda más precisa y, en una base de datos real con índices, normalmente más eficiente.</p>
+        </div>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">¿Y si se busca un % o un _ de
+            verdad?</h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Si el texto que se
+            busca contiene literalmente el carácter <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">%</code>
+            o <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">_</code>
+            (por ejemplo, un código con guion bajo), el estándar SQL ofrece la cláusula <strong
+                style="color:#123a5c;font-weight:700;">ESCAPE</strong> para decirle al motor que ese comodín, en esa
+            posición, debe tratarse como texto normal y no como comodín: <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">LIKE '50\%' ESCAPE '\'</code>
+            busca la cadena exacta <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">50%</code>.
+            Es un caso poco frecuente en la práctica, pero vale la pena saber que existe.</p>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Listo para la certificación</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo ITS 3.2 incluye LIKE
+                explícitamente. Ante una consulta con LIKE, identifica primero dónde están los comodines (inicio, final,
+                ambos lados, o ninguno) para saber exactamente qué patrón se está buscando.</p>
+        </div>
+    </div>
+</div>

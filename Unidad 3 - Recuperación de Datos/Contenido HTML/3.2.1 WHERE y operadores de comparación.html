@@ -1,0 +1,246 @@
+<div
+    style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+    <div
+        style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
+        <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">3.2.1 WHERE y
+            operadores de comparación</h2>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">La Lección 3.1
+            mostró cómo elegir columnas y combinar tablas, pero siempre trabajando con <strong
+                style="color:#123a5c;font-weight:700;">todas</strong> las filas disponibles. En la práctica casi nunca
+            se quieren todas las filas: se quiere el vehículo con cierto precio, el cliente de cierta ciudad, las ventas
+            de cierto mes. La cláusula <strong style="color:#123a5c;font-weight:700;">WHERE</strong> es la herramienta
+            para quedarse solo con las filas que cumplen una condición.</p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Estructura básica</h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">WHERE va después de
+            FROM (y de los JOIN, si los hay) y antes de ORDER BY. Contiene una <strong
+                style="color:#123a5c;font-weight:700;">condición</strong> que se evalúa fila por fila: si es verdadera,
+            la fila se conserva; si es falsa, se descarta.</p>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">SELECT marca, modelo, precio
+FROM vehiculos
+WHERE marca = 'Toyota';</code></pre>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Esta consulta
+            recorre cada fila de <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">vehiculos</code>
+            y se pregunta '¿la marca de esta fila es igual a Toyota?'. Solo las filas donde la respuesta es sí llegan al
+            resultado.</p>
+        <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;">
+            <tr>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>marca</strong></th>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>modelo</strong></th>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>precio</strong></th>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Toyota</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Corolla</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>145000</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Toyota</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Hilux</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>280000</strong></td>
+            </tr>
+        </table>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">De los ocho
+            vehículos de AutoPrisma, solo dos son Toyota, así que el resultado tiene exactamente esas dos filas — el
+            resto de la tabla sigue existiendo, WHERE nunca borra ni modifica nada, solo decide qué se muestra en
+            <strong style="color:#123a5c;font-weight:700;">este</strong> resultado.</p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Comparar una columna contra otra
+            columna</h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">El lado derecho de
+            una condición no tiene que ser un valor fijo: también puede ser otra columna de la misma fila. Esto es útil
+            para comparar dos datos que están relacionados entre sí dentro de la misma tabla.</p>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Ventas donde el precio de venta fue MENOR al precio de lista del vehículo
+SELECT ve.id_venta, v.precio AS precio_lista, ve.precio_venta
+FROM ventas ve
+INNER JOIN vehiculos v ON ve.id_vehiculo = v.id_vehiculo
+WHERE ve.precio_venta &lt; v.precio;</code></pre>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Aquí la condición no
+            compara contra un número escrito a mano, sino contra el valor de <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">v.precio</code>
+            en esa misma fila combinada — el motor evalúa la comparación fila por fila, igual que con un literal.</p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">WHERE después de un JOIN</h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Cuando la consulta
+            combina varias tablas (Lección 3.1), WHERE se aplica sobre las filas ya combinadas por el JOIN — puede
+            filtrar por una columna de cualquiera de las tablas involucradas, usando el alias correspondiente:</p>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Ventas de vehículos Honda, con el nombre del cliente
+SELECT c.nombre, v.marca, v.modelo, ve.precio_venta
+FROM ventas ve
+INNER JOIN clientes c ON ve.id_cliente = c.id_cliente
+INNER JOIN vehiculos v ON ve.id_vehiculo = v.id_vehiculo
+WHERE v.marca = 'Honda';</code></pre>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">El JOIN combina las
+            tres tablas primero; WHERE después descarta las filas combinadas donde la marca del vehículo no es 'Honda'.
+            El orden lógico siempre es: primero se arma la combinación completa, luego se filtra.</p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Los seis operadores de comparación
+        </h3>
+        <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;">
+            <tr>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>Operador</strong></th>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>Significado</strong></th>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>Ejemplo</strong></th>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`=`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Igual a</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`precio = 150000`</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`&lt;&gt;`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Distinto de</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`marca &lt;&gt; 'Kia'`</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`&lt;`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Menor que</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`precio &lt; 150000`</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`&gt;`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Mayor que</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`anio &gt; 2021`</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`&lt;=`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Menor o igual que</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`precio &lt;= 150000`</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`&gt;=`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Mayor o igual que</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`anio &gt;= 2022`</strong></td>
+            </tr>
+        </table>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Ejemplo cotidiano</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">WHERE funciona como el filtro de una
+                tienda en línea: al marcar 'precio menor a $150,000' o 'marca: Toyota', la página no borra el catálogo,
+                solo oculta temporalmente lo que no cumple el filtro. El WHERE de SQL hace exactamente eso con las filas
+                de una tabla.</p>
+        </div>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Los operadores
+            funcionan igual sobre números, texto y fechas. Con texto, la comparación es alfabética (y en la mayoría de
+            motores, sin distinguir mayúsculas de minúsculas); con fechas guardadas en formato <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">AAAA-MM-DD</code>,
+            comparar como texto también da el resultado cronológico correcto, porque ese formato ordena igual como texto
+            que como fecha.</p>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Ventas registradas a partir de marzo de 2025
+SELECT id_venta, fecha, precio_venta
+FROM ventas
+WHERE fecha &gt;= '2025-03-01';</code></pre>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">&lt;&gt; frente a !=</h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Algunos motores
+            (entre ellos SQL Server y MySQL) también aceptan <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">!=</code>
+            como sinónimo de <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">&lt;&gt;</code>
+            para 'distinto de'. <strong style="color:#123a5c;font-weight:700;">`&lt;&gt;` es la forma del estándar ANSI
+                SQL</strong> y funciona en todos los motores, así que este curso la usa de manera consistente; <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">!=</code>
+            es una extensión conveniente pero no universal.</p>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Error común</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Usar <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">=</code>
+                para comparar con NULL, por ejemplo <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">WHERE email = NULL</code>.
+                Esa condición nunca es verdadera para ninguna fila, aunque la columna sí tenga valores NULL — el motivo
+                se explica a fondo en el tema 3.2.8 (IS NULL).</p>
+        </div>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Buena práctica</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Cuando el valor de comparación es texto,
+                va siempre entre comillas simples (<code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">'Toyota'</code>);
+                los números van sin comillas (<code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">150000</code>).
+                Mezclar esto es una de las causas más comunes de errores de sintaxis en WHERE.</p>
+        </div>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Toda la Lección 3.2
+            gira, en el fondo, alrededor de una misma idea: WHERE recibe una condición y decide, fila por fila, si se
+            queda o se va. Lo que cambia de un tema a otro es qué tan expresiva es esa condición — desde una comparación
+            simple hasta un patrón de texto, un rango, una lista o una subconsulta completa.</p>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Listo para la certificación</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo ITS 3.2 pide construir y
+                analizar consultas que filtran datos. WHERE junto con los operadores de comparación es el punto de
+                partida de todo lo demás en esta lección: LIKE, BETWEEN, IN y ANY/ALL son, en el fondo, formas más
+                expresivas de escribir una condición en WHERE.</p>
+        </div>
+    </div>
+</div>

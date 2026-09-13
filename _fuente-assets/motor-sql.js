@@ -12,6 +12,10 @@
   function err(msg) { const e = new Error(msg); e.friendly = true; return e; }
 
   // ---------- tokenizer ----------
+  // Cada token guarda `start` (índice de carácter en el `sql` original):
+  // lo usa readParenGroupExpr() para extraer el texto crudo de una
+  // subconsulta dentro de IN (...) / ANY (...) / ALL (...) sin tener que
+  // reconstruirlo a partir de los tokens.
   function tokenize(sql) {
     const toks = [];
     let i = 0, n = sql.length;
@@ -22,6 +26,7 @@
     while (i < n) {
       const c = sql[i];
       if (isW(c)) { i++; continue; }
+      const start = i;
       if (c === "'") { // string literal
         let j = i + 1, s = "";
         while (j < n) {
@@ -30,25 +35,25 @@
           s += sql[j++];
         }
         if (j >= n) throw err("Cadena de texto sin cerrar: falta una comilla simple (').");
-        toks.push({ t: "str", v: s }); i = j + 1; continue;
+        toks.push({ t: "str", v: s, start }); i = j + 1; continue;
       }
       if (isD(c) || (c === "." && isD(sql[i + 1]))) {
         let j = i, s = "";
         while (j < n && /[0-9.]/.test(sql[j])) s += sql[j++];
-        toks.push({ t: "num", v: parseFloat(s) }); i = j; continue;
+        toks.push({ t: "num", v: parseFloat(s), start }); i = j; continue;
       }
       if (isIdS(c)) {
         let j = i, s = "";
         while (j < n && isId(sql[j])) s += sql[j++];
-        toks.push({ t: "id", v: s }); i = j; continue;
+        toks.push({ t: "id", v: s, start }); i = j; continue;
       }
       // operators
       const two = sql.substr(i, 2);
-      if (two === "<=" || two === ">=" || two === "<>" || two === "!=") { toks.push({ t: "op", v: two === "!=" ? "<>" : two }); i += 2; continue; }
-      if ("=<>+-/".includes(c)) { toks.push({ t: "op", v: c }); i++; continue; }
-      if (c === "(" || c === ")") { toks.push({ t: c }); i++; continue; }
-      if (c === ",") { toks.push({ t: "," }); i++; continue; }
-      if (c === "*") { toks.push({ t: "star" }); i++; continue; }
+      if (two === "<=" || two === ">=" || two === "<>" || two === "!=") { toks.push({ t: "op", v: two === "!=" ? "<>" : two, start }); i += 2; continue; }
+      if ("=<>+-/".includes(c)) { toks.push({ t: "op", v: c, start }); i++; continue; }
+      if (c === "(" || c === ")") { toks.push({ t: c, start }); i++; continue; }
+      if (c === ",") { toks.push({ t: ",", start }); i++; continue; }
+      if (c === "*") { toks.push({ t: "star", start }); i++; continue; }
       if (c === ";") { i++; continue; }
       if (c === '"') throw err("En SQL el texto va entre comillas simples, no dobles. Escribe 'Toyota' en lugar de \"Toyota\".");
       throw err("No entiendo el símbolo '" + c + "'.");
@@ -56,7 +61,11 @@
     return toks;
   }
 
-  const KW = new Set(["SELECT", "DISTINCT", "FROM", "WHERE", "INNER", "LEFT", "RIGHT", "FULL", "OUTER", "CROSS", "JOIN", "ON", "ORDER", "BY", "AS", "AND", "OR", "NOT", "ASC", "DESC", "IS", "NULL", "UNION", "INTERSECT", "ALL"]);
+  const KW = new Set(["SELECT", "DISTINCT", "FROM", "WHERE", "INNER", "LEFT", "RIGHT", "FULL", "OUTER", "CROSS", "JOIN", "ON", "ORDER", "BY", "AS", "AND", "OR", "NOT", "ASC", "DESC", "IS", "NULL", "UNION", "INTERSECT", "ALL", "LIKE", "BETWEEN", "IN", "TOP", "LIMIT", "ANY", "GROUP", "HAVING"]);
+  // Funciones de agregación (Lección 3.3): se evalúan sobre un GRUPO de filas
+  // (todas las de un GROUP BY, o toda la tabla si no hay GROUP BY), no sobre
+  // una sola fila — por eso reciben trato especial en evalScalar/resolve.
+  const AGG_FNS = new Set(["COUNT", "SUM", "AVG", "MIN", "MAX"]);
   const up = s => (s || "").toUpperCase();
 
   // ---------- parser ----------
@@ -72,6 +81,16 @@
     eatKw("SELECT");
     let distinct = false;
     if (isKw("DISTINCT")) { eatKw("DISTINCT"); distinct = true; }
+    // TOP n (o TOP (n)) — sintaxis estilo SQL Server, equivalente a LIMIT.
+    let top = null;
+    if (isKw("TOP")) {
+      eatKw("TOP");
+      let paren = false;
+      if (peek() && peek().t === "(") { next(); paren = true; }
+      if (!peek() || peek().t !== "num") throw err("TOP necesita un número, por ejemplo TOP 5.");
+      top = next().v;
+      if (paren) { if (!peek() || peek().t !== ")") throw err("Falta el paréntesis de cierre ')' después de TOP (n)."); next(); }
+    }
 
     // ---- expresión escalar (aritmética + - * /, paréntesis, columnas,
     // literales, llamadas a función CONCAT/NULLIF/funciones de usuario).
@@ -113,7 +132,12 @@
         if (peek() && peek().t === "(") {
           next();
           const args = [];
-          if (!(peek() && peek().t === ")")) {
+          // COUNT(*): el único caso donde '*' es válido como argumento de una función.
+          if (peek() && peek().t === "star") {
+            if (up(idv) !== "COUNT") throw err("El símbolo '*' solo es válido dentro de COUNT(*).");
+            next();
+            args.push({ op: "star" });
+          } else if (!(peek() && peek().t === ")")) {
             do { args.push(parseScalarExpr()); } while (peek() && peek().t === "," && next());
           }
           if (!peek() || peek().t !== ")") throw err("Falta el paréntesis de cierre ')' en la llamada a '" + idv + "'.");
@@ -178,6 +202,22 @@
     let where = null;
     if (isKw("WHERE")) { eatKw("WHERE"); where = parseExpr(); }
 
+    // GROUP BY col1, col2, ... : agrupa las filas (ya filtradas por WHERE)
+    // que comparten los mismos valores en esas columnas.
+    let groupBy = [];
+    if (isKw("GROUP")) {
+      eatKw("GROUP"); eatKw("BY");
+      do {
+        if (!peek() || peek().t !== "id") throw err("Falta la columna después de GROUP BY.");
+        groupBy.push(next().v);
+      } while (peek() && peek().t === "," && next());
+    }
+
+    // HAVING: como WHERE, pero se evalúa DESPUÉS de agrupar (puede usar
+    // funciones de agregación, algo que WHERE no puede hacer).
+    let having = null;
+    if (isKw("HAVING")) { eatKw("HAVING"); having = parseExpr(); }
+
     let orderBy = [];
     if (isKw("ORDER")) {
       eatKw("ORDER"); eatKw("BY");
@@ -189,14 +229,54 @@
       } while (peek() && peek().t === "," && next());
     }
 
+    // LIMIT n — sintaxis estilo MySQL, equivalente a TOP n. No se mezclan
+    // en la misma consulta (el curso enseña ambas como sinónimos ANSI-neutros).
+    let limit = null;
+    if (isKw("LIMIT")) {
+      eatKw("LIMIT");
+      if (!peek() || peek().t !== "num") throw err("LIMIT necesita un número, por ejemplo LIMIT 5.");
+      limit = next().v;
+    }
+    if (top !== null && limit !== null) throw err("No mezcles TOP y LIMIT en la misma consulta; usa solo uno de los dos (son equivalentes).");
+
     if (p < toks.length) throw err("Sobra texto al final de la consulta cerca de '" + (toks[p].v || toks[p].t) + "'.");
-    return { selectList, from, joins, where, orderBy, distinct };
+    return { selectList, from, joins, where, groupBy, having, orderBy, distinct, top, limit };
 
     // ---- expression parser (boolean) ----
     function parseExpr() { return parseOr(); }
     function parseOr() { let l = parseAnd(); while (isKw("OR")) { eatKw("OR"); const r = parseAnd(); l = { op: "OR", l, r }; } return l; }
     function parseAnd() { let l = parseNot(); while (isKw("AND")) { eatKw("AND"); const r = parseNot(); l = { op: "AND", l, r }; } return l; }
     function parseNot() { if (isKw("NOT")) { eatKw("NOT"); return { op: "NOT", l: parseNot() }; } return parseCmp(); }
+
+    // IN (...) / ANY (...) / ALL (...): si lo primero dentro del paréntesis
+    // es SELECT, se trata como subconsulta (se extrae el texto SQL crudo
+    // usando los offsets de carácter de los tokens, sin volver a tokenizar
+    // nada); si no, es una lista de valores separados por comas. Asume que
+    // el '(' de apertura ya fue consumido por el llamador.
+    function readParenGroupExpr() {
+      if (isKw("SELECT")) {
+        const startChar = peek().start;
+        let depth = 1, j = p;
+        while (depth > 0) {
+          if (j >= toks.length) throw err("Falta un paréntesis de cierre ')' en la subconsulta.");
+          if (toks[j].t === "(") depth++;
+          else if (toks[j].t === ")") depth--;
+          j++;
+        }
+        const endChar = toks[j - 1].start;
+        const subquery = sql.slice(startChar, endChar);
+        p = j;
+        return { subquery };
+      }
+      const list = [];
+      if (!(peek() && peek().t === ")")) {
+        do { list.push(parseVal()); } while (peek() && peek().t === "," && next());
+      }
+      if (!peek() || peek().t !== ")") throw err("Falta el paréntesis de cierre ')'.");
+      next();
+      return { list };
+    }
+
     function parseCmp() {
       if (peek() && peek().t === "(") { next(); const e = parseOr(); if (!peek() || peek().t !== ")") throw err("Falta un paréntesis de cierre ')'."); next(); return e; }
       const l = parseVal();
@@ -207,8 +287,40 @@
         eatKw("NULL");
         return { op: neg ? "ISNOTNULL" : "ISNULL", l };
       }
+      // NOT opcional antes de LIKE / BETWEEN / IN (p. ej. WHERE ciudad NOT LIKE 'Guate%')
+      let neg = false;
+      if (isKw("NOT")) { eatKw("NOT"); neg = true; }
+      if (isKw("LIKE")) {
+        eatKw("LIKE");
+        const pattern = parseVal();
+        return { op: neg ? "NOTLIKE" : "LIKE", l, r: pattern };
+      }
+      if (isKw("BETWEEN")) {
+        eatKw("BETWEEN");
+        const lo = parseVal();
+        if (!isKw("AND")) throw err("BETWEEN necesita 'AND' entre los dos valores, por ejemplo: BETWEEN 100000 AND 200000.");
+        eatKw("AND");
+        const hi = parseVal();
+        return { op: neg ? "NOTBETWEEN" : "BETWEEN", l, lo, hi };
+      }
+      if (isKw("IN")) {
+        eatKw("IN");
+        if (!peek() || peek().t !== "(") throw err("Falta '(' después de IN.");
+        next();
+        const grp = readParenGroupExpr();
+        return { op: neg ? "NOTIN" : "IN", l, list: grp.list, subquery: grp.subquery };
+      }
+      if (neg) throw err("Después de NOT se esperaba LIKE, BETWEEN o IN.");
       if (!peek() || peek().t !== "op") throw err("Falta un operador de comparación (=, <>, <, >, <=, >=).");
       const o = next().v;
+      // ANY / ALL después de un operador de comparación: expr > ANY (subconsulta)
+      if (isKw("ANY") || isKw("ALL")) {
+        const quant = up(next().v);
+        if (!peek() || peek().t !== "(") throw err("Falta '(' después de " + quant + ".");
+        next();
+        const grp = readParenGroupExpr();
+        return { op: quant, cmp: o, l, list: grp.list, subquery: grp.subquery };
+      }
       const r = parseVal();
       return { op: o, l, r };
     }
@@ -217,6 +329,14 @@
 
   // ---------- executor ----------
   function resolve(ctx, ref) {
+    // Contexto de GRUPO (Lección 3.3, ver executeSingleSelect): una columna
+    // simple solo puede resolverse si es una de las columnas del GROUP BY —
+    // igual que en SQL real, donde toda columna no agregada debe estar
+    // agrupada. Delega en la fila representante del grupo (__rep).
+    if (ctx.__group) {
+      if (!ctx.__groupRefs.has(ref)) throw err("La columna '" + ref + "' debe aparecer en GROUP BY o estar dentro de una función de agregación, como SUM(...) o COUNT(...).");
+      return resolve(ctx.__rep, ref);
+    }
     if (ref.indexOf(".") >= 0) {
       const [a, c] = ref.split(".");
       if (!(a in ctx)) throw err("No reconozco la tabla/alias '" + a + "'. Alias disponibles: " + Object.keys(ctx).join(", ") + ".");
@@ -233,6 +353,43 @@
     return found;
   }
 
+  function likeToRegExp(pattern) {
+    // % = cualquier secuencia (incluida vacía), _ = un solo carácter.
+    // No distingue mayúsculas/minúsculas (igual que el collation por
+    // defecto de SQL Server, que es lo que se enseña en la lección).
+    let out = "^";
+    for (const ch of pattern) {
+      if (ch === "%") out += ".*";
+      else if (ch === "_") out += ".";
+      else out += ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+    return new RegExp(out + "$", "i");
+  }
+
+  function compareOp(a, b, op) {
+    switch (op) {
+      case "=": return a === b;
+      case "<>": return a !== b;
+      case "<": return a < b;
+      case ">": return a > b;
+      case "<=": return a <= b;
+      case ">=": return a >= b;
+    }
+    return false;
+  }
+
+  // Conjunto de valores para IN / ANY / ALL: de una lista literal, o
+  // ejecutando la subconsulta (sin correlación con la fila externa —
+  // simplificación didáctica) y tomando su primera columna.
+  function resolveValueSet(node, ctx, db) {
+    if (node.subquery) {
+      const sub = executeSelect(node.subquery, db);
+      if (sub.columns.length !== 1) throw err("La subconsulta dentro de IN/ANY/ALL debe devolver una sola columna.");
+      return sub.rows.map(r => r[0]);
+    }
+    return node.list.map(v => evalScalar(v, ctx, db));
+  }
+
   function evalExpr(node, ctx, db) {
     switch (node.op) {
       case "OR": return evalExpr(node.l, ctx, db) || evalExpr(node.r, ctx, db);
@@ -240,6 +397,31 @@
       case "NOT": return !evalExpr(node.l, ctx, db);
       case "ISNULL": return evalScalar(node.l, ctx, db) === null;
       case "ISNOTNULL": return evalScalar(node.l, ctx, db) !== null;
+      case "LIKE": case "NOTLIKE": {
+        const a = evalScalar(node.l, ctx, db), pat = evalScalar(node.r, ctx, db);
+        if (a === null || pat === null) return false;
+        const matched = likeToRegExp(String(pat)).test(String(a));
+        return node.op === "LIKE" ? matched : !matched;
+      }
+      case "BETWEEN": case "NOTBETWEEN": {
+        const v = evalScalar(node.l, ctx, db), lo = evalScalar(node.lo, ctx, db), hi = evalScalar(node.hi, ctx, db);
+        if (v === null || lo === null || hi === null) return false;
+        const inRange = v >= lo && v <= hi;
+        return node.op === "BETWEEN" ? inRange : !inRange;
+      }
+      case "IN": case "NOTIN": {
+        const v = evalScalar(node.l, ctx, db);
+        if (v === null) return false;
+        const included = resolveValueSet(node, ctx, db).includes(v);
+        return node.op === "IN" ? included : !included;
+      }
+      case "ANY": case "ALL": {
+        const v = evalScalar(node.l, ctx, db);
+        if (v === null) return false;
+        const values = resolveValueSet(node, ctx, db).filter(x => x !== null);
+        if (node.op === "ANY") return values.length > 0 && values.some(x => compareOp(v, x, node.cmp));
+        return values.every(x => compareOp(v, x, node.cmp)); // ALL sobre conjunto vacío es verdadero (estándar SQL)
+      }
       default: {
         const a = evalScalar(node.l, ctx, db), b = evalScalar(node.r, ctx, db);
         if (a === null || b === null) return false;
@@ -270,9 +452,42 @@
       case "-": { const a = evalScalar(node.l, ctx, db), b = evalScalar(node.r, ctx, db); return (a === null || b === null) ? null : a - b; }
       case "*": { const a = evalScalar(node.l, ctx, db), b = evalScalar(node.r, ctx, db); return (a === null || b === null) ? null : a * b; }
       case "/": { const a = evalScalar(node.l, ctx, db), b = evalScalar(node.r, ctx, db); if (a === null || b === null) return null; if (b === 0) throw err("División entre cero."); return a / b; }
-      case "call": return evalCall(node.name, node.args.map(a => evalScalar(a, ctx, db)), db);
+      case "call": {
+        // Dentro de un contexto de GRUPO, COUNT/SUM/AVG/MIN/MAX se evalúan
+        // sobre TODAS las filas del grupo (ctx.__rows), no sobre una sola
+        // fila — por eso NO se evalúan los argumentos de antemano como en
+        // el caso normal, sino que se delega en evalAgg().
+        if (ctx.__group && AGG_FNS.has(up(node.name))) return evalAgg(node, ctx, db);
+        return evalCall(node.name, node.args.map(a => evalScalar(a, ctx, db)), db);
+      }
     }
     throw err("Expresión no soportada.");
+  }
+
+  function evalAgg(node, ctx, db) {
+    const fn = up(node.name);
+    const rows = ctx.__rows;
+    if (fn === "COUNT") {
+      if (node.args[0] && node.args[0].op === "star") return rows.length;
+      return rows.filter(r => evalScalar(node.args[0], r, db) !== null).length;
+    }
+    const vals = rows.map(r => evalScalar(node.args[0], r, db)).filter(v => v !== null);
+    if (fn === "SUM") return vals.length ? vals.reduce((a, b) => a + b, 0) : null;
+    if (fn === "AVG") return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+    if (fn === "MIN") return vals.length ? vals.reduce((a, b) => (a < b ? a : b)) : null;
+    if (fn === "MAX") return vals.length ? vals.reduce((a, b) => (a > b ? a : b)) : null;
+    throw err("Función de agregación no soportada: " + node.name + ".");
+  }
+
+  // Detecta si una expresión escalar contiene, en cualquier nivel, una
+  // llamada a COUNT/SUM/AVG/MIN/MAX — se usa para decidir si una consulta
+  // es de agregación aunque no tenga GROUP BY (p. ej. SELECT COUNT(*) FROM t).
+  function hasAgg(node) {
+    if (!node) return false;
+    if (node.op === "call") { if (AGG_FNS.has(up(node.name))) return true; return (node.args || []).some(hasAgg); }
+    if (node.op === "neg") return hasAgg(node.l);
+    if (node.l || node.r) return hasAgg(node.l) || hasAgg(node.r);
+    return false;
   }
 
   function evalCall(name, args, db) {
@@ -356,6 +571,34 @@
     // WHERE
     if (ast.where) ctxs = ctxs.filter(c => evalExpr(ast.where, c, db));
 
+    // GROUP BY / funciones de agregación (Lección 3.3): si la consulta
+    // agrupa, o usa COUNT/SUM/AVG/MIN/MAX en el SELECT o en HAVING, se
+    // sustituyen las filas individuales de `ctxs` por "contextos de grupo".
+    // El resto del pipeline (proyección, ORDER BY, DISTINCT, TOP/LIMIT) no
+    // cambia ni una línea: sigue operando sobre `ctxs`, ahora contextos de
+    // grupo en vez de filas — resolve()/evalScalar() ya saben distinguirlos
+    // (ver ctx.__group más arriba).
+    const selectHasAgg = ast.selectList.some(item => item.kind === "expr" && hasAgg(item.node));
+    const isAggQuery = ast.groupBy.length > 0 || selectHasAgg || !!ast.having;
+    if (isAggQuery) {
+      if (ast.selectList.some(item => item.kind === "star" || item.kind === "tstar")) {
+        throw err("No se puede usar * en una consulta con GROUP BY o funciones de agregación; especifica las columnas que agrupas o las funciones de agregación.");
+      }
+      const groups = new Map(), order = [];
+      ctxs.forEach(ctx => {
+        const key = ast.groupBy.map(ref => JSON.stringify(resolve(ctx, ref))).join("");
+        if (!groups.has(key)) { groups.set(key, { rep: ctx, rows: [] }); order.push(key); }
+        groups.get(key).rows.push(ctx);
+      });
+      // Sin GROUP BY, toda la tabla es un solo grupo: si además no quedó
+      // ninguna fila (por el WHERE), igual debe producirse ESA fila de
+      // resultado (COUNT=0, SUM/AVG/MIN/MAX=NULL), como en un motor real.
+      if (order.length === 0 && ast.groupBy.length === 0) { groups.set("", { rep: {}, rows: [] }); order.push(""); }
+      const groupRefs = new Set(ast.groupBy);
+      ctxs = order.map(key => { const g = groups.get(key); return { __group: true, __rows: g.rows, __rep: g.rep, __groupRefs: groupRefs }; });
+      if (ast.having) ctxs = ctxs.filter(c => evalExpr(ast.having, c, db));
+    }
+
     // projection
     const aliasesInOrder = ast.from ? [ast.from.alias, ...ast.joins.map(j => j.table.alias)] : [];
     const columns = [];
@@ -378,6 +621,7 @@
         let name;
         if (item.alias) name = item.alias;
         else if (node.op === "ref") name = node.ref.indexOf(".") >= 0 ? node.ref.split(".")[1] : node.ref;
+        else if (node.op === "call") name = node.name.toUpperCase();
         else name = "col" + (columns.length + 1);
         pushCol(name, ctx => evalScalar(node, ctx, db));
       }
@@ -385,13 +629,21 @@
 
     let rows = ctxs.map(ctx => getters.map(g => g(ctx)));
 
-    // ORDER BY
+    // ORDER BY: si el nombre coincide con un alias/columna ya proyectada en
+    // el SELECT, se ordena por ESE valor calculado; si no, se resuelve como
+    // columna real de las tablas (comportamiento anterior). Esto permite
+    // ORDER BY sobre un alias de columna calculada (p. ej. precio_con_iva) o,
+    // en la Lección 3.3, sobre el alias de una función de agregación.
     if (ast.orderBy.length) {
-      const keyG = ast.orderBy.map(o => ({ g: ctx => resolve(ctx, o.ref), dir: o.dir }));
+      const keyG = ast.orderBy.map(o => {
+        const idx = columns.indexOf(o.ref);
+        if (idx >= 0) return { g: (ctx, row) => row[idx], dir: o.dir };
+        return { g: ctx => resolve(ctx, o.ref), dir: o.dir };
+      });
       const paired = ctxs.map((ctx, idx) => ({ ctx, row: rows[idx] }));
       paired.sort((A, B) => {
         for (const k of keyG) {
-          let a = k.g(A.ctx), b = k.g(B.ctx);
+          let a = k.g(A.ctx, A.row), b = k.g(B.ctx, B.row);
           if (a === null && b === null) continue;
           if (a === null) return 1; if (b === null) return -1;
           if (a < b) return k.dir === "DESC" ? 1 : -1;
@@ -406,6 +658,11 @@
     // ordenadas, si hay ORDER BY) — el resultado sigue ordenado porque
     // quitar duplicados de una lista ordenada preserva el orden relativo.
     if (ast.distinct) rows = dedupeRows(rows);
+
+    // TOP / LIMIT: se aplican al final, después de ORDER BY y DISTINCT
+    // (igual que en un motor real). Solo puede venir uno de los dos.
+    if (ast.top !== null) rows = rows.slice(0, ast.top);
+    if (ast.limit !== null) rows = rows.slice(0, ast.limit);
 
     return { columns, rows };
   }

@@ -1,0 +1,183 @@
+<div
+    style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+    <div
+        style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
+        <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">3.2.8 NULL / NOT
+            NULL en filtros (IS NULL)</h2>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">La Lección 1.2 y la
+            Unidad 2 ya presentaron NULL como 'ausencia de valor'. Este tema resuelve una pregunta muy concreta: ¿cómo
+            se filtra por filas que <strong style="color:#123a5c;font-weight:700;">sí</strong> o <strong
+                style="color:#123a5c;font-weight:700;">no</strong> tienen un valor en cierta columna? La respuesta no es
+            <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">=</code>,
+            sino una sintaxis especial: <strong style="color:#123a5c;font-weight:700;">IS NULL</strong> e <strong
+                style="color:#123a5c;font-weight:700;">IS NOT NULL</strong>.</p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Por qué WHERE columna = NULL no
+            funciona</h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">NULL representa un
+            valor <strong style="color:#123a5c;font-weight:700;">desconocido</strong>, no un valor concreto. Por eso,
+            comparar cualquier cosa con NULL usando <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">=</code>
+            no produce ni verdadero ni falso de forma útil — el resultado es siempre 'no coincide', incluso para las
+            filas que sí tienen NULL en esa columna:</p>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Esto NO devuelve ninguna fila, ni siquiera las que tienen email en blanco
+SELECT nombre FROM clientes WHERE email = NULL;</code></pre>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">La forma correcta: IS NULL / IS NOT
+            NULL</h3>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Clientes SIN correo registrado
+SELECT nombre FROM clientes WHERE email IS NULL;
+
+-- Clientes CON correo registrado
+SELECT nombre FROM clientes WHERE email IS NOT NULL;</code></pre>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">En el dataset de
+            AutoPrisma, el cliente Iván Roca no tiene correo registrado. <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">email IS NULL</code>
+            es la única forma correcta de encontrar esa fila; <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">email IS NOT NULL</code>
+            encuentra a todos los demás clientes.</p>
+        <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;">
+            <tr>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>Consulta</strong></th>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>Resultado</strong></th>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`WHERE email = NULL`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Ninguna fila (siempre, sin importar los datos).</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`WHERE email IS NULL`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Iván Roca (1 fila).</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`WHERE email IS NOT NULL`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>María Gómez, Luis Toc, Sara Cano, Nora Vela (4 filas).</strong></td>
+            </tr>
+        </table>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Ejemplo cotidiano</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Preguntar '¿tu casillero está vacío?' no
+                es lo mismo que preguntar '¿tu casillero es igual a vacío?' — la primera es la pregunta correcta
+                ('¿tiene algo adentro o no?'), la segunda no tiene mucho sentido. IS NULL es la forma de SQL de hacer la
+                primera pregunta.</p>
+        </div>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">IS NULL con AND / OR</h3>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Clientes de Guatemala que además no tienen correo registrado
+SELECT nombre, ciudad FROM clientes
+WHERE ciudad = 'Guatemala' AND email IS NULL;</code></pre>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">IS NULL / IS NOT
+            NULL se combinan con AND, OR y NOT exactamente igual que cualquier otra condición de WHERE (tema 3.2.2).</p>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Error común</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Usar <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">&lt;&gt; NULL</code>
+                para 'que no sea NULL'. Igual que <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">= NULL</code>,
+                esta comparación nunca produce el resultado esperado. La única forma correcta es <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">IS NOT NULL</code>.
+            </p>
+        </div>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">NULL no es lo mismo que cero o
+            cadena vacía</h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Es un error
+            frecuente pensar que NULL, 0 y <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">''</code>
+            (cadena vacía) son formas distintas de decir 'no hay nada'. Para SQL son tres cosas completamente distintas:
+            0 es un número real (el resultado de una resta, por ejemplo), <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">''</code>
+            es una cadena de texto real (de longitud cero, pero una cadena al fin), y NULL es la ausencia total de valor
+            conocido.</p>
+        <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;">
+            <tr>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>Valor</strong></th>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>¿Qué es?</strong></th>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>¿`columna IS NULL` lo encuentra?</strong></th>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`NULL`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Ausencia de valor conocido.</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Sí.</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`0`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>El número cero (un valor real).</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>No.</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`''`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Cadena de texto vacía (un valor real).</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>No.</strong></td>
+            </tr>
+        </table>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Buena práctica</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Cuando una columna admite NULL (fue
+                definida sin NOT NULL, ver Lección 2.1), cualquier consulta que filtre por esa columna debería
+                considerar explícitamente qué pasa con las filas en NULL: ¿deben incluirse, excluirse, o tratarse
+                aparte?</p>
+        </div>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Listo para la certificación</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo ITS 3.2 menciona 'NULL, NOT
+                NULL' junto con los demás operadores de filtro. Ante una consulta con <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">= NULL</code>
+                o <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">&lt;&gt; NULL</code>,
+                reconoce de inmediato que es un error — la forma correcta siempre usa IS.</p>
+        </div>
+    </div>
+</div>

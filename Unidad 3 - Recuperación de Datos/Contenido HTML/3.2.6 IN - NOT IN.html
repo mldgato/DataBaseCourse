@@ -1,0 +1,140 @@
+<div
+    style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+    <div
+        style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
+        <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">3.2.6 IN / NOT IN
+        </h2>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Cuando la condición
+            es 'que la columna sea igual a alguno de estos valores', escribir varias comparaciones con OR funciona, pero
+            <strong style="color:#123a5c;font-weight:700;">IN</strong> lo expresa de forma mucho más corta y clara,
+            sobre todo cuando la lista de valores crece.</p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Sintaxis: lista de valores</h3>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Estas dos consultas son equivalentes:
+SELECT marca, modelo FROM vehiculos
+WHERE marca = 'Kia' OR marca = 'Mazda';
+
+SELECT marca, modelo FROM vehiculos
+WHERE marca IN ('Kia', 'Mazda');</code></pre>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">La lista dentro de
+            los paréntesis puede tener tantos valores como haga falta, separados por coma. Con texto, cada valor va
+            entre comillas simples; con números, sin comillas.</p>
+        <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;">
+            <tr>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>marca</strong></th>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>modelo</strong></th>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Kia</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Sportage</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Kia</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Rio</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Mazda</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>CX-5</strong></td>
+            </tr>
+        </table>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Con una lista de
+            solo dos valores, la diferencia entre IN y una cadena de OR es mínima; la ventaja de IN se nota más cuando
+            la lista crece a cinco, diez o más valores — la consulta sigue siendo una sola línea clara, en vez de una
+            cadena larga de <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">columna = valor OR columna = valor OR ...</code>.
+        </p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">NOT IN</h3>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Sucursales que NO están en Guatemala
+SELECT nombre, ciudad FROM sucursales
+WHERE ciudad NOT IN ('Guatemala');</code></pre>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">IN con una subconsulta</h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">En vez de escribir
+            la lista de valores a mano, IN también acepta una <strong
+                style="color:#123a5c;font-weight:700;">subconsulta</strong> (un SELECT completo entre paréntesis) que
+            produce esa lista de forma dinámica — muy útil cuando los valores dependen de otra tabla y pueden cambiar:
+        </p>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Sucursales que tienen al menos un vehículo disponible
+SELECT nombre
+FROM sucursales
+WHERE id_sucursal IN (
+    SELECT id_sucursal FROM vehiculos WHERE disponible = 1
+);</code></pre>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">La subconsulta <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">(SELECT id_sucursal FROM vehiculos WHERE disponible = 1)</code>
+            se ejecuta primero y produce una lista de identificadores de sucursal; la consulta externa después revisa,
+            para cada sucursal, si su <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">id_sucursal</code>
+            aparece en esa lista.</p>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Conceptualmente, el
+            motor resuelve esta consulta en dos pasos: primero calcula la subconsulta como si fuera independiente
+            (obteniendo, por ejemplo, <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">{1, 2, 3}</code>),
+            y después evalúa la consulta externa usando ese resultado como si fuera una lista literal escrita a mano.
+            Pensar en dos pasos separados ayuda a leer subconsultas más complejas sin perderse.</p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">IN con lista numérica</h3>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Vehículos de las sucursales 1 y 3
+SELECT marca, id_sucursal FROM vehiculos
+WHERE id_sucursal IN (1, 3)
+ORDER BY id_sucursal;</code></pre>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Ejemplo cotidiano</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Es como preguntar '¿este color está
+                entre los que tengo disponibles en mi clóset?' en vez de preguntar uno por uno '¿es azul? ¿es rojo? ¿es
+                verde?'. IN compara contra toda una lista de una sola vez.</p>
+        </div>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Error común</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Olvidar que una subconsulta dentro de IN
+                debe devolver <strong style="color:#123a5c;font-weight:700;">una sola columna</strong> (aquí, solo <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">id_sucursal</code>).
+                Si la subconsulta selecciona varias columnas, el motor no sabe contra cuál de ellas comparar y lo
+                rechaza como un error.</p>
+        </div>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Buena práctica</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Si la subconsulta de un NOT IN pudiera
+                devolver algún NULL entre sus valores, conviene filtrarlo explícitamente (por ejemplo, agregando <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">WHERE columna IS NOT NULL</code>
+                dentro de la subconsulta). En muchos motores reales, un solo NULL en la lista de NOT IN hace que la
+                condición completa deje de encontrar filas, de forma poco intuitiva — un detalle que vale la pena
+                conocer aunque este simulador didáctico lo trate de forma más simple.</p>
+        </div>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Listo para la certificación</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">IN y NOT IN aparecen explícitamente en
+                el objetivo ITS 3.2. Ante una lista larga de condiciones unidas por OR sobre la misma columna, reconoce
+                que se puede (y generalmente conviene) reescribir como un solo IN.</p>
+        </div>
+    </div>
+</div>

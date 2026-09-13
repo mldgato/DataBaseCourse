@@ -1,0 +1,216 @@
+<div
+   style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+   <div
+      style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
+      <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">3.2.2 AND, OR, NOT
+      </h2>
+      <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Una sola condición en
+         WHERE rara vez alcanza para expresar lo que hace falta. <strong
+            style="color:#123a5c;font-weight:700;">AND</strong>, <strong
+            style="color:#123a5c;font-weight:700;">OR</strong> y <strong
+            style="color:#123a5c;font-weight:700;">NOT</strong> permiten combinar varias condiciones simples en una
+         condición más completa, igual que en el lenguaje natural ('marca Toyota <strong
+            style="color:#123a5c;font-weight:700;">y</strong> disponible', 'ciudad Guatemala <strong
+            style="color:#123a5c;font-weight:700;">o</strong> ciudad Mixco').</p>
+      <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Cada condición simple
+         (como <code
+            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">marca = 'Toyota'</code>)
+         se evalúa, para cada fila, como verdadera o falsa. AND, OR y NOT combinan esos resultados verdadero/falso
+         siguiendo reglas exactas, igual que en la lógica booleana:</p>
+      <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;">
+         <tr>
+            <th
+               style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+               <strong>A</strong></th>
+            <th
+               style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+               <strong>B</strong></th>
+            <th
+               style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+               <strong>A AND B</strong></th>
+            <th
+               style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+               <strong>A OR B</strong></th>
+            <th
+               style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+               <strong>NOT A</strong></th>
+         </tr>
+         <tr>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>verdadero</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>verdadero</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>verdadero</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>verdadero</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>falso</strong></td>
+         </tr>
+         <tr>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>verdadero</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>falso</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>falso</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>verdadero</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>falso</strong></td>
+         </tr>
+         <tr>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>falso</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>verdadero</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>falso</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>verdadero</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>verdadero</strong></td>
+         </tr>
+         <tr>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>falso</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>falso</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>falso</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>falso</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>verdadero</strong></td>
+         </tr>
+      </table>
+      <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">AND: se deben cumplir todas las
+         condiciones</h3>
+      <pre
+         style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">SELECT marca, modelo, precio, disponible
+FROM vehiculos
+WHERE marca = 'Toyota' AND disponible = 1;</code></pre>
+      <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Con AND, una fila solo
+         aparece en el resultado si <strong style="color:#123a5c;font-weight:700;">ambas</strong> condiciones son
+         verdaderas para esa fila. Si un Toyota no está disponible, la fila se descarta; si un Honda sí está disponible,
+         también se descarta (no es Toyota).</p>
+      <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">AND no está limitado a
+         dos condiciones: se pueden encadenar tantas como haga falta, y <strong
+            style="color:#123a5c;font-weight:700;">todas</strong> deben cumplirse.</p>
+      <pre
+         style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Vehículos Toyota, disponibles, Y de la sucursal 1
+SELECT marca, modelo, precio
+FROM vehiculos
+WHERE marca = 'Toyota' AND disponible = 1 AND id_sucursal = 1;</code></pre>
+      <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">OR: basta con que se cumpla una
+         condición</h3>
+      <pre
+         style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">SELECT nombre, ciudad
+FROM clientes
+WHERE ciudad = 'Guatemala' OR ciudad = 'Mixco';</code></pre>
+      <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Con OR, una fila
+         aparece si <strong style="color:#123a5c;font-weight:700;">al menos una</strong> de las condiciones es
+         verdadera. Un cliente de Guatemala aparece, uno de Mixco también, uno de Escuintla no aparece porque no cumple
+         ninguna de las dos.</p>
+      <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">NOT: invierte una condición</h3>
+      <pre
+         style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">SELECT marca, modelo
+FROM vehiculos
+WHERE NOT disponible = 1;</code></pre>
+      <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">NOT hace que una
+         condición verdadera se vuelva falsa y viceversa. <code
+            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">NOT disponible = 1</code>
+         selecciona los vehículos donde esa condición es falsa, es decir, donde <code
+            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">disponible</code>
+         no es 1.</p>
+      <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">NOT también se puede
+         aplicar a una condición compuesta completa, no solo a una comparación simple — para eso hacen falta paréntesis,
+         como se ve en el siguiente tema:</p>
+      <pre
+         style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Vehículos que NO son (Toyota disponible)
+SELECT marca, modelo, disponible
+FROM vehiculos
+WHERE NOT (marca = 'Toyota' AND disponible = 1);</code></pre>
+      <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Precedencia y paréntesis</h3>
+      <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Cuando se combinan AND
+         y OR en la misma condición, SQL evalúa <strong style="color:#123a5c;font-weight:700;">AND antes que OR</strong>
+         (igual que la multiplicación se evalúa antes que la suma en aritmética). Por eso, mezclarlos sin paréntesis
+         puede dar un resultado distinto del que se esperaba:</p>
+      <pre
+         style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Sin paréntesis: AND se evalúa primero.
+-- Se lee como: (marca = 'Kia') OR (marca = 'Honda' AND disponible = 1)
+SELECT marca, disponible FROM vehiculos
+WHERE marca = 'Kia' OR marca = 'Honda' AND disponible = 1;
+
+-- Con paréntesis: la intención queda explícita y sin ambigüedad.
+SELECT marca, disponible FROM vehiculos
+WHERE (marca = 'Kia' OR marca = 'Honda') AND disponible = 1;</code></pre>
+      <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;">
+         <tr>
+            <th
+               style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+               <strong>Consulta</strong></th>
+            <th
+               style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+               <strong>¿Qué selecciona?</strong></th>
+         </tr>
+         <tr>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>`marca = 'Kia' OR marca = 'Honda' AND disponible = 1`</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>Todos los Kia (sin importar disponibilidad) + los Honda que sí están disponibles.</strong></td>
+         </tr>
+         <tr>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>`(marca = 'Kia' OR marca = 'Honda') AND disponible = 1`</strong></td>
+            <td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+               <strong>Los Kia o Honda que además están disponibles.</strong></td>
+         </tr>
+      </table>
+      <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+         <p
+            style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+            Ejemplo cotidiano</p>
+         <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Es como la frase 'quiero pastel o helado y
+            refresco': sin más contexto, es ambiguo si el refresco va con las dos opciones o solo con el helado. Los
+            paréntesis en SQL cumplen el mismo papel que decir la frase completa sin ambigüedad: '(quiero pastel o
+            helado) y refresco'.</p>
+      </div>
+      <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Un segundo ejemplo, con tres
+         condiciones</h3>
+      <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">La regla 'AND antes
+         que OR' se aplica sin importar cuántas condiciones haya. En una expresión con tres condiciones y una mezcla de
+         AND/OR, conviene identificar primero cada bloque unido por AND, y después ver cómo esos bloques se combinan con
+         OR:</p>
+      <pre
+         style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Se lee como: (marca = 'Kia' AND disponible = 1) OR (marca = 'Mazda' AND disponible = 1) OR id_sucursal = 3
+SELECT marca, disponible, id_sucursal FROM vehiculos
+WHERE marca = 'Kia' AND disponible = 1
+   OR marca = 'Mazda' AND disponible = 1
+   OR id_sucursal = 3;</code></pre>
+      <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Aquí hay tres
+         'bloques' separados por OR: <code
+            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">marca = 'Kia' AND disponible = 1</code>,
+         <code
+            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">marca = 'Mazda' AND disponible = 1</code>,
+         y simplemente <code
+            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">id_sucursal = 3</code>
+         (que no tiene AND, así que es su propio bloque). Basta con que se cumpla cualquiera de los tres.</p>
+      <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+         <p
+            style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+            Error común</p>
+         <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Confiar en la precedencia de memoria en vez
+            de usar paréntesis. Aunque el resultado sea el correcto, una consulta con paréntesis explícitos es más fácil
+            de leer y de mantener — y elimina cualquier duda sobre qué se quiso decir.</p>
+      </div>
+      <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+         <p
+            style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+            Listo para la certificación</p>
+         <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo ITS 3.2 lista explícitamente
+            AND, OR y NOT. Es común que una pregunta muestre una condición sin paréntesis y pida identificar exactamente
+            qué filas selecciona — recuerda que AND liga más fuerte que OR.</p>
+      </div>
+   </div>
+</div>

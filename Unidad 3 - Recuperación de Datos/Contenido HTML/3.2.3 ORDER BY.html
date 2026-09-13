@@ -1,0 +1,188 @@
+<div
+    style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+    <div
+        style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
+        <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">3.2.3 ORDER BY
+        </h2>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Sin ninguna
+            instrucción adicional, un motor de base de datos no garantiza en qué orden llegan las filas de un SELECT —
+            puede depender del orden físico de almacenamiento, de un índice usado internamente, o de otros factores
+            invisibles para quien escribe la consulta. <strong style="color:#123a5c;font-weight:700;">ORDER BY</strong>
+            es la única forma confiable de pedir un orden específico en el resultado.</p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Orden ascendente y descendente</h3>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Ascendente (ASC es el valor por defecto, se puede omitir)
+SELECT marca, modelo, precio
+FROM vehiculos
+ORDER BY precio ASC;
+
+-- Descendente: del más caro al más barato
+SELECT marca, modelo, precio
+FROM vehiculos
+ORDER BY precio DESC;</code></pre>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;"><strong
+                style="color:#123a5c;font-weight:700;">ASC</strong> (ascendente, de menor a mayor) es el orden por
+            defecto: si no se escribe nada después de la columna, se asume ASC. <strong
+                style="color:#123a5c;font-weight:700;">DESC</strong> (descendente, de mayor a menor) debe escribirse
+            explícitamente.</p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Ordenar por varias columnas</h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">ORDER BY admite una
+            lista de columnas separadas por coma. La primera columna manda; la segunda solo se usa para desempatar filas
+            que quedaron iguales según la primera, y así sucesivamente:</p>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">SELECT id_sucursal, marca, precio
+FROM vehiculos
+ORDER BY id_sucursal ASC, precio DESC;</code></pre>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Esta consulta agrupa
+            visualmente los vehículos por sucursal (de menor a mayor número de sucursal) y, dentro de cada sucursal, los
+            ordena del más caro al más barato. Cada columna del ORDER BY puede llevar su propia dirección — ASC y DESC
+            no tienen que coincidir entre columnas.</p>
+        <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;">
+            <tr>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>id_sucursal</strong></th>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>marca</strong></th>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>precio</strong></th>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>1</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Toyota (Hilux)</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>280000</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>1</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Toyota (Corolla)</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>145000</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>1</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Nissan</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>135000</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>2</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Mazda</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>260000</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>2</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Honda (CR-V)</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>245000</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>2</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Honda (Civic)</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>150000</strong></td>
+            </tr>
+        </table>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">ORDER BY combinado con WHERE</h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">ORDER BY se escribe
+            siempre después de WHERE, cuando ambos están presentes — SQL exige ese orden de cláusulas. Primero se
+            filtran las filas, y solo después se ordenan las que sobrevivieron al filtro:</p>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Solo los vehículos disponibles, del más barato al más caro
+SELECT marca, modelo, precio
+FROM vehiculos
+WHERE disponible = 1
+ORDER BY precio ASC;</code></pre>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">¿Dónde quedan los NULL?</h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Una columna con
+            valores NULL (como <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">clientes.email</code>)
+            también se puede usar en ORDER BY. La mayoría de los motores colocan los NULL al <strong
+                style="color:#123a5c;font-weight:700;">principio</strong> en orden ascendente y al <strong
+                style="color:#123a5c;font-weight:700;">final</strong> en orden descendente, tratándolos como 'el valor
+            más pequeño posible' — aunque no es una regla universal entre todos los motores, así que si el orden exacto
+            de los NULL importa, conviene revisarlo explícitamente.</p>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Ejemplo cotidiano</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Es como ordenar una lista de contactos
+                por apellido: sin pedirlo explícitamente no hay garantía de que queden alfabéticos — podrían aparecer en
+                el orden en que se guardaron. ORDER BY es el equivalente a decir 'ordénalos por apellido, de la A a la
+                Z'.</p>
+        </div>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Error común</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Asumir que un SELECT sin ORDER BY
+                siempre devuelve las filas 'en el orden en que se insertaron'. Puede parecer así en pruebas pequeñas,
+                pero no es una garantía del lenguaje SQL — sin ORDER BY, el orden no está definido.</p>
+        </div>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Ordenar por una columna que no está
+            en el SELECT</h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">ORDER BY puede usar
+            cualquier columna de las tablas de FROM, incluso si esa columna no aparece en la lista de SELECT — el orden
+            se calcula igual, solo que la columna usada para ordenar no se muestra en el resultado final:</p>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Se muestran marca y modelo, pero se ordena por año (que no se muestra)
+SELECT marca, modelo FROM vehiculos
+ORDER BY anio DESC;</code></pre>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Listo para la certificación</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">ORDER BY se combina naturalmente con
+                TOP/LIMIT (tema 3.2.7): para pedir 'los 3 vehículos más caros', primero se ordena por precio DESC y
+                luego se limita a las primeras 3 filas.</p>
+        </div>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Ordenar por una columna calculada o
+            un alias</h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">ORDER BY también
+            puede referirse al <strong style="color:#123a5c;font-weight:700;">alias</strong> de una columna calculada
+            (Lección 3.1), en vez de repetir toda la expresión:</p>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">SELECT marca, precio, precio * 1.16 AS precio_con_iva
+FROM vehiculos
+ORDER BY precio_con_iva DESC;</code></pre>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Esto se vuelve
+            especialmente útil en la Lección 3.3, cuando el ORDER BY necesita ordenar por el resultado de una función de
+            agregación (como un total de ventas) en vez de por una columna simple de la tabla.</p>
+    </div>
+</div>

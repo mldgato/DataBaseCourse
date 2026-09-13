@@ -1,0 +1,111 @@
+<div
+    style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+    <div
+        style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
+        <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">3.2.5 BETWEEN</h2>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Filtrar por un rango
+            de valores — precios entre dos cifras, fechas entre dos días, años entre dos límites — se puede escribir con
+            dos comparaciones unidas por AND, pero SQL ofrece una forma más corta y legible: <strong
+                style="color:#123a5c;font-weight:700;">BETWEEN</strong>.</p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Sintaxis</h3>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Estas dos consultas son equivalentes:
+SELECT marca, precio FROM vehiculos
+WHERE precio &gt;= 140000 AND precio &lt;= 160000;
+
+SELECT marca, precio FROM vehiculos
+WHERE precio BETWEEN 140000 AND 160000;</code></pre>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">BETWEEN siempre
+            incluye <strong style="color:#123a5c;font-weight:700;">ambos límites</strong>: un vehículo de precio
+            exactamente 140000 o exactamente 160000 sí aparece en el resultado (es lo mismo que decir 'entre 140000 y
+            160000, inclusive').</p>
+        <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;">
+            <tr>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>marca</strong></th>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>precio</strong></th>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Toyota (Corolla)</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>145000</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Honda (Civic)</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>150000</strong></td>
+            </tr>
+        </table>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">De los ocho
+            vehículos, solo estos dos caen dentro del rango 140000-160000 (ambos límites incluidos); el resto queda
+            fuera por estar por debajo o por encima.</p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">BETWEEN con fechas</h3>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Ventas registradas durante febrero de 2025
+SELECT id_venta, fecha, precio_venta
+FROM ventas
+WHERE fecha BETWEEN '2025-02-01' AND '2025-02-28';</code></pre>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">BETWEEN con años</h3>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Vehículos de modelo 2022 o 2023
+SELECT marca, modelo, anio
+FROM vehiculos
+WHERE anio BETWEEN 2022 AND 2023;</code></pre>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">NOT BETWEEN</h3>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Vehículos fuera de ese rango de precio (por debajo o por encima)
+SELECT marca, precio FROM vehiculos
+WHERE precio NOT BETWEEN 140000 AND 160000;</code></pre>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Ejemplo cotidiano</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Es como un filtro de 'rango de precio'
+                en una tienda en línea, con un deslizador de mínimo y máximo: BETWEEN es exactamente esa idea, con dos
+                límites y todo lo que cae adentro (incluidos los extremos).</p>
+        </div>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Error común</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Escribir el límite mayor primero: <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">BETWEEN 160000 AND 140000</code>
+                no produce un error de sintaxis, pero tampoco selecciona nada, porque ningún valor puede ser a la vez
+                mayor o igual a 160000 y menor o igual a 140000. El orden correcto es siempre valor menor, luego valor
+                mayor.</p>
+        </div>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Listo para la certificación</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">BETWEEN es 'azúcar sintáctico': todo lo
+                que hace se puede escribir también con <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">&gt;=</code>
+                y <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">&lt;=</code>
+                unidos por AND. Reconocer esa equivalencia ayuda a leer preguntas donde una opción usa BETWEEN y otra
+                usa comparaciones explícitas para describir exactamente lo mismo.</p>
+        </div>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">BETWEEN combinado con otras
+            condiciones</h3>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Toyotas con precio entre 140000 y 300000
+SELECT marca, modelo, precio FROM vehiculos
+WHERE marca = 'Toyota' AND precio BETWEEN 140000 AND 300000;</code></pre>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">BETWEEN es, en sí
+            mismo, una sola condición: se combina con AND, OR y NOT exactamente igual que cualquier comparación simple.
+        </p>
+    </div>
+</div>

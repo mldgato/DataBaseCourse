@@ -1,0 +1,198 @@
+<div
+    style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+    <div
+        style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
+        <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">3.2.9 ANY y ALL
+        </h2>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">IN (tema 3.2.6)
+            compara una columna contra una <strong style="color:#123a5c;font-weight:700;">lista</strong> de valores
+            buscando una coincidencia exacta. <strong style="color:#123a5c;font-weight:700;">ANY</strong> y <strong
+                style="color:#123a5c;font-weight:700;">ALL</strong> van un paso más allá: comparan una columna contra
+            los resultados de una subconsulta usando cualquiera de los operadores de comparación (<code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">&gt;</code>,
+            <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">&lt;</code>,
+            <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">&gt;=</code>,
+            etc.), no solo <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">=</code>.
+        </p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">ANY: se cumple con al menos un valor
+        </h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;"><code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">expresión operador ANY (subconsulta)</code>
+            es verdadero si la comparación es verdadera contra <strong style="color:#123a5c;font-weight:700;">al menos
+                uno</strong> de los valores que devuelve la subconsulta.</p>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Vehículos más caros que ALGÚN Kia (es decir, más caros que el Kia más barato)
+SELECT marca, precio FROM vehiculos
+WHERE precio &gt; ANY (
+    SELECT precio FROM vehiculos WHERE marca = 'Kia'
+);</code></pre>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">AutoPrisma tiene dos
+            Kia: uno de 210000 y uno de 98000. <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">precio &gt; ANY (...)</code>
+            selecciona cualquier vehículo cuyo precio sea mayor que <strong style="color:#123a5c;font-weight:700;">al
+                menos uno</strong> de esos dos valores — en la práctica, mayor que el más barato de los dos (98000),
+            porque superar al menor ya es 'mayor que alguno'.</p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">ALL: se debe cumplir con todos los
+            valores</h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;"><code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">expresión operador ALL (subconsulta)</code>
+            es verdadero solo si la comparación es verdadera contra <strong
+                style="color:#123a5c;font-weight:700;">todos</strong> los valores que devuelve la subconsulta — la
+            condición más exigente de las dos.</p>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Vehículos más caros que TODOS los Kia (más caros que el Kia más caro)
+SELECT marca, precio FROM vehiculos
+WHERE precio &gt; ALL (
+    SELECT precio FROM vehiculos WHERE marca = 'Kia'
+);</code></pre>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Aquí, para
+            calificar, el precio debe superar <strong style="color:#123a5c;font-weight:700;">ambos</strong> valores de
+            Kia (210000 y 98000) — en la práctica, superar al más caro de los dos (210000), porque superar solo al más
+            barato no bastaría para superar 'a todos'.</p>
+        <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;">
+            <tr>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>marca</strong></th>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>precio</strong></th>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Toyota (Hilux)</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>280000</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Honda (CR-V)</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>245000</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>Mazda (CX-5)</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>260000</strong></td>
+            </tr>
+        </table>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Solo estos tres
+            vehículos superan los 210000 del Kia más caro; el resto de la tabla (incluidos ambos Kia) queda fuera del
+            resultado de <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">precio &gt; ALL (...)</code>.
+        </p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">ANY con = es lo mismo que IN</h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Un caso particular
+            vale la pena notarlo: <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">columna = ANY (subconsulta)</code>
+            significa exactamente lo mismo que <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">columna IN (subconsulta)</code>
+            — ambos preguntan si el valor coincide con <strong style="color:#123a5c;font-weight:700;">alguno</strong> de
+            los que devuelve la subconsulta. IN es, en el fondo, un caso especial y más legible de <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">= ANY</code>.
+        </p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Un ejemplo con empleados</h3>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">ANY y ALL no están
+            limitados a comparar contra una sola marca: la subconsulta puede ser cualquier SELECT válido. Este ejemplo
+            busca empleados cuya comisión supera la de todos los vendedores de la sucursal 1:</p>
+        <pre
+            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">SELECT nombre, puesto, comision_pct
+FROM empleados
+WHERE comision_pct &gt; ALL (
+    SELECT comision_pct FROM empleados
+    WHERE id_sucursal = 1 AND puesto = 'Vendedor'
+);</code></pre>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Los vendedores de la
+            sucursal 1 son Ana López (4.0%), Bruno Díaz (3.5%) y Frank Soto (3.0%); el mayor de esos tres es 4.0%. <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">&gt; ALL (...)</code>
+            selecciona entonces a cualquier empleado con una comisión mayor a 4.0% — en este caso, Carla Ruiz (5.0%) y
+            Elsa Peña (4.5%).</p>
+        <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;">
+            <tr>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>Expresión</strong></th>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>Equivale, en este caso, a comparar contra...</strong></th>
+                <th
+                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
+                    <strong>Precios de Kia: 210000 y 98000</strong></th>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`precio &gt; ANY (subconsulta)`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>el valor MÁS PEQUEÑO de la subconsulta</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`precio &gt; 98000`</strong></td>
+            </tr>
+            <tr>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`precio &gt; ALL (subconsulta)`</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>el valor MÁS GRANDE de la subconsulta</strong></td>
+                <td
+                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
+                    <strong>`precio &gt; 210000`</strong></td>
+            </tr>
+        </table>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Ejemplo cotidiano</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">'Soy más alto que ALGUNO de mis
+                hermanos' es una condición fácil de cumplir (basta con ser más alto que el más bajito); 'soy más alto
+                que TODOS mis hermanos' es mucho más exigente (hay que superar al más alto de todos). ANY y ALL capturan
+                exactamente esa diferencia.</p>
+        </div>
+        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Un caso especial: si
+            la subconsulta no devuelve ninguna fila, <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">ANY</code>
+            siempre es falso (no hay ningún valor con el cual comparar favorablemente) y <code
+                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">ALL</code>
+            siempre es verdadero (no hay ningún valor que incumpla la condición) — es una regla del estándar SQL que
+            conviene recordar, aunque no sea intuitiva a primera vista.</p>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Error común</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Confundir <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">&gt; ANY</code>
+                con <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">&gt; ALL</code>
+                por su lectura en español: 'mayor que cualquiera' suena parecido a 'mayor que todos', pero ANY es la
+                condición más fácil de cumplir (basta con superar al menor) y ALL es la más difícil (hay que superar al
+                mayor).</p>
+        </div>
+        <div
+            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
+            <p
+                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
+                Listo para la certificación</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">ANY y ALL cierran el objetivo ITS 3.2.
+                Suelen evaluarse pidiendo identificar a qué comparación simple equivale un <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">&gt; ANY</code>
+                o <code
+                    style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">&gt; ALL</code>
+                contra una subconsulta concreta — como en la tabla de arriba.</p>
+        </div>
+    </div>
+</div>
