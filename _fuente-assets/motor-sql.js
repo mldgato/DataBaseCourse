@@ -943,6 +943,282 @@
     return { ddl: true, action: "TRUNCATE", table: name, message: "Se vaciaron los datos de '" + name + "' (la tabla sigue existiendo)." };
   }
 
+  /* ---------- INSERT (DML, Lección 4.1) ----------
+     INSERT INTO tabla [(col1, col2, ...)] VALUES (v1, v2, ...) [, (v1, v2, ...)]*
+     INSERT INTO tabla [(col1, col2, ...)] SELECT ...
+     Valida NOT NULL (incluida la PK, que es NOT NULL implícita), PK duplicada,
+     UNIQUE duplicado y FK inexistente — el tema 4.1.3 es justamente "insertar
+     respetando restricciones". */
+
+  function parseInsertValue(toks, pRef) {
+    const tk = toks[pRef.p];
+    if (!tk) throw err("Se esperaba un valor en VALUES.");
+    if (tk.t === "op" && tk.v === "-") {
+      pRef.p++;
+      const n = toks[pRef.p];
+      if (!n || n.t !== "num") throw err("Se esperaba un número después de '-'.");
+      pRef.p++;
+      return -n.v;
+    }
+    if (tk.t === "num") { pRef.p++; return tk.v; }
+    if (tk.t === "str") { pRef.p++; return tk.v; }
+    if (tk.t === "id" && up(tk.v) === "NULL") { pRef.p++; return null; }
+    throw err("Valor no soportado en VALUES: '" + (tk.v || tk.t) + "'. Usa números, texto entre comillas simples, o NULL.");
+  }
+
+  function validateRowConstraints(db, table, row, meta, excludeRow) {
+    const notNullCols = new Set((meta.notNull || []).concat(meta.pk || []));
+    notNullCols.forEach(c => {
+      if (row[c] === null || row[c] === undefined) throw err("La columna '" + c + "' de '" + table + "' es NOT NULL, pero no se le dio un valor (quedó en NULL).");
+    });
+    if (meta.pk && meta.pk.length) {
+      const key = meta.pk.map(c => row[c]);
+      const dup = db.data[table].some(r => r !== excludeRow && meta.pk.every((c, i) => r[c] === key[i]));
+      if (dup) throw err("Ya existe una fila en '" + table + "' con esa clave primaria (" + meta.pk.join(", ") + " = " + key.join(", ") + ").");
+    }
+    (meta.unique || []).forEach(c => {
+      if (row[c] === null) return; // NULL no viola UNIQUE
+      const dup = db.data[table].some(r => r !== excludeRow && r[c] === row[c]);
+      if (dup) throw err("Ya existe una fila en '" + table + "' con " + c + " = " + JSON.stringify(row[c]) + " (columna UNIQUE).");
+    });
+    (meta.fks || []).forEach(fk => {
+      const vals = fk.cols.map(c => row[c]);
+      if (vals.every(v => v === null)) return; // FK en NULL se permite (la relación es opcional)
+      const refData = db.data[fk.refTable];
+      if (!refData) throw err("La tabla referenciada '" + fk.refTable + "' no existe.");
+      const found = refData.some(r => fk.refCols.every((rc, i) => r[rc] === vals[i]));
+      if (!found) throw err("El valor (" + vals.join(", ") + ") para la clave foránea (" + fk.cols.join(", ") + ") no existe en '" + fk.refTable + "' (" + fk.refCols.join(", ") + "). Inserta primero la fila referenciada, o revisa el valor.");
+    });
+  }
+
+  function executeInsert(sql, db) {
+    const toks = tokenize(sql);
+    const pRef = { p: 0 };
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "INSERT") throw err("La sentencia debe empezar con INSERT.");
+    pRef.p++;
+    if (upv(toks[pRef.p]) !== "INTO") throw err("Se esperaba INTO después de INSERT.");
+    pRef.p++;
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la tabla después de INSERT INTO.");
+    const table = toks[pRef.p++].v;
+    requireTable(db, table, "INSERT INTO");
+    const schema = db.schema[table];
+    const meta = db.meta[table] || newTableMeta();
+
+    let cols = null;
+    if (toks[pRef.p] && toks[pRef.p].t === "(") {
+      pRef.p++;
+      cols = [];
+      for (;;) {
+        if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta un nombre de columna en la lista de INSERT.");
+        const c = toks[pRef.p++].v;
+        requireColumn(db, table, c);
+        cols.push(c);
+        if (toks[pRef.p] && toks[pRef.p].t === ",") { pRef.p++; continue; }
+        break;
+      }
+      if (!toks[pRef.p] || toks[pRef.p].t !== ")") throw err("Falta el paréntesis de cierre ')' en la lista de columnas.");
+      pRef.p++;
+    }
+    const targetCols = cols || schema.slice();
+
+    if (upv(toks[pRef.p]) === "VALUES") {
+      pRef.p++;
+      const rowsToInsert = [];
+      for (;;) {
+        if (!toks[pRef.p] || toks[pRef.p].t !== "(") throw err("Falta '(' después de VALUES.");
+        pRef.p++;
+        const vals = [];
+        for (;;) {
+          vals.push(parseInsertValue(toks, pRef));
+          if (toks[pRef.p] && toks[pRef.p].t === ",") { pRef.p++; continue; }
+          break;
+        }
+        if (!toks[pRef.p] || toks[pRef.p].t !== ")") throw err("Falta el paréntesis de cierre ')' en VALUES.");
+        pRef.p++;
+        if (vals.length !== targetCols.length) throw err("VALUES tiene " + vals.length + " valor(es), pero se esperaban " + targetCols.length + " (según " + (cols ? "la lista de columnas indicada" : "el número de columnas de la tabla") + ").");
+        rowsToInsert.push(vals);
+        if (toks[pRef.p] && toks[pRef.p].t === ",") { pRef.p++; continue; }
+        break;
+      }
+      if (pRef.p < toks.length) throw err("Sobra texto al final de la sentencia INSERT cerca de '" + (toks[pRef.p].v || toks[pRef.p].t) + "'.");
+      let inserted = 0;
+      rowsToInsert.forEach(vals => {
+        const row = {};
+        schema.forEach(c => { row[c] = null; });
+        targetCols.forEach((c, i) => { row[c] = vals[i]; });
+        validateRowConstraints(db, table, row, meta);
+        db.data[table].push(row);
+        inserted++;
+      });
+      return { dml: true, action: "INSERT", table, rows: inserted, message: inserted + " fila" + (inserted === 1 ? "" : "s") + " insertada" + (inserted === 1 ? "" : "s") + " en '" + table + "'." };
+    }
+
+    if (upv(toks[pRef.p]) === "SELECT") {
+      const selectSQL = tokensToSQL(toks, pRef.p);
+      const result = executeSelect(selectSQL, db);
+      if (result.columns.length !== targetCols.length) throw err("El SELECT devuelve " + result.columns.length + " columna(s), pero se esperaban " + targetCols.length + " para coincidir con " + (cols ? "la lista de columnas indicada" : "las columnas de la tabla") + ".");
+      let inserted = 0;
+      result.rows.forEach(r => {
+        const row = {};
+        schema.forEach(c => { row[c] = null; });
+        targetCols.forEach((c, i) => { row[c] = r[i]; });
+        validateRowConstraints(db, table, row, meta);
+        db.data[table].push(row);
+        inserted++;
+      });
+      return { dml: true, action: "INSERT", table, rows: inserted, message: inserted + " fila" + (inserted === 1 ? "" : "s") + " insertada" + (inserted === 1 ? "" : "s") + " en '" + table + "' desde el SELECT." };
+    }
+
+    throw err("Después de INSERT INTO " + table + (cols ? " (...)" : "") + " se esperaba VALUES o SELECT.");
+  }
+
+  /* ---------- UPDATE (DML, Lección 4.2) ----------
+     UPDATE tabla SET col1 = expr1 [, col2 = expr2 ...] [WHERE condición]
+     En vez de duplicar la gramática de expresiones (aritmética, CONCAT,
+     LIKE/BETWEEN/IN/ANY/ALL...) que ya tiene SELECT, cada valor de SET y la
+     condición de WHERE se extraen como texto crudo (por offsets de token,
+     igual que ya hace readParenGroupExpr con las subconsultas de IN/ANY/ALL)
+     y se re-parsean como un SELECT sintético ("SELECT <expr>" / "SELECT 1
+     FROM tabla WHERE <condición>"), reutilizando parse()/evalScalar()/
+     evalExpr() tal cual. Valida cada fila resultante con
+     validateRowConstraints() como INSERT, en dos fases (validar TODAS las
+     filas afectadas, luego escribir TODAS) para que el UPDATE sea "todo o
+     nada": si una sola fila viola una restricción, ninguna se modifica. */
+
+  function executeUpdate(sql, db) {
+    const toks = tokenize(sql);
+    const pRef = { p: 0 };
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "UPDATE") throw err("La sentencia debe empezar con UPDATE.");
+    pRef.p++;
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la tabla después de UPDATE.");
+    const table = toks[pRef.p++].v;
+    requireTable(db, table, "UPDATE");
+    const meta = db.meta[table] || newTableMeta();
+    if (upv(toks[pRef.p]) !== "SET") throw err("Se esperaba SET después de UPDATE " + table + ".");
+    pRef.p++;
+
+    // ---- lista SET: col = <expresión>, col2 = <expresión>, ... ----
+    const assignments = [];
+    for (;;) {
+      if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta un nombre de columna en SET.");
+      const col = toks[pRef.p++].v;
+      requireColumn(db, table, col);
+      if (!toks[pRef.p] || toks[pRef.p].v !== "=") throw err("Se esperaba '=' después de '" + col + "' en SET.");
+      pRef.p++;
+      const exprStart = pRef.p;
+      let depth = 0;
+      while (pRef.p < toks.length) {
+        const t = toks[pRef.p];
+        if (t.t === "(") depth++;
+        else if (t.t === ")") depth--;
+        else if (depth === 0 && t.t === ",") break;
+        else if (depth === 0 && upv(t) === "WHERE") break;
+        pRef.p++;
+      }
+      if (pRef.p === exprStart) throw err("Falta el valor para la columna '" + col + "' en SET.");
+      const endChar = pRef.p < toks.length ? toks[pRef.p].start : sql.length;
+      const exprText = sql.slice(toks[exprStart].start, endChar).trim();
+      let exprAst;
+      try { exprAst = parse("SELECT " + exprText).selectList[0].node; }
+      catch (e) { throw err("Valor inválido para '" + col + "' en SET: " + e.message); }
+      assignments.push({ col, exprAst });
+      if (toks[pRef.p] && toks[pRef.p].t === ",") { pRef.p++; continue; }
+      break;
+    }
+
+    // ---- WHERE opcional: el resto de la sentencia es la condición ----
+    let whereAst = null;
+    if (upv(toks[pRef.p]) === "WHERE") {
+      pRef.p++;
+      if (pRef.p >= toks.length) throw err("Falta la condición después de WHERE.");
+      const whereText = sql.slice(toks[pRef.p].start).trim();
+      try { whereAst = parse("SELECT 1 FROM " + table + " WHERE " + whereText).where; }
+      catch (e) { throw err("Condición WHERE inválida: " + e.message); }
+      pRef.p = toks.length;
+    }
+    if (pRef.p < toks.length) throw err("Sobra texto al final de la sentencia UPDATE cerca de '" + (toks[pRef.p].v || toks[pRef.p].t) + "'.");
+
+    // ---- fase 1: calcular y validar TODAS las filas afectadas ----
+    const planned = [];
+    db.data[table].forEach(row => {
+      const ctx = { [table]: mkRow(table, row, db.schema) };
+      if (whereAst && !evalExpr(whereAst, ctx, db)) return;
+      const newRow = Object.assign({}, row);
+      assignments.forEach(a => { newRow[a.col] = evalScalar(a.exprAst, ctx, db); });
+      validateRowConstraints(db, table, newRow, meta, row);
+      planned.push({ row, newRow });
+    });
+
+    // ---- fase 2: aplicar (ya validado todo, no puede fallar) ----
+    planned.forEach(({ row, newRow }) => { assignments.forEach(a => { row[a.col] = newRow[a.col]; }); });
+
+    const n = planned.length;
+    return { dml: true, action: "UPDATE", table, rows: n, message: n + " fila" + (n === 1 ? "" : "s") + " actualizada" + (n === 1 ? "" : "s") + " en '" + table + "'." };
+  }
+
+  /* ---------- DELETE (DML, Lección 4.3) ----------
+     DELETE FROM tabla [WHERE condición]
+     El WHERE se extrae y reparsea igual que en UPDATE (texto crudo por
+     offsets de token → SELECT sintético → parse()), sin duplicar gramática.
+     Antes de borrar, cada fila candidata se valida con
+     checkNoReferencingRows() (tema 4.3.3: integridad referencial — no se
+     puede borrar una fila si otra tabla todavía la referencia por FK), en
+     dos fases (validar TODAS las candidatas, luego borrar TODAS) para que
+     un DELETE sea "todo o nada", igual criterio que INSERT/UPDATE. */
+
+  function checkNoReferencingRows(db, table, row) {
+    for (const childTable in db.meta) {
+      const childMeta = db.meta[childTable];
+      (childMeta.fks || []).forEach(fk => {
+        if (fk.refTable !== table) return;
+        const childRows = db.data[childTable] || [];
+        const found = childRows.some(r => fk.refCols.every((rc, i) => r[fk.cols[i]] === row[rc]));
+        if (found) throw err("No se puede eliminar esta fila de '" + table + "': todavía hay filas en '" + childTable + "' que la referencian (" + childTable + "." + fk.cols.join(", ") + " → " + table + "." + fk.refCols.join(", ") + "). Elimina primero esas filas, o actualiza su clave foránea.");
+      });
+    }
+  }
+
+  function executeDelete(sql, db) {
+    const toks = tokenize(sql);
+    const pRef = { p: 0 };
+    const upv = t => (t && t.t === "id" ? t.v.toUpperCase() : null);
+    if (upv(toks[pRef.p]) !== "DELETE") throw err("La sentencia debe empezar con DELETE.");
+    pRef.p++;
+    if (upv(toks[pRef.p]) !== "FROM") throw err("Se esperaba FROM después de DELETE.");
+    pRef.p++;
+    if (!toks[pRef.p] || toks[pRef.p].t !== "id") throw err("Falta el nombre de la tabla después de DELETE FROM.");
+    const table = toks[pRef.p++].v;
+    requireTable(db, table, "DELETE FROM");
+
+    let whereAst = null;
+    if (upv(toks[pRef.p]) === "WHERE") {
+      pRef.p++;
+      if (pRef.p >= toks.length) throw err("Falta la condición después de WHERE.");
+      const whereText = sql.slice(toks[pRef.p].start).trim();
+      try { whereAst = parse("SELECT 1 FROM " + table + " WHERE " + whereText).where; }
+      catch (e) { throw err("Condición WHERE inválida: " + e.message); }
+      pRef.p = toks.length;
+    }
+    if (pRef.p < toks.length) throw err("Sobra texto al final de la sentencia DELETE cerca de '" + (toks[pRef.p].v || toks[pRef.p].t) + "'.");
+
+    // ---- fase 1: encontrar candidatas y validar integridad referencial ----
+    const candidates = [];
+    db.data[table].forEach(row => {
+      const ctx = { [table]: mkRow(table, row, db.schema) };
+      if (whereAst && !evalExpr(whereAst, ctx, db)) return;
+      checkNoReferencingRows(db, table, row);
+      candidates.push(row);
+    });
+
+    // ---- fase 2: eliminar (ya validado todo, no puede fallar) ----
+    candidates.forEach(row => removeFromArr(db.data[table], row));
+
+    const n = candidates.length;
+    return { dml: true, action: "DELETE", table, rows: n, message: n + " fila" + (n === 1 ? "" : "s") + " eliminada" + (n === 1 ? "" : "s") + " de '" + table + "'." };
+  }
+
   /* ---------- VIEW: CREATE VIEW / ALTER VIEW / DROP VIEW ---------- */
 
   // Reconstruye una sub-lista de tokens como texto SQL válido (no preserva el
@@ -1454,12 +1730,15 @@
     const first = m ? m[1].toUpperCase() : "";
     if (first === "SELECT") return executeSelect(sql, db);
     if (["CREATE", "ALTER", "DROP", "TRUNCATE"].includes(first)) return executeDDL(sql, db);
+    if (first === "INSERT") return executeInsert(sql, db);
+    if (first === "UPDATE") return executeUpdate(sql, db);
+    if (first === "DELETE") return executeDelete(sql, db);
     if (first === "CALL") {
       if (!db.procedures) db.procedures = {};
       const toks = tokenize(sql);
       return executeCall(toks, { p: 0 }, db);
     }
-    throw err("No entiendo la sentencia: debe empezar con SELECT, CREATE, ALTER, DROP, TRUNCATE o CALL.");
+    throw err("No entiendo la sentencia: debe empezar con SELECT, CREATE, ALTER, DROP, TRUNCATE, INSERT, UPDATE, DELETE o CALL.");
   }
 
   const api = { execute, executeScript, executeSelect, executeDDL, cloneDB, parse, tokenize };

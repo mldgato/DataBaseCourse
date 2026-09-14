@@ -55,6 +55,7 @@
       try {
         const res = SQL.executeScript(sql, localDB);
         if (res && res.ddl) out.innerHTML = '<div class="msg ok"><span class="ic">✓</span>' + esc(res.message) + "</div>" + renderTableState(tableState(localDB, res.table), res.table);
+        else if (res && res.dml) out.innerHTML = '<div class="msg ok"><span class="ic">✓</span>' + esc(res.message) + "</div>" + renderTable(SQL.execute("SELECT * FROM " + res.table, localDB));
         else out.innerHTML = renderTable(res);
       } catch (e) { out.innerHTML = '<div class="msg err"><span class="ic">⚠</span>' + esc(e.message) + "</div>"; }
     }
@@ -331,6 +332,45 @@
       let dbE = SQL.cloneDB(baseDB), expected;
       try { expected = SQL.executeScript(opts.solution, dbE); } catch (e) { expected = null; }
       out.innerHTML = '<pre><code>' + esc(opts.solution) + "</code></pre>" + renderRoutineResult(expected);
+    });
+    ta.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") check(); });
+  };
+
+  // ---------- Ejercicios de DML (INSERT / futuro UPDATE / DELETE) ----------
+  // Se evalúa por el ESTADO FINAL de la tabla completa (SELECT * FROM opts.table),
+  // no por texto: dos sentencias distintas que dejan la tabla en el mismo estado
+  // cuentan como correctas, igual criterio que makeExerciseView/makeExerciseIndex.
+  window.makeExerciseDML = function (sel, opts) {
+    const el = $(sel); if (!el) return;
+    if (window.Xp) window.Xp.declare(sel);
+    const baseDB = opts.baseDB ? SQL.cloneDB(opts.baseDB) : SQL.cloneDB(DB);
+    el.innerHTML =
+      '<textarea class="sql" spellcheck="false">' + esc(opts.starter || "") + "</textarea>" +
+      '<div class="row"><button class="btn check" type="button">Comprobar</button>' +
+      '<button class="btn soft reset" type="button">Reiniciar</button>' +
+      '<button class="btn ghost sol" type="button">Ver solución</button></div><div class="out"></div>';
+    const ta = $("textarea", el), out = $(".out", el);
+    function tableSnapshot(db1) { return SQL.execute("SELECT * FROM " + opts.table, db1); }
+    function check() {
+      const sql = ta.value.trim();
+      if (!sql) { out.innerHTML = '<div class="msg bad"><span class="ic">✗</span>Escribe tu sentencia SQL.</div>'; return; }
+      let db1 = SQL.cloneDB(baseDB), got;
+      try { SQL.executeScript(sql, db1); got = tableSnapshot(db1); }
+      catch (e) { out.innerHTML = '<div class="msg err"><span class="ic">⚠</span>' + esc(e.message) + "</div>"; return; }
+      let dbE = SQL.cloneDB(baseDB), expected;
+      try { SQL.executeScript(opts.solution, dbE); expected = tableSnapshot(dbE); } catch (e) { expected = undefined; }
+      const ok = expected !== undefined && canon(got, opts.orderSensitive) === canon(expected, opts.orderSensitive);
+      if (window.Xp) window.Xp.record(sel, ok);
+      out.innerHTML = (ok
+        ? '<div class="msg ok"><span class="ic">✓</span>¡Correcto! La tabla queda exactamente como se esperaba.</div>'
+        : '<div class="msg bad"><span class="ic">✗</span>Aún no coincide.' + (opts.hint ? " " + esc(opts.hint) : "") + "</div>") + renderTable(got);
+    }
+    $(".check", el).addEventListener("click", check);
+    $(".reset", el).addEventListener("click", () => { ta.value = opts.starter || ""; out.innerHTML = ""; });
+    $(".sol", el).addEventListener("click", () => {
+      let dbE = SQL.cloneDB(baseDB), expected;
+      try { SQL.executeScript(opts.solution, dbE); expected = tableSnapshot(dbE); } catch (e) { expected = null; }
+      out.innerHTML = '<pre><code>' + esc(opts.solution) + "</code></pre>" + renderTable(expected);
     });
     ta.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") check(); });
   };

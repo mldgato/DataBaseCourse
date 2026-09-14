@@ -1,0 +1,835 @@
+{
+  "1.0": {
+    "title": "Introducción: el mundo de las bases de datos (fundamentos)",
+    "unit_roman": "I",
+    "unit_title": "Diseño de Bases de Datos",
+    "unit_folder": "Unidad 1 - Diseño de Bases de Datos",
+    "intro": "Esta lección presenta los fundamentos que sostienen todo el curso: qué es una base de datos y en qué se diferencia de una simple hoja de cálculo, cómo se organiza la información, qué papel juega el DBMS y qué es SQL. Es la base conceptual sobre la que se apoyan las cinco unidades. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva y con preguntas de evaluación (en el documento de preguntas de la lección).",
+    "objectives": [
+      "Distinguir entre un dato y una información, y explicar qué es una base de datos.",
+      "Justificar las ventajas de una base de datos frente a una hoja de cálculo.",
+      "Identificar los tipos de bases de datos (plana, jerárquica y relacional) y reconocer el modelo relacional.",
+      "Describir el papel del DBMS y el funcionamiento del modelo cliente/servidor.",
+      "Reconocer las familias de comandos de SQL (DDL, DML, DQL y DCL).",
+      "Ejecutar consultas básicas en el simulador del curso."
+    ],
+    "keywords": [
+      {
+        "t": "Dato",
+        "d": "Hecho aislado, sin contexto (por ejemplo, el número 4500)."
+      },
+      {
+        "t": "Información",
+        "d": "Datos organizados y relacionados que responden a una pregunta con sentido."
+      },
+      {
+        "t": "Base de datos (BD)",
+        "d": "Colección organizada de datos, almacenada electrónicamente, que permite introducir, organizar y recuperar información."
+      },
+      {
+        "t": "DBMS",
+        "d": "Sistema gestor de bases de datos: el programa que administra la BD (MySQL, SQL Server, Oracle)."
+      },
+      {
+        "t": "Cliente/servidor",
+        "d": "Modelo en el que el cliente solicita datos y el servidor (DBMS) los procesa y responde."
+      },
+      {
+        "t": "Base de datos relacional",
+        "d": "Modelo que guarda los datos en tablas conectadas entre sí mediante claves."
+      },
+      {
+        "t": "Redundancia",
+        "d": "Repetición innecesaria del mismo dato, típica de las hojas de cálculo grandes."
+      },
+      {
+        "t": "SQL / ANSI SQL",
+        "d": "Lenguaje estándar para definir, consultar y modificar bases de datos relacionales; ANSI SQL es su versión estándar."
+      }
+    ]
+  },
+  "1.1": {
+    "title": "Diseñar tablas para almacenar datos",
+    "unit_roman": "I",
+    "unit_title": "Diseño de Bases de Datos",
+    "unit_folder": "Unidad 1 - Diseño de Bases de Datos",
+    "intro": "Antes de escribir SQL hay que decidir qué tablas tendrá la base de datos y qué guardará cada una. Esta lección desarrolla los tres conceptos fundamentales del diseño —entidad, registro y campo— y ofrece un método práctico en cinco pasos para pasar de la descripción de un negocio a un diseño de tablas correcto. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva y con preguntas de evaluación (en el documento de preguntas de la lección).",
+    "objectives": [
+      "Identificar las entidades de un escenario y convertir cada una en una tabla.",
+      "Explicar qué representa un registro (fila) y qué representa un campo (columna).",
+      "Aplicar el principio de atomicidad: un solo valor por celda.",
+      "Reconocer que las filas no tienen orden garantizado y se identifican por su clave primaria.",
+      "Diseñar un conjunto de tablas a partir de un escenario siguiendo un método de cinco pasos."
+    ],
+    "keywords": [
+      {
+        "t": "Entidad",
+        "d": "Objeto o concepto del mundo real sobre el que se almacenan datos; se convierte en una tabla."
+      },
+      {
+        "t": "Tabla",
+        "d": "Estructura que almacena los datos de una entidad, en filas y columnas."
+      },
+      {
+        "t": "Registro / fila",
+        "d": "Una instancia concreta de la entidad; reúne todos sus datos."
+      },
+      {
+        "t": "Campo / columna",
+        "d": "Un atributo de la entidad; guarda un solo tipo de dato para todas las filas."
+      },
+      {
+        "t": "Celda",
+        "d": "El valor en la intersección de una fila y una columna."
+      },
+      {
+        "t": "Atributo",
+        "d": "Una característica o propiedad de la entidad que se guarda como columna."
+      },
+      {
+        "t": "Atomicidad",
+        "d": "Propiedad de guardar un único valor por celda, sin listas ni datos combinados."
+      },
+      {
+        "t": "Instancia",
+        "d": "Un caso particular de una entidad (por ejemplo, un vehículo concreto)."
+      }
+    ]
+  },
+  "1.2": {
+    "title": "Elegir la clave primaria",
+    "unit_roman": "I",
+    "unit_title": "Diseño de Bases de Datos",
+    "unit_folder": "Unidad 1 - Diseño de Bases de Datos",
+    "intro": "Toda la potencia del modelo relacional descansa sobre la capacidad de identificar cada fila sin ambigüedad. Esta lección desarrolla en profundidad qué es una clave primaria, qué condiciones debe cumplir, sus variantes (natural, sustituta y compuesta) y cómo elegir la más adecuada en cada escenario. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva y con preguntas de evaluación (en el documento de preguntas de la lección).",
+    "objectives": [
+      "Explicar qué es una clave primaria y por qué toda tabla la necesita.",
+      "Enumerar y aplicar las tres condiciones de una clave primaria (única, no nula y estable).",
+      "Distinguir entre claves naturales, sustitutas y compuestas, y reconocer cuándo usar cada una.",
+      "Evaluar columnas candidatas y elegir la clave primaria más adecuada en un escenario dado."
+    ],
+    "keywords": [
+      {
+        "t": "Clave primaria (PK)",
+        "d": "Columna o conjunto de columnas que identifican de forma única cada fila de una tabla."
+      },
+      {
+        "t": "Clave natural",
+        "d": "Dato del mundo real que ya es único por sí mismo, como el VIN de un vehículo o el DPI de una persona."
+      },
+      {
+        "t": "Clave sustituta (surrogate)",
+        "d": "Identificador generado por el sistema, sin significado de negocio, normalmente un entero autoincremental."
+      },
+      {
+        "t": "Clave compuesta (compound)",
+        "d": "Clave primaria formada por dos o más columnas; la unicidad se exige a la combinación."
+      },
+      {
+        "t": "Autoincremento",
+        "d": "Mecanismo por el que la base de datos asigna automáticamente el siguiente número a cada nuevo registro."
+      },
+      {
+        "t": "NOT NULL",
+        "d": "Restricción que obliga a que una columna siempre tenga un valor; nunca puede quedar vacía."
+      },
+      {
+        "t": "UNIQUE",
+        "d": "Restricción que impide valores repetidos en una columna, sin ser necesariamente la clave primaria."
+      }
+    ]
+  },
+  "1.3": {
+    "title": "Elegir tipos de datos",
+    "unit_roman": "I",
+    "unit_title": "Diseño de Bases de Datos",
+    "unit_folder": "Unidad 1 - Diseño de Bases de Datos",
+    "intro": "Cada columna de una tabla guarda una clase concreta de valor —texto, número, fecha o sí/no— y elegir bien ese tipo es clave para la integridad, el comportamiento y la eficiencia de la base de datos. Esta lección desarrolla los tipos de dato del estándar ANSI SQL para texto, números, fechas/horas y valores booleanos, y enseña a elegir el más adecuado en cada caso. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva y con preguntas de evaluación (en el documento de preguntas de la lección).",
+    "objectives": [
+      "Explicar qué es un tipo de dato y por qué es importante para la integridad, el comportamiento y el almacenamiento.",
+      "Elegir tipos de texto adecuados (CHAR, VARCHAR) y reconocer cuándo se necesita Unicode.",
+      "Distinguir entre tipos numéricos enteros, exactos (DECIMAL) y aproximados (FLOAT).",
+      "Seleccionar tipos de fecha y hora (DATE, TIME, TIMESTAMP) y evitar guardar fechas como texto.",
+      "Representar valores de dos estados con el tipo booleano.",
+      "Aplicar un método para elegir el tipo de dato más adecuado a cada columna."
+    ],
+    "keywords": [
+      {
+        "t": "Tipo de dato",
+        "d": "Clase de valores que una columna puede almacenar y operaciones que permite."
+      },
+      {
+        "t": "CHAR(n)",
+        "d": "Texto de longitud fija: siempre ocupa n caracteres, rellenando con espacios."
+      },
+      {
+        "t": "VARCHAR(n)",
+        "d": "Texto de longitud variable: ocupa solo el espacio que usa el valor, hasta n caracteres."
+      },
+      {
+        "t": "Unicode",
+        "d": "Codificación que permite almacenar caracteres de cualquier idioma (acentos, ñ, otros alfabetos)."
+      },
+      {
+        "t": "INTEGER",
+        "d": "Tipo para números enteros, sin decimales (ids, contadores, años)."
+      },
+      {
+        "t": "DECIMAL(p,s)",
+        "d": "Número decimal exacto con p dígitos y s decimales; idóneo para dinero."
+      },
+      {
+        "t": "FLOAT",
+        "d": "Número decimal aproximado (punto flotante); para valores científicos, nunca para dinero."
+      },
+      {
+        "t": "DATE / TIME / TIMESTAMP",
+        "d": "Tipos para fecha, hora, o fecha y hora juntas, respectivamente."
+      },
+      {
+        "t": "BOOLEAN",
+        "d": "Tipo de dos estados: verdadero o falso; suele representarse como 1/0."
+      },
+      {
+        "t": "Integridad de datos",
+        "d": "Garantía de que los datos guardados son válidos y coherentes; el tipo de dato ayuda a lograrla."
+      }
+    ]
+  },
+  "1.4": {
+    "title": "Diseñar relaciones entre tablas",
+    "unit_roman": "I",
+    "unit_title": "Diseño de Bases de Datos",
+    "unit_folder": "Unidad 1 - Diseño de Bases de Datos",
+    "intro": "Las tablas de una base de datos relacional no viven aisladas: se conectan entre sí para reconstruir la información sin repetirla. Esta lección desarrolla cómo establecer esas conexiones con claves primarias y foráneas, cómo distinguir los tipos de relación (1:1, 1:N y N:M), cómo leer y dibujar diagramas entidad-relación (ERD) y cómo la integridad referencial evita datos huérfanos. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva y con preguntas de evaluación (en el documento de preguntas de la lección).",
+    "objectives": [
+      "Establecer relaciones entre tablas usando claves primarias y foráneas.",
+      "Distinguir los tipos de relación (1:1, 1:N y N:M) y resolver una relación N:M con una tabla puente.",
+      "Leer y dibujar diagramas entidad-relación (ERD), incluyendo la cardinalidad.",
+      "Explicar la integridad referencial y anticipar el efecto de las acciones ON DELETE."
+    ],
+    "keywords": [
+      {
+        "t": "Clave foránea (FK)",
+        "d": "Columna que apunta a la clave primaria de otra tabla, creando un enlace entre ambas."
+      },
+      {
+        "t": "Tabla padre / hija",
+        "d": "La padre contiene la clave primaria referenciada; la hija contiene la clave foránea."
+      },
+      {
+        "t": "Relación 1:1",
+        "d": "Cada fila de una tabla se asocia con como máximo una fila de la otra."
+      },
+      {
+        "t": "Relación 1:N",
+        "d": "Una fila de una tabla se asocia con muchas de la otra; la clave foránea va en el lado 'muchos'."
+      },
+      {
+        "t": "Relación N:M",
+        "d": "Muchas filas se asocian con muchas; se implementa con una tabla puente."
+      },
+      {
+        "t": "Tabla puente",
+        "d": "Tabla intermedia que resuelve una relación N:M con una clave foránea hacia cada tabla."
+      },
+      {
+        "t": "ERD",
+        "d": "Diagrama entidad-relación: representa entidades como cajas y relaciones como líneas con su cardinalidad."
+      },
+      {
+        "t": "Cardinalidad",
+        "d": "Número de filas que participan en cada lado de una relación (uno o muchos)."
+      },
+      {
+        "t": "Integridad referencial",
+        "d": "Regla que obliga a que toda clave foránea apunte a una fila existente (o sea NULL)."
+      },
+      {
+        "t": "Dato huérfano",
+        "d": "Fila hija cuya clave foránea apunta a un padre que no existe; la integridad referencial lo impide."
+      },
+      {
+        "t": "ON DELETE (CASCADE / RESTRICT / SET NULL)",
+        "d": "Acción que se aplica a las filas hijas cuando se borra la fila padre."
+      }
+    ]
+  },
+  "1.5": {
+    "title": "Normalizar una base de datos",
+    "unit_roman": "I",
+    "unit_title": "Diseño de Bases de Datos",
+    "unit_folder": "Unidad 1 - Diseño de Bases de Datos",
+    "intro": "Guardar los datos de cualquier manera funciona… hasta que empiezan las contradicciones. La normalización es el método para organizar las tablas de forma que cada dato viva en un solo lugar, evitando la redundancia y las anomalías. Esta lección explica por qué normalizar y cómo hacerlo paso a paso hasta la tercera forma normal (3FN), aplicando 1FN, 2FN y 3FN. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva y con preguntas de evaluación (en el documento de preguntas de la lección).",
+    "objectives": [
+      "Explicar las razones para normalizar: la redundancia y las anomalías de inserción, actualización y borrado.",
+      "Llevar una tabla a Primera Forma Normal (1FN) eliminando grupos repetidos y valores no atómicos.",
+      "Llevar una tabla a Segunda Forma Normal (2FN) eliminando dependencias parciales.",
+      "Llevar una tabla a Tercera Forma Normal (3FN) eliminando dependencias transitivas.",
+      "Normalizar una tabla desnormalizada paso a paso hasta 3FN."
+    ],
+    "keywords": [
+      {
+        "t": "Normalización",
+        "d": "Proceso de organizar las tablas para reducir la redundancia y evitar anomalías."
+      },
+      {
+        "t": "Redundancia",
+        "d": "Repetición innecesaria del mismo dato en varias filas."
+      },
+      {
+        "t": "Anomalía de inserción",
+        "d": "Imposibilidad de guardar un dato porque depende de la existencia de otro."
+      },
+      {
+        "t": "Anomalía de actualización",
+        "d": "Necesidad de cambiar el mismo dato en muchas filas, con riesgo de inconsistencia."
+      },
+      {
+        "t": "Anomalía de borrado",
+        "d": "Pérdida involuntaria de un dato al borrar otro que estaba en la misma fila."
+      },
+      {
+        "t": "Forma normal",
+        "d": "Nivel de organización de una tabla; se aplican en orden: 1FN, 2FN, 3FN."
+      },
+      {
+        "t": "Primera Forma Normal (1FN)",
+        "d": "Un valor por celda, sin grupos repetidos y con clave primaria."
+      },
+      {
+        "t": "Grupo repetido",
+        "d": "Conjunto de valores repetidos en una celda o en columnas numeradas; viola la 1FN."
+      },
+      {
+        "t": "Segunda Forma Normal (2FN)",
+        "d": "En 1FN y sin dependencias parciales respecto a una clave compuesta."
+      },
+      {
+        "t": "Dependencia parcial",
+        "d": "Cuando una columna depende solo de parte de una clave primaria compuesta."
+      },
+      {
+        "t": "Tercera Forma Normal (3FN)",
+        "d": "En 2FN y sin dependencias transitivas entre columnas no clave."
+      },
+      {
+        "t": "Dependencia transitiva",
+        "d": "Cuando una columna no clave depende de otra columna que tampoco es clave."
+      }
+    ]
+  },
+  "1.6": {
+    "title": "Medidas de protección de datos",
+    "unit_roman": "I",
+    "unit_title": "Diseño de Bases de Datos",
+    "unit_folder": "Unidad 1 - Diseño de Bases de Datos",
+    "intro": "Diseñar bien las tablas no basta: los datos también hay que protegerlos frente a pérdidas, accesos indebidos y filtraciones. Esta lección recorre las principales medidas de protección: respaldos y restauración, el principio de mínimo privilegio, el control de acceso con GRANT/REVOKE, los roles, las técnicas de cifrado, hashing y enmascaramiento, y la auditoría. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva y con preguntas de evaluación (en el documento de preguntas de la lección).",
+    "objectives": [
+      "Explicar el propósito de los respaldos y de la restauración, y las buenas prácticas asociadas.",
+      "Aplicar el principio de mínimo privilegio al asignar permisos.",
+      "Otorgar, delegar y revocar permisos con GRANT, WITH GRANT OPTION y REVOKE.",
+      "Explicar el propósito de los roles como conjuntos de permisos.",
+      "Distinguir cuándo usar cifrado, hashing y enmascaramiento.",
+      "Explicar el propósito de la auditoría."
+    ],
+    "keywords": [
+      {
+        "t": "Respaldo (backup)",
+        "d": "Copia de la base de datos guardada aparte para poder recuperarla."
+      },
+      {
+        "t": "Restauración (restore)",
+        "d": "Proceso de volver a poner los datos a partir de un respaldo."
+      },
+      {
+        "t": "Principio de mínimo privilegio",
+        "d": "Dar a cada usuario únicamente los permisos que necesita, ni uno más."
+      },
+      {
+        "t": "Permiso / privilegio",
+        "d": "Autorización para realizar una acción (SELECT, INSERT, UPDATE, DELETE…) sobre un objeto."
+      },
+      {
+        "t": "GRANT",
+        "d": "Instrucción que otorga un permiso a un usuario o rol."
+      },
+      {
+        "t": "WITH GRANT OPTION",
+        "d": "Añadido que permite a quien recibe el permiso otorgárselo a otros."
+      },
+      {
+        "t": "REVOKE",
+        "d": "Instrucción que retira un permiso previamente otorgado."
+      },
+      {
+        "t": "Rol",
+        "d": "Conjunto de permisos con un nombre, que se asigna a varios usuarios."
+      },
+      {
+        "t": "Cifrado (encryption)",
+        "d": "Transformación reversible con clave para que solo quien la tenga pueda leer el dato."
+      },
+      {
+        "t": "Hashing",
+        "d": "Transformación de un solo sentido (no reversible); se usa para guardar contraseñas."
+      },
+      {
+        "t": "Enmascaramiento (masking)",
+        "d": "Ocultar parte del dato al mostrarlo, conservando el original."
+      },
+      {
+        "t": "Auditoría",
+        "d": "Registro de quién hizo qué y cuándo en la base de datos."
+      }
+    ]
+  },
+  "2.1": {
+    "title": "CREATE, ALTER y DROP de tablas",
+    "unit_roman": "II",
+    "unit_title": "Gestión de Objetos con DDL",
+    "unit_folder": "Unidad 2 - Gestión de Objetos con DDL",
+    "intro": "Diseñar una base de datos en papel (Unidad 1) es solo la mitad del trabajo: hay que convertir ese diseño en objetos reales dentro del motor. Esta lección presenta el lenguaje DDL (Data Definition Language) a través de sus tres comandos fundamentales sobre tablas — CREATE TABLE, ALTER TABLE y DROP TABLE —, la diferencia entre NULL y NOT NULL, la distinción crítica entre DROP, TRUNCATE y DELETE, y cómo declarar claves primarias, foráneas y restricciones UNIQUE en la sintaxis ANSI SQL correcta. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva de práctica con SQL real.",
+    "objectives": [
+      "Escribir sentencias CREATE TABLE con la sintaxis ANSI SQL correcta.",
+      "Distinguir cuándo una columna debe declararse NOT NULL y cuándo debe admitir NULL.",
+      "Modificar la estructura de una tabla existente con ALTER TABLE (agregar, modificar y eliminar columnas).",
+      "Explicar la diferencia entre DROP TABLE, TRUNCATE TABLE y DELETE, y elegir el comando correcto según el escenario.",
+      "Declarar PRIMARY KEY, FOREIGN KEY y UNIQUE al crear una tabla."
+    ],
+    "keywords": [
+      {
+        "t": "DDL (Data Definition Language)",
+        "d": "Familia de comandos SQL que definen la estructura de los objetos de la base de datos: CREATE, ALTER, DROP."
+      },
+      {
+        "t": "CREATE TABLE",
+        "d": "Sentencia que crea una tabla nueva, vacía, con sus columnas, tipos y restricciones."
+      },
+      {
+        "t": "NULL",
+        "d": "Marca que representa la ausencia de valor en una columna; no equivale a cero ni a cadena vacía."
+      },
+      {
+        "t": "NOT NULL",
+        "d": "Restricción que obliga a que una columna siempre reciba un valor."
+      },
+      {
+        "t": "ALTER TABLE",
+        "d": "Sentencia que modifica la estructura de una tabla existente sin perder sus datos."
+      },
+      {
+        "t": "ADD COLUMN / DROP COLUMN",
+        "d": "Cláusulas de ALTER TABLE para agregar o eliminar una columna de una tabla existente."
+      },
+      {
+        "t": "DROP TABLE",
+        "d": "Sentencia que elimina una tabla por completo: estructura y datos."
+      },
+      {
+        "t": "TRUNCATE TABLE",
+        "d": "Sentencia que vacía todas las filas de una tabla conservando su estructura."
+      },
+      {
+        "t": "UNIQUE",
+        "d": "Restricción que impide valores repetidos en una columna, sin convertirla en clave primaria."
+      }
+    ]
+  },
+  "2.2": {
+    "title": "Vistas (views)",
+    "unit_roman": "II",
+    "unit_title": "Gestión de Objetos con DDL",
+    "unit_folder": "Unidad 2 - Gestión de Objetos con DDL",
+    "intro": "Cuando la misma consulta se repite una y otra vez, o cuando alguien no debería ver todas las columnas ni todas las filas de una tabla, la solución en SQL es una vista: una tabla virtual que guarda un SELECT con un nombre, para reutilizarlo como si fuera una tabla más. Esta lección explica qué es una vista y para qué sirve, cómo crearla con CREATE VIEW, cómo redefinirla o eliminarla con ALTER VIEW y DROP VIEW, y los casos de uso típicos de seguridad y simplificación. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva de práctica con SQL real.",
+    "objectives": [
+      "Explicar qué es una vista y por qué se usa en lugar de repetir un SELECT.",
+      "Crear una vista con CREATE VIEW a partir de un SELECT válido.",
+      "Redefinir una vista existente con ALTER VIEW y eliminarla con DROP VIEW.",
+      "Reconocer casos de uso de vistas para seguridad (limitar columnas o filas) y para simplificación de reportes."
+    ],
+    "keywords": [
+      {
+        "t": "Vista (view)",
+        "d": "Objeto de base de datos que se comporta como una tabla al consultarse, pero cuya definición es un SELECT guardado, sin almacenar filas propias."
+      },
+      {
+        "t": "Tabla virtual",
+        "d": "Forma de describir una vista: no tiene datos propios, se calcula al vuelo ejecutando su SELECT."
+      },
+      {
+        "t": "CREATE VIEW",
+        "d": "Sentencia que crea una vista nueva a partir de un SELECT."
+      },
+      {
+        "t": "ALTER VIEW",
+        "d": "Sentencia que redefine por completo el SELECT de una vista existente."
+      },
+      {
+        "t": "DROP VIEW",
+        "d": "Sentencia que elimina una vista; nunca borra datos de las tablas base."
+      },
+      {
+        "t": "Vista con fines de seguridad",
+        "d": "Vista que limita qué columnas o filas puede ver un usuario, sin darle acceso directo a la tabla completa."
+      },
+      {
+        "t": "Vista con fines de simplificación",
+        "d": "Vista que guarda una consulta compleja (varios JOIN) para reutilizarla sin reescribirla."
+      }
+    ]
+  },
+  "2.3": {
+    "title": "Procedimientos almacenados y funciones",
+    "unit_roman": "II",
+    "unit_title": "Gestión de Objetos con DDL",
+    "unit_folder": "Unidad 2 - Gestión de Objetos con DDL",
+    "intro": "Cuando una operación SQL se repite con frecuencia, o cuando distintas partes de un sistema necesitan la misma lógica pero con datos distintos cada vez, la solución es guardarla como un objeto invocable: un procedimiento almacenado o una función. Esta lección explica qué son y para qué sirven, cómo declarar parámetros de entrada (IN) y de salida (OUT/INOUT), cómo una función entrega un valor con RETURN, y cómo decidir entre crear un procedimiento o una función según la necesidad. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva donde los procedimientos y funciones se escriben y se ejecutan de verdad, con resultados reales.",
+    "objectives": [
+      "Explicar qué son los procedimientos almacenados y las funciones, y por qué se usan.",
+      "Declarar y usar parámetros de entrada (IN) y de salida (OUT/INOUT) en un procedimiento.",
+      "Usar RETURN para que una función entregue un valor de retorno, y usar ese valor dentro de una consulta.",
+      "Decidir cuándo conviene crear un procedimiento almacenado y cuándo conviene crear una función."
+    ],
+    "keywords": [
+      {
+        "t": "Procedimiento almacenado (stored procedure)",
+        "d": "Bloque de sentencias SQL guardado con un nombre en la base de datos, que se ejecuta con CALL."
+      },
+      {
+        "t": "Función (stored function)",
+        "d": "Objeto almacenado que siempre calcula y entrega exactamente un valor mediante RETURN, usable dentro de una consulta."
+      },
+      {
+        "t": "CALL",
+        "d": "Sentencia que invoca (ejecuta) un procedimiento almacenado."
+      },
+      {
+        "t": "Parámetro IN",
+        "d": "Parámetro de entrada: su valor lo da quien llama al procedimiento/función; es la dirección por defecto."
+      },
+      {
+        "t": "Parámetro OUT",
+        "d": "Parámetro de salida: el procedimiento le asigna un valor con SET, disponible para quien llamó al terminar."
+      },
+      {
+        "t": "Parámetro INOUT",
+        "d": "Parámetro que entra con un valor y el procedimiento puede modificarlo antes de terminar."
+      },
+      {
+        "t": "RETURN",
+        "d": "Sentencia exclusiva de las funciones que entrega el valor final y termina su ejecución de inmediato."
+      },
+      {
+        "t": "RETURNS <tipo>",
+        "d": "Cláusula de CREATE FUNCTION que declara el tipo de dato del valor que la función va a devolver."
+      }
+    ]
+  },
+  "2.4": {
+    "title": "Índices clustered y non-clustered",
+    "unit_roman": "II",
+    "unit_title": "Gestión de Objetos con DDL",
+    "unit_folder": "Unidad 2 - Gestión de Objetos con DDL",
+    "intro": "Cuando una tabla crece, buscar datos revisando fila por fila deja de ser práctico. Un índice es la estructura que resuelve ese problema, acelerando la recuperación de datos a cambio de espacio y de un pequeño costo en cada escritura. Esta lección explica qué es un índice y por qué acelera las búsquedas, la diferencia entre un índice clustered (que define el orden físico de la tabla, y del que solo puede haber uno) y un índice non-clustered (una estructura aparte, de la que puede haber varios), y cómo decidir cuál usar junto con la sintaxis completa de CREATE INDEX. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva donde los índices se crean y se consultan de verdad.",
+    "objectives": [
+      "Explicar qué es un índice y por qué acelera la recuperación de datos, y reconocer su costo en espacio y en escrituras.",
+      "Explicar qué es un índice clustered y por qué una tabla solo puede tener uno.",
+      "Explicar qué es un índice non-clustered y por qué una tabla puede tener varios.",
+      "Elegir, dado un escenario, entre un índice clustered y uno non-clustered, y escribir la sintaxis de CREATE INDEX y DROP INDEX."
+    ],
+    "keywords": [
+      {
+        "t": "Índice",
+        "d": "Estructura adicional construida sobre una o más columnas de una tabla, que acelera la recuperación de datos."
+      },
+      {
+        "t": "Table scan",
+        "d": "Búsqueda que revisa todas las filas de una tabla una por una, por no contar con un índice adecuado."
+      },
+      {
+        "t": "Árbol B (B-tree)",
+        "d": "Estructura ordenada que usan la mayoría de los motores para construir internamente un índice."
+      },
+      {
+        "t": "Índice clustered",
+        "d": "Índice que define el orden físico de almacenamiento de los datos de la tabla; solo puede haber uno por tabla."
+      },
+      {
+        "t": "Índice non-clustered",
+        "d": "Índice construido como estructura aparte, con punteros (localizadores) hacia las filas reales; puede haber varios por tabla."
+      },
+      {
+        "t": "Localizador de fila (row locator)",
+        "d": "Puntero que guarda un índice non-clustered para llegar hasta la fila real de datos."
+      },
+      {
+        "t": "CREATE INDEX",
+        "d": "Sentencia que crea un índice; admite UNIQUE y CLUSTERED/NONCLUSTERED (por defecto, NONCLUSTERED)."
+      },
+      {
+        "t": "DROP INDEX",
+        "d": "Sentencia que elimina un índice existente de una tabla."
+      }
+    ]
+  },
+  "3.1": {
+    "title": "Consultas SELECT y combinación de tablas",
+    "unit_roman": "III",
+    "unit_title": "Recuperación de Datos",
+    "unit_folder": "Unidad 3 - Recuperación de Datos",
+    "intro": "Con las tablas, vistas, procedimientos, funciones e índices ya definidos (Unidades 1 y 2), esta lección se enfoca en la operación más usada de SQL: recuperar datos con SELECT. Cubre desde lo más básico (elegir columnas, alias, columnas calculadas) hasta combinar información de varias tablas con los distintos tipos de JOIN (INNER, LEFT, RIGHT, FULL OUTER, CROSS y self join), y cierra combinando los resultados de varias consultas completas con UNION e INTERSECT. Todos los ejemplos usan la concesionaria AutoPrisma, y cada uno de los once temas cuenta con una actividad interactiva donde las consultas se escriben y se ejecutan de verdad, con resultados reales.",
+    "objectives": [
+      "Escribir SELECT con columnas específicas o con *, usando alias y columnas calculadas con operadores aritméticos.",
+      "Concatenar texto con el operador + y con CONCAT(), reconociendo la diferencia de ambos frente a valores NULL.",
+      "Eliminar filas duplicadas con DISTINCT y usar NULLIF() para casos como evitar la división entre cero.",
+      "Combinar tablas relacionadas con INNER, LEFT, RIGHT y FULL OUTER JOIN, reconociendo qué filas conserva cada uno.",
+      "Generar un producto cartesiano con CROSS JOIN y combinar una tabla consigo misma con un self join.",
+      "Combinar los resultados de dos consultas SELECT completas con UNION, UNION ALL e INTERSECT."
+    ],
+    "keywords": [
+      {
+        "t": "Alias de columna (AS)",
+        "d": "Nombre alternativo que se le da a una columna dentro del resultado de un SELECT, sin modificar la tabla real."
+      },
+      {
+        "t": "Columna calculada",
+        "d": "Valor generado con una expresión (aritmética, por ejemplo) dentro del SELECT, evaluado por cada fila."
+      },
+      {
+        "t": "CONCAT()",
+        "d": "Función que une dos o más valores en una sola cadena, tratando NULL como cadena vacía."
+      },
+      {
+        "t": "DISTINCT",
+        "d": "Palabra clave que elimina filas duplicadas del resultado, según la combinación completa de columnas seleccionadas."
+      },
+      {
+        "t": "NULLIF(a, b)",
+        "d": "Función que regresa NULL si a es igual a b; si no, regresa a."
+      },
+      {
+        "t": "INNER JOIN",
+        "d": "Combina filas de dos tablas solo cuando existe coincidencia según la condición ON."
+      },
+      {
+        "t": "LEFT/RIGHT JOIN",
+        "d": "Conservan todas las filas de un lado del JOIN (izquierdo o derecho), aunque no haya coincidencia en el otro lado."
+      },
+      {
+        "t": "FULL OUTER JOIN",
+        "d": "Conserva todas las filas de ambas tablas del JOIN, coincidan o no."
+      },
+      {
+        "t": "CROSS JOIN",
+        "d": "Combina cada fila de una tabla con cada fila de otra, sin condición ON (producto cartesiano)."
+      },
+      {
+        "t": "Self join",
+        "d": "JOIN donde una tabla se combina consigo misma, usando dos alias distintos."
+      },
+      {
+        "t": "UNION / INTERSECT",
+        "d": "Operadores que combinan los resultados de dos SELECT completos como conjuntos de filas, exigiendo el mismo número de columnas en ambos."
+      }
+    ]
+  },
+  "3.2": {
+    "title": "Ordenar y filtrar datos",
+    "unit_roman": "III",
+    "unit_title": "Recuperación de Datos",
+    "unit_folder": "Unidad 3 - Recuperación de Datos",
+    "intro": "Esta lección se enfoca en quedarse solo con los datos que interesan y presentarlos en el orden deseado: WHERE y sus operadores de comparación, la lógica AND/OR/NOT, ORDER BY, y las herramientas de filtrado más expresivas de SQL — LIKE, BETWEEN, IN, TOP/LIMIT, IS NULL y ANY/ALL. Todos los ejemplos usan la concesionaria AutoPrisma, y cada uno de los nueve temas cuenta con una actividad interactiva donde las consultas se escriben y se ejecutan de verdad, con resultados reales.",
+    "objectives": [
+      "Filtrar filas con WHERE y los operadores de comparación (=, <>, <, >, <=, >=).",
+      "Combinar condiciones con AND, OR y NOT, usando paréntesis para evitar ambigüedad.",
+      "Ordenar resultados con ORDER BY, en una o varias columnas, ascendente o descendente.",
+      "Buscar patrones de texto con LIKE y los comodines % y _.",
+      "Filtrar por rangos con BETWEEN y por listas de valores con IN / NOT IN, incluyendo subconsultas.",
+      "Limitar el número de filas del resultado con TOP / LIMIT, típicamente junto con ORDER BY.",
+      "Filtrar por presencia o ausencia de valor con IS NULL / IS NOT NULL, y comparar contra subconsultas con ANY / ALL."
+    ],
+    "keywords": [
+      {
+        "t": "WHERE",
+        "d": "Cláusula que filtra las filas de un SELECT según una condición."
+      },
+      {
+        "t": "AND / OR / NOT",
+        "d": "Operadores lógicos para combinar o invertir condiciones en WHERE."
+      },
+      {
+        "t": "ORDER BY",
+        "d": "Cláusula que define el orden del resultado (ASC/DESC, una o varias columnas)."
+      },
+      {
+        "t": "LIKE",
+        "d": "Operador de comparación por patrón de texto, con los comodines % y _."
+      },
+      {
+        "t": "BETWEEN",
+        "d": "Operador que filtra por un rango de valores, incluyendo ambos límites."
+      },
+      {
+        "t": "IN / NOT IN",
+        "d": "Operador que compara una columna contra una lista de valores o una subconsulta."
+      },
+      {
+        "t": "TOP / LIMIT",
+        "d": "Cláusulas equivalentes (SQL Server / MySQL) que limitan el número de filas del resultado."
+      },
+      {
+        "t": "IS NULL / IS NOT NULL",
+        "d": "Única forma correcta de filtrar por ausencia o presencia de valor NULL."
+      },
+      {
+        "t": "ANY / ALL",
+        "d": "Comparan una expresión contra los valores de una subconsulta: con al menos uno (ANY) o con todos (ALL)."
+      }
+    ]
+  },
+  "3.3": {
+    "title": "Agregar datos (funciones de agregación)",
+    "unit_roman": "III",
+    "unit_title": "Recuperación de Datos",
+    "unit_folder": "Unidad 3 - Recuperación de Datos",
+    "intro": "Esta lección cierra la Unidad 3 enseñando a resumir datos en vez de solo mostrarlos: las funciones de agregación COUNT, SUM, AVG, MIN y MAX, cómo producir un resumen por grupo con GROUP BY, cómo filtrar esos grupos con HAVING (a diferencia de WHERE), y cómo combinar todo lo anterior para construir reportes completos. Todos los ejemplos usan la concesionaria AutoPrisma, y cada uno de los cuatro temas cuenta con una actividad interactiva donde las consultas se escriben y se ejecutan de verdad, con resultados reales.",
+    "objectives": [
+      "Calcular totales, promedios, conteos y extremos con COUNT, SUM, AVG, MIN y MAX.",
+      "Distinguir COUNT(*) de COUNT(columna) y entender cómo tratan las funciones de agregación a los valores NULL.",
+      "Producir un resumen por grupo con GROUP BY, respetando la regla de qué columnas pueden ir en el SELECT.",
+      "Filtrar grupos con HAVING, distinguiéndolo de WHERE.",
+      "Construir reportes completos combinando WHERE, GROUP BY, HAVING, ORDER BY y JOIN."
+    ],
+    "keywords": [
+      {
+        "t": "COUNT / SUM / AVG / MIN / MAX",
+        "d": "Funciones de agregación: cuentan, suman, promedian o encuentran el extremo de un conjunto de filas."
+      },
+      {
+        "t": "GROUP BY",
+        "d": "Cláusula que agrupa filas con el mismo valor en una o varias columnas, para calcular una agregación por grupo."
+      },
+      {
+        "t": "HAVING",
+        "d": "Cláusula que filtra grupos ya formados, después de GROUP BY; a diferencia de WHERE, puede usar funciones de agregación."
+      },
+      {
+        "t": "Métrica",
+        "d": "El valor que se calcula dentro de cada grupo (típicamente una función de agregación)."
+      },
+      {
+        "t": "Dimensión",
+        "d": "La columna (o columnas) por la que se agrupa el resultado."
+      }
+    ]
+  },
+  "4.1": {
+    "title": "INSERT",
+    "unit_roman": "IV",
+    "unit_title": "Manipulación de Datos con DML",
+    "unit_folder": "Unidad 4 - Manipulación de Datos con DML",
+    "intro": "Esta lección abre la Unidad 4, dedicada a la manipulación de datos (DML): insertar, actualizar y eliminar filas en tablas que ya existen. La Lección 4.1 se enfoca en INSERT, en sus dos formas (VALUES y SELECT), y en las restricciones (NOT NULL, PRIMARY KEY, UNIQUE, FOREIGN KEY) que el motor valida antes de aceptar una fila nueva. Todos los ejemplos usan la concesionaria AutoPrisma, y cada uno de los tres temas cuenta con una actividad interactiva donde las sentencias INSERT se escriben y se ejecutan de verdad, con resultados reales.",
+    "objectives": [
+      "Insertar una o varias filas nuevas con INSERT INTO ... VALUES, con y sin lista explícita de columnas.",
+      "Copiar el resultado de una consulta (incluida una con WHERE, JOIN o GROUP BY) a otra tabla con INSERT INTO ... SELECT.",
+      "Reconocer qué columnas quedan en NULL cuando se omiten en un INSERT.",
+      "Explicar por qué un INSERT específico sería rechazado por NOT NULL, PRIMARY KEY, UNIQUE o FOREIGN KEY.",
+      "Insertar filas relacionadas en el orden correcto, respetando la integridad referencial."
+    ],
+    "keywords": [
+      {
+        "t": "DML",
+        "d": "Data Manipulation Language: sentencias que modifican los DATOS de una tabla (INSERT, UPDATE, DELETE), a diferencia del DDL que modifica su ESTRUCTURA."
+      },
+      {
+        "t": "INSERT INTO ... VALUES",
+        "d": "Forma de INSERT que agrega una o varias filas con valores escritos explícitamente."
+      },
+      {
+        "t": "INSERT INTO ... SELECT",
+        "d": "Forma de INSERT que copia el resultado de una consulta directamente a otra tabla."
+      },
+      {
+        "t": "Integridad referencial",
+        "d": "Garantía de que el valor de una clave foránea siempre existe en la tabla que referencia (o es NULL, si la relación es opcional)."
+      },
+      {
+        "t": "Tabla 'padre' / tabla 'hijo'",
+        "d": "En una relación por clave foránea, la tabla referenciada (padre) debe tener la fila antes de que la tabla que la referencia (hijo) pueda insertar la suya."
+      }
+    ]
+  },
+  "4.2": {
+    "title": "UPDATE",
+    "unit_roman": "IV",
+    "unit_title": "Manipulación de Datos con DML",
+    "unit_folder": "Unidad 4 - Manipulación de Datos con DML",
+    "intro": "Esta lección enseña a modificar datos que ya existen con UPDATE: la sintaxis SET...WHERE, cómo afectar una o varias filas en una sola sentencia, y — como parte central del objetivo ITS 4.2 — el riesgo real de omitir el WHERE, que aplica el cambio a toda la tabla sin excepción. Todos los ejemplos usan la concesionaria AutoPrisma, y cada uno de los dos temas cuenta con una actividad interactiva donde las sentencias UPDATE se escriben y se ejecutan de verdad, con resultados reales.",
+    "objectives": [
+      "Escribir sentencias UPDATE con SET y WHERE para modificar una o varias filas de una tabla.",
+      "Usar en SET expresiones que dependen del valor actual de la fila, no solo valores absolutos.",
+      "Reconocer que WHERE es opcional y que omitirlo afecta TODAS las filas de la tabla.",
+      "Aplicar la práctica de verificar con un SELECT equivalente antes de ejecutar un UPDATE.",
+      "Explicar el papel de las transacciones (BEGIN TRAN/COMMIT/ROLLBACK) como protección adicional en un motor real."
+    ],
+    "keywords": [
+      {
+        "t": "UPDATE",
+        "d": "Sentencia DML que modifica los valores de columnas en filas que ya existen."
+      },
+      {
+        "t": "SET",
+        "d": "Cláusula de UPDATE que indica qué columnas cambian y a qué valor."
+      },
+      {
+        "t": "UPDATE sin WHERE",
+        "d": "Aplica el cambio de SET a TODAS las filas de la tabla; válido en sintaxis, pero de alto riesgo si no es intencional."
+      },
+      {
+        "t": "Transacción (BEGIN TRAN/COMMIT/ROLLBACK)",
+        "d": "Mecanismo de un motor real para revisar el efecto de un cambio antes de confirmarlo (COMMIT) o deshacerlo por completo (ROLLBACK)."
+      },
+      {
+        "t": "Todo o nada",
+        "d": "Garantía de este simulador: si una fila afectada por un UPDATE viola una restricción, ninguna fila se modifica."
+      }
+    ]
+  },
+  "4.3": {
+    "title": "DELETE",
+    "unit_roman": "IV",
+    "unit_title": "Manipulación de Datos con DML",
+    "unit_folder": "Unidad 4 - Manipulación de Datos con DML",
+    "intro": "Esta lección cierra la Unidad 4 (Manipulación de Datos con DML) enseñando a eliminar filas con DELETE: su sintaxis WHERE, en qué se diferencia de TRUNCATE y DROP, y — como parte central del objetivo ITS 4.3 — su relación con la integridad referencial, que impide eliminar una fila mientras otra tabla la siga referenciando por clave foránea. Todos los ejemplos usan la concesionaria AutoPrisma, y cada uno de los tres temas cuenta con una actividad interactiva donde las sentencias DELETE se escriben y se ejecutan de verdad, con resultados reales.",
+    "objectives": [
+      "Escribir sentencias DELETE con WHERE para eliminar una o varias filas de una tabla.",
+      "Reconocer que WHERE es opcional y que omitirlo elimina TODAS las filas de la tabla.",
+      "Distinguir DELETE de TRUNCATE TABLE y de DROP TABLE, y elegir la correcta según la necesidad.",
+      "Explicar por qué el motor rechaza un DELETE que dejaría una clave foránea huérfana.",
+      "Resolver un DELETE bloqueado, eliminando o reasignando primero las filas dependientes en el orden correcto."
+    ],
+    "keywords": [
+      {
+        "t": "DELETE",
+        "d": "Sentencia DML que elimina filas de una tabla; admite WHERE para elegir cuáles."
+      },
+      {
+        "t": "TRUNCATE TABLE",
+        "d": "Sentencia DDL que vacía TODAS las filas de una tabla de un solo golpe; la tabla sigue existiendo."
+      },
+      {
+        "t": "DROP TABLE",
+        "d": "Sentencia DDL que elimina la tabla por completo, estructura incluida."
+      },
+      {
+        "t": "Fila huérfana",
+        "d": "Una fila cuya clave foránea apunta a una fila que ya no existe — lo que la integridad referencial impide."
+      },
+      {
+        "t": "ON DELETE CASCADE",
+        "d": "Opción de un motor real (no implementada en este simulador) que elimina automáticamente las filas hijas al eliminar la fila padre."
+      }
+    ]
+  }
+}

@@ -46,7 +46,50 @@
       { id_venta: 5, id_vehiculo: 1, id_cliente: 5, id_empleado: 2, fecha: "2025-03-18", precio_venta: 141000 },
     ],
   };
-  const db = { schema, data };
+  /* db.meta: restricciones reales del escenario (PK/NOT NULL/FK), usadas por
+     INSERT (Lección 4.1.3) para validar filas nuevas contra los datos base. */
+  const meta = {
+    sucursales: {
+      types: { id_sucursal: "INT", nombre: "VARCHAR", ciudad: "VARCHAR" },
+      notNull: ["nombre", "ciudad"],
+      pk: ["id_sucursal"],
+      unique: [],
+      fks: [],
+    },
+    empleados: {
+      types: { id_empleado: "INT", nombre: "VARCHAR", puesto: "VARCHAR", id_sucursal: "INT", comision_pct: "DECIMAL" },
+      notNull: ["nombre", "puesto", "id_sucursal"],
+      pk: ["id_empleado"],
+      unique: [],
+      fks: [{ cols: ["id_sucursal"], refTable: "sucursales", refCols: ["id_sucursal"] }],
+    },
+    clientes: {
+      types: { id_cliente: "INT", nombre: "VARCHAR", ciudad: "VARCHAR", email: "VARCHAR" },
+      notNull: ["nombre", "ciudad"],
+      pk: ["id_cliente"],
+      unique: [],
+      fks: [],
+    },
+    vehiculos: {
+      types: { id_vehiculo: "INT", marca: "VARCHAR", modelo: "VARCHAR", anio: "INT", precio: "DECIMAL", id_sucursal: "INT", disponible: "BIT" },
+      notNull: ["marca", "modelo", "anio", "precio", "id_sucursal", "disponible"],
+      pk: ["id_vehiculo"],
+      unique: [],
+      fks: [{ cols: ["id_sucursal"], refTable: "sucursales", refCols: ["id_sucursal"] }],
+    },
+    ventas: {
+      types: { id_venta: "INT", id_vehiculo: "INT", id_cliente: "INT", id_empleado: "INT", fecha: "DATE", precio_venta: "DECIMAL" },
+      notNull: ["id_vehiculo", "id_cliente", "id_empleado", "fecha", "precio_venta"],
+      pk: ["id_venta"],
+      unique: [],
+      fks: [
+        { cols: ["id_vehiculo"], refTable: "vehiculos", refCols: ["id_vehiculo"] },
+        { cols: ["id_cliente"], refTable: "clientes", refCols: ["id_cliente"] },
+        { cols: ["id_empleado"], refTable: "empleados", refCols: ["id_empleado"] },
+      ],
+    },
+  };
+  const db = { schema, data, meta };
   if (typeof module !== "undefined" && module.exports) module.exports = db;
   global.AUTOPRISMA = db;
 })(typeof window !== "undefined" ? window : globalThis);
