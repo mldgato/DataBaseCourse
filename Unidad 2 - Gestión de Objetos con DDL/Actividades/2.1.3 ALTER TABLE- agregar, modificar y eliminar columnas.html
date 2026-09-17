@@ -221,6 +221,17 @@ ALTER TABLE vehiculos ALTER COLUMN modelo VARCHAR(60);</code></pre>
       <div id="ex1"></div>
     </div></section>
     <section class="step"><div class="step-body">
+      <span class="kicker">ALTER TABLE también quita restricciones</span>
+      <h2>Eliminar una clave externa ya definida</h2>
+      <p><code>ALTER TABLE</code> no solo agrega/quita columnas: también es la instrucción con la que se elimina una restricción o clave externa ya existente.</p>
+      <pre><code>ALTER TABLE tabla DROP CONSTRAINT nombre_restriccion;
+-- variante MySQL, específica para claves externas:
+ALTER TABLE vehiculos DROP FOREIGN KEY fk_vehiculos_sucursal;</code></pre>
+      <div class="callout"><div class="ic">🔑</div><div>Para poder escribirlo hace falta que la restricción tenga <b>nombre</b> — de ahí la importancia de nombrarlas con <code>CONSTRAINT</code> al crearlas (tema 2.1.5).</div></div>
+      <div id="q2"></div>
+    </div></section>
+
+    <section class="step"><div class="step-body">
       <span class="kicker">Lo esencial</span>
       <h2>Para recordar</h2>
       <ul class="clean">
@@ -228,6 +239,7 @@ ALTER TABLE vehiculos ALTER COLUMN modelo VARCHAR(60);</code></pre>
         <li><code>DROP COLUMN</code> elimina la columna y todos sus valores, de forma permanente.</li>
         <li>Modificar el tipo de una columna existente varía por motor: <code>ALTER COLUMN</code> (ANSI/SQL Server) o <code>MODIFY COLUMN</code> (MySQL).</li>
         <li>No se puede eliminar una columna de la que dependan otros objetos (vistas, claves foráneas).</li>
+        <li>Para quitar una restricción o clave externa: <code>ALTER TABLE tabla DROP CONSTRAINT nombre;</code> (o <code>DROP FOREIGN KEY</code> en MySQL).</li>
       </ul>
       <div class="callout"><div class="ic">🎯</div><div><b>Siguiente:</b> Tema 2.1.4 — DROP TABLE, TRUNCATE y DELETE.</div></div>
     </div></section>
@@ -1443,6 +1455,12 @@ makeExerciseDDL("#ex1", {
   solution: "ALTER TABLE clientes ADD COLUMN telefono VARCHAR(15);",
   hint: "Usa ALTER TABLE clientes ADD COLUMN telefono VARCHAR(15);"
 });
+  QuizChoice("#q2", { options: [
+    {label:"ALTER TABLE;", ok:true, fb:"¡Correcto! La instrucción base para quitar una clave externa es ALTER TABLE, seguida de DROP CONSTRAINT (o DROP FOREIGN KEY en MySQL)."},
+    {label:"DELETE FOREIGN KEY;", ok:false, fb:"No existe esa sintaxis en SQL."},
+    {label:"DELETE TABLE;", ok:false, fb:"DELETE borra filas (DML), no elimina restricciones ni la tabla."},
+    {label:"ALTER FOREIGN KEY;", ok:false, fb:"No es una instrucción válida: la restricción se elimina con ALTER TABLE ... DROP CONSTRAINT/DROP FOREIGN KEY."}
+  ]});
   QuizChoice("#preg1", { options: [{label:"ADD COLUMN", ok:true, fb:"¡Correcto! Es la respuesta correcta."}, {label:"DROP COLUMN", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}, {label:"CREATE COLUMN", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}, {label:"NEW COLUMN", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}] });
   QuizChoice("#preg2", { options: [{label:"Cero.", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}, {label:"Una cadena vacía.", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}, {label:"NULL.", ok:true, fb:"¡Correcto! Es la respuesta correcta."}, {label:"El motor rechaza la operación.", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}] });
   QuizCloze("#preg3", { paragraph: "Para eliminar una columna se usa  {1} ; en MySQL, para modificar el tipo de una columna existente se usa  {2} , mientras que en SQL Server/ANSI se usa  {3} .", bank: ["DROP COLUMN", "MODIFY COLUMN", "ALTER COLUMN"], answers: ["DROP COLUMN", "MODIFY COLUMN", "ALTER COLUMN"], hint: "Revisa el tema y vuelve a intentarlo." });

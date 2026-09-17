@@ -107,9 +107,22 @@ b.push(el.code([
   "ALTER TABLE vehiculos",
   "ALTER COLUMN modelo VARCHAR(60);",
 ]));
-b.push(el.callout("Ejemplo cotidiano", "ALTER TABLE es como remodelar una casa habitada: se puede agregar un cuarto, ampliar una ventana o tapiar una puerta sin tener que demoler el edificio completo ni desalojar lo que ya vive adentro (los datos)."));
+b.push(el.h2("Eliminar una restricción o clave externa ya existente"));
+b.push(el.p("`ALTER TABLE` no solo agrega, modifica o elimina columnas: también es la instrucción que se usa para **quitar una restricción** que ya está definida en la tabla — por ejemplo, una clave foránea (Lección 1.4/2.1.5) que ya no debe seguir aplicando. La sintaxis ANSI general es:"));
+b.push(el.code([
+  "ALTER TABLE tabla",
+  "DROP CONSTRAINT nombre_restriccion;",
+]));
+b.push(el.p("Y en motores como MySQL, para el caso específico de una clave foránea, existe además la variante `DROP FOREIGN KEY`:"));
+b.push(el.code([
+  "ALTER TABLE vehiculos",
+  "DROP FOREIGN KEY fk_vehiculos_sucursal;",
+]));
+b.push(el.p("Para poder escribir cualquiera de las dos, la restricción necesita un **nombre** — de ahí la importancia de nombrar las restricciones explícitamente con la palabra clave `CONSTRAINT` al crearlas (tema 2.1.5), en vez de dejar que el motor les asigne un nombre automático difícil de adivinar después."));
+b.push(el.callout("Ejemplo cotidiano", "ALTER TABLE es como remodelar una casa habitada: se puede agregar un cuarto, ampliar una ventana o tapiar una puerta sin tener que demoler el edificio completo ni desalojar lo que ya vive adentro (los datos). Quitar una restricción es como retirar una reja que ya no hace falta: se desmonta esa pieza puntual, sin tocar el resto de la estructura."));
 b.push(el.callout("Error común", "Intentar eliminar (`DROP COLUMN`) una columna que todavía es usada por una vista, un procedimiento almacenado o una clave foránea de otra tabla: el motor rechaza el cambio porque rompería esos objetos dependientes. Antes de un `DROP COLUMN`, hay que revisar qué depende de esa columna."));
 b.push(el.callout("Buena práctica", "Haz un respaldo (Lección 1.6) antes de una modificación estructural importante, y prueba primero el `ALTER TABLE` contra un entorno de pruebas o una copia de la base. Un cambio de estructura no se deshace con un simple 'deshacer'."));
+b.push(el.callout("Listo para la certificación", "Si el examen pide 'quitar una clave externa' o 'eliminar una restricción', la instrucción base sigue siendo `ALTER TABLE` — la variación es la cláusula que sigue (`DROP CONSTRAINT` / `DROP FOREIGN KEY`), no la instrucción con la que empieza. Palabras como `DELETE FOREIGN KEY` o `ALTER FOREIGN KEY` no son sintaxis válida en ningún motor."));
 
 /* ===== 2.1.4 ===== */
 b.push(el.h1("2.1.4  DROP TABLE, y su diferencia con TRUNCATE y DELETE"));
@@ -187,10 +200,35 @@ b.push(el.table(
     ["PRIMARY KEY", "Una (puede ser compuesta)", "No", "Identificar de forma única cada fila."],
     ["UNIQUE", "Varias", "Sí, normalmente un NULL por columna", "Evitar valores repetidos en una columna que no es la clave primaria."],
     ["FOREIGN KEY", "Varias", "Sí (si la columna lo permite)", "Enlazar con la clave primaria de otra tabla."],
+    ["CHECK", "Varias", "No aplica (se ignora si el valor es NULL)", "Validar que el valor cumpla una condición arbitraria, más allá de PK/FK/UNIQUE."],
   ]
 ));
 b.push(el.callout("Error común", "Pensar que PRIMARY KEY y UNIQUE son intercambiables. Una tabla solo puede tener **una** clave primaria, y esta nunca admite NULL; en cambio puede tener **varias** columnas UNIQUE, que sí suelen admitir un valor nulo."));
-b.push(el.callout("Listo para la certificación", "Practica leer un CREATE TABLE completo — con PRIMARY KEY, FOREIGN KEY y UNIQUE mezclados — y decir para cada columna qué restricciones tiene y qué efecto produce esa combinación."));
+b.push(el.h2("CHECK: validar una condición, no solo unicidad"));
+b.push(el.p("PRIMARY KEY, FOREIGN KEY y UNIQUE resuelven identidad, enlace y no-repetición, pero ninguna valida que un valor tenga sentido de negocio. Para eso existe la restricción **CHECK**: obliga a que cada fila cumpla una condición booleana antes de aceptarse. Por ejemplo, para impedir que un vehículo se guarde con un precio negativo o en cero:"));
+b.push(el.code([
+  "CREATE TABLE vehiculos (",
+  "    id_vehiculo  INTEGER       PRIMARY KEY,",
+  "    precio       DECIMAL(10,2) NOT NULL CHECK (precio > 0),",
+  "    ...",
+  ");",
+]));
+b.push(el.p("En general, cuando el objetivo ITS o el examen preguntan de forma abstracta '¿qué funcionalidad garantiza que los valores de una columna sean válidos?', la respuesta es, en términos generales, **una restricción** (constraint) — y CHECK es la más flexible de todas, porque no se limita a unicidad ni a existencia en otra tabla, sino a cualquier condición que se pueda expresar como una comparación."));
+b.push(el.h2("Nombrar una restricción explícitamente: CONSTRAINT"));
+b.push(el.p("Hasta aquí, cada restricción se declaró de forma **inline** (pegada a la columna) o **sin nombre propio** (como `PRIMARY KEY (id_vehiculo, id_promocion)` al final). En ambos casos el motor le asigna un nombre automático interno. La palabra clave **CONSTRAINT**, dentro de un `CREATE TABLE`, permite ponerle **un nombre elegido por quien diseña la tabla** a cualquier restricción — y es indispensable si después se necesita eliminarla con `ALTER TABLE ... DROP CONSTRAINT` (tema 2.1.3), porque sin un nombre conocido no hay forma de referirse a ella:"));
+b.push(el.code([
+  "CREATE TABLE promociones (",
+  "    id_promocion   INTEGER      NOT NULL,",
+  "    id_vehiculo    INTEGER,",
+  "    descuento_pct  DECIMAL(5,2) NOT NULL,",
+  "    CONSTRAINT pk_promociones PRIMARY KEY (id_promocion),",
+  "    CONSTRAINT fk_promociones_vehiculo FOREIGN KEY (id_vehiculo)",
+  "        REFERENCES vehiculos(id_vehiculo)",
+  ");",
+]));
+b.push(el.p("La sintaxis general es siempre la misma: `CONSTRAINT nombre_elegido tipo_de_restricción (...)`. Nada cambia en el comportamiento de PRIMARY KEY/FOREIGN KEY/UNIQUE/CHECK al nombrarlas así — solo se vuelve más fácil referirse a ellas después."));
+b.push(el.callout("Buena práctica", "Nombra tus restricciones con un prefijo que indique el tipo — `pk_`, `fk_`, `uq_`, `chk_` — seguido de la tabla (y, si aplica, la columna). Así, un mensaje de error o un `ALTER TABLE ... DROP CONSTRAINT` identifica de inmediato qué restricción es, en vez de depender del nombre genérico que asigna el motor por defecto."));
+b.push(el.callout("Listo para la certificación", "El examen puede pedir identificar qué palabras clave son válidas dentro de un `CREATE TABLE` (por ejemplo, entre PRIMARY KEY, CONSTRAINT, INSERT INTO, ORDER BY). PRIMARY KEY y CONSTRAINT sí pertenecen ahí — INSERT INTO agrega datos (DML) y ORDER BY ordena resultados de una consulta, ninguna de las dos define estructura. Practica leer un CREATE TABLE completo — con PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK y CONSTRAINT nombrado mezclados — y decir para cada columna qué restricciones tiene y qué efecto produce esa combinación."));
 
 /* ===== Resumen ===== */
 b.push(el.h1("Resumen de la lección"));

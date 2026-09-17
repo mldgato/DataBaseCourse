@@ -217,12 +217,20 @@ textarea.sql:focus{outline:none;border-color:var(--brand);box-shadow:var(--ring)
       <div id="q1"></div>
     </div></section>
     <section class="step"><div class="step-body">
+      <span class="kicker">Un distractor común en el examen</span>
+      <h2>Procedimiento, vista, función... ¿o desencadenador?</h2>
+      <p>El examen a veces agrega un cuarto objeto como opción incorrecta: el <b>desencadenador</b> (trigger). A diferencia del procedimiento (se invoca a mano con CALL), el desencadenador se ejecuta <b>automáticamente</b> cuando ocurre un evento sobre una tabla — un INSERT, UPDATE o DELETE — sin que nadie lo llame.</p>
+      <p>AutoPrisma escribe una serie de instrucciones SQL que arman un reporte complejo y lo envían por correo. El equipo quiere poder ejecutar ese código <b>manualmente</b>, cuando lo necesite. ¿Qué objeto deben usar para guardarlo?</p>
+      <div id="q2"></div>
+    </div></section>
+    <section class="step"><div class="step-body">
       <span class="kicker">Lo esencial</span>
       <h2>Para recordar</h2>
       <ul class="clean">
         <li>Se invoca con CALL, aparte de cualquier consulta → <b>procedimiento</b>.</li>
         <li>Se usa dentro de un SELECT o WHERE, como si fuera un valor → <b>función</b>.</li>
         <li>Puede tener parámetros OUT → <b>procedimiento</b>. Siempre entrega un valor con RETURN → <b>función</b>.</li>
+        <li>Se ejecuta automáticamente ante un evento (INSERT/UPDATE/DELETE), sin invocación manual → <b>desencadenador (trigger)</b>, no un procedimiento ni una función.</li>
         <li>Ante cualquier escenario: ¿se invoca aparte, o se necesita como valor dentro de otra consulta?</li>
       </ul>
       <div class="callout"><div class="ic">🎯</div><div>Con esto cierra la Lección 2.3. Siguiente: Lección 2.4 — Índices clustered y non-clustered.</div></div>
@@ -2144,6 +2152,12 @@ QuizChoice('#q1', { options: [
   {label:'Crear un procedimiento y ejecutarlo aparte con CALL para cada vehículo', ok:false, fb:'No es práctico: habría que llamar el procedimiento fila por fila, y un procedimiento no se puede usar dentro de un SELECT.'},
   {label:'Crear una función que reciba el precio y el porcentaje, y usarla dentro del SELECT del reporte', ok:true, fb:'Correcto: se necesita un valor calculado fila por fila dentro de una consulta más grande — el caso típico de una función.'},
   {label:'Calcular el descuento manualmente y escribirlo a mano en cada fila del reporte', ok:false, fb:'Funciona una vez, pero no se actualiza si cambian los precios ni se puede reutilizar en otro reporte.'}
+]});
+QuizChoice('#q2', { options: [
+  {label:'Procedimiento almacenado', ok:true, fb:'Correcto: un procedimiento agrupa varias instrucciones y se ejecuta ("se llama") manualmente cuando se necesita — justo lo que pide el equipo.'},
+  {label:'Vista', ok:false, fb:'Una vista guarda una sola consulta de lectura, no una serie de instrucciones que además envían un correo.'},
+  {label:'Función', ok:false, fb:'Una función se usa dentro de una expresión y entrega un único valor — no es adecuada para una serie de pasos que se invocan aparte.'},
+  {label:'Desencadenador (trigger)', ok:false, fb:'Un desencadenador se ejecuta automáticamente ante un evento (INSERT/UPDATE/DELETE), no cuando alguien lo llama a mano — justo lo contrario de lo que pide el equipo.'}
 ]});
   /* PREGUNTAS-LECCION:INVOCATIONS:BEGIN */
   QuizChoice("#preg1", { options: [{label:"Obtener la lista completa de vehículos disponibles de una sucursal.", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}, {label:"Calcular el precio con descuento de cada vehículo dentro de un SELECT.", ok:true, fb:"¡Correcto! Es la respuesta correcta."}, {label:"Ejecutar una operación que entrega dos parámetros OUT.", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}, {label:"Invocar una acción aparte con CALL.", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}] });

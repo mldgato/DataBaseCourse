@@ -221,6 +221,17 @@ CROSS JOIN sucursales s;</code></pre>
       <div id="ex1"></div>
     </div></section>
     <section class="step"><div class="step-body">
+      <span class="kicker">Un disfraz del CROSS JOIN</span>
+      <h2>La forma antigua: tablas separadas por coma</h2>
+      <p>Antes de que existiera la palabra <code>JOIN</code>, la única forma de combinar tablas era listarlas separadas por coma en el <code>FROM</code>. Esa sintaxis sigue siendo válida y produce <b>el mismo producto cartesiano</b> si no hay una condición en el <code>WHERE</code>:</p>
+      <pre><code>SELECT e.nombre, s.nombre
+FROM empleados e, sucursales s;
+-- Equivale exactamente a: FROM empleados e CROSS JOIN sucursales s;</code></pre>
+      <div class="callout"><div class="ic">🎭</div><div>Nada en la sentencia dice "CROSS JOIN" — hay que reconocer el patrón: dos (o más) tablas separadas por coma en el FROM, sin WHERE que las relacione, es un producto cartesiano disfrazado.</div></div>
+      <div id="q2"></div>
+    </div></section>
+
+    <section class="step"><div class="step-body">
       <span class="kicker">Lo esencial</span>
       <h2>Para recordar</h2>
       <ul class="clean">
@@ -228,6 +239,7 @@ CROSS JOIN sucursales s;</code></pre>
         <li>El resultado tiene N × M filas (N filas de una tabla, M de la otra).</li>
         <li>Sirve para generar todas las combinaciones posibles entre dos conjuntos.</li>
         <li>Un resultado con muchas más filas de las esperadas suele indicar un JOIN sin ON por accidente.</li>
+        <li><code>FROM tabla1, tabla2</code> sin WHERE (la forma antigua, sin la palabra JOIN) también es un producto cartesiano.</li>
       </ul>
       <div class="callout"><div class="ic">🎯</div><div><b>Siguiente:</b> Tema 3.1.10 — Self join (auto-combinación).</div></div>
     </div></section>
@@ -2712,6 +2724,12 @@ makeExercise("#ex1", {
   solution: "SELECT v.marca, s.nombre FROM vehiculos v CROSS JOIN sucursales s;",
   hint: "FROM vehiculos v CROSS JOIN sucursales s (sin ON)"
 });
+QuizChoice('#q2', { options: [
+  {label:'Combinación de igualdad', ok:false, fb:'No: no hay ninguna condición de igualdad entre columnas de las dos tablas.'},
+  {label:'Producto cartesiano', ok:true, fb:'¡Correcto! Listar dos tablas separadas por coma, sin WHERE ni JOIN...ON, genera el producto cartesiano: cada fila de una se combina con todas las de la otra.'},
+  {label:'Intersección', ok:false, fb:'No: una intersección devuelve solo las filas que ambos conjuntos tienen en común, no todas las combinaciones.'},
+  {label:'Combinación externa', ok:false, fb:'No: una combinación externa (LEFT/RIGHT/FULL) conserva filas sin pareja usando NULL; aquí no hay ninguna condición de pareja que evaluar.'}
+]});
   /* PREGUNTAS-LECCION:INVOCATIONS:BEGIN */
   QuizChoice("#preg1", { options: [{label:"9", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}, {label:"6", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}, {label:"18", ok:true, fb:"¡Correcto! Es la respuesta correcta."}, {label:"3", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}] });
   QuizCloze("#preg2", { paragraph: "Un CROSS JOIN combina cada fila de una tabla con  {1}  fila de la otra, sin ninguna cláusula  {2} . También se le conoce como producto  {3} .", bank: ["cada", "ON", "cartesiano"], answers: ["cada", "ON", "cartesiano"], hint: "Revisa el tema y vuelve a intentarlo." });

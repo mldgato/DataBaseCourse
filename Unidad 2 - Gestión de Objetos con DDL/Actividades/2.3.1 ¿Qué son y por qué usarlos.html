@@ -224,11 +224,18 @@ END;</code></pre>
       <div id="q1"></div>
     </div></section>
     <section class="step"><div class="step-body">
+      <span class="kicker">Una razón más: rendimiento</span>
+      <h2>¿Ayuda un procedimiento a que la base de datos responda más rápido?</h2>
+      <p>Además de reutilización, consistencia y parámetros, un procedimiento almacenado tiene un beneficio adicional: en un motor real, su plan de ejecución se <b>compila una sola vez</b> y se <b>reutiliza</b> en las siguientes llamadas, en vez de que el motor analice el SQL desde cero cada vez. Y como la aplicación envía una sola instrucción (<code>CALL</code>) en lugar de varias sentencias sueltas, también se reduce el <b>tráfico de red</b>.</p>
+      <div id="q3"></div>
+    </div></section>
+    <section class="step"><div class="step-body">
       <span class="kicker">Lo esencial</span>
       <h2>Para recordar</h2>
       <ul class="clean">
         <li>Un <b>procedimiento almacenado</b> guarda sentencias SQL con un nombre; se ejecuta con <code>CALL</code>.</li>
         <li>Se usa por varias razones: <b>reutilización</b>, <b>consistencia</b> entre quienes lo usan, y poder recibir <b>parámetros</b> distintos en cada llamada.</li>
+        <li><b>Rendimiento</b>: su plan de ejecución se compila una vez y se reutiliza, y una sola llamada CALL reduce el tráfico de red frente a varias sentencias sueltas.</li>
         <li>Una <b>función</b> es parecida, pero siempre entrega un único valor y se usa dentro de otra consulta (se explica a fondo en 2.3.3–2.3.4).</li>
         <li>No confundir con una vista: una vista se consulta como tabla; un procedimiento se invoca aparte, con CALL.</li>
       </ul>
@@ -2143,6 +2150,11 @@ QuizChoice('#q1', { options: [
   {label:'Un procedimiento guarda una copia de los datos para que las consultas sean más rápidas', ok:false, fb:'No: un procedimiento no guarda datos, guarda sentencias SQL que se ejecutan cada vez que se hace CALL.'},
   {label:'Un procedimiento permite reutilizar lógica SQL, obtener resultados consistentes y adaptar el resultado con parámetros distintos en cada llamada', ok:true, fb:'Correcto: reutilización, consistencia y parámetros son las razones principales para usar un procedimiento.'},
   {label:'Un procedimiento reemplaza por completo a las tablas: ya no hacen falta las tablas originales', ok:false, fb:'No: un procedimiento sigue leyendo y operando sobre las tablas reales; no las sustituye.'}
+]});
+QuizChoice('#q3', { options: [
+  {label:'Mejorar el rendimiento', ok:true, fb:'¡Correcto! El plan de ejecución se compila una vez y se reutiliza, y una sola llamada CALL reduce el tráfico de red frente a varias instrucciones sueltas.'},
+  {label:'Minimizar el espacio de almacenamiento', ok:false, fb:'No: un procedimiento guarda lógica SQL, no reduce el tamaño de los datos almacenados.'},
+  {label:'Omitir los requisitos de distinción entre mayúsculas y minúsculas', ok:false, fb:'No tiene relación: eso depende de la configuración de collation del motor, no de usar procedimientos.'}
 ]});
   /* PREGUNTAS-LECCION:INVOCATIONS:BEGIN */
   QuizChoice("#preg1", { options: [{label:"Una tabla virtual que guarda un SELECT y no almacena filas propias.", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}, {label:"Un bloque de sentencias SQL guardado con un nombre en la base de datos, que se ejecuta con CALL.", ok:true, fb:"¡Correcto! Es la respuesta correcta."}, {label:"Un índice que acelera las búsquedas sobre una columna.", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}, {label:"Una restricción que impide insertar valores duplicados.", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}] });

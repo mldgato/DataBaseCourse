@@ -217,6 +217,18 @@ textarea.sql:focus{outline:none;border-color:var(--brand);box-shadow:var(--ring)
       <div id="q1"></div>
     </div></section>
     <section class="step"><div class="step-body">
+      <span class="kicker">Más allá de PK/FK/UNIQUE</span>
+      <h2>CHECK y restricciones nombradas con CONSTRAINT</h2>
+      <p><code>CHECK</code> valida una condición arbitraria (no solo unicidad o existencia en otra tabla): por ejemplo, que un precio nunca sea negativo. Y la palabra clave <code>CONSTRAINT</code> permite ponerle un <b>nombre elegido por ti</b> a cualquier restricción, en vez de dejar que el motor le asigne uno automático.</p>
+      <pre><code>CREATE TABLE vehiculos (
+    id_vehiculo  INTEGER       ,
+    precio       DECIMAL(10,2) NOT NULL CHECK (precio > 0),
+    CONSTRAINT pk_vehiculos PRIMARY KEY (id_vehiculo)
+);</code></pre>
+      <div class="callout"><div class="ic">🏷️</div><div>Nombrar una restricción con <code>CONSTRAINT</code> es indispensable si luego necesitas eliminarla con <code>ALTER TABLE ... DROP CONSTRAINT</code> (tema 2.1.3) — sin nombre, no hay forma de referirte a ella.</div></div>
+      <div id="q2"></div>
+    </div></section>
+    <section class="step"><div class="step-body">
       <span class="kicker">Compruébalo tú</span>
       <h2>Crea la tabla <code>promociones</code> con sus tres restricciones</h2>
       <p>Crea <code>promociones</code> con: <code>id_promocion</code> (INTEGER, clave primaria), <code>descripcion</code> (VARCHAR(100), obligatoria y única) y <code>id_vehiculo</code> (INTEGER, clave foránea hacia <code>vehiculos(id_vehiculo)</code>).</p>
@@ -229,6 +241,8 @@ textarea.sql:focus{outline:none;border-color:var(--brand);box-shadow:var(--ring)
         <li><code>PRIMARY KEY</code>: identifica de forma única cada fila; una por tabla; nunca admite NULL.</li>
         <li><code>UNIQUE</code>: evita valores repetidos en una columna que no es la clave primaria; puede haber varias.</li>
         <li><code>FOREIGN KEY ... REFERENCES</code>: enlaza una columna con la clave primaria de otra tabla.</li>
+        <li><code>CHECK</code>: valida una condición arbitraria (p. ej. <code>precio > 0</code>), más allá de unicidad o existencia en otra tabla.</li>
+        <li><code>CONSTRAINT nombre tipo (...)</code>: le pone un nombre elegido por ti a cualquier restricción — necesario para poder eliminarla después con <code>ALTER TABLE ... DROP CONSTRAINT</code>.</li>
       </ul>
       <div class="callout"><div class="ic">🎯</div><div>Con esto cierra la Lección 2.1. Siguiente: Lección 2.2 — Vistas.</div></div>
     </div></section>
@@ -1442,6 +1456,15 @@ QuizChoice('#q1', { options: [
   {label:'UNIQUE puede repetirse en varias columnas y admitir un NULL cada una', ok:true, fb:'Correcto: a diferencia de PRIMARY KEY, puede haber varias columnas UNIQUE.'},
   {label:'PRIMARY KEY admite NULL si la columna lo permite', ok:false, fb:'No: la clave primaria nunca admite NULL, sin excepción.'}
 ]});
+QuizMulti('#q2', {
+  options: [
+    {label:'PRIMARY KEY', ok:true},
+    {label:'CONSTRAINT', ok:true},
+    {label:'INSERT INTO', ok:false},
+    {label:'ORDER BY', ok:false}
+  ],
+  hint: 'PRIMARY KEY y CONSTRAINT definen estructura dentro de CREATE TABLE. INSERT INTO agrega datos (DML) y ORDER BY ordena resultados de una consulta — ninguna de las dos pertenece a un CREATE TABLE.'
+});
 makeExerciseDDL("#ex1", {
   table: "promociones",
   starter: "CREATE TABLE promociones (\n    -- escribe aquí las columnas y restricciones\n);",

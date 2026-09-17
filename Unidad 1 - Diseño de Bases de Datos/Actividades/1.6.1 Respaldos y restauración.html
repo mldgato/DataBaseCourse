@@ -207,6 +207,24 @@ textarea.sql:focus{outline:none;border-color:var(--brand);box-shadow:var(--ring)
     </div></section>
 
     <section class="step"><div class="step-body">
+      <span class="kicker">No todos los respaldos copian lo mismo</span>
+      <h2>Tres tipos de respaldo</h2>
+      <p>El examen distingue con precisión estos tres tipos — confundirlos es el error más común del tema:</p>
+      <ul class="clean">
+        <li><b>Completo:</b> copia <b>todos</b> los datos de la base de datos.</li>
+        <li><b>Diferencial:</b> copia solo lo que cambió <b>después del último respaldo completo</b> (no todos los datos).</li>
+        <li><b>Registro de transacciones:</b> copia únicamente las transacciones desde el último respaldo del registro — el más ligero, permite restaurar a un punto exacto en el tiempo.</li>
+      </ul>
+      <div class="callout"><div class="ic">⚠️</div><div>Solo el <b>completo</b> respalda "todos los datos". Tanto el diferencial como el de registro de transacciones son parciales — la trampa clásica del examen es tratarlos como si fueran completos.</div></div>
+    </div></section>
+
+    <section class="step"><div class="step-body">
+      <span class="kicker">Compruébalo tú</span>
+      <h2>¿Completo, diferencial o registro de transacciones?</h2>
+      <div id="tipos"></div>
+    </div></section>
+
+    <section class="step"><div class="step-body">
       <span class="kicker">Compruébalo tú</span>
       <h2>Respaldo, restauración o buena práctica</h2>
       <div id="quiz"></div>
@@ -624,6 +642,17 @@ textarea.sql:focus{outline:none;border-color:var(--brand);box-shadow:var(--ring)
 </script>
 <script>
 window.Xp.init({id:"its-bd-1.6.1", title:"Respaldos y restauración"});
+QuizSort('#tipos', {
+    cats: [{id:'completo', label:'Completo'}, {id:'diferencial', label:'Diferencial'}, {id:'log', label:'Registro de transacciones'}],
+    items: [
+      {label:'Copia toda la base de datos', cat:'completo'},
+      {label:'Copia solo lo modificado después del último respaldo completo', cat:'diferencial'},
+      {label:'Copia únicamente las transacciones desde el último respaldo del registro', cat:'log'},
+      {label:'Es el respaldo más pesado y lento de los tres', cat:'completo'},
+      {label:'Permite restaurar hasta un punto exacto en el tiempo', cat:'log'}
+    ],
+    hint: 'Solo el completo cubre TODOS los datos. El diferencial se mide siempre contra el último completo; el de registro de transacciones es el más ligero y frecuente.'
+  });
 QuizSort('#quiz', {
     cats: [{id:'res', label:'Respaldo'}, {id:'rest', label:'Restauración'}, {id:'bp', label:'Buena práctica'}],
     items: [
