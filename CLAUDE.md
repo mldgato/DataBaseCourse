@@ -504,3 +504,18 @@ Resumen:
   - **Forma elegida como canónica: NFC** (la que produce un teclado en Windows/Linux, la que recomienda git/GitHub en general). Se abandona la elección anterior de NFD porque esa forma solo la produce el filesystem de macOS — mantenerla como estándar garantizaba que cada vez que alguien editara/guardara algo desde Windows se reintrodujera la duplicación, que es justo lo que pasó.
   - **Cómo evitar que vuelva a pasar:** nunca `git add -A` / `git add .` a ciegas después de un `git rm --cached` de este tipo — revisar primero qué archivos "nuevos" está por trackear (`git status`, o `git diff --cached --stat`) y confirmar que no sean la variante Unicode que ya se había quitado. Si alguien edita este curso desde macOS y crea carpetas/archivos con tilde o ñ, verificar con el diagnóstico de arriba antes de hacer push.
 - **`.gitignore` agregado 2026-09-03**: `.DS_Store` y archivos de macOS, `node_modules/`, `__pycache__/`. Los `.DS_Store` que ya estaban trackeados se quitaron del índice (`git rm --cached`). `_generadores/node_modules/` (2218 archivos) sigue trackeado en el historial por ahora — no se tocó porque no fue parte de lo que pidió el usuario; si se pide limpiarlo, usar `git rm -r --cached _generadores/node_modules` (ya quedará ignorado hacia adelante gracias al `.gitignore`).
+
+---
+
+## 13. Videos por tema (decisión del usuario, 2026-09-19)
+
+Además de Teoría, Preguntas, Actividades y Contenido HTML, **cada tema `X.Y.Z` tendrá un video** de 2–3 min (voz en off + motion graphics). Son **90 videos** (U1: 35 · U2: 17 · U3: 24 · U4: 8 · U5: 6); los nodos "X.Y Descripción" NO llevan video.
+
+- **Guía completa (LEER antes de producir cualquier video): `Videos/GUIA_PRODUCCION_VIDEOS.md`.** Herramientas: `_video_kit/` (`kit.py`, plantilla). **Control de avance: `Videos/CONTROL_VIDEOS.md`** (generado desde `Videos/control_videos.json`; consultar con `python3 _video_kit/kit.py status` / `next`).
+- **No producir videos por iniciativa propia:** solo cuando el usuario lo pide ("haz el video del tema 1.0.2", "los siguientes 3", "¿qué falta?"). El guion SIEMPRE se muestra y el usuario lo aprueba ANTES de generar la voz (gasta créditos de ElevenLabs).
+- **Estructura fija de cada video:** intro de **3 s** con `LogoCurso.png` (raíz) → contenido (narración) → cierre de ~4.6 s con el logo de **ETC Iberoamérica** (`etc_iberoamerica_logo.svg`, raíz), ambos sobre fondo claro (los logos son oscuros). Ya integrados en `_video_kit/template/`.
+- **Voz:** ElevenLabs `eleven_v3`, voz **Daniel** hasta que el usuario avise que cambia (va a pasar a un plan de pago). Español neutro/México, sin acento ni giros de España; moneda "dólares" aunque el Word diga "quetzales".
+- **Los `.mp4` y `.mp3` NO se suben a git** (viven solo en OneDrive; `.gitignore` ya lo cubre y protege `.env`/`.ENV`). Sí se versionan guiones, composiciones, control y `_video_kit/`.
+- **Estado al 2026-09-19:** piloto 1.0.1 hecho y aprobado (`hecho_sin_marco`: sin intro/cierre, el usuario decidió dejarlo así por ahora); el resto pendiente (0/90 con marco). El kit fue probado de extremo a extremo con un tema de prueba (intro, contenido, cierre, audio desfasado, verificación).
+- **Otra computadora (Windows):** la producción se hará en una PC Windows distinta; checklist de puesta en marcha en la guía §12 (crear `.env` a mano, `python _video_kit/kit.py setup`, `doctor`, `selftest`). Los `.mp4`/`.mp3`/`.env`/`entorno/` no viajan por git. El kit es multiplataforma pero **no se probó en Windows**. En Windows todos los comandos usan `python`, no `python3`.
+- Trampa conocida: el render de HyperFrames recorta el audio; `kit.py render` ya lo corrige. Más trampas y sus soluciones en la guía §8.

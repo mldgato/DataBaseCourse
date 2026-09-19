@@ -1,0 +1,105 @@
+{
+  "intro": {
+    "subtitle": "DISEÑO ESTRUCTURAL",
+    "title": "Normalización de Bases de Datos",
+    "description": "El proceso de organizar datos para minimizar la redundancia y evitar anomalías estructurales.",
+    "bullet": "Reglas fundamentales (1FN, 2FN, 3FN)"
+  },
+  "objective": {
+    "title": "El Objetivo Principal",
+    "bigText": "Cero",
+    "subText": "Redundancia.",
+    "description": "Cada dato debe existir en un solo lugar."
+  },
+  "rules": [
+    {
+      "id": "1fn",
+      "subtitle": "PRIMERA FORMA NORMAL",
+      "title": "1FN: Valores Atómicos",
+      "incorrect": {
+        "title": "Diseño Incorrecto",
+        "tableName": "Alumnos",
+        "headers": ["ID", "Nombre", "Cursos"],
+        "rows": [["1", "Juan", "Matemáticas, Física"]],
+        "note": "Error: Múltiples valores en una sola celda."
+      },
+      "correct": {
+        "title": "Diseño en 1FN",
+        "tableName": "Alumnos_Cursos",
+        "headers": ["ID_Alumno", "Curso"],
+        "rows": [["1", "Matemáticas"], ["1", "Física"]],
+        "note": "Solución: Un valor indivisible por celda."
+      }
+    },
+    {
+      "id": "2fn",
+      "subtitle": "SEGUNDA FORMA NORMAL",
+      "title": "2FN: Sin Dependencias Parciales",
+      "incorrect": {
+        "title": "INCORRECTO",
+        "tableDesc": "Tabla: Calificaciones (Clave Primaria Compuesta: ID_Alumno + ID_Clase)",
+        "fields": "[ID_Alumno, ID_Clase, Nombre_Alumno, Nota]",
+        "highlight": "Nombre_Alumno"
+      },
+      "correct": {
+        "title": "CORRECTO (2FN)",
+        "tables": [
+          {
+            "name": "Alumnos",
+            "fields": "[ID_Alumno, Nombre_Alumno]"
+          },
+          {
+            "name": "Calificaciones",
+            "fields": "[ID_Alumno, ID_Clase, Nota]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3fn",
+      "subtitle": "TERCERA FORMA NORMAL",
+      "title": "3FN: Sin Dependencias Transitivas",
+      "incorrect": {
+        "title": "PROBLEMA",
+        "flow": "Profesor → Departamento_ID → Ubicación_Edificio",
+        "note": "La ubicación depende del departamento, no del profesor."
+      },
+      "correct": {
+        "title": "SOLUCIÓN",
+        "tables": [
+          {
+            "name": "Profesores",
+            "fields": "[ID, Nombre, Dept_ID]"
+          },
+          {
+            "name": "Departamentos",
+            "fields": "[Dept_ID, Nombre_Dept, Ubicación]"
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "title": "Resumen de Normalización",
+    "cards": [
+      {
+        "number": "1",
+        "title": "Primera Forma Normal",
+        "text": "Garantiza atomicidad. Cada columna contiene un único valor indivisible."
+      },
+      {
+        "number": "2",
+        "title": "Segunda Forma Normal",
+        "text": "Elimina dependencias parciales. Atributos dependen de toda la clave primaria."
+      },
+      {
+        "number": "3",
+        "title": "Tercera Forma Normal",
+        "text": "Elimina dependencias transitivas. Ningún atributo depende de otro no clave."
+      }
+    ]
+  },
+  "outro": {
+    "text": "Bases de datos eficientes,\níntegras y escalables."
+  }
+}
