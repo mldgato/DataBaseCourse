@@ -15,6 +15,7 @@ UNITS = {
     "2": ("II", "Gestión de Objetos con DDL", "Unidad 2 - Gestión de Objetos con DDL"),
     "3": ("III", "Recuperación de Datos", "Unidad 3 - Recuperación de Datos"),
     "4": ("IV", "Manipulación de Datos con DML", "Unidad 4 - Manipulación de Datos con DML"),
+    "5": ("V", "Solución de Problemas", "Unidad 5 - Solución de Problemas"),
 }
 
 LESSONS = [
@@ -22,6 +23,7 @@ LESSONS = [
     "2.1", "2.2", "2.3", "2.4",
     "3.1", "3.2", "3.3",
     "4.1", "4.2", "4.3",
+    "5.1", "5.2", "5.3",
 ]
 
 

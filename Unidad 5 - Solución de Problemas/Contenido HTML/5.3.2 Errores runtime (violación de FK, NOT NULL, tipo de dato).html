@@ -1,0 +1,117 @@
+<style>
+#p532 .p532-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p532 .p532-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p532 .p532-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p532 .p532-card.is-flipped .p532-card-inner{transform:rotateY(180deg);}
+#p532 .p532-card-front,#p532 .p532-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p532 .p532-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p532 .p532-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p532 .p532-card:hover .p532-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p532 .p532-card.is-flipped:hover .p532-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p532 .p532-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p532 .p532-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p532 .p532-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p532 .p532-card-back p:last-child{margin-bottom:0;}
+#p532 .p532-card-back strong{color:#123a5c;}
+</style>
+<div id="p532" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
+<h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">5.3.2  Errores runtime (violación de FK, NOT NULL, tipo de dato)</h2>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Una sentencia DML puede estar perfectamente escrita y aun así fallar al ejecutarse, porque violaría una restricción de la tabla: una clave foránea que no existe, una columna obligatoria sin valor, o un tipo de dato incompatible. Estos son los errores en tiempo de ejecución más importantes del curso, porque son también los más comunes en un entorno de trabajo real — y los que el examen de certificación presenta tal como los reporta un motor real.</p>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Violación de clave foránea (FOREIGN KEY)</h3>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Ya se estudió desde dos ángulos: al INSERTAR una fila hija con una FK que no existe (Lección 4.1.3), y al intentar ELIMINAR una fila padre todavía referenciada (Lección 4.3.3). Esta lección los junta y los conecta con el formato de error de un motor real.</p>
+<h4 style="margin:18px 0 6px;color:#123a5c;font-size:16px;font-weight:700;">Caso A: INSERT con una clave foránea que no existe</h4>
+<pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">INSERT INTO empleados (id_empleado, nombre, puesto, id_sucursal, comision_pct)
+VALUES (7, 'Gaby Ruiz', 'Vendedor', 9, 3);
+-- En este simulador:
+-- "El valor (9) para la clave foránea (id_sucursal) no existe en 'sucursales'
+--  (id_sucursal). Inserta primero la fila referenciada, o revisa el valor."</code></pre>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">AutoPrisma solo tiene sucursales 1, 2 y 3 (Unidad 1). No existe la sucursal 9, así que la fila nueva de <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">empleados</code> quedaría con una clave foránea apuntando a nada — el motor la rechaza antes de insertarla.</p>
+<h4 style="margin:18px 0 6px;color:#123a5c;font-size:16px;font-weight:700;">Caso B: DELETE de una fila padre todavía referenciada</h4>
+<pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">DELETE FROM sucursales WHERE id_sucursal = 1;
+-- En este simulador:
+-- "No se puede eliminar esta fila de 'sucursales': todavía hay filas en
+--  'empleados' que la referencian (empleados.id_sucursal → sucursales.id_sucursal).
+--  Elimina primero esas filas, o actualiza su clave foránea."</code></pre>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Cómo se ve el mismo error en un motor real</h3>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">El examen de certificación muestra estos errores en el formato de un motor como SQL Server, con un código de mensaje. Reconocer el patrón —qué tabla, qué columna, qué dirección de la relación— es lo que se evalúa, no memorizar el número exacto:</p>
+<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Situación</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>En este simulador</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>En SQL Server (motor real)</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>INSERT/UPDATE con FK que no existe</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>"El valor (...) para la clave foránea (...) no existe en '...'"</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Msg 547, Level 16: The INSERT statement conflicted with the FOREIGN KEY constraint. The conflict occurred in database, table 'sucursales', column 'id_sucursal'.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DELETE de una fila todavía referenciada</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>"No se puede eliminar esta fila: todavía hay filas en '...' que la referencian"</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Msg 547, Level 16: The DELETE statement conflicted with the REFERENCE constraint. The conflict occurred in database, table 'empleados', column 'id_sucursal'.</strong></td></tr></table>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">En SQL Server, ambos casos comparten el mismo número (<strong style="color:#123a5c;font-weight:700;">Msg 547</strong>), porque los dos son, en el fondo, la misma regla —la integridad referencial— vista desde dos direcciones distintas: no crear una fila hija huérfana, y no dejar huérfana una fila hija que ya existe. La palabra clave para distinguirlos en el mensaje es el verbo (INSERT/UPDATE vs. DELETE) y qué tabla aparece nombrada: la tabla que causa el conflicto.</p>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Violación de NOT NULL</h3>
+<pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">INSERT INTO sucursales (id_sucursal, nombre)
+VALUES (4, 'AutoPrisma Este');
+-- En este simulador:
+-- "La columna 'ciudad' de 'sucursales' es NOT NULL, pero no se le dio
+--  un valor (quedó en NULL)."
+-- En SQL Server: Msg 515, Level 16: Cannot insert the value NULL into
+-- column 'ciudad', table 'sucursales'; column does not allow nulls.</code></pre>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;"><code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">ciudad</code> es una columna obligatoria de <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">sucursales</code> (Unidad 1, Lección 1.3) y no se incluyó en la lista de columnas del INSERT, así que su valor quedaría en NULL — violando la restricción NOT NULL.</p>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Error de tipo de dato</h3>
+<pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">INSERT INTO vehiculos (id_vehiculo, marca, modelo, anio, precio, id_sucursal, disponible)
+VALUES (9, 'Toyota', 'Yaris', 'dos mil veinticuatro', 120000, 1, 1);
+-- El valor 'dos mil veinticuatro' no es un número: anio espera un entero (INTEGER).</code></pre>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Cada columna tiene un tipo de dato declarado en su CREATE TABLE (Unidad 1, Lección 1.3): intentar guardar texto en una columna numérica —o un texto que no tiene el formato esperado en una columna de fecha— produce un error de tipo, ya sea al momento de escribir el valor o, en algunos motores, de forma silenciosa con datos incorrectos (por eso la certificación insiste en revisar SIEMPRE el tipo antes de insertar o actualizar).</p>
+<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Restricción violada</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Pista en el mensaje</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Solución</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>FOREIGN KEY</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>menciona 'clave foránea' o 'FOREIGN KEY constraint' + el nombre de la tabla referenciada</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Insertar primero la fila padre, o corregir el valor de la FK.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>NOT NULL</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>menciona 'NOT NULL' o 'cannot insert the value NULL' + el nombre de la columna</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Incluir un valor válido para esa columna en el INSERT/UPDATE.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Tipo de dato</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>el valor no tiene el formato esperado (texto en vez de número, por ejemplo)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Corregir el valor para que coincida con el tipo declarado de la columna.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p532-cards">
+<div class="p532-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p532-card-inner">
+<div class="p532-card-front">
+<div class="p532-card-title">FOREIGN KEY</div>
+<div class="p532-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p532-card-back">
+<p><strong>Pista en el mensaje:</strong> menciona 'clave foránea' o 'FOREIGN KEY constraint' + el nombre de la tabla referenciada</p><p><strong>Solución:</strong> Insertar primero la fila padre, o corregir el valor de la FK.</p>
+</div>
+</div>
+</div>
+<div class="p532-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p532-card-inner">
+<div class="p532-card-front">
+<div class="p532-card-title">NOT NULL</div>
+<div class="p532-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p532-card-back">
+<p><strong>Pista en el mensaje:</strong> menciona 'NOT NULL' o 'cannot insert the value NULL' + el nombre de la columna</p><p><strong>Solución:</strong> Incluir un valor válido para esa columna en el INSERT/UPDATE.</p>
+</div>
+</div>
+</div>
+<div class="p532-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p532-card-inner">
+<div class="p532-card-front">
+<div class="p532-card-title">Tipo de dato</div>
+<div class="p532-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p532-card-back">
+<p><strong>Pista en el mensaje:</strong> el valor no tiene el formato esperado (texto en vez de número, por ejemplo)</p><p><strong>Solución:</strong> Corregir el valor para que coincida con el tipo declarado de la columna.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Ejemplo cotidiano</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Es como un formulario en línea bien diseñado: aunque se llenen todos los campos (sintaxis correcta), el sistema igual rechaza un correo sin arroba, un teléfono con letras, o una referencia a un pedido que no existe — cada validación revisa algo distinto del CONTENIDO, no de la forma del formulario.</p></div>
+<div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Error común</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Ante un error de FOREIGN KEY, revisar solo el INSERT/UPDATE que se acaba de escribir y no la tabla referenciada. La causa casi siempre está del otro lado: falta insertar primero la fila padre, o la fila padre tiene un identificador distinto al que se está usando.</p></div>
+<div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Buena práctica</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Antes de un INSERT con clave foránea, confirmar con un SELECT rápido que el valor referenciado existe: <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">SELECT * FROM sucursales WHERE id_sucursal = 9</code> — si no devuelve filas, el INSERT fallará por la misma razón.</p></div>
+<div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Listo para la certificación</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo ITS 5.3 —y el examen mismo— presentan errores de FOREIGN KEY, NOT NULL y tipo de dato en el formato de un motor real (Msg NNNN en SQL Server). Ante cualquiera de estos mensajes, identifica primero la RESTRICCIÓN violada (¿FK, NOT NULL o tipo?) y después la tabla/columna exacta que menciona el mensaje.</p></div>
+</div>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('p532');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p532-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

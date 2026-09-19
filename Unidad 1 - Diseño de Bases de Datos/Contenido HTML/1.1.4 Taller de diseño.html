@@ -1,90 +1,128 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p114 .p114-steps{display:flex;align-items:flex-start;justify-content:space-between;margin:18px 0 22px;position:relative;}
+#p114 .p114-steps::before{content:"";position:absolute;top:17px;left:8%;right:8%;height:3px;background:#dbe7f0;z-index:0;}
+#p114 .p114-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;cursor:pointer;position:relative;z-index:1;padding:0 4px;font-family:helvetica,arial,sans-serif;}
+#p114 .p114-step-dot{width:34px;height:34px;border-radius:50%;background:#ffffff;border:3px solid #cfe3f0;color:#1a6fa3;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;transition:background 0.25s,border-color 0.25s,color 0.25s,box-shadow 0.25s;}
+#p114 .p114-step-label{font-size:11.5px;color:#5b7286;font-weight:700;text-align:center;transition:color 0.25s;}
+#p114 .p114-step.is-done .p114-step-dot{background:#1a6fa3;border-color:#1a6fa3;color:#ffffff;}
+#p114 .p114-step.is-done .p114-step-label{color:#1a6fa3;}
+#p114 .p114-step.is-active .p114-step-dot{background:#123a5c;border-color:#123a5c;color:#ffffff;box-shadow:0 0 0 4px rgba(18,58,92,0.15);}
+#p114 .p114-step.is-active .p114-step-label{color:#123a5c;}
+#p114 .p114-step:hover .p114-step-dot{border-color:#1a6fa3;}
+#p114 .p114-panels{background:#ffffff;border:1px solid #dbe7f0;border-radius:12px;padding:18px 20px;min-height:90px;}
+#p114 .p114-panel{display:none;}
+#p114 .p114-panel.is-active{display:block;animation:p114fade 0.3s ease;}
+@keyframes p114fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+#p114 .p114-panel p{margin:0;color:#1e2f3f;font-size:15px;line-height:1.6;}
+#p114 .p114-nav{display:flex;justify-content:space-between;margin-top:16px;}
+#p114 .p114-nav-btn{background:#1a6fa3;color:#ffffff;border:none;padding:9px 18px;border-radius:8px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:helvetica,arial,sans-serif;transition:background 0.2s,opacity 0.2s;}
+#p114 .p114-nav-btn:hover{background:#123a5c;}
+#p114 .p114-nav-btn:disabled{opacity:0.4;cursor:default;background:#9db3c2;}
+</style>
+<div id="p114" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
-    <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">1.1.4 Del escenario a
-        la tabla: taller de diseño</h2>
-    <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Ya tienes las piezas:
-        entidades, filas y columnas. Ahora las juntamos en un <strong
-            style="color:#123a5c;font-weight:700;">método</strong> para pasar de la descripción de un negocio a un
-        diseño de tablas. Este proceso es exactamente lo que evalúa el objetivo ITS 1.1.</p>
-    <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Un método en cinco pasos</h3>
-    <p style="margin:0 0 8px;padding-left:4px;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong
-            style="color:#1a6fa3;font-weight:700;">1.&nbsp;&nbsp;</strong><strong
-            style="color:#123a5c;font-weight:700;">Lee el escenario</strong> y comprende de qué trata el negocio.</p>
-    <p style="margin:0 0 8px;padding-left:4px;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong
-            style="color:#1a6fa3;font-weight:700;">2.&nbsp;&nbsp;</strong><strong
-            style="color:#123a5c;font-weight:700;">Identifica las entidades</strong> (los sustantivos-cosa). Cada una
-        será una tabla.</p>
-    <p style="margin:0 0 8px;padding-left:4px;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong
-            style="color:#1a6fa3;font-weight:700;">3.&nbsp;&nbsp;</strong><strong
-            style="color:#123a5c;font-weight:700;">Lista los atributos</strong> de cada entidad. Cada uno será una
-        columna.</p>
-    <p style="margin:0 0 8px;padding-left:4px;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong
-            style="color:#1a6fa3;font-weight:700;">4.&nbsp;&nbsp;</strong><strong
-            style="color:#123a5c;font-weight:700;">Elige la clave primaria</strong> de cada tabla (Lección 1.2).</p>
-    <p style="margin:0 0 8px;padding-left:4px;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong
-            style="color:#1a6fa3;font-weight:700;">5.&nbsp;&nbsp;</strong><strong
-            style="color:#123a5c;font-weight:700;">Anota las relaciones</strong> entre entidades (Lección 1.4).</p>
-    <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Escenario resuelto: la concesionaria
-    </h3>
-    <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Apliquemos el método a
-        este encargo: *“Diseña una base de datos para AutoPrisma. Se necesita almacenar la información de los empleados,
-        el inventario de vehículos y las ventas realizadas. Cada empleado pertenece a una sucursal y tiene un porcentaje
-        de comisión distinto.”*</p>
-    <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;"><strong
-            style="color:#123a5c;font-weight:700;">Paso 2 — Entidades:</strong> empleado, sucursal, vehículo, cliente y
-        venta. <strong style="color:#123a5c;font-weight:700;">Paso 3 y 4 — Atributos y claves:</strong> para cada
-        entidad listamos sus datos y elegimos la clave primaria (subrayada como PK):</p>
-    <h4 style="margin:18px 0 6px;color:#123a5c;font-size:16px;font-weight:700;">Tabla sucursales</h4>
-    <pre
-        style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">sucursales ( id_sucursal [PK], nombre, ciudad )</code></pre>
-    <h4 style="margin:18px 0 6px;color:#123a5c;font-size:16px;font-weight:700;">Tabla empleados</h4>
-    <pre
-        style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">empleados ( id_empleado [PK], nombre, puesto,
+<h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">1.1.4 Del escenario a la tabla: taller de diseño</h2>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Ya tienes las piezas: entidades, filas y columnas. Ahora las juntamos en un <strong style="color:#123a5c;font-weight:700;">método</strong> para pasar de la descripción de un negocio a un diseño de tablas. Este proceso es exactamente lo que evalúa el objetivo ITS 1.1.</p>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Un método en cinco pasos</h3>
+<p style="margin:0 0 6px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca cada paso (o usa los botones) para repasar el método completo, de principio a fin.</p>
+<div class="p114-steps">
+<button type="button" class="p114-step is-active" data-step="0" aria-current="step">
+<span class="p114-step-dot">1</span>
+<span class="p114-step-label">Lee el escenario</span>
+</button>
+<button type="button" class="p114-step" data-step="1">
+<span class="p114-step-dot">2</span>
+<span class="p114-step-label">Identifica entidades</span>
+</button>
+<button type="button" class="p114-step" data-step="2">
+<span class="p114-step-dot">3</span>
+<span class="p114-step-label">Lista atributos</span>
+</button>
+<button type="button" class="p114-step" data-step="3">
+<span class="p114-step-dot">4</span>
+<span class="p114-step-label">Elige la PK</span>
+</button>
+<button type="button" class="p114-step" data-step="4">
+<span class="p114-step-dot">5</span>
+<span class="p114-step-label">Anota relaciones</span>
+</button>
+</div>
+<div class="p114-panels">
+<div class="p114-panel is-active" data-panel="0">
+<p><strong style="color:#123a5c;font-weight:700;">Lee el escenario</strong> y comprende de qué trata el negocio.</p>
+</div>
+<div class="p114-panel" data-panel="1">
+<p><strong style="color:#123a5c;font-weight:700;">Identifica las entidades</strong> (los sustantivos-cosa). Cada una será una tabla.</p>
+</div>
+<div class="p114-panel" data-panel="2">
+<p><strong style="color:#123a5c;font-weight:700;">Lista los atributos</strong> de cada entidad. Cada uno será una columna.</p>
+</div>
+<div class="p114-panel" data-panel="3">
+<p><strong style="color:#123a5c;font-weight:700;">Elige la clave primaria</strong> de cada tabla (Lección 1.2).</p>
+</div>
+<div class="p114-panel" data-panel="4">
+<p><strong style="color:#123a5c;font-weight:700;">Anota las relaciones</strong> entre entidades (Lección 1.4).</p>
+</div>
+</div>
+<div class="p114-nav">
+<button type="button" class="p114-nav-btn p114-prev" disabled>← Anterior</button>
+<button type="button" class="p114-nav-btn p114-next">Siguiente →</button>
+</div>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Escenario resuelto: la concesionaria</h3>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Apliquemos el método a este encargo: *"Diseña una base de datos para AutoPrisma. Se necesita almacenar la información de los empleados, el inventario de vehículos y las ventas realizadas. Cada empleado pertenece a una sucursal y tiene un porcentaje de comisión distinto."*</p>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;"><strong style="color:#123a5c;font-weight:700;">Paso 2 — Entidades:</strong> empleado, sucursal, vehículo, cliente y venta. <strong style="color:#123a5c;font-weight:700;">Paso 3 y 4 — Atributos y claves:</strong> para cada entidad listamos sus datos y elegimos la clave primaria (subrayada como PK):</p>
+<h4 style="margin:18px 0 6px;color:#123a5c;font-size:16px;font-weight:700;">Tabla sucursales</h4>
+<pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">sucursales ( id_sucursal [PK], nombre, ciudad )</code></pre>
+<h4 style="margin:18px 0 6px;color:#123a5c;font-size:16px;font-weight:700;">Tabla empleados</h4>
+<pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">empleados ( id_empleado [PK], nombre, puesto,
             id_sucursal, comision_pct )</code></pre>
-    <h4 style="margin:18px 0 6px;color:#123a5c;font-size:16px;font-weight:700;">Tabla vehiculos</h4>
-    <pre
-        style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">vehiculos ( id_vehiculo [PK], marca, modelo, anio,
+<h4 style="margin:18px 0 6px;color:#123a5c;font-size:16px;font-weight:700;">Tabla vehiculos</h4>
+<pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">vehiculos ( id_vehiculo [PK], marca, modelo, anio,
             precio, id_sucursal, disponible )</code></pre>
-    <h4 style="margin:18px 0 6px;color:#123a5c;font-size:16px;font-weight:700;">Tabla clientes y ventas</h4>
-    <pre
-        style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">clientes ( id_cliente [PK], nombre, ciudad, email )
+<h4 style="margin:18px 0 6px;color:#123a5c;font-size:16px;font-weight:700;">Tabla clientes y ventas</h4>
+<pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">clientes ( id_cliente [PK], nombre, ciudad, email )
 ventas   ( id_venta [PK], id_vehiculo, id_cliente,
            id_empleado, fecha, precio_venta )</code></pre>
-    <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;"><strong
-            style="color:#123a5c;font-weight:700;">Paso 5 — Relaciones:</strong> cada <code
-            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">empleado</code>
-        pertenece a una <code
-            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">sucursal</code>
-        (por <code
-            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">id_sucursal</code>);
-        cada <code
-            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">venta</code>
-        conecta un <code
-            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">vehiculo</code>,
-        un <code
-            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">cliente</code>
-        y un <code
-            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">empleado</code>.
-        Esas conexiones, hechas con claves foráneas, se estudian en la Lección 1.4. Fíjate en un detalle clave del buen
-        diseño: la comisión se guarda <strong style="color:#123a5c;font-weight:700;">una vez</strong> por empleado, no
-        repetida en cada venta.</p>
-    <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
-        <p
-            style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
-            Buena práctica</p>
-        <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Antes de crear las tablas, dibuja el diseño
-            en papel o en un diagrama. Verifica que cada dato se guarde <strong
-                style="color:#123a5c;font-weight:700;">una sola vez</strong> y que cada tabla represente <strong
-                style="color:#123a5c;font-weight:700;">una sola</strong> entidad. Corregir el diseño en papel cuesta
-            minutos; corregirlo con datos ya cargados cuesta mucho más.</p>
-    </div>
-    <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
-        <p
-            style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
-            Actividad interactiva</p>
-        <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Tema 1.1.4 — taller guiado: a partir de un
-            escenario nuevo, el alumno identifica entidades, asigna atributos como columnas y elige la clave primaria.
-        </p>
-    </div>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;"><strong style="color:#123a5c;font-weight:700;">Paso 5 — Relaciones:</strong> cada <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">empleado</code> pertenece a una <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">sucursal</code> (por <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">id_sucursal</code>); cada <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">venta</code> conecta un <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">vehiculo</code>, un <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">cliente</code> y un <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">empleado</code>. Esas conexiones, hechas con claves foráneas, se estudian en la Lección 1.4. Fíjate en un detalle clave del buen diseño: la comisión se guarda <strong style="color:#123a5c;font-weight:700;">una vez</strong> por empleado, no repetida en cada venta.</p>
+<div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Buena práctica</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Antes de crear las tablas, dibuja el diseño en papel o en un diagrama. Verifica que cada dato se guarde <strong style="color:#123a5c;font-weight:700;">una sola vez</strong> y que cada tabla represente <strong style="color:#123a5c;font-weight:700;">una sola</strong> entidad. Corregir el diseño en papel cuesta minutos; corregirlo con datos ya cargados cuesta mucho más.</p></div>
+<div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Actividad interactiva</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Tema 1.1.4 — taller guiado: a partir de un escenario nuevo, el alumno identifica entidades, asigna atributos como columnas y elige la clave primaria.</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p114');
+  if(!root) return;
+  var steps = Array.prototype.slice.call(root.querySelectorAll('.p114-step'));
+  var panels = Array.prototype.slice.call(root.querySelectorAll('.p114-panel'));
+  var prevBtn = root.querySelector('.p114-prev');
+  var nextBtn = root.querySelector('.p114-next');
+  var current = 0;
+  function render(){
+    steps.forEach(function(s, i){
+      s.classList.toggle('is-active', i === current);
+      s.classList.toggle('is-done', i < current);
+      s.setAttribute('aria-current', i === current ? 'step' : 'false');
+    });
+    panels.forEach(function(p, i){
+      p.classList.toggle('is-active', i === current);
+    });
+    if(prevBtn){ prevBtn.disabled = current === 0; }
+    if(nextBtn){ nextBtn.textContent = current === steps.length - 1 ? 'Reiniciar' : 'Siguiente →'; }
+  }
+  steps.forEach(function(s, i){
+    s.addEventListener('click', function(){ current = i; render(); });
+  });
+  if(prevBtn){
+    prevBtn.addEventListener('click', function(){
+      if(current > 0){ current--; render(); }
+    });
+  }
+  if(nextBtn){
+    nextBtn.addEventListener('click', function(){
+      current = (current === steps.length - 1) ? 0 : current + 1;
+      render();
+    });
+  }
+  render();
+})();
+</script>

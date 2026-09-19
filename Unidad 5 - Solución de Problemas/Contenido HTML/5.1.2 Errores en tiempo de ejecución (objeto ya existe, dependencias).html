@@ -1,0 +1,123 @@
+<style>
+#p512 .p512-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p512 .p512-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p512 .p512-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p512 .p512-card.is-flipped .p512-card-inner{transform:rotateY(180deg);}
+#p512 .p512-card-front,#p512 .p512-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p512 .p512-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p512 .p512-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p512 .p512-card:hover .p512-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p512 .p512-card.is-flipped:hover .p512-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p512 .p512-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p512 .p512-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p512 .p512-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p512 .p512-card-back p:last-child{margin-bottom:0;}
+#p512 .p512-card-back strong{color:#123a5c;}
+</style>
+<div id="p512" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
+<h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">5.1.2  Errores en tiempo de ejecución (objeto ya existe, dependencias)</h2>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Un <strong style="color:#123a5c;font-weight:700;">error en tiempo de ejecución (runtime)</strong> es distinto de uno de sintaxis: la sentencia está bien escrita — el motor la entiende perfectamente — pero no puede completarse por una razón relacionada con el ESTADO actual de la base de datos: un objeto que ya existe, un objeto que no existe, u otro objeto que todavía depende de él. A diferencia de un error de sintaxis, un error de runtime en DDL sí requiere que el motor primero revise el estado real de la base de datos antes de fallar.</p>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Caso 1: el objeto ya existe</h3>
+<pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">CREATE TABLE vehiculos (
+  id_vehiculo INTEGER PRIMARY KEY,
+  marca VARCHAR(40)
+);
+-- Error: ya existe una tabla llamada 'vehiculos' en AutoPrisma.</code></pre>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;"><code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">vehiculos</code> ya existe en el esquema de AutoPrisma (Unidad 1). La sentencia es sintácticamente perfecta — el motor la entiende sin problema — pero no puede crear una segunda tabla con el mismo nombre. Lo mismo aplica a vistas (<code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">CREATE VIEW</code> sobre un nombre ya usado), procedimientos, funciones e índices: cada tipo de objeto exige un nombre único dentro de su categoría.</p>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">La solución casi siempre es una de tres: usar un nombre distinto, eliminar primero el objeto existente con DROP (si en verdad ya no se necesita), o — para tablas — usar ALTER TABLE si lo que se buscaba era modificar la existente, no crear una nueva.</p>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Caso 2: el objeto no existe</h3>
+<pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">ALTER TABLE vehiculo ADD COLUMN garantia_meses INTEGER;
+-- Error: no encuentro la tabla 'vehiculo' (sin 's' al final).
+-- Tablas disponibles: sucursales, empleados, clientes, vehiculos, ventas.</code></pre>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">El error más frecuente de esta categoría es, simplemente, un nombre mal escrito (un plural olvidado, una letra de más o de menos). El motor no puede adivinar que "vehiculo" quería decir "vehiculos" — reporta que el objeto no existe y, en este simulador, incluso sugiere la lista de tablas disponibles para ayudar a detectar el error de dedo.</p>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Caso 3: dependencias — no se puede eliminar un objeto que otro necesita</h3>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">El caso más importante de esta lección, porque conecta directamente con la integridad referencial (Lección 1.4): <strong style="color:#123a5c;font-weight:700;">no se puede eliminar una tabla mientras otra tabla tenga una clave foránea que la referencie</strong>, sin importar si hay filas o no — es una regla sobre la ESTRUCTURA, no sobre los datos.</p>
+<pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">DROP TABLE sucursales;
+-- Error: no se puede eliminar la tabla 'sucursales': la tabla 'empleados'
+-- tiene una clave foránea que la referencia
+-- (empleados.id_sucursal → sucursales.id_sucursal).
+-- Elimina primero esa clave foránea (o la tabla 'empleados'),
+-- y después vuelve a intentar el DROP TABLE.</code></pre>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;"><code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">sucursales</code> es la tabla "abuela" del esquema de AutoPrisma: <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">empleados</code> y <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">vehiculos</code> la referencian directamente, y <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">ventas</code> referencia a <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">vehiculos</code> y a <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">empleados</code>. Intentar eliminar <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">sucursales</code> (o incluso <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">empleados</code>, mientras <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">ventas</code> la siga referenciando) se rechaza de inmediato, esté vacía la tabla o no.</p>
+<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Intento</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>¿Se puede?</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Por qué</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DROP TABLE ventas</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sí</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Ninguna otra tabla tiene una FK que apunte a ventas.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DROP TABLE vehiculos (sin borrar antes ventas)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>No</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>ventas.id_vehiculo → vehiculos.id_vehiculo sigue existiendo.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DROP TABLE empleados (sin borrar antes ventas)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>No</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>ventas.id_empleado → empleados.id_empleado sigue existiendo.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DROP TABLE sucursales (sin borrar antes empleados/vehiculos)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>No</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>empleados y vehiculos referencian a sucursales.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p512-cards">
+<div class="p512-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p512-card-inner">
+<div class="p512-card-front">
+<div class="p512-card-title">DROP TABLE ventas</div>
+<div class="p512-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p512-card-back">
+<p><strong>¿Se puede?:</strong> Sí</p><p><strong>Por qué:</strong> Ninguna otra tabla tiene una FK que apunte a ventas.</p>
+</div>
+</div>
+</div>
+<div class="p512-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p512-card-inner">
+<div class="p512-card-front">
+<div class="p512-card-title">DROP TABLE vehiculos (sin borrar antes ventas)</div>
+<div class="p512-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p512-card-back">
+<p><strong>¿Se puede?:</strong> No</p><p><strong>Por qué:</strong> ventas.id_vehiculo → vehiculos.id_vehiculo sigue existiendo.</p>
+</div>
+</div>
+</div>
+<div class="p512-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p512-card-inner">
+<div class="p512-card-front">
+<div class="p512-card-title">DROP TABLE empleados (sin borrar antes ventas)</div>
+<div class="p512-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p512-card-back">
+<p><strong>¿Se puede?:</strong> No</p><p><strong>Por qué:</strong> ventas.id_empleado → empleados.id_empleado sigue existiendo.</p>
+</div>
+</div>
+</div>
+<div class="p512-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p512-card-inner">
+<div class="p512-card-front">
+<div class="p512-card-title">DROP TABLE sucursales (sin borrar antes empleados/vehiculos)</div>
+<div class="p512-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p512-card-back">
+<p><strong>¿Se puede?:</strong> No</p><p><strong>Por qué:</strong> empleados y vehiculos referencian a sucursales.</p>
+</div>
+</div>
+</div>
+</div>
+
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">El orden correcto para eliminar tablas relacionadas</h3>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">La solución es la misma idea que ya se practicó para eliminar FILAS con DELETE (Lección 4.3.3), pero ahora aplicada a TABLAS completas: eliminar siempre de "nieta" a "abuela".</p>
+<pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">DROP TABLE ventas;      -- 1) la más 'nieta': nadie depende de ella
+DROP TABLE vehiculos;   -- 2) ahora sí, ya no tiene quien la referencie desde ventas
+DROP TABLE empleados;   -- 2) igual que vehiculos
+DROP TABLE sucursales;  -- 3) al final, la 'abuela', ya sin empleados ni vehiculos</code></pre>
+<div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Ejemplo cotidiano</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Es como intentar tirar los cimientos de un edificio mientras el resto de la estructura sigue en pie: primero hay que retirar los pisos superiores, uno a uno, y solo al final se puede tocar la base.</p></div>
+<div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Error común</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Suponer que el error de DROP TABLE bloqueado por dependencias es un error de sintaxis y revisar comas y paréntesis, cuando en realidad la sentencia está perfectamente escrita — el problema es de ESTADO (otra tabla todavía depende de esta), no de forma.</p></div>
+<div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Buena práctica</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Antes de eliminar una tabla, preguntarse: ¿qué otras tablas del esquema tienen una columna FK que apunte a esta? En AutoPrisma conviene memorizar la cadena sucursales ← empleados/vehiculos ← ventas, porque es exactamente el orden que hay que seguir al revés para eliminar sin errores.</p></div>
+<div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Listo para la certificación</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo ITS 5.1 distingue explícitamente 'objeto ya existe' de 'dependencias' como dos causas distintas de error en tiempo de ejecución sobre DDL. Ante un DROP o CREATE que falla, la primera pregunta es: ¿el motor entendió la sentencia pero no pudo aplicarla (runtime), o ni siquiera logró leerla (sintaxis)?</p></div>
+</div>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('p512');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p512-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

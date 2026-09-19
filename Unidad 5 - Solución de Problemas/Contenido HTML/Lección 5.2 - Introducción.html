@@ -1,0 +1,106 @@
+<style>
+#pk52 .pk52-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#pk52 .pk52-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#pk52 .pk52-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#pk52 .pk52-card.is-flipped .pk52-card-inner{transform:rotateY(180deg);}
+#pk52 .pk52-card-front,#pk52 .pk52-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#pk52 .pk52-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#pk52 .pk52-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#pk52 .pk52-card:hover .pk52-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#pk52 .pk52-card.is-flipped:hover .pk52-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#pk52 .pk52-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#pk52 .pk52-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#pk52 .pk52-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#pk52 .pk52-card-back p:last-child{margin-bottom:0;}
+#pk52 .pk52-card-back strong{color:#123a5c;}
+</style>
+<div id="pk52" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Descripción de la lección</h3>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Esta lección continúa la Unidad 5 aplicando el troubleshooting a la recuperación de datos (Unidad 3): SELECT, JOIN, WHERE, GROUP BY, HAVING, ORDER BY. Primero los errores de sintaxis más comunes — con especial atención al orden fijo y obligatorio de las cláusulas, cuya violación (como escribir ORDER BY antes de GROUP BY) es uno de los errores más frecuentes en consultas con agregación — y después dos errores lógicos/runtime centrales: la columna ambigua en un JOIN y la violación de las reglas de GROUP BY. Todos los ejemplos usan AutoPrisma y contrastan el mensaje de este simulador con el patrón que produce un motor real.</p>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Objetivos generales</h3>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Al finalizar esta lección, el participante será capaz de:</p>
+<ul style="margin:0 0 12px;padding-left:22px;"><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Recitar el orden obligatorio de las cláusulas de un SELECT: SELECT-FROM-WHERE-GROUP BY-HAVING-ORDER BY.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Detectar y corregir un SELECT con cláusulas fuera de orden, como ORDER BY antes de GROUP BY.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Reconocer por qué un JOIN explícito sin ON es un error de sintaxis.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Explicar por qué una columna se vuelve ambigua al combinar tablas con JOIN, y corregirla calificándola con su alias.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Explicar por qué una columna no agrupada ni agregada en una consulta con GROUP BY produce un error, y corregirlo de las dos formas válidas.</li></ul>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Palabras clave</h3>
+<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Palabra clave</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Significado</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Orden de cláusulas</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Secuencia fija en la que deben escribirse SELECT, FROM, WHERE, GROUP BY, HAVING y ORDER BY.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Columna ambigua</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Columna cuyo nombre existe en más de una tabla de la consulta, sin alias que la distinga.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Calificar una columna</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Anteponerle el alias de su tabla (tabla.columna) para eliminar cualquier ambigüedad.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>GROUP BY inválido</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Situación en la que una columna del SELECT no está agrupada ni dentro de una función de agregación.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Error lógico / runtime</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Falla que ocurre al ejecutar una consulta bien escrita, por cómo se relacionan sus columnas y tablas.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: palabras clave</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas su significado.</p>
+<div class="pk52-cards">
+<div class="pk52-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk52-card-inner">
+<div class="pk52-card-front">
+<div class="pk52-card-title">Orden de cláusulas</div>
+<div class="pk52-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk52-card-back">
+<p>Secuencia fija en la que deben escribirse SELECT, FROM, WHERE, GROUP BY, HAVING y ORDER BY.</p>
+</div>
+</div>
+</div>
+<div class="pk52-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk52-card-inner">
+<div class="pk52-card-front">
+<div class="pk52-card-title">Columna ambigua</div>
+<div class="pk52-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk52-card-back">
+<p>Columna cuyo nombre existe en más de una tabla de la consulta, sin alias que la distinga.</p>
+</div>
+</div>
+</div>
+<div class="pk52-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk52-card-inner">
+<div class="pk52-card-front">
+<div class="pk52-card-title">Calificar una columna</div>
+<div class="pk52-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk52-card-back">
+<p>Anteponerle el alias de su tabla (tabla.columna) para eliminar cualquier ambigüedad.</p>
+</div>
+</div>
+</div>
+<div class="pk52-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk52-card-inner">
+<div class="pk52-card-front">
+<div class="pk52-card-title">GROUP BY inválido</div>
+<div class="pk52-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk52-card-back">
+<p>Situación en la que una columna del SELECT no está agrupada ni dentro de una función de agregación.</p>
+</div>
+</div>
+</div>
+<div class="pk52-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk52-card-inner">
+<div class="pk52-card-front">
+<div class="pk52-card-title">Error lógico / runtime</div>
+<div class="pk52-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk52-card-back">
+<p>Falla que ocurre al ejecutar una consulta bien escrita, por cómo se relacionan sus columnas y tablas.</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('pk52');
+  if(!root) return;
+  var cards = root.querySelectorAll('.pk52-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

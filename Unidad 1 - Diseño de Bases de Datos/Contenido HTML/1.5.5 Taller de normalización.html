@@ -1,25 +1,123 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p155 .p155-steps{display:flex;align-items:flex-start;justify-content:space-between;margin:18px 0 22px;position:relative;}
+#p155 .p155-steps::before{content:"";position:absolute;top:17px;left:12%;right:12%;height:3px;background:#dbe7f0;z-index:0;}
+#p155 .p155-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;cursor:pointer;position:relative;z-index:1;padding:0 4px;font-family:helvetica,arial,sans-serif;}
+#p155 .p155-step-dot{width:36px;height:36px;border-radius:50%;background:#ffffff;border:3px solid #cfe3f0;color:#1a6fa3;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;transition:background 0.25s,border-color 0.25s,color 0.25s,box-shadow 0.25s;}
+#p155 .p155-step-label{font-size:12.5px;color:#5b7286;font-weight:700;text-align:center;transition:color 0.25s;}
+#p155 .p155-step.is-done .p155-step-dot{background:#1a6fa3;border-color:#1a6fa3;color:#ffffff;}
+#p155 .p155-step.is-done .p155-step-label{color:#1a6fa3;}
+#p155 .p155-step.is-active .p155-step-dot{background:#123a5c;border-color:#123a5c;color:#ffffff;box-shadow:0 0 0 4px rgba(18,58,92,0.15);}
+#p155 .p155-step.is-active .p155-step-label{color:#123a5c;}
+#p155 .p155-step:hover .p155-step-dot{border-color:#1a6fa3;}
+#p155 .p155-panels{background:#ffffff;border:1px solid #dbe7f0;border-radius:12px;padding:18px 20px;min-height:120px;}
+#p155 .p155-panel{display:none;}
+#p155 .p155-panel.is-active{display:block;animation:p155fade 0.3s ease;}
+@keyframes p155fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+#p155 .p155-panel h4{margin:0 0 8px;color:#123a5c;font-size:16px;font-weight:700;}
+#p155 .p155-panel p{margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;text-align:justify;}
+#p155 .p155-panel p:last-child{margin-bottom:0;}
+#p155 .p155-panel pre{margin:10px 0 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;}
+#p155 .p155-nav{display:flex;justify-content:space-between;margin-top:16px;}
+#p155 .p155-nav-btn{background:#1a6fa3;color:#ffffff;border:none;padding:9px 18px;border-radius:8px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:helvetica,arial,sans-serif;transition:background 0.2s,opacity 0.2s;}
+#p155 .p155-nav-btn:hover{background:#123a5c;}
+#p155 .p155-nav-btn:disabled{opacity:0.4;cursor:default;background:#9db3c2;}
+#p155 code{font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;}
+#p155 .p155-panel pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit;}
+</style>
+<div id="p155" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">1.5.5  Taller: normalizar paso a paso hasta 3FN</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Reunamos todo. Partimos de una tabla totalmente <strong style="color:#123a5c;font-weight:700;">desnormalizada</strong> y la llevamos, en tres pasos, hasta la 3FN.</p>
-<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Punto de partida (sin normalizar)</h3>
-<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Una única tabla <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">ventas_todo</code> que mezcla venta, cliente, sucursal y varios vehículos por venta en una sola celda:</p>
-<pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">ventas_todo ( id_venta, cliente, email_cliente,
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Sigue el proceso paso a paso</h3>
+<p style="margin:0 0 6px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca cada punto de la línea (o usa los botones) para avanzar por el proceso completo, desde la tabla original hasta el diseño final en 3FN.</p>
+<div class="p155-steps">
+<button type="button" class="p155-step is-active" data-step="0" aria-current="step">
+<span class="p155-step-dot">1</span>
+<span class="p155-step-label">Sin normalizar</span>
+</button>
+<button type="button" class="p155-step" data-step="1">
+<span class="p155-step-dot">2</span>
+<span class="p155-step-label">1FN</span>
+</button>
+<button type="button" class="p155-step" data-step="2">
+<span class="p155-step-dot">3</span>
+<span class="p155-step-label">2FN</span>
+</button>
+<button type="button" class="p155-step" data-step="3">
+<span class="p155-step-dot">4</span>
+<span class="p155-step-label">3FN</span>
+</button>
+</div>
+<div class="p155-panels">
+<div class="p155-panel is-active" data-panel="0">
+<h4>Punto de partida (sin normalizar)</h4>
+<p>Una única tabla <code>ventas_todo</code> que mezcla venta, cliente, sucursal y varios vehículos por venta en una sola celda:</p>
+<pre><code>ventas_todo ( id_venta, cliente, email_cliente,
               vehiculos, sucursal, ciudad_sucursal )
 -- ej.: (1, 'María Gómez', 'maria@correo.com',
 --       'Corolla, Sentra', 'Centro', 'Guatemala')</code></pre>
-<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Paso 1 — Aplicar 1FN (grupos repetidos)</h3>
-<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">La celda <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">vehiculos</code> guarda una lista. Se separa <strong style="color:#123a5c;font-weight:700;">un vehículo por fila</strong> para que cada celda tenga un solo valor.</p>
-<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Paso 2 — Aplicar 2FN (dependencias parciales)</h3>
-<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Al haber varias filas por venta, la clave se vuelve compuesta. Los datos que dependen solo de la venta (cliente, sucursal) se separan de los que dependen del vehículo. Nace una tabla de <strong style="color:#123a5c;font-weight:700;">detalle</strong> y se separan <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">ventas</code>, <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">clientes</code> y <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">vehiculos</code>.</p>
-<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Paso 3 — Aplicar 3FN (dependencias transitivas)</h3>
-<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;"><code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">ciudad_sucursal</code> depende de la sucursal, no de la venta. Se mueve a la tabla <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">sucursales</code>. El resultado es el diseño limpio que ya conoces:</p>
-<pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">clientes    ( id_cliente PK, nombre, email )
+</div>
+<div class="p155-panel" data-panel="1">
+<h4>Paso 1 — Aplicar 1FN (grupos repetidos)</h4>
+<p>La celda <code>vehiculos</code> guarda una lista. Se separa <strong style="color:#123a5c;font-weight:700;">un vehículo por fila</strong> para que cada celda tenga un solo valor.</p>
+</div>
+<div class="p155-panel" data-panel="2">
+<h4>Paso 2 — Aplicar 2FN (dependencias parciales)</h4>
+<p>Al haber varias filas por venta, la clave se vuelve compuesta. Los datos que dependen solo de la venta (cliente, sucursal) se separan de los que dependen del vehículo. Nace una tabla de <strong style="color:#123a5c;font-weight:700;">detalle</strong> y se separan <code>ventas</code>, <code>clientes</code> y <code>vehiculos</code>.</p>
+</div>
+<div class="p155-panel" data-panel="3">
+<h4>Paso 3 — Aplicar 3FN (dependencias transitivas)</h4>
+<p><code>ciudad_sucursal</code> depende de la sucursal, no de la venta. Se mueve a la tabla <code>sucursales</code>. El resultado es el diseño limpio que ya conoces:</p>
+<pre><code>clientes    ( id_cliente PK, nombre, email )
 sucursales  ( id_sucursal PK, nombre, ciudad )
 vehiculos   ( id_vehiculo PK, modelo, ... , id_sucursal )
 ventas      ( id_venta PK, id_cliente, fecha )
 detalle_venta ( id_venta, id_vehiculo, PRIMARY KEY(id_venta, id_vehiculo) )</code></pre>
-<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Cada hecho se guarda <strong style="color:#123a5c;font-weight:700;">una sola vez</strong>, las anomalías desaparecen y las tablas se conectan por claves foráneas (Lección 1.4).</p>
+<p>Cada hecho se guarda <strong style="color:#123a5c;font-weight:700;">una sola vez</strong>, las anomalías desaparecen y las tablas se conectan por claves foráneas (Lección 1.4).</p>
+</div>
+</div>
+<div class="p155-nav">
+<button type="button" class="p155-nav-btn p155-prev" disabled>← Anterior</button>
+<button type="button" class="p155-nav-btn p155-next">Siguiente →</button>
+</div>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Actividad interactiva</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Tema 1.5.5 — el alumno lleva una tabla desnormalizada de 1FN a 2FN y a 3FN, decidiendo en cada paso qué separar.</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p155');
+  if(!root) return;
+  var steps = Array.prototype.slice.call(root.querySelectorAll('.p155-step'));
+  var panels = Array.prototype.slice.call(root.querySelectorAll('.p155-panel'));
+  var prevBtn = root.querySelector('.p155-prev');
+  var nextBtn = root.querySelector('.p155-next');
+  var current = 0;
+  function render(){
+    steps.forEach(function(s, i){
+      s.classList.toggle('is-active', i === current);
+      s.classList.toggle('is-done', i < current);
+      s.setAttribute('aria-current', i === current ? 'step' : 'false');
+    });
+    panels.forEach(function(p, i){
+      p.classList.toggle('is-active', i === current);
+    });
+    if(prevBtn){ prevBtn.disabled = current === 0; }
+    if(nextBtn){ nextBtn.textContent = current === steps.length - 1 ? 'Reiniciar' : 'Siguiente →'; }
+  }
+  steps.forEach(function(s, i){
+    s.addEventListener('click', function(){ current = i; render(); });
+  });
+  if(prevBtn){
+    prevBtn.addEventListener('click', function(){
+      if(current > 0){ current--; render(); }
+    });
+  }
+  if(nextBtn){
+    nextBtn.addEventListener('click', function(){
+      current = (current === steps.length - 1) ? 0 : current + 1;
+      render();
+    });
+  }
+  render();
+})();
+</script>

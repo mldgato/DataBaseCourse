@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p133 .p133-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p133 .p133-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p133 .p133-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p133 .p133-card.is-flipped .p133-card-inner{transform:rotateY(180deg);}
+#p133 .p133-card-front,#p133 .p133-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p133 .p133-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p133 .p133-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p133 .p133-card:hover .p133-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p133 .p133-card.is-flipped:hover .p133-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p133 .p133-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p133 .p133-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p133 .p133-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p133 .p133-card-back p:last-child{margin-bottom:0;}
+#p133 .p133-card-back strong{color:#123a5c;}
+</style>
+<div id="p133" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">1.3.3  Tipos numéricos: enteros, exactos y aproximados</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">No todos los números son iguales. Un identificador, un precio y una medida científica tienen necesidades distintas. Por eso los tipos numéricos se dividen en tres grupos.</p>
@@ -10,5 +26,84 @@
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;"><code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">FLOAT</code>, <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">REAL</code> y <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">DOUBLE</code> guardan números con decimales de forma <strong style="color:#123a5c;font-weight:700;">aproximada</strong>, usando notación de punto flotante. Son adecuados para valores científicos o medidas donde una pequeñísima imprecisión no importa, pero <strong style="color:#123a5c;font-weight:700;">nunca deben usarse para dinero</strong>.</p>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Error común</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Guardar precios con <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">FLOAT</code>. El punto flotante introduce errores diminutos: por ejemplo, 0.1 + 0.2 no da exactamente 0.3, sino 0.30000000000000004. En dinero eso es inaceptable. Para valores monetarios usa siempre <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">DECIMAL</code>.</p></div>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Dato</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Tipo recomendado</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Por qué</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>id_cliente</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>INTEGER</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Número entero, sin decimales.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>anio</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>SMALLINT</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Entero de rango pequeño.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>precio</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DECIMAL(10,2)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Dinero: exactitud al centavo.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>comision_pct</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DECIMAL(4,2)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Porcentaje exacto (p. ej. 4.50).</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>medición sensor</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>FLOAT</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Valor científico aproximado.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p133-cards">
+<div class="p133-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p133-card-inner">
+<div class="p133-card-front">
+<div class="p133-card-title">id_cliente</div>
+<div class="p133-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p133-card-back">
+<p><strong>Tipo recomendado:</strong> INTEGER</p><p><strong>Por qué:</strong> Número entero, sin decimales.</p>
 </div>
 </div>
+</div>
+<div class="p133-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p133-card-inner">
+<div class="p133-card-front">
+<div class="p133-card-title">anio</div>
+<div class="p133-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p133-card-back">
+<p><strong>Tipo recomendado:</strong> SMALLINT</p><p><strong>Por qué:</strong> Entero de rango pequeño.</p>
+</div>
+</div>
+</div>
+<div class="p133-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p133-card-inner">
+<div class="p133-card-front">
+<div class="p133-card-title">precio</div>
+<div class="p133-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p133-card-back">
+<p><strong>Tipo recomendado:</strong> DECIMAL(10,2)</p><p><strong>Por qué:</strong> Dinero: exactitud al centavo.</p>
+</div>
+</div>
+</div>
+<div class="p133-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p133-card-inner">
+<div class="p133-card-front">
+<div class="p133-card-title">comision_pct</div>
+<div class="p133-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p133-card-back">
+<p><strong>Tipo recomendado:</strong> DECIMAL(4,2)</p><p><strong>Por qué:</strong> Porcentaje exacto (p. ej. 4.50).</p>
+</div>
+</div>
+</div>
+<div class="p133-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p133-card-inner">
+<div class="p133-card-front">
+<div class="p133-card-title">medición sensor</div>
+<div class="p133-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p133-card-back">
+<p><strong>Tipo recomendado:</strong> FLOAT</p><p><strong>Por qué:</strong> Valor científico aproximado.</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('p133');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p133-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

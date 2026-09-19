@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p316 .p316-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p316 .p316-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p316 .p316-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p316 .p316-card.is-flipped .p316-card-inner{transform:rotateY(180deg);}
+#p316 .p316-card-front,#p316 .p316-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p316 .p316-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p316 .p316-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p316 .p316-card:hover .p316-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p316 .p316-card.is-flipped:hover .p316-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p316 .p316-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p316 .p316-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p316 .p316-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p316 .p316-card-back p:last-child{margin-bottom:0;}
+#p316 .p316-card-back strong{color:#123a5c;}
+</style>
+<div id="p316" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">3.1.6  INNER JOIN</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Hasta ahora, cada SELECT ha leído una sola tabla. Pero la información de AutoPrisma vive repartida en varias tablas relacionadas (Unidad 1): un vehículo pertenece a una sucursal, una venta involucra un vehículo, un cliente y un empleado. <strong style="color:#123a5c;font-weight:700;">JOIN</strong> es la operación que combina filas de dos (o más) tablas relacionadas en un solo resultado.</p>
@@ -9,7 +25,45 @@ FROM vehiculos v
 INNER JOIN sucursales s ON v.id_sucursal = s.id_sucursal;</code></pre>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Ejemplo cotidiano</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Es como cruzar dos listas de invitados para una fiesta: una lista tiene nombres y otra tiene qué mesa les toca. Un INNER JOIN solo muestra a quienes aparecen en AMBAS listas — si alguien está en una lista pero no en la otra, no sale en el cruce.</p></div>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Anatomía de un JOIN</h3>
-<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Parte</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Función</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>`FROM vehiculos v`</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Tabla izquierda del JOIN, con su alias `v`.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>`INNER JOIN sucursales s`</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Tabla derecha del JOIN, con su alias `s`.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>`ON v.id_sucursal = s.id_sucursal`</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Condición de coincidencia: la clave foránea de una tabla contra la clave primaria de la otra.</strong></td></tr></table>
+<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Parte</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Función</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>FROM vehiculos v</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Tabla izquierda del JOIN, con su alias v.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>INNER JOIN sucursales s</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Tabla derecha del JOIN, con su alias s.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>ON v.id_sucursal = s.id_sucursal</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Condición de coincidencia: la clave foránea de una tabla contra la clave primaria de la otra.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p316-cards">
+<div class="p316-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p316-card-inner">
+<div class="p316-card-front">
+<div class="p316-card-title"><code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">FROM vehiculos v</code></div>
+<div class="p316-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p316-card-back">
+<p><strong>Función:</strong> Tabla izquierda del JOIN, con su alias <code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">v</code>.</p>
+</div>
+</div>
+</div>
+<div class="p316-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p316-card-inner">
+<div class="p316-card-front">
+<div class="p316-card-title"><code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">INNER JOIN sucursales s</code></div>
+<div class="p316-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p316-card-back">
+<p><strong>Función:</strong> Tabla derecha del JOIN, con su alias <code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">s</code>.</p>
+</div>
+</div>
+</div>
+<div class="p316-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p316-card-inner">
+<div class="p316-card-front">
+<div class="p316-card-title"><code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">ON v.id_sucursal = s.id_sucursal</code></div>
+<div class="p316-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p316-card-back">
+<p><strong>Función:</strong> Condición de coincidencia: la clave foránea de una tabla contra la clave primaria de la otra.</p>
+</div>
+</div>
+</div>
+</div>
+
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Los alias (<code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">v</code>, <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">s</code>) no son obligatorios, pero se vuelven casi indispensables en cuanto hay más de una tabla: permiten escribir <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">v.marca</code> en vez de <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">vehiculos.marca</code>, y son obligatorios cuando dos tablas comparten un nombre de columna (como <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">id_sucursal</code> aquí).</p>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Combinar tres tablas</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Un JOIN no se limita a dos tablas: se pueden encadenar varios INNER JOIN para combinar tantas tablas relacionadas como haga falta.</p>
@@ -21,3 +75,22 @@ INNER JOIN vehiculos v ON ve.id_vehiculo = v.id_vehiculo;</code></pre>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Listo para la certificación</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">INNER JOIN es la base de todos los demás tipos de JOIN de esta lección. Practica identificar, en un enunciado, cuál es la clave foránea y cuál la clave primaria que deben coincidir en el ON.</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p316');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p316-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

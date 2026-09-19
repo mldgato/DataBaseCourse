@@ -1,4 +1,25 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p143 .p143-steps{display:flex;align-items:flex-start;justify-content:space-between;margin:18px 0 22px;position:relative;}
+#p143 .p143-steps::before{content:"";position:absolute;top:17px;left:6%;right:6%;height:3px;background:#dbe7f0;z-index:0;}
+#p143 .p143-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;cursor:pointer;position:relative;z-index:1;padding:0 4px;font-family:helvetica,arial,sans-serif;}
+#p143 .p143-step-dot{width:34px;height:34px;border-radius:50%;background:#ffffff;border:3px solid #cfe3f0;color:#1a6fa3;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;transition:background 0.25s,border-color 0.25s,color 0.25s,box-shadow 0.25s;}
+#p143 .p143-step-label{font-size:11px;color:#5b7286;font-weight:700;text-align:center;transition:color 0.25s;}
+#p143 .p143-step.is-done .p143-step-dot{background:#1a6fa3;border-color:#1a6fa3;color:#ffffff;}
+#p143 .p143-step.is-done .p143-step-label{color:#1a6fa3;}
+#p143 .p143-step.is-active .p143-step-dot{background:#123a5c;border-color:#123a5c;color:#ffffff;box-shadow:0 0 0 4px rgba(18,58,92,0.15);}
+#p143 .p143-step.is-active .p143-step-label{color:#123a5c;}
+#p143 .p143-step:hover .p143-step-dot{border-color:#1a6fa3;}
+#p143 .p143-panels{background:#ffffff;border:1px solid #dbe7f0;border-radius:12px;padding:18px 20px;min-height:70px;}
+#p143 .p143-panel{display:none;}
+#p143 .p143-panel.is-active{display:block;animation:p143fade 0.3s ease;}
+@keyframes p143fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+#p143 .p143-panel p{margin:0;color:#1e2f3f;font-size:15px;line-height:1.6;}
+#p143 .p143-nav{display:flex;justify-content:space-between;margin-top:16px;}
+#p143 .p143-nav-btn{background:#1a6fa3;color:#ffffff;border:none;padding:9px 18px;border-radius:8px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:helvetica,arial,sans-serif;transition:background 0.2s,opacity 0.2s;}
+#p143 .p143-nav-btn:hover{background:#123a5c;}
+#p143 .p143-nav-btn:disabled{opacity:0.4;cursor:default;background:#9db3c2;}
+</style>
+<div id="p143" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">1.4.3  Diagramas entidad-relación (ERD)</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Cuando un diseño tiene varias tablas relacionadas, describirlo solo con palabras se vuelve confuso. Un <strong style="color:#123a5c;font-weight:700;">diagrama entidad-relación</strong> (ERD) lo muestra de un vistazo.</p>
@@ -8,12 +29,89 @@
 <ul style="margin:0 0 12px;padding-left:22px;"><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Cada <strong style="color:#123a5c;font-weight:700;">caja</strong> es una entidad (una tabla). Su nombre va arriba y sus atributos (columnas) debajo.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">La <strong style="color:#123a5c;font-weight:700;">clave primaria</strong> suele ir marcada (subrayada o con las siglas PK).</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Una <strong style="color:#123a5c;font-weight:700;">línea</strong> entre dos cajas representa una relación.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Los <strong style="color:#123a5c;font-weight:700;">símbolos en los extremos</strong> indican la <strong style="color:#123a5c;font-weight:700;">cardinalidad</strong>: cuántas filas participan. En la notación de 'pata de gallo' (*crow's foot*), una barra <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;"> | </code> significa 'uno' y una pata ramificada <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;"> &lt; </code> significa 'muchos'.</li></ul>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Por ejemplo, entre <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">sucursales</code> y <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">empleados</code> la línea tendría un 'uno' del lado de la sucursal y 'muchos' del lado del empleado: se lee *"una sucursal tiene muchos empleados"*.</p>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Cómo dibujar un ERD (método)</h3>
-<p style="margin:0 0 8px;padding-left:4px;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong style="color:#1a6fa3;font-weight:700;">1.&nbsp;&nbsp;</strong>Dibuja una <strong style="color:#123a5c;font-weight:700;">caja por cada entidad</strong> (tabla).</p>
-<p style="margin:0 0 8px;padding-left:4px;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong style="color:#1a6fa3;font-weight:700;">2.&nbsp;&nbsp;</strong>Escribe dentro sus <strong style="color:#123a5c;font-weight:700;">atributos</strong> y marca la <strong style="color:#123a5c;font-weight:700;">clave primaria</strong>.</p>
-<p style="margin:0 0 8px;padding-left:4px;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong style="color:#1a6fa3;font-weight:700;">3.&nbsp;&nbsp;</strong>Traza una <strong style="color:#123a5c;font-weight:700;">línea</strong> por cada relación entre entidades.</p>
-<p style="margin:0 0 8px;padding-left:4px;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong style="color:#1a6fa3;font-weight:700;">4.&nbsp;&nbsp;</strong>Anota la <strong style="color:#123a5c;font-weight:700;">cardinalidad</strong> en los extremos (1:1, 1:N o N:M).</p>
-<p style="margin:0 0 8px;padding-left:4px;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong style="color:#1a6fa3;font-weight:700;">5.&nbsp;&nbsp;</strong>Coloca las <strong style="color:#123a5c;font-weight:700;">claves foráneas</strong> en el lado que corresponda.</p>
+<p style="margin:0 0 6px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca cada paso para repasar el método completo.</p>
+<div class="p143-steps">
+<button type="button" class="p143-step is-active" data-step="0" aria-current="step">
+<span class="p143-step-dot">1</span>
+<span class="p143-step-label">Una caja por entidad</span>
+</button>
+<button type="button" class="p143-step" data-step="1">
+<span class="p143-step-dot">2</span>
+<span class="p143-step-label">Atributos y PK</span>
+</button>
+<button type="button" class="p143-step" data-step="2">
+<span class="p143-step-dot">3</span>
+<span class="p143-step-label">Líneas por relación</span>
+</button>
+<button type="button" class="p143-step" data-step="3">
+<span class="p143-step-dot">4</span>
+<span class="p143-step-label">Cardinalidad</span>
+</button>
+<button type="button" class="p143-step" data-step="4">
+<span class="p143-step-dot">5</span>
+<span class="p143-step-label">Claves foráneas</span>
+</button>
+</div>
+<div class="p143-panels">
+<div class="p143-panel is-active" data-panel="0">
+<p>Dibuja una <strong style="color:#123a5c;font-weight:700;">caja por cada entidad</strong> (tabla).</p>
+</div>
+<div class="p143-panel" data-panel="1">
+<p>Escribe dentro sus <strong style="color:#123a5c;font-weight:700;">atributos</strong> y marca la <strong style="color:#123a5c;font-weight:700;">clave primaria</strong>.</p>
+</div>
+<div class="p143-panel" data-panel="2">
+<p>Traza una <strong style="color:#123a5c;font-weight:700;">línea</strong> por cada relación entre entidades.</p>
+</div>
+<div class="p143-panel" data-panel="3">
+<p>Anota la <strong style="color:#123a5c;font-weight:700;">cardinalidad</strong> en los extremos (1:1, 1:N o N:M).</p>
+</div>
+<div class="p143-panel" data-panel="4">
+<p>Coloca las <strong style="color:#123a5c;font-weight:700;">claves foráneas</strong> en el lado que corresponda.</p>
+</div>
+</div>
+<div class="p143-nav">
+<button type="button" class="p143-nav-btn p143-prev" disabled>← Anterior</button>
+<button type="button" class="p143-nav-btn p143-next">Siguiente →</button>
+</div>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">El ERD de AutoPrisma tendría cinco cajas (<code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">sucursales</code>, <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">empleados</code>, <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">clientes</code>, <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">vehiculos</code>, <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">ventas</code>), con <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">ventas</code> en el centro, conectada por líneas 1:N a <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">vehiculos</code>, <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">clientes</code> y <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">empleados</code>, y <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">empleados</code>/<code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">vehiculos</code> conectados 1:N a <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">sucursales</code>.</p>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Buena práctica</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Dibuja el ERD <strong style="color:#123a5c;font-weight:700;">antes</strong> de crear las tablas. Es mucho más barato descubrir un error de diseño en un diagrama que cuando la base ya tiene datos cargados.</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p143');
+  if(!root) return;
+  var steps = Array.prototype.slice.call(root.querySelectorAll('.p143-step'));
+  var panels = Array.prototype.slice.call(root.querySelectorAll('.p143-panel'));
+  var prevBtn = root.querySelector('.p143-prev');
+  var nextBtn = root.querySelector('.p143-next');
+  var current = 0;
+  function render(){
+    steps.forEach(function(s, i){
+      s.classList.toggle('is-active', i === current);
+      s.classList.toggle('is-done', i < current);
+      s.setAttribute('aria-current', i === current ? 'step' : 'false');
+    });
+    panels.forEach(function(p, i){
+      p.classList.toggle('is-active', i === current);
+    });
+    if(prevBtn){ prevBtn.disabled = current === 0; }
+    if(nextBtn){ nextBtn.textContent = current === steps.length - 1 ? 'Reiniciar' : 'Siguiente →'; }
+  }
+  steps.forEach(function(s, i){
+    s.addEventListener('click', function(){ current = i; render(); });
+  });
+  if(prevBtn){
+    prevBtn.addEventListener('click', function(){
+      if(current > 0){ current--; render(); }
+    });
+  }
+  if(nextBtn){
+    nextBtn.addEventListener('click', function(){
+      current = (current === steps.length - 1) ? 0 : current + 1;
+      render();
+    });
+  }
+  render();
+})();
+</script>

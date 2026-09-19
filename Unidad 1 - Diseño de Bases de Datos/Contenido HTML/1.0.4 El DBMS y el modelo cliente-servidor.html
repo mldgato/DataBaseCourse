@@ -1,69 +1,108 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p104 .p104-steps{display:flex;align-items:flex-start;justify-content:space-between;margin:18px 0 22px;position:relative;}
+#p104 .p104-steps::before{content:"";position:absolute;top:17px;left:10%;right:10%;height:3px;background:#dbe7f0;z-index:0;}
+#p104 .p104-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;cursor:pointer;position:relative;z-index:1;padding:0 4px;font-family:helvetica,arial,sans-serif;}
+#p104 .p104-step-dot{width:34px;height:34px;border-radius:50%;background:#ffffff;border:3px solid #cfe3f0;color:#1a6fa3;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;transition:background 0.25s,border-color 0.25s,color 0.25s,box-shadow 0.25s;}
+#p104 .p104-step-label{font-size:12px;color:#5b7286;font-weight:700;text-align:center;transition:color 0.25s;}
+#p104 .p104-step.is-done .p104-step-dot{background:#1a6fa3;border-color:#1a6fa3;color:#ffffff;}
+#p104 .p104-step.is-done .p104-step-label{color:#1a6fa3;}
+#p104 .p104-step.is-active .p104-step-dot{background:#123a5c;border-color:#123a5c;color:#ffffff;box-shadow:0 0 0 4px rgba(18,58,92,0.15);}
+#p104 .p104-step.is-active .p104-step-label{color:#123a5c;}
+#p104 .p104-step:hover .p104-step-dot{border-color:#1a6fa3;}
+#p104 .p104-panels{background:#ffffff;border:1px solid #dbe7f0;border-radius:12px;padding:18px 20px;min-height:70px;}
+#p104 .p104-panel{display:none;}
+#p104 .p104-panel.is-active{display:block;animation:p104fade 0.3s ease;}
+@keyframes p104fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+#p104 .p104-panel p{margin:0;color:#1e2f3f;font-size:15px;line-height:1.6;}
+#p104 .p104-nav{display:flex;justify-content:space-between;margin-top:16px;}
+#p104 .p104-nav-btn{background:#1a6fa3;color:#ffffff;border:none;padding:9px 18px;border-radius:8px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:helvetica,arial,sans-serif;transition:background 0.2s,opacity 0.2s;}
+#p104 .p104-nav-btn:hover{background:#123a5c;}
+#p104 .p104-nav-btn:disabled{opacity:0.4;cursor:default;background:#9db3c2;}
+</style>
+<div id="p104" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
-    <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">1.0.4 El DBMS y el
-        modelo cliente/servidor</h2>
-    <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Cuando trabajas con una
-        base de datos, no abres ni editas los archivos directamente. En su lugar, un programa intermediario se encarga
-        de todo: el <strong style="color:#123a5c;font-weight:700;">DBMS</strong>.</p>
-    <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">¿Qué es el DBMS?</h3>
-    <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">El <strong
-            style="color:#123a5c;font-weight:700;">DBMS</strong> (Database Management System, o sistema gestor de bases
-        de datos) es el programa que <strong style="color:#123a5c;font-weight:700;">almacena los datos, aplica las
-            reglas de integridad, controla la seguridad y responde a las peticiones</strong>. El usuario nunca toca los
-        archivos físicos: le <strong style="color:#123a5c;font-weight:700;">pide</strong> datos al DBMS mediante una
-        consulta, y este se los <strong style="color:#123a5c;font-weight:700;">devuelve</strong>. Ejemplos de DBMS:
-        MySQL, SQL Server, Oracle, PostgreSQL.</p>
-    <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">El modelo cliente/servidor</h3>
-    <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">La mayoría de los DBMS
-        funcionan bajo el modelo <strong style="color:#123a5c;font-weight:700;">cliente/servidor</strong>. El <strong
-            style="color:#123a5c;font-weight:700;">servidor</strong> es la computadora donde vive el DBMS y los datos;
-        el <strong style="color:#123a5c;font-weight:700;">cliente</strong> es la aplicación o persona que solicita
-        información. El cliente envía una <strong style="color:#123a5c;font-weight:700;">consulta</strong> y el servidor
-        responde con el resultado.</p>
-    <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
-        <p
-            style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
-            Analogía del restaurante</p>
-        <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Tú (el <strong
-                style="color:#123a5c;font-weight:700;">cliente</strong>) le pides un plato al <strong
-                style="color:#123a5c;font-weight:700;">mesero</strong>; el mesero lleva tu orden a la <strong
-                style="color:#123a5c;font-weight:700;">cocina</strong> (el <strong
-                style="color:#123a5c;font-weight:700;">servidor</strong>, donde está el DBMS), que la prepara y te la
-            devuelve. Nunca entras a la cocina: solo pides y recibes. Así, muchos comensales pueden ser atendidos a la
-            vez por la misma cocina.</p>
-    </div>
-    <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">El recorrido de una consulta</h3>
-    <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Cuando ejecutas <code
-            style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">SELECT * FROM vehiculos</code>,
-        ocurre lo siguiente:</p>
-    <p style="margin:0 0 8px;padding-left:4px;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong
-            style="color:#1a6fa3;font-weight:700;">1.&nbsp;&nbsp;</strong>El <strong
-            style="color:#123a5c;font-weight:700;">cliente</strong> envía la consulta SQL al servidor.</p>
-    <p style="margin:0 0 8px;padding-left:4px;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong
-            style="color:#1a6fa3;font-weight:700;">2.&nbsp;&nbsp;</strong>El <strong
-            style="color:#123a5c;font-weight:700;">servidor (DBMS)</strong> interpreta la consulta, busca los datos y
-        aplica las reglas y permisos.</p>
-    <p style="margin:0 0 8px;padding-left:4px;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong
-            style="color:#1a6fa3;font-weight:700;">3.&nbsp;&nbsp;</strong>El resultado <strong
-            style="color:#123a5c;font-weight:700;">regresa</strong> al cliente, que lo muestra en pantalla.</p>
-    <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Los tres roles del modelo</h3>
-    <ul style="margin:0 0 12px;padding-left:22px;">
-        <li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong
-                style="color:#123a5c;font-weight:700;">Cliente:</strong> la aplicación o persona que solicita datos.
-        </li>
-        <li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong
-                style="color:#123a5c;font-weight:700;">Servidor:</strong> la computadora donde vive el DBMS y responde a
-            las solicitudes.</li>
-        <li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong
-                style="color:#123a5c;font-weight:700;">Consulta (query):</strong> la petición que se envía, normalmente
-            escrita en SQL.</li>
-    </ul>
-    <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
-        <p
-            style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
-            Actividad interactiva</p>
-        <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Tema 1.0.4 — el alumno relaciona cada
-            término (cliente, servidor, DBMS, consulta) con su papel en la analogía del restaurante.</p>
-    </div>
+<h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">1.0.4 El DBMS y el modelo cliente/servidor</h2>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Cuando trabajas con una base de datos, no abres ni editas los archivos directamente. En su lugar, un programa intermediario se encarga de todo: el <strong style="color:#123a5c;font-weight:700;">DBMS</strong>.</p>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">¿Qué es el DBMS?</h3>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">El <strong style="color:#123a5c;font-weight:700;">DBMS</strong> (Database Management System, o sistema gestor de bases de datos) es el programa que <strong style="color:#123a5c;font-weight:700;">almacena los datos, aplica las reglas de integridad, controla la seguridad y responde a las peticiones</strong>. El usuario nunca toca los archivos físicos: le <strong style="color:#123a5c;font-weight:700;">pide</strong> datos al DBMS mediante una consulta, y este se los <strong style="color:#123a5c;font-weight:700;">devuelve</strong>. Ejemplos de DBMS: MySQL, SQL Server, Oracle, PostgreSQL.</p>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">El modelo cliente/servidor</h3>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">La mayoría de los DBMS funcionan bajo el modelo <strong style="color:#123a5c;font-weight:700;">cliente/servidor</strong>. El <strong style="color:#123a5c;font-weight:700;">servidor</strong> es la computadora donde vive el DBMS y los datos; el <strong style="color:#123a5c;font-weight:700;">cliente</strong> es la aplicación o persona que solicita información. El cliente envía una <strong style="color:#123a5c;font-weight:700;">consulta</strong> y el servidor responde con el resultado.</p>
+<div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Analogía del restaurante</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Tú (el <strong style="color:#123a5c;font-weight:700;">cliente</strong>) le pides un plato al <strong style="color:#123a5c;font-weight:700;">mesero</strong>; el mesero lleva tu orden a la <strong style="color:#123a5c;font-weight:700;">cocina</strong> (el <strong style="color:#123a5c;font-weight:700;">servidor</strong>, donde está el DBMS), que la prepara y te la devuelve. Nunca entras a la cocina: solo pides y recibes. Así, muchos comensales pueden ser atendidos a la vez por la misma cocina.</p></div>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">El recorrido de una consulta</h3>
+<p style="margin:0 0 6px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca cada paso para seguir el recorrido de <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">SELECT * FROM vehiculos</code> desde el cliente hasta el resultado.</p>
+<div class="p104-steps">
+<button type="button" class="p104-step is-active" data-step="0" aria-current="step">
+<span class="p104-step-dot">1</span>
+<span class="p104-step-label">Cliente envía</span>
+</button>
+<button type="button" class="p104-step" data-step="1">
+<span class="p104-step-dot">2</span>
+<span class="p104-step-label">Servidor procesa</span>
+</button>
+<button type="button" class="p104-step" data-step="2">
+<span class="p104-step-dot">3</span>
+<span class="p104-step-label">Resultado regresa</span>
+</button>
+</div>
+<div class="p104-panels">
+<div class="p104-panel is-active" data-panel="0">
+<p>El <strong style="color:#123a5c;font-weight:700;">cliente</strong> envía la consulta SQL al servidor.</p>
+</div>
+<div class="p104-panel" data-panel="1">
+<p>El <strong style="color:#123a5c;font-weight:700;">servidor (DBMS)</strong> interpreta la consulta, busca los datos y aplica las reglas y permisos.</p>
+</div>
+<div class="p104-panel" data-panel="2">
+<p>El resultado <strong style="color:#123a5c;font-weight:700;">regresa</strong> al cliente, que lo muestra en pantalla.</p>
 </div>
 </div>
+<div class="p104-nav">
+<button type="button" class="p104-nav-btn p104-prev" disabled>← Anterior</button>
+<button type="button" class="p104-nav-btn p104-next">Siguiente →</button>
+</div>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Los tres roles del modelo</h3>
+<ul style="margin:0 0 12px;padding-left:22px;">
+<li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong style="color:#123a5c;font-weight:700;">Cliente:</strong> la aplicación o persona que solicita datos.</li>
+<li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong style="color:#123a5c;font-weight:700;">Servidor:</strong> la computadora donde vive el DBMS y responde a las solicitudes.</li>
+<li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong style="color:#123a5c;font-weight:700;">Consulta (query):</strong> la petición que se envía, normalmente escrita en SQL.</li>
+</ul>
+<div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Actividad interactiva</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Tema 1.0.4 — el alumno relaciona cada término (cliente, servidor, DBMS, consulta) con su papel en la analogía del restaurante.</p></div>
+</div>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('p104');
+  if(!root) return;
+  var steps = Array.prototype.slice.call(root.querySelectorAll('.p104-step'));
+  var panels = Array.prototype.slice.call(root.querySelectorAll('.p104-panel'));
+  var prevBtn = root.querySelector('.p104-prev');
+  var nextBtn = root.querySelector('.p104-next');
+  var current = 0;
+  function render(){
+    steps.forEach(function(s, i){
+      s.classList.toggle('is-active', i === current);
+      s.classList.toggle('is-done', i < current);
+      s.setAttribute('aria-current', i === current ? 'step' : 'false');
+    });
+    panels.forEach(function(p, i){
+      p.classList.toggle('is-active', i === current);
+    });
+    if(prevBtn){ prevBtn.disabled = current === 0; }
+    if(nextBtn){ nextBtn.textContent = current === steps.length - 1 ? 'Reiniciar' : 'Siguiente →'; }
+  }
+  steps.forEach(function(s, i){
+    s.addEventListener('click', function(){ current = i; render(); });
+  });
+  if(prevBtn){
+    prevBtn.addEventListener('click', function(){
+      if(current > 0){ current--; render(); }
+    });
+  }
+  if(nextBtn){
+    nextBtn.addEventListener('click', function(){
+      current = (current === steps.length - 1) ? 0 : current + 1;
+      render();
+    });
+  }
+  render();
+})();
+</script>

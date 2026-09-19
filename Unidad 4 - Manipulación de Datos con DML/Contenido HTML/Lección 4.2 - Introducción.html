@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#pk42 .pk42-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#pk42 .pk42-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#pk42 .pk42-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#pk42 .pk42-card.is-flipped .pk42-card-inner{transform:rotateY(180deg);}
+#pk42 .pk42-card-front,#pk42 .pk42-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#pk42 .pk42-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#pk42 .pk42-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#pk42 .pk42-card:hover .pk42-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#pk42 .pk42-card.is-flipped:hover .pk42-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#pk42 .pk42-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#pk42 .pk42-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#pk42 .pk42-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#pk42 .pk42-card-back p:last-child{margin-bottom:0;}
+#pk42 .pk42-card-back strong{color:#123a5c;}
+</style>
+<div id="pk42" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Descripción de la lección</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Esta lección enseña a modificar datos que ya existen con UPDATE: la sintaxis SET...WHERE, cómo afectar una o varias filas en una sola sentencia, y — como parte central del objetivo ITS 4.2 — el riesgo real de omitir el WHERE, que aplica el cambio a toda la tabla sin excepción. Todos los ejemplos usan la concesionaria AutoPrisma, y cada uno de los dos temas cuenta con una actividad interactiva donde las sentencias UPDATE se escriben y se ejecutan de verdad, con resultados reales.</p>
@@ -7,5 +23,84 @@
 <ul style="margin:0 0 12px;padding-left:22px;"><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Escribir sentencias UPDATE con SET y WHERE para modificar una o varias filas de una tabla.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Usar en SET expresiones que dependen del valor actual de la fila, no solo valores absolutos.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Reconocer que WHERE es opcional y que omitirlo afecta TODAS las filas de la tabla.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Aplicar la práctica de verificar con un SELECT equivalente antes de ejecutar un UPDATE.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Explicar el papel de las transacciones (BEGIN TRAN/COMMIT/ROLLBACK) como protección adicional en un motor real.</li></ul>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Palabras clave</h3>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Palabra clave</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Significado</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>UPDATE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sentencia DML que modifica los valores de columnas en filas que ya existen.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>SET</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Cláusula de UPDATE que indica qué columnas cambian y a qué valor.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>UPDATE sin WHERE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Aplica el cambio de SET a TODAS las filas de la tabla; válido en sintaxis, pero de alto riesgo si no es intencional.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Transacción (BEGIN TRAN/COMMIT/ROLLBACK)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Mecanismo de un motor real para revisar el efecto de un cambio antes de confirmarlo (COMMIT) o deshacerlo por completo (ROLLBACK).</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Todo o nada</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Garantía de este simulador: si una fila afectada por un UPDATE viola una restricción, ninguna fila se modifica.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: palabras clave</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas su significado.</p>
+<div class="pk42-cards">
+<div class="pk42-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk42-card-inner">
+<div class="pk42-card-front">
+<div class="pk42-card-title">UPDATE</div>
+<div class="pk42-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk42-card-back">
+<p>Sentencia DML que modifica los valores de columnas en filas que ya existen.</p>
 </div>
 </div>
+</div>
+<div class="pk42-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk42-card-inner">
+<div class="pk42-card-front">
+<div class="pk42-card-title">SET</div>
+<div class="pk42-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk42-card-back">
+<p>Cláusula de UPDATE que indica qué columnas cambian y a qué valor.</p>
+</div>
+</div>
+</div>
+<div class="pk42-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk42-card-inner">
+<div class="pk42-card-front">
+<div class="pk42-card-title">UPDATE sin WHERE</div>
+<div class="pk42-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk42-card-back">
+<p>Aplica el cambio de SET a TODAS las filas de la tabla; válido en sintaxis, pero de alto riesgo si no es intencional.</p>
+</div>
+</div>
+</div>
+<div class="pk42-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk42-card-inner">
+<div class="pk42-card-front">
+<div class="pk42-card-title">Transacción (BEGIN TRAN/COMMIT/ROLLBACK)</div>
+<div class="pk42-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk42-card-back">
+<p>Mecanismo de un motor real para revisar el efecto de un cambio antes de confirmarlo (COMMIT) o deshacerlo por completo (ROLLBACK).</p>
+</div>
+</div>
+</div>
+<div class="pk42-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk42-card-inner">
+<div class="pk42-card-front">
+<div class="pk42-card-title">Todo o nada</div>
+<div class="pk42-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk42-card-back">
+<p>Garantía de este simulador: si una fila afectada por un UPDATE viola una restricción, ninguna fila se modifica.</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('pk42');
+  if(!root) return;
+  var cards = root.querySelectorAll('.pk42-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

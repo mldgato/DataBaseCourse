@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p213 .p213-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p213 .p213-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p213 .p213-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p213 .p213-card.is-flipped .p213-card-inner{transform:rotateY(180deg);}
+#p213 .p213-card-front,#p213 .p213-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p213 .p213-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p213 .p213-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p213 .p213-card:hover .p213-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p213 .p213-card.is-flipped:hover .p213-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p213 .p213-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p213 .p213-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p213 .p213-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p213 .p213-card-back p:last-child{margin-bottom:0;}
+#p213 .p213-card-back strong{color:#123a5c;}
+</style>
+<div id="p213" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">2.1.3  ALTER TABLE: agregar, modificar y eliminar columnas</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Ninguna base de datos queda congelada el día que se crea. AutoPrisma puede necesitar, meses después, registrar el color del vehículo, ampliar el tamaño de un campo de texto o eliminar una columna que ya no se usa. Para modificar la <strong style="color:#123a5c;font-weight:700;">estructura</strong> de una tabla que ya existe (sin perder los datos que contiene) se usa <strong style="color:#123a5c;font-weight:700;">ALTER TABLE</strong>.</p>
@@ -15,6 +31,44 @@ DROP COLUMN color;</code></pre>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Modificar una columna existente</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Para cambiar el tipo de dato o las restricciones de una columna que ya existe, ANSI SQL usa <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">ALTER COLUMN</code>, aunque en la práctica cada motor tiene su propia variante de sintaxis:</p>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Motor</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Sintaxis típica para modificar una columna</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>ANSI SQL / SQL Server</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>`ALTER TABLE t ALTER COLUMN col nuevo_tipo;`</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>MySQL</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>`ALTER TABLE t MODIFY COLUMN col nuevo_tipo;`</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Oracle</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>`ALTER TABLE t MODIFY col nuevo_tipo;`</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p213-cards">
+<div class="p213-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p213-card-inner">
+<div class="p213-card-front">
+<div class="p213-card-title">ANSI SQL / SQL Server</div>
+<div class="p213-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p213-card-back">
+<p><strong>Sintaxis típica para modificar una columna:</strong> <code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">ALTER TABLE t ALTER COLUMN col nuevo_tipo;</code></p>
+</div>
+</div>
+</div>
+<div class="p213-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p213-card-inner">
+<div class="p213-card-front">
+<div class="p213-card-title">MySQL</div>
+<div class="p213-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p213-card-back">
+<p><strong>Sintaxis típica para modificar una columna:</strong> <code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">ALTER TABLE t MODIFY COLUMN col nuevo_tipo;</code></p>
+</div>
+</div>
+</div>
+<div class="p213-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p213-card-inner">
+<div class="p213-card-front">
+<div class="p213-card-title">Oracle</div>
+<div class="p213-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p213-card-back">
+<p><strong>Sintaxis típica para modificar una columna:</strong> <code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">ALTER TABLE t MODIFY col nuevo_tipo;</code></p>
+</div>
+</div>
+</div>
+</div>
+
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Por ejemplo, si <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">vehiculos.modelo</code> se definió como <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">VARCHAR(30)</code> y algunos modelos necesitan más espacio:</p>
 <pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">ALTER TABLE vehiculos
 ALTER COLUMN modelo VARCHAR(60);</code></pre>
@@ -32,3 +86,22 @@ DROP FOREIGN KEY fk_vehiculos_sucursal;</code></pre>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Listo para la certificación</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Si el examen pide 'quitar una clave externa' o 'eliminar una restricción', la instrucción base sigue siendo <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">ALTER TABLE</code> — la variación es la cláusula que sigue (<code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">DROP CONSTRAINT</code> / <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">DROP FOREIGN KEY</code>), no la instrucción con la que empieza. Palabras como <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">DELETE FOREIGN KEY</code> o <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">ALTER FOREIGN KEY</code> no son sintaxis válida en ningún motor.</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p213');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p213-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

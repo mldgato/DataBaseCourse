@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p215 .p215-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p215 .p215-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p215 .p215-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p215 .p215-card.is-flipped .p215-card-inner{transform:rotateY(180deg);}
+#p215 .p215-card-front,#p215 .p215-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p215 .p215-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p215 .p215-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p215 .p215-card:hover .p215-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p215 .p215-card.is-flipped:hover .p215-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p215 .p215-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p215 .p215-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p215 .p215-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p215 .p215-card-back p:last-child{margin-bottom:0;}
+#p215 .p215-card-back strong{color:#123a5c;}
+</style>
+<div id="p215" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">2.1.5  Definir claves y restricciones al crear la tabla</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Ya viste por separado la clave primaria (Lección 1.2) y la clave foránea (Lección 1.4). Ahora toca reunir esas piezas, junto con una restricción nueva —UNIQUE—, dentro de la sintaxis real de CREATE TABLE.</p>
@@ -32,6 +48,55 @@ FOREIGN KEY (id_sucursal) REFERENCES sucursales(id_sucursal)</code></pre>
     FOREIGN KEY (id_vehiculo) REFERENCES vehiculos(id_vehiculo)
 );</code></pre>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Restricción</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>¿Cuántas por tabla?</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>¿Permite NULL?</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Propósito</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>PRIMARY KEY</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Una (puede ser compuesta)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>No</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Identificar de forma única cada fila.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>UNIQUE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Varias</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sí, normalmente un NULL por columna</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Evitar valores repetidos en una columna que no es la clave primaria.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>FOREIGN KEY</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Varias</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sí (si la columna lo permite)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Enlazar con la clave primaria de otra tabla.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>CHECK</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Varias</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>No aplica (se ignora si el valor es NULL)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Validar que el valor cumpla una condición arbitraria, más allá de PK/FK/UNIQUE.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p215-cards">
+<div class="p215-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p215-card-inner">
+<div class="p215-card-front">
+<div class="p215-card-title">PRIMARY KEY</div>
+<div class="p215-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p215-card-back">
+<p><strong>¿Cuántas por tabla?:</strong> Una (puede ser compuesta)</p><p><strong>¿Permite NULL?:</strong> No</p><p><strong>Propósito:</strong> Identificar de forma única cada fila.</p>
+</div>
+</div>
+</div>
+<div class="p215-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p215-card-inner">
+<div class="p215-card-front">
+<div class="p215-card-title">UNIQUE</div>
+<div class="p215-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p215-card-back">
+<p><strong>¿Cuántas por tabla?:</strong> Varias</p><p><strong>¿Permite NULL?:</strong> Sí, normalmente un NULL por columna</p><p><strong>Propósito:</strong> Evitar valores repetidos en una columna que no es la clave primaria.</p>
+</div>
+</div>
+</div>
+<div class="p215-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p215-card-inner">
+<div class="p215-card-front">
+<div class="p215-card-title">FOREIGN KEY</div>
+<div class="p215-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p215-card-back">
+<p><strong>¿Cuántas por tabla?:</strong> Varias</p><p><strong>¿Permite NULL?:</strong> Sí (si la columna lo permite)</p><p><strong>Propósito:</strong> Enlazar con la clave primaria de otra tabla.</p>
+</div>
+</div>
+</div>
+<div class="p215-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p215-card-inner">
+<div class="p215-card-front">
+<div class="p215-card-title">CHECK</div>
+<div class="p215-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p215-card-back">
+<p><strong>¿Cuántas por tabla?:</strong> Varias</p><p><strong>¿Permite NULL?:</strong> No aplica (se ignora si el valor es NULL)</p><p><strong>Propósito:</strong> Validar que el valor cumpla una condición arbitraria, más allá de PK/FK/UNIQUE.</p>
+</div>
+</div>
+</div>
+</div>
+
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Error común</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Pensar que PRIMARY KEY y UNIQUE son intercambiables. Una tabla solo puede tener <strong style="color:#123a5c;font-weight:700;">una</strong> clave primaria, y esta nunca admite NULL; en cambio puede tener <strong style="color:#123a5c;font-weight:700;">varias</strong> columnas UNIQUE, que sí suelen admitir un valor nulo.</p></div>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">CHECK: validar una condición, no solo unicidad</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">PRIMARY KEY, FOREIGN KEY y UNIQUE resuelven identidad, enlace y no-repetición, pero ninguna valida que un valor tenga sentido de negocio. Para eso existe la restricción <strong style="color:#123a5c;font-weight:700;">CHECK</strong>: obliga a que cada fila cumpla una condición booleana antes de aceptarse. Por ejemplo, para impedir que un vehículo se guarde con un precio negativo o en cero:</p>
@@ -56,3 +121,22 @@ FOREIGN KEY (id_sucursal) REFERENCES sucursales(id_sucursal)</code></pre>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Listo para la certificación</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El examen puede pedir identificar qué palabras clave son válidas dentro de un <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">CREATE TABLE</code> (por ejemplo, entre PRIMARY KEY, CONSTRAINT, INSERT INTO, ORDER BY). PRIMARY KEY y CONSTRAINT sí pertenecen ahí — INSERT INTO agrega datos (DML) y ORDER BY ordena resultados de una consulta, ninguna de las dos define estructura. Practica leer un CREATE TABLE completo — con PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK y CONSTRAINT nombrado mezclados — y decir para cada columna qué restricciones tiene y qué efecto produce esa combinación.</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p215');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p215-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

@@ -1,4 +1,18 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p151 .p151-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p151 .p151-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p151 .p151-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p151 .p151-card.is-flipped .p151-card-inner{transform:rotateY(180deg);}
+#p151 .p151-card-front,#p151 .p151-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p151 .p151-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p151 .p151-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p151 .p151-card:hover .p151-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p151 .p151-card.is-flipped:hover .p151-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p151 .p151-card-title{font-weight:700;font-size:15.5px;line-height:1.3;}
+#p151 .p151-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p151 .p151-card-back p{margin:0;font-size:13.5px;line-height:1.5;}
+</style>
+<div id="p151" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">1.5.1  ¿Por qué normalizar? Redundancia y anomalías</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">La <strong style="color:#123a5c;font-weight:700;">normalización</strong> es el proceso de organizar las tablas de una base de datos para <strong style="color:#123a5c;font-weight:700;">reducir la redundancia</strong> (datos repetidos) y <strong style="color:#123a5c;font-weight:700;">evitar las anomalías</strong> que esa repetición provoca. En el fondo, es lo que ya venías haciendo al separar la información en tablas relacionadas; ahora le pondremos reglas precisas.</p>
@@ -13,8 +27,64 @@
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">No puedes registrar un <strong style="color:#123a5c;font-weight:700;">vehículo nuevo</strong> en el inventario hasta que se venda, porque la fila solo existe cuando hay una venta. Datos que deberían existir por sí solos quedan atrapados.</p>
 <h4 style="margin:18px 0 6px;color:#123a5c;font-size:16px;font-weight:700;">Anomalía de borrado</h4>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Si borras la <strong style="color:#123a5c;font-weight:700;">única venta</strong> de un cliente, <strong style="color:#123a5c;font-weight:700;">pierdes también</strong> sus datos de contacto, aunque siga siendo cliente. Borrar una cosa elimina, sin querer, otra.</p>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada anomalía.</p>
+<div class="p151-cards">
+<div class="p151-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p151-card-inner">
+<div class="p151-card-front">
+<div class="p151-card-title">Anomalía de actualización</div>
+<div class="p151-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p151-card-back">
+<p>Si un dato repetido cambia (p. ej. el correo de un cliente), hay que corregirlo en TODAS sus filas. Si se olvida una, la tabla se contradice.</p>
+</div>
+</div>
+</div>
+<div class="p151-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p151-card-inner">
+<div class="p151-card-front">
+<div class="p151-card-title">Anomalía de inserción</div>
+<div class="p151-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p151-card-back">
+<p>No puedes registrar un dato nuevo (p. ej. un vehículo) hasta que exista una venta, porque la fila solo existe cuando hay venta.</p>
+</div>
+</div>
+</div>
+<div class="p151-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p151-card-inner">
+<div class="p151-card-front">
+<div class="p151-card-title">Anomalía de borrado</div>
+<div class="p151-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p151-card-back">
+<p>Al borrar la única venta de un cliente, pierdes también sus datos de contacto, aunque siga siendo cliente.</p>
+</div>
+</div>
+</div>
+</div>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Ejemplo cotidiano</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Es como una hoja de cálculo donde reescribes el nombre y teléfono de tu médico en cada cita. Si cambia de teléfono, tienes que corregir decenas de filas; y si borras la última cita, pierdes su contacto. Organizar la información en fichas separadas resuelve todo eso.</p></div>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">La <strong style="color:#123a5c;font-weight:700;">solución</strong> es separar la información en tablas relacionadas por claves, de modo que cada hecho se guarde <strong style="color:#123a5c;font-weight:700;">una sola vez</strong>. La normalización nos dice <strong style="color:#123a5c;font-weight:700;">cómo</strong> hacerlo por pasos, llamados <strong style="color:#123a5c;font-weight:700;">formas normales</strong> (1FN, 2FN, 3FN).</p>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Listo para la certificación</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo ITS 1.5 pide conocer <strong style="color:#123a5c;font-weight:700;">las razones para normalizar</strong> y <strong style="color:#123a5c;font-weight:700;">cómo normalizar hasta la tercera forma normal (3FN)</strong>. Las tres formas se aplican en orden: primero 1FN, luego 2FN y por último 3FN.</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p151');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p151-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

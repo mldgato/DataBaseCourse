@@ -831,5 +831,112 @@
         "d": "Opción de un motor real (no implementada en este simulador) que elimina automáticamente las filas hijas al eliminar la fila padre."
       }
     ]
+  },
+  "5.1": {
+    "title": "Errores en gestión de objetos (DDL)",
+    "unit_roman": "V",
+    "unit_title": "Solución de Problemas",
+    "unit_folder": "Unidad 5 - Solución de Problemas",
+    "intro": "Esta lección abre la Unidad 5 (Solución de Problemas), la última del curso, dedicada a diagnosticar y corregir errores en vez de solo escribir sentencias correctas. Se enfoca en DDL (CREATE, ALTER, DROP de tablas, vistas, procedimientos, funciones e índices, Unidad 2): primero los errores de SINTAXIS más comunes (comas faltantes, palabras clave mal escritas, paréntesis sin cerrar), y después los errores en TIEMPO DE EJECUCIÓN (un objeto que ya existe, uno que no existe, o uno que todavía es necesario para otro por una dependencia de clave foránea). Cada tema contrasta el mensaje amistoso de este simulador con el formato real de un motor como SQL Server, porque el examen de certificación presenta los errores tal como los reporta un motor real.",
+    "objectives": [
+      "Distinguir un error de sintaxis (el motor no entiende la sentencia) de un error en tiempo de ejecución (el motor la entiende pero no puede aplicarla).",
+      "Reconocer los errores de sintaxis DDL más comunes: coma faltante, palabra clave mal escrita, paréntesis sin cerrar, tipo de dato mal formado.",
+      "Explicar por qué el motor rechaza crear un objeto con un nombre ya usado, o modificar/eliminar uno que no existe.",
+      "Explicar por qué el motor rechaza eliminar una tabla mientras otra tabla la referencie por clave foránea, y en qué orden eliminar tablas relacionadas.",
+      "Relacionar el mensaje amistoso de este simulador con el formato de error (código + texto) de un motor real como SQL Server."
+    ],
+    "keywords": [
+      {
+        "t": "Error de sintaxis",
+        "d": "Falla detectada antes de ejecutar: el motor no logra entender la estructura de la sentencia."
+      },
+      {
+        "t": "Error en tiempo de ejecución (runtime)",
+        "d": "Falla detectada al intentar aplicar una sentencia bien escrita, por el estado actual de la base de datos."
+      },
+      {
+        "t": "Objeto ya existe",
+        "d": "Intento de CREATE sobre un nombre que ya está en uso por otro objeto del mismo tipo."
+      },
+      {
+        "t": "Dependencia",
+        "d": "Relación (normalmente por clave foránea) que impide eliminar un objeto mientras otro lo necesite."
+      },
+      {
+        "t": "Msg / ERROR NNNN",
+        "d": "Código numérico con el que un motor real (SQL Server: Msg; MySQL: ERROR) identifica cada tipo de error."
+      }
+    ]
+  },
+  "5.2": {
+    "title": "Errores en recuperación de datos",
+    "unit_roman": "V",
+    "unit_title": "Solución de Problemas",
+    "unit_folder": "Unidad 5 - Solución de Problemas",
+    "intro": "Esta lección continúa la Unidad 5 aplicando el troubleshooting a la recuperación de datos (Unidad 3): SELECT, JOIN, WHERE, GROUP BY, HAVING, ORDER BY. Primero los errores de sintaxis más comunes — con especial atención al orden fijo y obligatorio de las cláusulas, cuya violación (como escribir ORDER BY antes de GROUP BY) es uno de los errores más frecuentes en consultas con agregación — y después dos errores lógicos/runtime centrales: la columna ambigua en un JOIN y la violación de las reglas de GROUP BY. Todos los ejemplos usan AutoPrisma y contrastan el mensaje de este simulador con el patrón que produce un motor real.",
+    "objectives": [
+      "Recitar el orden obligatorio de las cláusulas de un SELECT: SELECT-FROM-WHERE-GROUP BY-HAVING-ORDER BY.",
+      "Detectar y corregir un SELECT con cláusulas fuera de orden, como ORDER BY antes de GROUP BY.",
+      "Reconocer por qué un JOIN explícito sin ON es un error de sintaxis.",
+      "Explicar por qué una columna se vuelve ambigua al combinar tablas con JOIN, y corregirla calificándola con su alias.",
+      "Explicar por qué una columna no agrupada ni agregada en una consulta con GROUP BY produce un error, y corregirlo de las dos formas válidas."
+    ],
+    "keywords": [
+      {
+        "t": "Orden de cláusulas",
+        "d": "Secuencia fija en la que deben escribirse SELECT, FROM, WHERE, GROUP BY, HAVING y ORDER BY."
+      },
+      {
+        "t": "Columna ambigua",
+        "d": "Columna cuyo nombre existe en más de una tabla de la consulta, sin alias que la distinga."
+      },
+      {
+        "t": "Calificar una columna",
+        "d": "Anteponerle el alias de su tabla (tabla.columna) para eliminar cualquier ambigüedad."
+      },
+      {
+        "t": "GROUP BY inválido",
+        "d": "Situación en la que una columna del SELECT no está agrupada ni dentro de una función de agregación."
+      },
+      {
+        "t": "Error lógico / runtime",
+        "d": "Falla que ocurre al ejecutar una consulta bien escrita, por cómo se relacionan sus columnas y tablas."
+      }
+    ]
+  },
+  "5.3": {
+    "title": "Errores en manipulación de datos",
+    "unit_roman": "V",
+    "unit_title": "Solución de Problemas",
+    "unit_folder": "Unidad 5 - Solución de Problemas",
+    "intro": "Esta lección cierra la Unidad 5 y el curso completo, aplicando el troubleshooting a la manipulación de datos (Unidad 4): INSERT, UPDATE y DELETE. Primero los errores de sintaxis más comunes de cada sentencia (falta VALUES, falta SET, falta FROM), y después los errores en TIEMPO DE EJECUCIÓN más importantes: violación de clave foránea (tanto al insertar una fila hija huérfana como al eliminar una fila padre todavía referenciada), violación de NOT NULL, y error de tipo de dato. Cada caso se presenta tanto en el formato amistoso de este simulador como en el formato de un motor real (SQL Server), porque el examen de certificación evalúa la capacidad de leer e interpretar mensajes de error reales.",
+    "objectives": [
+      "Reconocer los errores de sintaxis más comunes de INSERT, UPDATE y DELETE: palabra conectora faltante (INTO/SET/FROM) y desajuste entre columnas y valores.",
+      "Explicar por qué una violación de clave foránea puede ocurrir tanto al insertar/actualizar como al eliminar, y en qué dirección va cada una.",
+      "Interpretar un mensaje de error real (formato SQL Server, con código Msg) e identificar la restricción violada: FOREIGN KEY, NOT NULL o tipo de dato.",
+      "Aplicar un método sistemático para diagnosticar un error runtime de DML: identificar la restricción y después la tabla/columna exacta señalada."
+    ],
+    "keywords": [
+      {
+        "t": "Palabra conectora",
+        "d": "Palabra clave obligatoria entre la sentencia y la tabla: INTO (INSERT), SET (UPDATE, entre tabla y columnas), FROM (DELETE)."
+      },
+      {
+        "t": "Violación de FOREIGN KEY",
+        "d": "Error runtime al insertar/actualizar una FK que no existe, o al eliminar una fila padre todavía referenciada."
+      },
+      {
+        "t": "Violación de NOT NULL",
+        "d": "Error runtime al dejar sin valor una columna declarada obligatoria."
+      },
+      {
+        "t": "Error de tipo de dato",
+        "d": "Error al intentar guardar un valor que no coincide con el tipo declarado de la columna."
+      },
+      {
+        "t": "Msg 547 / Msg 515",
+        "d": "Códigos de error de SQL Server para violación de FOREIGN KEY y de NOT NULL, respectivamente."
+      }
+    ]
   }
 }

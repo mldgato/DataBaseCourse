@@ -1,10 +1,86 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p234 .p234-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p234 .p234-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p234 .p234-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p234 .p234-card.is-flipped .p234-card-inner{transform:rotateY(180deg);}
+#p234 .p234-card-front,#p234 .p234-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p234 .p234-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p234 .p234-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p234 .p234-card:hover .p234-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p234 .p234-card.is-flipped:hover .p234-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p234 .p234-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p234 .p234-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p234 .p234-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p234 .p234-card-back p:last-child{margin-bottom:0;}
+#p234 .p234-card-back strong{color:#123a5c;}
+</style>
+<div id="p234" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">2.3.4  Procedimiento vs. función: cuándo usar cada uno</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Con los temas anteriores ya se explicaron por separado los procedimientos (2.3.1–2.3.2) y el RETURN de las funciones (2.3.3). Este tema cierra la lección comparando ambos objetos directamente, para reconocer sin dudar cuál conviene ante una necesidad concreta — algo que el examen evalúa explícitamente.</p>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">La diferencia central</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Un <strong style="color:#123a5c;font-weight:700;">procedimiento</strong> se <strong style="color:#123a5c;font-weight:700;">invoca</strong> como una acción independiente, con CALL, y puede (opcionalmente) recibir parámetros OUT para entregar datos adicionales por fuera del resultado normal. Una <strong style="color:#123a5c;font-weight:700;">función</strong> se <strong style="color:#123a5c;font-weight:700;">usa</strong> como si fuera un valor, directamente dentro de una expresión — en la lista de un SELECT, en un WHERE — y siempre entrega exactamente un valor mediante RETURN.</p>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">&nbsp;</th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Procedimiento almacenado (PROCEDURE)</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Función (FUNCTION)</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>¿Cómo se ejecuta?</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Con CALL nombre(argumentos);, como sentencia independiente.</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Dentro de una consulta: SELECT nombre(argumentos) ...</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>¿Qué puede devolver?</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Uno o varios conjuntos de filas (SELECT dentro de su cuerpo) y/o parámetros OUT.</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Exactamente un valor, mediante RETURN.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>¿Admite parámetros OUT?</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sí.</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>No — toda su salida es el valor de RETURN.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>¿Se puede usar dentro de un SELECT o WHERE?</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>No.</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sí, como si fuera una columna o un valor.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Caso típico</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Ejecutar una operación con varios pasos, o que necesita entregar datos adicionales por OUT.</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Calcular o traducir un valor que se necesita fila por fila dentro de una consulta.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p234-cards">
+<div class="p234-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p234-card-inner">
+<div class="p234-card-front">
+<div class="p234-card-title">¿Cómo se ejecuta?</div>
+<div class="p234-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p234-card-back">
+<p><strong>Procedimiento almacenado (PROCEDURE):</strong> Con CALL nombre(argumentos);, como sentencia independiente.</p><p><strong>Función (FUNCTION):</strong> Dentro de una consulta: SELECT nombre(argumentos) ...</p>
+</div>
+</div>
+</div>
+<div class="p234-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p234-card-inner">
+<div class="p234-card-front">
+<div class="p234-card-title">¿Qué puede devolver?</div>
+<div class="p234-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p234-card-back">
+<p><strong>Procedimiento almacenado (PROCEDURE):</strong> Uno o varios conjuntos de filas (SELECT dentro de su cuerpo) y/o parámetros OUT.</p><p><strong>Función (FUNCTION):</strong> Exactamente un valor, mediante RETURN.</p>
+</div>
+</div>
+</div>
+<div class="p234-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p234-card-inner">
+<div class="p234-card-front">
+<div class="p234-card-title">¿Admite parámetros OUT?</div>
+<div class="p234-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p234-card-back">
+<p><strong>Procedimiento almacenado (PROCEDURE):</strong> Sí.</p><p><strong>Función (FUNCTION):</strong> No — toda su salida es el valor de RETURN.</p>
+</div>
+</div>
+</div>
+<div class="p234-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p234-card-inner">
+<div class="p234-card-front">
+<div class="p234-card-title">¿Se puede usar dentro de un SELECT o WHERE?</div>
+<div class="p234-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p234-card-back">
+<p><strong>Procedimiento almacenado (PROCEDURE):</strong> No.</p><p><strong>Función (FUNCTION):</strong> Sí, como si fuera una columna o un valor.</p>
+</div>
+</div>
+</div>
+<div class="p234-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p234-card-inner">
+<div class="p234-card-front">
+<div class="p234-card-title">Caso típico</div>
+<div class="p234-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p234-card-back">
+<p><strong>Procedimiento almacenado (PROCEDURE):</strong> Ejecutar una operación con varios pasos, o que necesita entregar datos adicionales por OUT.</p><p><strong>Función (FUNCTION):</strong> Calcular o traducir un valor que se necesita fila por fila dentro de una consulta.</p>
+</div>
+</div>
+</div>
+</div>
+
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">El mismo problema, resuelto de las dos formas</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Para verlo con un solo ejemplo: AutoPrisma necesita, unas veces, la lista completa de vehículos de una sucursal (con toda su información) y, otras veces, solo aplicar un descuento al precio de un vehículo dentro de un reporte más grande. Cada necesidad encaja naturalmente con un tipo distinto de objeto:</p>
 <pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Necesidad 1: obtener FILAS (una acción independiente) -&gt; PROCEDIMIENTO
@@ -37,3 +113,22 @@ WHERE id_sucursal = 1 AND disponible = 1;</code></pre>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Listo para la certificación</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo ITS 2.3 pide 'construir y analizar procedimientos almacenados y funciones'. Ante cualquier escenario del examen, la primera pregunta que conviene hacerse es: ¿esto se invoca aparte (procedimiento) o se necesita como un valor dentro de otra consulta (función)? Esa sola pregunta resuelve la mayoría de los casos.</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p234');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p234-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

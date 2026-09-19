@@ -1,9 +1,85 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p331 .p331-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p331 .p331-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p331 .p331-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p331 .p331-card.is-flipped .p331-card-inner{transform:rotateY(180deg);}
+#p331 .p331-card-front,#p331 .p331-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p331 .p331-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p331 .p331-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p331 .p331-card:hover .p331-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p331 .p331-card.is-flipped:hover .p331-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p331 .p331-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p331 .p331-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p331 .p331-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p331 .p331-card-back p:last-child{margin-bottom:0;}
+#p331 .p331-card-back strong{color:#123a5c;}
+</style>
+<div id="p331" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">3.3.1  COUNT, SUM, AVG, MIN, MAX</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Hasta ahora, cada fila del resultado de un SELECT correspondía a una fila real de una tabla (o a la combinación de varias). Las <strong style="color:#123a5c;font-weight:700;">funciones de agregación</strong> cambian esa lógica: en vez de mostrar cada fila por separado, <strong style="color:#123a5c;font-weight:700;">resumen muchas filas en un solo valor</strong> — un total, un promedio, un conteo. Son la herramienta detrás de casi cualquier reporte: 'cuántas ventas', 'cuánto se vendió en total', 'cuál es el precio promedio'.</p>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Las cinco funciones de agregación</h3>
-<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Función</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Qué calcula</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>`COUNT(...)`</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Cuenta filas (o valores no NULL de una columna).</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>`SUM(...)`</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Suma los valores numéricos (ignora NULL).</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>`AVG(...)`</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Promedio de los valores numéricos (ignora NULL).</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>`MIN(...)`</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>El valor más pequeño.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>`MAX(...)`</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>El valor más grande.</strong></td></tr></table>
+<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Función</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Qué calcula</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>COUNT(...)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Cuenta filas (o valores no NULL de una columna).</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>SUM(...)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Suma los valores numéricos (ignora NULL).</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>AVG(...)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Promedio de los valores numéricos (ignora NULL).</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>MIN(...)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>El valor más pequeño.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>MAX(...)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>El valor más grande.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p331-cards">
+<div class="p331-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p331-card-inner">
+<div class="p331-card-front">
+<div class="p331-card-title"><code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">COUNT(...)</code></div>
+<div class="p331-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p331-card-back">
+<p><strong>Qué calcula:</strong> Cuenta filas (o valores no NULL de una columna).</p>
+</div>
+</div>
+</div>
+<div class="p331-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p331-card-inner">
+<div class="p331-card-front">
+<div class="p331-card-title"><code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">SUM(...)</code></div>
+<div class="p331-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p331-card-back">
+<p><strong>Qué calcula:</strong> Suma los valores numéricos (ignora NULL).</p>
+</div>
+</div>
+</div>
+<div class="p331-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p331-card-inner">
+<div class="p331-card-front">
+<div class="p331-card-title"><code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">AVG(...)</code></div>
+<div class="p331-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p331-card-back">
+<p><strong>Qué calcula:</strong> Promedio de los valores numéricos (ignora NULL).</p>
+</div>
+</div>
+</div>
+<div class="p331-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p331-card-inner">
+<div class="p331-card-front">
+<div class="p331-card-title"><code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">MIN(...)</code></div>
+<div class="p331-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p331-card-back">
+<p><strong>Qué calcula:</strong> El valor más pequeño.</p>
+</div>
+</div>
+</div>
+<div class="p331-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p331-card-inner">
+<div class="p331-card-front">
+<div class="p331-card-title"><code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">MAX(...)</code></div>
+<div class="p331-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p331-card-back">
+<p><strong>Qué calcula:</strong> El valor más grande.</p>
+</div>
+</div>
+</div>
+</div>
+
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Sin ninguna otra cláusula, una función de agregación colapsa <strong style="color:#123a5c;font-weight:700;">toda la tabla</strong> (o todo lo que quedó después de WHERE) en un solo valor — el resultado tiene una sola fila:</p>
 <pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- ¿Cuántos vehículos hay en total?
 SELECT COUNT(*) AS total_vehiculos FROM vehiculos;
@@ -30,7 +106,7 @@ FROM vehiculos;</code></pre>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>total</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>suma</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>promedio</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>minimo</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>maximo</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>8</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>1523000</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>190375</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>98000</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>280000</strong></td></tr></table>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Las funciones ignoran NULL (excepto COUNT(*))</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">SUM, AVG, MIN y MAX simplemente <strong style="color:#123a5c;font-weight:700;">no toman en cuenta</strong> los valores NULL al calcular — no los tratan como cero ni como ningún otro valor, los excluyen del cálculo. Si TODOS los valores de la columna fueran NULL (o no hay ninguna fila), el resultado de SUM/AVG/MIN/MAX es NULL; el de COUNT(*) es 0.</p>
-<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Consulta sobre una tabla o filtro vacío</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Resultado</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>`COUNT(*)`</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>0</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>`SUM(...)`, `AVG(...)`, `MIN(...)`, `MAX(...)`</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>NULL</strong></td></tr></table>
+<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Consulta sobre una tabla o filtro vacío</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Resultado</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>COUNT(*)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>0</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>SUM(...), AVG(...), MIN(...), MAX(...)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>NULL</strong></td></tr></table>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">MIN y MAX también funcionan con texto y fechas</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">A diferencia de SUM y AVG (que solo tienen sentido con números), MIN y MAX también funcionan con texto (orden alfabético) y con fechas guardadas como texto en formato <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">AAAA-MM-DD</code> (orden cronológico):</p>
 <pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- La fecha de la venta más antigua y de la más reciente
@@ -41,3 +117,22 @@ FROM ventas;</code></pre>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Listo para la certificación</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo ITS 3.3 lista explícitamente MIN, MAX, COUNT y AVG (AVERAGE), además de SUM. Ante una pregunta con datos que incluyen NULL, recuerda que las funciones de agregación los ignoran — no los tratan como cero.</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p331');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p331-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p142 .p142-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p142 .p142-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p142 .p142-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p142 .p142-card.is-flipped .p142-card-inner{transform:rotateY(180deg);}
+#p142 .p142-card-front,#p142 .p142-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p142 .p142-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p142 .p142-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p142 .p142-card:hover .p142-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p142 .p142-card.is-flipped:hover .p142-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p142 .p142-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p142 .p142-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p142 .p142-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p142 .p142-card-back p:last-child{margin-bottom:0;}
+#p142 .p142-card-back strong{color:#123a5c;}
+</style>
+<div id="p142" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">1.4.2  Tipos de relación: 1:1, 1:N y N:M</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">No todas las relaciones entre tablas son iguales. Según cuántas filas de una tabla pueden asociarse con cuántas de la otra, existen tres tipos. Reconocerlos es clave para diseñar bien.</p>
@@ -18,5 +34,62 @@
 );</code></pre>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Así, una relación N:M se convierte en <strong style="color:#123a5c;font-weight:700;">dos relaciones 1:N</strong> a través de la tabla puente, cuya clave primaria suele ser compuesta (Lección 1.2).</p>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Tipo</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Significado</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Cómo se implementa</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Ejemplo AutoPrisma</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>1:1</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Una fila ↔ una fila</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Clave foránea en una de las dos tablas</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Empleado ↔ credencial</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>1:N</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Una fila ↔ muchas filas</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Clave foránea en el lado 'muchos'</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sucursal → empleados</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>N:M</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Muchas ↔ muchas</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Tabla puente con dos claves foráneas</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Vehículos ↔ promociones</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p142-cards">
+<div class="p142-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p142-card-inner">
+<div class="p142-card-front">
+<div class="p142-card-title">1:1</div>
+<div class="p142-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p142-card-back">
+<p><strong>Significado:</strong> Una fila ↔ una fila</p><p><strong>Cómo se implementa:</strong> Clave foránea en una de las dos tablas</p><p><strong>Ejemplo AutoPrisma:</strong> Empleado ↔ credencial</p>
 </div>
 </div>
+</div>
+<div class="p142-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p142-card-inner">
+<div class="p142-card-front">
+<div class="p142-card-title">1:N</div>
+<div class="p142-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p142-card-back">
+<p><strong>Significado:</strong> Una fila ↔ muchas filas</p><p><strong>Cómo se implementa:</strong> Clave foránea en el lado 'muchos'</p><p><strong>Ejemplo AutoPrisma:</strong> Sucursal → empleados</p>
+</div>
+</div>
+</div>
+<div class="p142-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p142-card-inner">
+<div class="p142-card-front">
+<div class="p142-card-title">N:M</div>
+<div class="p142-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p142-card-back">
+<p><strong>Significado:</strong> Muchas ↔ muchas</p><p><strong>Cómo se implementa:</strong> Tabla puente con dos claves foráneas</p><p><strong>Ejemplo AutoPrisma:</strong> Vehículos ↔ promociones</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('p142');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p142-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

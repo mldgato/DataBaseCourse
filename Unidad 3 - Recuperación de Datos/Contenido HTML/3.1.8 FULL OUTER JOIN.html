@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p318 .p318-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p318 .p318-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p318 .p318-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p318 .p318-card.is-flipped .p318-card-inner{transform:rotateY(180deg);}
+#p318 .p318-card-front,#p318 .p318-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p318 .p318-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p318 .p318-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p318 .p318-card:hover .p318-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p318 .p318-card.is-flipped:hover .p318-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p318 .p318-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p318 .p318-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p318 .p318-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p318 .p318-card-back p:last-child{margin-bottom:0;}
+#p318 .p318-card-back strong{color:#123a5c;}
+</style>
+<div id="p318" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">3.1.8  FULL OUTER JOIN</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">LEFT JOIN conserva todo de una tabla; RIGHT JOIN conserva todo de la otra. <strong style="color:#123a5c;font-weight:700;">FULL OUTER JOIN</strong> combina ambos comportamientos a la vez: conserva todas las filas de <strong style="color:#123a5c;font-weight:700;">ambas</strong> tablas, coincidan o no.</p>
@@ -10,7 +26,75 @@ FULL OUTER JOIN ventas ve ON v.id_vehiculo = ve.id_vehiculo;</code></pre>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Ejemplo cotidiano</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Retomando la analogía de las dos listas de invitados (tema 3.1.6): un FULL OUTER JOIN muestra absolutamente a todos, de ambas listas — quienes están en las dos, quienes solo están en la primera, y quienes solo están en la segunda. Nadie se queda fuera.</p></div>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Comparación de los cuatro JOIN vistos hasta ahora</h3>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Tipo de JOIN</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>¿Qué conserva?</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>INNER JOIN</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Solo las filas que coinciden en ambas tablas.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>LEFT JOIN</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Todas las filas de la tabla izquierda, coincidan o no.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>RIGHT JOIN</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Todas las filas de la tabla derecha, coincidan o no.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>FULL OUTER JOIN</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Todas las filas de ambas tablas, coincidan o no.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p318-cards">
+<div class="p318-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p318-card-inner">
+<div class="p318-card-front">
+<div class="p318-card-title">INNER JOIN</div>
+<div class="p318-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p318-card-back">
+<p><strong>¿Qué conserva?:</strong> Solo las filas que coinciden en ambas tablas.</p>
+</div>
+</div>
+</div>
+<div class="p318-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p318-card-inner">
+<div class="p318-card-front">
+<div class="p318-card-title">LEFT JOIN</div>
+<div class="p318-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p318-card-back">
+<p><strong>¿Qué conserva?:</strong> Todas las filas de la tabla izquierda, coincidan o no.</p>
+</div>
+</div>
+</div>
+<div class="p318-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p318-card-inner">
+<div class="p318-card-front">
+<div class="p318-card-title">RIGHT JOIN</div>
+<div class="p318-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p318-card-back">
+<p><strong>¿Qué conserva?:</strong> Todas las filas de la tabla derecha, coincidan o no.</p>
+</div>
+</div>
+</div>
+<div class="p318-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p318-card-inner">
+<div class="p318-card-front">
+<div class="p318-card-title">FULL OUTER JOIN</div>
+<div class="p318-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p318-card-back">
+<p><strong>¿Qué conserva?:</strong> Todas las filas de ambas tablas, coincidan o no.</p>
+</div>
+</div>
+</div>
+</div>
+
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Buena práctica</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">FULL OUTER JOIN es el más costoso de calcular y el que más se malinterpreta al leer un resultado (hay que revisar con cuidado cuáles columnas vienen NULL y de qué lado). Úsalo solo cuando de verdad se necesite ver 'todo de ambos lados' — para la mayoría de los reportes de AutoPrisma, INNER o LEFT JOIN son suficientes.</p></div>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Listo para la certificación</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo ITS 3.1 pide reconocer FULL OUTER JOIN entre los tipos de combinación. La señal en un enunciado es algo como 'quiero ver todo de ambas tablas, incluso lo que no tiene relación en la otra'.</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p318');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p318-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

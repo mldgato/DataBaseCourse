@@ -1,4 +1,19 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p163 .p163-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p163 .p163-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p163 .p163-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p163 .p163-card.is-flipped .p163-card-inner{transform:rotateY(180deg);}
+#p163 .p163-card-front,#p163 .p163-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p163 .p163-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p163 .p163-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p163 .p163-card:hover .p163-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p163 .p163-card.is-flipped:hover .p163-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p163 .p163-card-title{font-weight:700;font-size:15.5px;line-height:1.3;}
+#p163 .p163-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p163 .p163-card-back p{margin:0;font-size:13.5px;line-height:1.5;}
+#p163 .p163-card-back code{font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.9em;}
+</style>
+<div id="p163" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">1.6.3  Control de acceso: GRANT, WITH GRANT OPTION y REVOKE</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">El principio de mínimo privilegio se aplica, en la práctica, <strong style="color:#123a5c;font-weight:700;">otorgando y quitando permisos</strong> con instrucciones SQL. Estas instrucciones forman la familia <strong style="color:#123a5c;font-weight:700;">DCL</strong> (Data Control Language).</p>
@@ -12,6 +27,62 @@
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">REVOKE: quitar un permiso</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;"><code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">REVOKE</code> <strong style="color:#123a5c;font-weight:700;">retira</strong> un permiso previamente otorgado.</p>
 <pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">REVOKE INSERT ON ventas FROM vendedor1;</code></pre>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada instrucción.</p>
+<div class="p163-cards">
+<div class="p163-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p163-card-inner">
+<div class="p163-card-front">
+<div class="p163-card-title">GRANT</div>
+<div class="p163-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p163-card-back">
+<p>Otorga un permiso (<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>...) sobre un objeto a un usuario o rol.</p>
+</div>
+</div>
+</div>
+<div class="p163-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p163-card-inner">
+<div class="p163-card-front">
+<div class="p163-card-title">WITH GRANT OPTION</div>
+<div class="p163-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p163-card-back">
+<p>Permite que quien recibe el permiso pueda además otorgárselo a otros. Se usa con cuidado: delega el control.</p>
+</div>
+</div>
+</div>
+<div class="p163-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p163-card-inner">
+<div class="p163-card-front">
+<div class="p163-card-title">REVOKE</div>
+<div class="p163-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p163-card-back">
+<p>Retira un permiso previamente otorgado con <code>GRANT</code>.</p>
+</div>
+</div>
+</div>
+</div>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Regla práctica</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;"><code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">GRANT</code> da, <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">REVOKE</code> quita, y <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">WITH GRANT OPTION</code> permite que quien recibe el permiso lo reparta. Para aplicar mínimo privilegio, otorga lo justo con GRANT y revoca con REVOKE lo que ya no haga falta.</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p163');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p163-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

@@ -1,5 +1,20 @@
-<div
-    style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p102 .p102-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p102 .p102-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p102 .p102-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p102 .p102-card.is-flipped .p102-card-inner{transform:rotateY(180deg);}
+#p102 .p102-card-front,#p102 .p102-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p102 .p102-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p102 .p102-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p102 .p102-card:hover .p102-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p102 .p102-card.is-flipped:hover .p102-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p102 .p102-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p102 .p102-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p102 .p102-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p102 .p102-card-back p:last-child{margin-bottom:0;}
+#p102 .p102-card-back strong{color:#123a5c;}
+</style>
+<div id="p102" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
     <div
         style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
         <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">1.0.2 De la hoja
@@ -87,6 +102,44 @@
                         dato = editar una sola fila</strong></td>
             </tr>
         </table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p102-cards">
+<div class="p102-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p102-card-inner">
+<div class="p102-card-front">
+<div class="p102-card-title">Nombre del cliente repetido en cada venta</div>
+<div class="p102-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p102-card-back">
+<p><strong>Después (tablas relacionadas):</strong> El cliente se escribe una sola vez en <code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">clientes</code></p>
+</div>
+</div>
+</div>
+<div class="p102-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p102-card-inner">
+<div class="p102-card-front">
+<div class="p102-card-title">Ciudad escrita a mano cada vez</div>
+<div class="p102-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p102-card-back">
+<p><strong>Después (tablas relacionadas):</strong> La ciudad vive junto al cliente, sin repetir</p>
+</div>
+</div>
+</div>
+<div class="p102-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p102-card-inner">
+<div class="p102-card-front">
+<div class="p102-card-title">Corregir un dato = editar muchas filas</div>
+<div class="p102-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p102-card-back">
+<p><strong>Después (tablas relacionadas):</strong> Corregir un dato = editar una sola fila</p>
+</div>
+</div>
+</div>
+</div>
+
         <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Cada dato se escribe
             <strong style="color:#123a5c;font-weight:700;">una sola vez</strong> y las ventas simplemente lo <strong
                 style="color:#123a5c;font-weight:700;">referencian</strong> por su identificador (<code
@@ -120,4 +173,22 @@
                 AutoPrisma.</p>
         </div>
     </div>
-</div>
+</div><script>
+(function(){
+  var root = document.getElementById('p102');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p102-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

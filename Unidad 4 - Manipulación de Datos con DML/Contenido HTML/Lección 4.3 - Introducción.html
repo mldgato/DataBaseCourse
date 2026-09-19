@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#pk43 .pk43-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#pk43 .pk43-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#pk43 .pk43-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#pk43 .pk43-card.is-flipped .pk43-card-inner{transform:rotateY(180deg);}
+#pk43 .pk43-card-front,#pk43 .pk43-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#pk43 .pk43-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#pk43 .pk43-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#pk43 .pk43-card:hover .pk43-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#pk43 .pk43-card.is-flipped:hover .pk43-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#pk43 .pk43-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#pk43 .pk43-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#pk43 .pk43-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#pk43 .pk43-card-back p:last-child{margin-bottom:0;}
+#pk43 .pk43-card-back strong{color:#123a5c;}
+</style>
+<div id="pk43" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Descripción de la lección</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Esta lección cierra la Unidad 4 (Manipulación de Datos con DML) enseñando a eliminar filas con DELETE: su sintaxis WHERE, en qué se diferencia de TRUNCATE y DROP, y — como parte central del objetivo ITS 4.3 — su relación con la integridad referencial, que impide eliminar una fila mientras otra tabla la siga referenciando por clave foránea. Todos los ejemplos usan la concesionaria AutoPrisma, y cada uno de los tres temas cuenta con una actividad interactiva donde las sentencias DELETE se escriben y se ejecutan de verdad, con resultados reales.</p>
@@ -7,5 +23,84 @@
 <ul style="margin:0 0 12px;padding-left:22px;"><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Escribir sentencias DELETE con WHERE para eliminar una o varias filas de una tabla.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Reconocer que WHERE es opcional y que omitirlo elimina TODAS las filas de la tabla.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Distinguir DELETE de TRUNCATE TABLE y de DROP TABLE, y elegir la correcta según la necesidad.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Explicar por qué el motor rechaza un DELETE que dejaría una clave foránea huérfana.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Resolver un DELETE bloqueado, eliminando o reasignando primero las filas dependientes en el orden correcto.</li></ul>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Palabras clave</h3>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Palabra clave</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Significado</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DELETE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sentencia DML que elimina filas de una tabla; admite WHERE para elegir cuáles.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>TRUNCATE TABLE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sentencia DDL que vacía TODAS las filas de una tabla de un solo golpe; la tabla sigue existiendo.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DROP TABLE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sentencia DDL que elimina la tabla por completo, estructura incluida.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Fila huérfana</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Una fila cuya clave foránea apunta a una fila que ya no existe — lo que la integridad referencial impide.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>ON DELETE CASCADE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Opción de un motor real (no implementada en este simulador) que elimina automáticamente las filas hijas al eliminar la fila padre.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: palabras clave</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas su significado.</p>
+<div class="pk43-cards">
+<div class="pk43-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk43-card-inner">
+<div class="pk43-card-front">
+<div class="pk43-card-title">DELETE</div>
+<div class="pk43-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk43-card-back">
+<p>Sentencia DML que elimina filas de una tabla; admite WHERE para elegir cuáles.</p>
 </div>
 </div>
+</div>
+<div class="pk43-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk43-card-inner">
+<div class="pk43-card-front">
+<div class="pk43-card-title">TRUNCATE TABLE</div>
+<div class="pk43-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk43-card-back">
+<p>Sentencia DDL que vacía TODAS las filas de una tabla de un solo golpe; la tabla sigue existiendo.</p>
+</div>
+</div>
+</div>
+<div class="pk43-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk43-card-inner">
+<div class="pk43-card-front">
+<div class="pk43-card-title">DROP TABLE</div>
+<div class="pk43-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk43-card-back">
+<p>Sentencia DDL que elimina la tabla por completo, estructura incluida.</p>
+</div>
+</div>
+</div>
+<div class="pk43-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk43-card-inner">
+<div class="pk43-card-front">
+<div class="pk43-card-title">Fila huérfana</div>
+<div class="pk43-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk43-card-back">
+<p>Una fila cuya clave foránea apunta a una fila que ya no existe — lo que la integridad referencial impide.</p>
+</div>
+</div>
+</div>
+<div class="pk43-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk43-card-inner">
+<div class="pk43-card-front">
+<div class="pk43-card-title">ON DELETE CASCADE</div>
+<div class="pk43-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk43-card-back">
+<p>Opción de un motor real (no implementada en este simulador) que elimina automáticamente las filas hijas al eliminar la fila padre.</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('pk43');
+  if(!root) return;
+  var cards = root.querySelectorAll('.pk43-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

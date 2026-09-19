@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#pk24 .pk24-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#pk24 .pk24-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#pk24 .pk24-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#pk24 .pk24-card.is-flipped .pk24-card-inner{transform:rotateY(180deg);}
+#pk24 .pk24-card-front,#pk24 .pk24-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#pk24 .pk24-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#pk24 .pk24-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#pk24 .pk24-card:hover .pk24-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#pk24 .pk24-card.is-flipped:hover .pk24-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#pk24 .pk24-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#pk24 .pk24-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#pk24 .pk24-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#pk24 .pk24-card-back p:last-child{margin-bottom:0;}
+#pk24 .pk24-card-back strong{color:#123a5c;}
+</style>
+<div id="pk24" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Descripción de la lección</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Cuando una tabla crece, buscar datos revisando fila por fila deja de ser práctico. Un índice es la estructura que resuelve ese problema, acelerando la recuperación de datos a cambio de espacio y de un pequeño costo en cada escritura. Esta lección explica qué es un índice y por qué acelera las búsquedas, la diferencia entre un índice clustered (que define el orden físico de la tabla, y del que solo puede haber uno) y un índice non-clustered (una estructura aparte, de la que puede haber varios), y cómo decidir cuál usar junto con la sintaxis completa de CREATE INDEX. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva donde los índices se crean y se consultan de verdad.</p>
@@ -7,5 +23,117 @@
 <ul style="margin:0 0 12px;padding-left:22px;"><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Explicar qué es un índice y por qué acelera la recuperación de datos, y reconocer su costo en espacio y en escrituras.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Explicar qué es un índice clustered y por qué una tabla solo puede tener uno.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Explicar qué es un índice non-clustered y por qué una tabla puede tener varios.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Elegir, dado un escenario, entre un índice clustered y uno non-clustered, y escribir la sintaxis de CREATE INDEX y DROP INDEX.</li></ul>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Palabras clave</h3>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Palabra clave</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Significado</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Índice</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Estructura adicional construida sobre una o más columnas de una tabla, que acelera la recuperación de datos.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Table scan</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Búsqueda que revisa todas las filas de una tabla una por una, por no contar con un índice adecuado.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Árbol B (B-tree)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Estructura ordenada que usan la mayoría de los motores para construir internamente un índice.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Índice clustered</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Índice que define el orden físico de almacenamiento de los datos de la tabla; solo puede haber uno por tabla.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Índice non-clustered</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Índice construido como estructura aparte, con punteros (localizadores) hacia las filas reales; puede haber varios por tabla.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Localizador de fila (row locator)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Puntero que guarda un índice non-clustered para llegar hasta la fila real de datos.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>CREATE INDEX</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sentencia que crea un índice; admite UNIQUE y CLUSTERED/NONCLUSTERED (por defecto, NONCLUSTERED).</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DROP INDEX</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sentencia que elimina un índice existente de una tabla.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: palabras clave</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas su significado.</p>
+<div class="pk24-cards">
+<div class="pk24-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk24-card-inner">
+<div class="pk24-card-front">
+<div class="pk24-card-title">Índice</div>
+<div class="pk24-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk24-card-back">
+<p>Estructura adicional construida sobre una o más columnas de una tabla, que acelera la recuperación de datos.</p>
 </div>
 </div>
+</div>
+<div class="pk24-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk24-card-inner">
+<div class="pk24-card-front">
+<div class="pk24-card-title">Table scan</div>
+<div class="pk24-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk24-card-back">
+<p>Búsqueda que revisa todas las filas de una tabla una por una, por no contar con un índice adecuado.</p>
+</div>
+</div>
+</div>
+<div class="pk24-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk24-card-inner">
+<div class="pk24-card-front">
+<div class="pk24-card-title">Árbol B (B-tree)</div>
+<div class="pk24-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk24-card-back">
+<p>Estructura ordenada que usan la mayoría de los motores para construir internamente un índice.</p>
+</div>
+</div>
+</div>
+<div class="pk24-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk24-card-inner">
+<div class="pk24-card-front">
+<div class="pk24-card-title">Índice clustered</div>
+<div class="pk24-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk24-card-back">
+<p>Índice que define el orden físico de almacenamiento de los datos de la tabla; solo puede haber uno por tabla.</p>
+</div>
+</div>
+</div>
+<div class="pk24-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk24-card-inner">
+<div class="pk24-card-front">
+<div class="pk24-card-title">Índice non-clustered</div>
+<div class="pk24-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk24-card-back">
+<p>Índice construido como estructura aparte, con punteros (localizadores) hacia las filas reales; puede haber varios por tabla.</p>
+</div>
+</div>
+</div>
+<div class="pk24-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk24-card-inner">
+<div class="pk24-card-front">
+<div class="pk24-card-title">Localizador de fila (row locator)</div>
+<div class="pk24-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk24-card-back">
+<p>Puntero que guarda un índice non-clustered para llegar hasta la fila real de datos.</p>
+</div>
+</div>
+</div>
+<div class="pk24-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk24-card-inner">
+<div class="pk24-card-front">
+<div class="pk24-card-title">CREATE INDEX</div>
+<div class="pk24-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk24-card-back">
+<p>Sentencia que crea un índice; admite UNIQUE y CLUSTERED/NONCLUSTERED (por defecto, NONCLUSTERED).</p>
+</div>
+</div>
+</div>
+<div class="pk24-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk24-card-inner">
+<div class="pk24-card-front">
+<div class="pk24-card-title">DROP INDEX</div>
+<div class="pk24-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk24-card-back">
+<p>Sentencia que elimina un índice existente de una tabla.</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('pk24');
+  if(!root) return;
+  var cards = root.querySelectorAll('.pk24-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

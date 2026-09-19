@@ -1,5 +1,20 @@
-<div
-    style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p328 .p328-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p328 .p328-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p328 .p328-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p328 .p328-card.is-flipped .p328-card-inner{transform:rotateY(180deg);}
+#p328 .p328-card-front,#p328 .p328-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p328 .p328-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p328 .p328-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p328 .p328-card:hover .p328-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p328 .p328-card.is-flipped:hover .p328-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p328 .p328-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p328 .p328-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p328 .p328-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p328 .p328-card-back p:last-child{margin-bottom:0;}
+#p328 .p328-card-back strong{color:#123a5c;}
+</style>
+<div id="p328" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
     <div
         style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
         <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">3.2.8 NULL / NOT
@@ -49,7 +64,7 @@ SELECT nombre FROM clientes WHERE email IS NOT NULL;</code></pre>
             <tr>
                 <td
                     style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>`WHERE email = NULL`</strong></td>
+                    <strong>WHERE email = NULL</strong></td>
                 <td
                     style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
                     <strong>Ninguna fila (siempre, sin importar los datos).</strong></td>
@@ -57,7 +72,7 @@ SELECT nombre FROM clientes WHERE email IS NOT NULL;</code></pre>
             <tr>
                 <td
                     style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>`WHERE email IS NULL`</strong></td>
+                    <strong>WHERE email IS NULL</strong></td>
                 <td
                     style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
                     <strong>Iván Roca (1 fila).</strong></td>
@@ -65,7 +80,7 @@ SELECT nombre FROM clientes WHERE email IS NOT NULL;</code></pre>
             <tr>
                 <td
                     style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>`WHERE email IS NOT NULL`</strong></td>
+                    <strong>WHERE email IS NOT NULL</strong></td>
                 <td
                     style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
                     <strong>María Gómez, Luis Toc, Sara Cano, Nora Vela (4 filas).</strong></td>
@@ -121,12 +136,12 @@ WHERE ciudad = 'Guatemala' AND email IS NULL;</code></pre>
                     <strong>¿Qué es?</strong></th>
                 <th
                     style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
-                    <strong>¿`columna IS NULL` lo encuentra?</strong></th>
+                    <strong>¿columna IS NULL lo encuentra?</strong></th>
             </tr>
             <tr>
                 <td
                     style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>`NULL`</strong></td>
+                    <strong>NULL</strong></td>
                 <td
                     style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
                     <strong>Ausencia de valor conocido.</strong></td>
@@ -137,7 +152,7 @@ WHERE ciudad = 'Guatemala' AND email IS NULL;</code></pre>
             <tr>
                 <td
                     style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>`0`</strong></td>
+                    <strong>0</strong></td>
                 <td
                     style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
                     <strong>El número cero (un valor real).</strong></td>
@@ -148,7 +163,7 @@ WHERE ciudad = 'Guatemala' AND email IS NULL;</code></pre>
             <tr>
                 <td
                     style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>`''`</strong></td>
+                    <strong>''</strong></td>
                 <td
                     style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
                     <strong>Cadena de texto vacía (un valor real).</strong></td>
@@ -157,6 +172,44 @@ WHERE ciudad = 'Guatemala' AND email IS NULL;</code></pre>
                     <strong>No.</strong></td>
             </tr>
         </table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p328-cards">
+<div class="p328-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p328-card-inner">
+<div class="p328-card-front">
+<div class="p328-card-title"><code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">NULL</code></div>
+<div class="p328-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p328-card-back">
+<p><strong>¿Qué es?:</strong> Ausencia de valor conocido.</p><p><strong>¿<code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">columna IS NULL</code> lo encuentra?:</strong> Sí.</p>
+</div>
+</div>
+</div>
+<div class="p328-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p328-card-inner">
+<div class="p328-card-front">
+<div class="p328-card-title"><code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">0</code></div>
+<div class="p328-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p328-card-back">
+<p><strong>¿Qué es?:</strong> El número cero (un valor real).</p><p><strong>¿<code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">columna IS NULL</code> lo encuentra?:</strong> No.</p>
+</div>
+</div>
+</div>
+<div class="p328-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p328-card-inner">
+<div class="p328-card-front">
+<div class="p328-card-title"><code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">''</code></div>
+<div class="p328-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p328-card-back">
+<p><strong>¿Qué es?:</strong> Cadena de texto vacía (un valor real).</p><p><strong>¿<code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">columna IS NULL</code> lo encuentra?:</strong> No.</p>
+</div>
+</div>
+</div>
+</div>
+
         <div
             style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
             <p
@@ -180,4 +233,22 @@ WHERE ciudad = 'Guatemala' AND email IS NULL;</code></pre>
                 reconoce de inmediato que es un error — la forma correcta siempre usa IS.</p>
         </div>
     </div>
-</div>
+</div><script>
+(function(){
+  var root = document.getElementById('p328');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p328-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p314 .p314-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p314 .p314-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p314 .p314-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p314 .p314-card.is-flipped .p314-card-inner{transform:rotateY(180deg);}
+#p314 .p314-card-front,#p314 .p314-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p314 .p314-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p314 .p314-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p314 .p314-card:hover .p314-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p314 .p314-card.is-flipped:hover .p314-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p314 .p314-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p314 .p314-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p314 .p314-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p314 .p314-card-back p:last-child{margin-bottom:0;}
+#p314 .p314-card-back strong{color:#123a5c;}
+</style>
+<div id="p314" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">3.1.4  DISTINCT: eliminar duplicados</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Al seleccionar solo algunas columnas de una tabla con muchas filas, es común que varias filas terminen teniendo el mismo valor en esas columnas — por ejemplo, varios vehículos de la misma marca. <strong style="color:#123a5c;font-weight:700;">DISTINCT</strong> elimina esas repeticiones del resultado.</p>
@@ -11,9 +27,66 @@ FROM vehiculos;</code></pre>
 <pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">SELECT DISTINCT marca, id_sucursal
 FROM vehiculos;</code></pre>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Esta consulta deja una fila por cada combinación distinta de marca y sucursal — si 'Toyota' aparece en dos sucursales distintas, esas dos combinaciones sí se conservan ambas, porque como combinación (marca, sucursal) no son iguales entre sí.</p>
-<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Consulta</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>¿Qué elimina?</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>`SELECT DISTINCT marca FROM vehiculos;`</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Marcas repetidas — una fila por marca.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>`SELECT DISTINCT marca, id_sucursal FROM vehiculos;`</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Combinaciones repetidas de (marca, sucursal) — no marcas por separado.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>`SELECT marca FROM vehiculos;` (sin DISTINCT)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Nada — una fila por cada vehículo, aunque la marca se repita.</strong></td></tr></table>
+<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Consulta</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>¿Qué elimina?</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>SELECT DISTINCT marca FROM vehiculos;</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Marcas repetidas — una fila por marca.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>SELECT DISTINCT marca, id_sucursal FROM vehiculos;</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Combinaciones repetidas de (marca, sucursal) — no marcas por separado.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>SELECT marca FROM vehiculos; (sin DISTINCT)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Nada — una fila por cada vehículo, aunque la marca se repita.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p314-cards">
+<div class="p314-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p314-card-inner">
+<div class="p314-card-front">
+<div class="p314-card-title"><code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">SELECT DISTINCT marca FROM vehiculos;</code></div>
+<div class="p314-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p314-card-back">
+<p><strong>¿Qué elimina?:</strong> Marcas repetidas — una fila por marca.</p>
+</div>
+</div>
+</div>
+<div class="p314-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p314-card-inner">
+<div class="p314-card-front">
+<div class="p314-card-title"><code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">SELECT DISTINCT marca, id_sucursal FROM vehiculos;</code></div>
+<div class="p314-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p314-card-back">
+<p><strong>¿Qué elimina?:</strong> Combinaciones repetidas de (marca, sucursal) — no marcas por separado.</p>
+</div>
+</div>
+</div>
+<div class="p314-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p314-card-inner">
+<div class="p314-card-front">
+<div class="p314-card-title"><code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">SELECT marca FROM vehiculos;</code> (sin DISTINCT)</div>
+<div class="p314-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p314-card-back">
+<p><strong>¿Qué elimina?:</strong> Nada — una fila por cada vehículo, aunque la marca se repita.</p>
+</div>
+</div>
+</div>
+</div>
+
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Ejemplo cotidiano</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Es como pedir la lista de 'ciudades donde tenemos clientes' en vez de la lista de 'clientes': si diez clientes viven en la misma ciudad, sin DISTINCT esa ciudad aparecería diez veces; con DISTINCT aparece una sola.</p></div>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Error común</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Colocar DISTINCT antes de cada columna (<code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">SELECT DISTINCT marca, DISTINCT modelo</code>). DISTINCT se escribe <strong style="color:#123a5c;font-weight:700;">una sola vez</strong>, justo después de SELECT, y aplica a toda la lista de columnas junta.</p></div>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Listo para la certificación</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo ITS 3.1 menciona DISTINCT explícitamente. Ante un ejercicio, distingue si se pide eliminar duplicados de una sola columna o de una combinación de varias — la sintaxis es la misma, pero el resultado cambia según cuántas columnas se seleccionen.</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p314');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p314-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

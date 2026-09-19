@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p122 .p122-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p122 .p122-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p122 .p122-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p122 .p122-card.is-flipped .p122-card-inner{transform:rotateY(180deg);}
+#p122 .p122-card-front,#p122 .p122-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p122 .p122-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p122 .p122-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p122 .p122-card:hover .p122-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p122 .p122-card.is-flipped:hover .p122-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p122 .p122-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p122 .p122-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p122 .p122-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p122 .p122-card-back p:last-child{margin-bottom:0;}
+#p122 .p122-card-back strong{color:#123a5c;}
+</style>
+<div id="p122" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">1.2.2  Claves naturales frente a claves sustitutas</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Cuando diseñas una tabla y necesitas decidir cuál será su clave primaria, tienes dos caminos posibles. Entender la diferencia te ayudará a tomar mejores decisiones de diseño.</p>
@@ -11,6 +27,96 @@
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Nota técnica</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Cada motor genera el autoincremento con una palabra distinta, aunque la idea es la misma: <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">AUTO_INCREMENT</code> en MySQL, <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">IDENTITY</code> en SQL Server y <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">SEQUENCE</code> en Oracle. El examen ITS usa ANSI SQL, así que se centra en el <strong style="color:#123a5c;font-weight:700;">concepto</strong> de clave sustituta, no en la sintaxis particular de cada motor.</p></div>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Comparación</h3>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Criterio</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Clave natural</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Clave sustituta</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Origen</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Dato real (VIN, DPI)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Generada por el sistema</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Significado</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sí, se entiende al verla</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>No, es solo un número</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Estabilidad</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Puede cambiar por reglas externas</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Nunca cambia</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Disponibilidad</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>A veces falta al crear la fila</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Siempre disponible</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Tamaño</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Puede ser larga (texto)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Compacta (entero)</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Uso típico</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Cuando el dato es 100% fiable</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Por defecto en casi todas las tablas</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p122-cards">
+<div class="p122-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p122-card-inner">
+<div class="p122-card-front">
+<div class="p122-card-title">Origen</div>
+<div class="p122-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p122-card-back">
+<p><strong>Clave natural:</strong> Dato real (VIN, DPI)</p><p><strong>Clave sustituta:</strong> Generada por el sistema</p>
+</div>
+</div>
+</div>
+<div class="p122-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p122-card-inner">
+<div class="p122-card-front">
+<div class="p122-card-title">Significado</div>
+<div class="p122-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p122-card-back">
+<p><strong>Clave natural:</strong> Sí, se entiende al verla</p><p><strong>Clave sustituta:</strong> No, es solo un número</p>
+</div>
+</div>
+</div>
+<div class="p122-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p122-card-inner">
+<div class="p122-card-front">
+<div class="p122-card-title">Estabilidad</div>
+<div class="p122-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p122-card-back">
+<p><strong>Clave natural:</strong> Puede cambiar por reglas externas</p><p><strong>Clave sustituta:</strong> Nunca cambia</p>
+</div>
+</div>
+</div>
+<div class="p122-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p122-card-inner">
+<div class="p122-card-front">
+<div class="p122-card-title">Disponibilidad</div>
+<div class="p122-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p122-card-back">
+<p><strong>Clave natural:</strong> A veces falta al crear la fila</p><p><strong>Clave sustituta:</strong> Siempre disponible</p>
+</div>
+</div>
+</div>
+<div class="p122-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p122-card-inner">
+<div class="p122-card-front">
+<div class="p122-card-title">Tamaño</div>
+<div class="p122-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p122-card-back">
+<p><strong>Clave natural:</strong> Puede ser larga (texto)</p><p><strong>Clave sustituta:</strong> Compacta (entero)</p>
+</div>
+</div>
+</div>
+<div class="p122-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p122-card-inner">
+<div class="p122-card-front">
+<div class="p122-card-title">Uso típico</div>
+<div class="p122-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p122-card-back">
+<p><strong>Clave natural:</strong> Cuando el dato es 100% fiable</p><p><strong>Clave sustituta:</strong> Por defecto en casi todas las tablas</p>
+</div>
+</div>
+</div>
+</div>
+
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Buena práctica</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Ante la duda, usa una <strong style="color:#123a5c;font-weight:700;">clave sustituta autoincremental</strong>. Es la opción más segura, la más común en la industria y la que menos problemas causa a largo plazo. Si además existe una clave natural fiable (como el VIN), puedes conservarla como columna <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">UNIQUE</code>, pero usar la sustituta como clave primaria.</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p122');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p122-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

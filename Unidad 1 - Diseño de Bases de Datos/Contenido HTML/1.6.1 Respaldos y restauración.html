@@ -1,4 +1,25 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p161 .p161-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p161 .p161-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p161 .p161-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p161 .p161-card.is-flipped .p161-card-inner{transform:rotateY(180deg);}
+#p161 .p161-card-front,#p161 .p161-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p161 .p161-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p161 .p161-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p161 .p161-card:hover .p161-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p161 .p161-card.is-flipped:hover .p161-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p161 .p161-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p161 .p161-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p161 .p161-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p161 .p161-card-back strong{color:#123a5c;}
+#p161 .p161-reveal{margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;overflow:hidden;}
+#p161 .p161-reveal-btn{width:100%;text-align:left;background:#1a6fa3;color:#ffffff;border:none;padding:10px 16px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;cursor:pointer;font-family:helvetica,arial,sans-serif;}
+#p161 .p161-reveal-btn:hover{background:#123a5c;}
+#p161 .p161-reveal-box{max-height:0;transition:max-height 0.4s ease, padding 0.4s ease;padding:0 16px;}
+#p161 .p161-reveal-box.is-open{max-height:260px;padding:12px 16px;}
+#p161 .p161-reveal-box p{margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;}
+</style>
+<div id="p161" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">1.6.1  Respaldos (backup) y restauración (restore)</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Los datos son, muchas veces, el activo más valioso de una organización. Un fallo de hardware, un error humano o un ataque pueden destruirlos en segundos. La primera medida de protección es siempre la misma: tener <strong style="color:#123a5c;font-weight:700;">copias</strong>.</p>
@@ -8,9 +29,82 @@
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Tipos de respaldo</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">No todos los respaldos copian lo mismo. El examen de certificación distingue con precisión estos tres tipos, y confundirlos es un error frecuente:</p>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Tipo</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Qué copia exactamente</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Costo / velocidad</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Respaldo completo (full)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>TODOS los datos de la base de datos en ese momento.</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>El más lento y pesado; es la base de la que parten los demás.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Respaldo diferencial</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Solo lo que cambió DESPUÉS del último respaldo completo (no desde el último respaldo de cualquier tipo).</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Más rápido que el completo; crece con el tiempo hasta el siguiente completo.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Respaldo del registro de transacciones (transaction log)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Únicamente las transacciones ocurridas desde el último respaldo del registro — NO todos los datos.</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>El más ligero y frecuente; permite restaurar hasta un punto exacto en el tiempo.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas qué copia exactamente cada tipo de respaldo.</p>
+<div class="p161-cards">
+<div class="p161-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p161-card-inner">
+<div class="p161-card-front">
+<div class="p161-card-title">Respaldo completo</div>
+<div class="p161-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p161-card-back">
+<p><strong>Copia:</strong> TODOS los datos en ese momento.</p>
+<p><strong>Costo:</strong> el más lento y pesado.</p>
+<p><strong>Rol:</strong> es la base de la que parten los demás.</p>
+</div>
+</div>
+</div>
+<div class="p161-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p161-card-inner">
+<div class="p161-card-front">
+<div class="p161-card-title">Respaldo diferencial</div>
+<div class="p161-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p161-card-back">
+<p><strong>Copia:</strong> lo que cambió desde el ÚLTIMO COMPLETO (no desde cualquier respaldo).</p>
+<p><strong>Costo:</strong> más rápido que el completo; crece hasta el siguiente completo.</p>
+</div>
+</div>
+</div>
+<div class="p161-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p161-card-inner">
+<div class="p161-card-front">
+<div class="p161-card-title">Registro de transacciones</div>
+<div class="p161-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p161-card-back">
+<p><strong>Copia:</strong> solo las transacciones desde el último respaldo del registro — NO todos los datos.</p>
+<p><strong>Costo:</strong> el más ligero y frecuente; permite restaurar a un punto exacto en el tiempo.</p>
+</div>
+</div>
+</div>
+</div>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Una variante cercana a la diferencial es el <strong style="color:#123a5c;font-weight:700;">respaldo incremental</strong>, que copia lo que cambió desde el último respaldo de <strong style="color:#123a5c;font-weight:700;">cualquier</strong> tipo (no siempre desde el último completo) — por eso un diferencial y un incremental no son sinónimos exactos, aunque ambos sean 'más chicos que un completo'.</p>
 <ul style="margin:0 0 12px;padding-left:22px;"><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong style="color:#123a5c;font-weight:700;">Frecuencia:</strong> cuanto más críticos los datos, más seguido se respalda.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong style="color:#123a5c;font-weight:700;">Regla 3-2-1:</strong> al menos 3 copias, en 2 medios distintos, con 1 fuera del sitio.</li></ul>
-<div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Error común</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Pensar que el respaldo del registro de transacciones cubre 'todos los datos' (como el completo) o que el diferencial copia lo cambiado desde el último respaldo de CUALQUIER tipo. En realidad: el registro de transacciones solo guarda las transacciones desde el último respaldo del registro, y el diferencial se mide siempre contra el último respaldo COMPLETO, no contra el último respaldo de cualquier tipo. Además, nunca probar la restauración es igual de riesgoso: un respaldo que no se puede restaurar no sirve de nada.</p></div>
+<div class="p161-reveal">
+<button type="button" class="p161-reveal-btn">Ver el error común más frecuente</button>
+<div class="p161-reveal-box">
+<p>Pensar que el respaldo del registro de transacciones cubre 'todos los datos' (como el completo) o que el diferencial copia lo cambiado desde el último respaldo de CUALQUIER tipo. En realidad: el registro de transacciones solo guarda las transacciones desde el último respaldo del registro, y el diferencial se mide siempre contra el último respaldo COMPLETO, no contra el último respaldo de cualquier tipo. Además, nunca probar la restauración es igual de riesgoso: un respaldo que no se puede restaurar no sirve de nada.</p>
+</div>
+</div>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Listo para la certificación</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo ITS 1.6 pide <strong style="color:#123a5c;font-weight:700;">identificar medidas de protección de datos</strong>: respaldo y restauración, mínimo privilegio, GRANT/REVOKE, roles, cifrado/hashing/enmascaramiento y auditoría. Sobre respaldos en particular, el examen suele plantear afirmaciones Verdadero/Falso que solo se resuelven distinguiendo bien completo, diferencial y registro de transacciones — no basta con saber que 'existen los respaldos'.</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p161');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p161-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+  var revealBtn = root.querySelector('.p161-reveal-btn');
+  var revealBox = root.querySelector('.p161-reveal-box');
+  if(revealBtn && revealBox){
+    revealBtn.addEventListener('click', function(){
+      var open = revealBox.classList.toggle('is-open');
+      revealBtn.textContent = open ? 'Ocultar el error común' : 'Ver el error común más frecuente';
+    });
+  }
+})();
+</script>

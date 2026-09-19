@@ -1,9 +1,63 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p432 .p432-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p432 .p432-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p432 .p432-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p432 .p432-card.is-flipped .p432-card-inner{transform:rotateY(180deg);}
+#p432 .p432-card-front,#p432 .p432-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p432 .p432-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p432 .p432-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p432 .p432-card:hover .p432-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p432 .p432-card.is-flipped:hover .p432-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p432 .p432-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p432 .p432-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p432 .p432-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p432 .p432-card-back p:last-child{margin-bottom:0;}
+#p432 .p432-card-back strong{color:#123a5c;}
+</style>
+<div id="p432" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">4.3.2  DELETE vs. TRUNCATE vs. DROP</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Tres sentencias distintas eliminan datos en SQL, y es fácil confundirlas porque las tres 'quitan cosas' — pero actúan a niveles completamente diferentes: filas, todos los datos, o la tabla entera.</p>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Comparación</h3>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Sentencia</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Qué elimina</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Admite WHERE</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>¿La tabla sigue existiendo?</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Tipo</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DELETE FROM tabla [WHERE...]</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Filas específicas (o todas, sin WHERE)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sí</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sí, con las filas que quedaron</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DML</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>TRUNCATE TABLE tabla</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>TODAS las filas de una vez</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>No</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sí, vacía</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DDL</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DROP TABLE tabla</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>La tabla completa (filas + estructura)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>No</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>No — deja de existir</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DDL</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p432-cards">
+<div class="p432-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p432-card-inner">
+<div class="p432-card-front">
+<div class="p432-card-title">DELETE FROM tabla [WHERE...]</div>
+<div class="p432-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p432-card-back">
+<p><strong>Qué elimina:</strong> Filas específicas (o todas, sin WHERE)</p><p><strong>Admite WHERE:</strong> Sí</p><p><strong>¿La tabla sigue existiendo?:</strong> Sí, con las filas que quedaron</p><p><strong>Tipo:</strong> DML</p>
+</div>
+</div>
+</div>
+<div class="p432-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p432-card-inner">
+<div class="p432-card-front">
+<div class="p432-card-title">TRUNCATE TABLE tabla</div>
+<div class="p432-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p432-card-back">
+<p><strong>Qué elimina:</strong> TODAS las filas de una vez</p><p><strong>Admite WHERE:</strong> No</p><p><strong>¿La tabla sigue existiendo?:</strong> Sí, vacía</p><p><strong>Tipo:</strong> DDL</p>
+</div>
+</div>
+</div>
+<div class="p432-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p432-card-inner">
+<div class="p432-card-front">
+<div class="p432-card-title">DROP TABLE tabla</div>
+<div class="p432-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p432-card-back">
+<p><strong>Qué elimina:</strong> La tabla completa (filas + estructura)</p><p><strong>Admite WHERE:</strong> No</p><p><strong>¿La tabla sigue existiendo?:</strong> No — deja de existir</p><p><strong>Tipo:</strong> DDL</p>
+</div>
+</div>
+</div>
+</div>
+
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">DELETE es DML (modifica datos) precisamente porque puede filtrar con WHERE, fila por fila, sin tocar la estructura. TRUNCATE y DROP son DDL (Lección 2.1): TRUNCATE vacía la tabla de un solo golpe (sin poder elegir filas), DROP la elimina por completo, estructura incluida — después de un DROP, ni siquiera se puede hacer <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">SELECT * FROM tabla</code>, porque la tabla ya no existe.</p>
 <pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">DELETE FROM ventas WHERE precio_venta &lt; 145000;  -- quita solo algunas filas
 TRUNCATE TABLE ventas;                            -- vacía TODA la tabla, la tabla sigue existiendo
@@ -18,3 +72,22 @@ DROP TABLE ventas;                                -- elimina la tabla por comple
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Listo para la certificación</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo ITS 4.3 espera que se distinga con claridad DELETE (DML, con WHERE, elimina filas) de TRUNCATE y DROP (DDL, sin WHERE, actúan sobre toda la tabla o la tabla misma).</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p432');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p432-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

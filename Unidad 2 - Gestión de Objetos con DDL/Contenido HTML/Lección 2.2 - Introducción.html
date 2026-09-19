@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#pk22 .pk22-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#pk22 .pk22-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#pk22 .pk22-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#pk22 .pk22-card.is-flipped .pk22-card-inner{transform:rotateY(180deg);}
+#pk22 .pk22-card-front,#pk22 .pk22-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#pk22 .pk22-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#pk22 .pk22-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#pk22 .pk22-card:hover .pk22-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#pk22 .pk22-card.is-flipped:hover .pk22-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#pk22 .pk22-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#pk22 .pk22-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#pk22 .pk22-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#pk22 .pk22-card-back p:last-child{margin-bottom:0;}
+#pk22 .pk22-card-back strong{color:#123a5c;}
+</style>
+<div id="pk22" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Descripción de la lección</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Cuando la misma consulta se repite una y otra vez, o cuando alguien no debería ver todas las columnas ni todas las filas de una tabla, la solución en SQL es una vista: una tabla virtual que guarda un SELECT con un nombre, para reutilizarlo como si fuera una tabla más. Esta lección explica qué es una vista y para qué sirve, cómo crearla con CREATE VIEW, cómo redefinirla o eliminarla con ALTER VIEW y DROP VIEW, y los casos de uso típicos de seguridad y simplificación. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva de práctica con SQL real.</p>
@@ -7,5 +23,106 @@
 <ul style="margin:0 0 12px;padding-left:22px;"><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Explicar qué es una vista y por qué se usa en lugar de repetir un SELECT.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Crear una vista con CREATE VIEW a partir de un SELECT válido.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Redefinir una vista existente con ALTER VIEW y eliminarla con DROP VIEW.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Reconocer casos de uso de vistas para seguridad (limitar columnas o filas) y para simplificación de reportes.</li></ul>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Palabras clave</h3>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Palabra clave</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Significado</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Vista (view)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Objeto de base de datos que se comporta como una tabla al consultarse, pero cuya definición es un SELECT guardado, sin almacenar filas propias.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Tabla virtual</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Forma de describir una vista: no tiene datos propios, se calcula al vuelo ejecutando su SELECT.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>CREATE VIEW</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sentencia que crea una vista nueva a partir de un SELECT.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>ALTER VIEW</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sentencia que redefine por completo el SELECT de una vista existente.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DROP VIEW</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sentencia que elimina una vista; nunca borra datos de las tablas base.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Vista con fines de seguridad</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Vista que limita qué columnas o filas puede ver un usuario, sin darle acceso directo a la tabla completa.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Vista con fines de simplificación</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Vista que guarda una consulta compleja (varios JOIN) para reutilizarla sin reescribirla.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: palabras clave</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas su significado.</p>
+<div class="pk22-cards">
+<div class="pk22-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk22-card-inner">
+<div class="pk22-card-front">
+<div class="pk22-card-title">Vista (view)</div>
+<div class="pk22-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk22-card-back">
+<p>Objeto de base de datos que se comporta como una tabla al consultarse, pero cuya definición es un SELECT guardado, sin almacenar filas propias.</p>
 </div>
 </div>
+</div>
+<div class="pk22-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk22-card-inner">
+<div class="pk22-card-front">
+<div class="pk22-card-title">Tabla virtual</div>
+<div class="pk22-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk22-card-back">
+<p>Forma de describir una vista: no tiene datos propios, se calcula al vuelo ejecutando su SELECT.</p>
+</div>
+</div>
+</div>
+<div class="pk22-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk22-card-inner">
+<div class="pk22-card-front">
+<div class="pk22-card-title">CREATE VIEW</div>
+<div class="pk22-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk22-card-back">
+<p>Sentencia que crea una vista nueva a partir de un SELECT.</p>
+</div>
+</div>
+</div>
+<div class="pk22-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk22-card-inner">
+<div class="pk22-card-front">
+<div class="pk22-card-title">ALTER VIEW</div>
+<div class="pk22-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk22-card-back">
+<p>Sentencia que redefine por completo el SELECT de una vista existente.</p>
+</div>
+</div>
+</div>
+<div class="pk22-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk22-card-inner">
+<div class="pk22-card-front">
+<div class="pk22-card-title">DROP VIEW</div>
+<div class="pk22-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk22-card-back">
+<p>Sentencia que elimina una vista; nunca borra datos de las tablas base.</p>
+</div>
+</div>
+</div>
+<div class="pk22-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk22-card-inner">
+<div class="pk22-card-front">
+<div class="pk22-card-title">Vista con fines de seguridad</div>
+<div class="pk22-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk22-card-back">
+<p>Vista que limita qué columnas o filas puede ver un usuario, sin darle acceso directo a la tabla completa.</p>
+</div>
+</div>
+</div>
+<div class="pk22-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk22-card-inner">
+<div class="pk22-card-front">
+<div class="pk22-card-title">Vista con fines de simplificación</div>
+<div class="pk22-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk22-card-back">
+<p>Vista que guarda una consulta compleja (varios JOIN) para reutilizarla sin reescribirla.</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('pk22');
+  if(!root) return;
+  var cards = root.querySelectorAll('.pk22-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#pk32 .pk32-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#pk32 .pk32-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#pk32 .pk32-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#pk32 .pk32-card.is-flipped .pk32-card-inner{transform:rotateY(180deg);}
+#pk32 .pk32-card-front,#pk32 .pk32-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#pk32 .pk32-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#pk32 .pk32-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#pk32 .pk32-card:hover .pk32-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#pk32 .pk32-card.is-flipped:hover .pk32-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#pk32 .pk32-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#pk32 .pk32-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#pk32 .pk32-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#pk32 .pk32-card-back p:last-child{margin-bottom:0;}
+#pk32 .pk32-card-back strong{color:#123a5c;}
+</style>
+<div id="pk32" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Descripción de la lección</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Esta lección se enfoca en quedarse solo con los datos que interesan y presentarlos en el orden deseado: WHERE y sus operadores de comparación, la lógica AND/OR/NOT, ORDER BY, y las herramientas de filtrado más expresivas de SQL — LIKE, BETWEEN, IN, TOP/LIMIT, IS NULL y ANY/ALL. Todos los ejemplos usan la concesionaria AutoPrisma, y cada uno de los nueve temas cuenta con una actividad interactiva donde las consultas se escriben y se ejecutan de verdad, con resultados reales.</p>
@@ -7,5 +23,128 @@
 <ul style="margin:0 0 12px;padding-left:22px;"><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Filtrar filas con WHERE y los operadores de comparación (=, &lt;&gt;, &lt;, &gt;, &lt;=, &gt;=).</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Combinar condiciones con AND, OR y NOT, usando paréntesis para evitar ambigüedad.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Ordenar resultados con ORDER BY, en una o varias columnas, ascendente o descendente.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Buscar patrones de texto con LIKE y los comodines % y _.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Filtrar por rangos con BETWEEN y por listas de valores con IN / NOT IN, incluyendo subconsultas.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Limitar el número de filas del resultado con TOP / LIMIT, típicamente junto con ORDER BY.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Filtrar por presencia o ausencia de valor con IS NULL / IS NOT NULL, y comparar contra subconsultas con ANY / ALL.</li></ul>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Palabras clave</h3>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Palabra clave</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Significado</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>WHERE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Cláusula que filtra las filas de un SELECT según una condición.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>AND / OR / NOT</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Operadores lógicos para combinar o invertir condiciones en WHERE.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>ORDER BY</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Cláusula que define el orden del resultado (ASC/DESC, una o varias columnas).</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>LIKE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Operador de comparación por patrón de texto, con los comodines % y _.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>BETWEEN</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Operador que filtra por un rango de valores, incluyendo ambos límites.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>IN / NOT IN</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Operador que compara una columna contra una lista de valores o una subconsulta.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>TOP / LIMIT</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Cláusulas equivalentes (SQL Server / MySQL) que limitan el número de filas del resultado.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>IS NULL / IS NOT NULL</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Única forma correcta de filtrar por ausencia o presencia de valor NULL.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>ANY / ALL</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Comparan una expresión contra los valores de una subconsulta: con al menos uno (ANY) o con todos (ALL).</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: palabras clave</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas su significado.</p>
+<div class="pk32-cards">
+<div class="pk32-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk32-card-inner">
+<div class="pk32-card-front">
+<div class="pk32-card-title">WHERE</div>
+<div class="pk32-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk32-card-back">
+<p>Cláusula que filtra las filas de un SELECT según una condición.</p>
 </div>
 </div>
+</div>
+<div class="pk32-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk32-card-inner">
+<div class="pk32-card-front">
+<div class="pk32-card-title">AND / OR / NOT</div>
+<div class="pk32-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk32-card-back">
+<p>Operadores lógicos para combinar o invertir condiciones en WHERE.</p>
+</div>
+</div>
+</div>
+<div class="pk32-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk32-card-inner">
+<div class="pk32-card-front">
+<div class="pk32-card-title">ORDER BY</div>
+<div class="pk32-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk32-card-back">
+<p>Cláusula que define el orden del resultado (ASC/DESC, una o varias columnas).</p>
+</div>
+</div>
+</div>
+<div class="pk32-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk32-card-inner">
+<div class="pk32-card-front">
+<div class="pk32-card-title">LIKE</div>
+<div class="pk32-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk32-card-back">
+<p>Operador de comparación por patrón de texto, con los comodines % y _.</p>
+</div>
+</div>
+</div>
+<div class="pk32-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk32-card-inner">
+<div class="pk32-card-front">
+<div class="pk32-card-title">BETWEEN</div>
+<div class="pk32-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk32-card-back">
+<p>Operador que filtra por un rango de valores, incluyendo ambos límites.</p>
+</div>
+</div>
+</div>
+<div class="pk32-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk32-card-inner">
+<div class="pk32-card-front">
+<div class="pk32-card-title">IN / NOT IN</div>
+<div class="pk32-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk32-card-back">
+<p>Operador que compara una columna contra una lista de valores o una subconsulta.</p>
+</div>
+</div>
+</div>
+<div class="pk32-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk32-card-inner">
+<div class="pk32-card-front">
+<div class="pk32-card-title">TOP / LIMIT</div>
+<div class="pk32-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk32-card-back">
+<p>Cláusulas equivalentes (SQL Server / MySQL) que limitan el número de filas del resultado.</p>
+</div>
+</div>
+</div>
+<div class="pk32-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk32-card-inner">
+<div class="pk32-card-front">
+<div class="pk32-card-title">IS NULL / IS NOT NULL</div>
+<div class="pk32-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk32-card-back">
+<p>Única forma correcta de filtrar por ausencia o presencia de valor NULL.</p>
+</div>
+</div>
+</div>
+<div class="pk32-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk32-card-inner">
+<div class="pk32-card-front">
+<div class="pk32-card-title">ANY / ALL</div>
+<div class="pk32-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk32-card-back">
+<p>Comparan una expresión contra los valores de una subconsulta: con al menos uno (ANY) o con todos (ALL).</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('pk32');
+  if(!root) return;
+  var cards = root.querySelectorAll('.pk32-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

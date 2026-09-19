@@ -929,6 +929,13 @@
       if (ifExists) return { ddl: true, action: "DROP", table: name, message: "La tabla '" + name + "' no existía; no se hizo nada." };
       throw err("No se puede eliminar: la tabla '" + name + "' no existe.");
     }
+    Object.keys(db.meta).forEach(childTable => {
+      if (childTable === name) return;
+      const childMeta = db.meta[childTable];
+      (childMeta.fks || []).forEach(fk => {
+        if (fk.refTable === name) throw err("No se puede eliminar la tabla '" + name + "': la tabla '" + childTable + "' tiene una clave foránea que la referencia (" + childTable + "." + fk.cols.join(", ") + " → " + name + "." + fk.refCols.join(", ") + "). Elimina primero esa clave foránea (o la tabla '" + childTable + "'), y después vuelve a intentar el DROP TABLE.");
+      });
+    });
     delete db.schema[name]; delete db.data[name]; delete db.meta[name];
     return { ddl: true, action: "DROP", table: name, message: "Tabla '" + name + "' eliminada." };
   }

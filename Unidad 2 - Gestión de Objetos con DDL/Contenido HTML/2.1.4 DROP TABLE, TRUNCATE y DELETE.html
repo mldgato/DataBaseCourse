@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p214 .p214-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p214 .p214-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p214 .p214-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p214 .p214-card.is-flipped .p214-card-inner{transform:rotateY(180deg);}
+#p214 .p214-card-front,#p214 .p214-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p214 .p214-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p214 .p214-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p214 .p214-card:hover .p214-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p214 .p214-card.is-flipped:hover .p214-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p214 .p214-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p214 .p214-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p214 .p214-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p214 .p214-card-back p:last-child{margin-bottom:0;}
+#p214 .p214-card-back strong{color:#123a5c;}
+</style>
+<div id="p214" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">2.1.4  DROP TABLE, y su diferencia con TRUNCATE y DELETE</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Existen tres comandos que, a primera vista, parecen 'lo mismo': todos hacen que una tabla se quede sin datos. Pero su alcance es muy distinto, y confundirlos es uno de los errores más costosos que se pueden cometer contra una base de datos en producción.</p>
@@ -12,8 +28,65 @@
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;"><strong style="color:#123a5c;font-weight:700;">DELETE</strong> (que se estudia a fondo en la Unidad 4) borra filas de una tabla usando DML, no DDL. A diferencia de TRUNCATE, admite una cláusula <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">WHERE</code> para borrar solo algunas filas, y su ejecución es fila por fila (más lenta en tablas grandes), pero también más flexible.</p>
 <pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">DELETE FROM promociones WHERE descuento_pct &lt; 5;</code></pre>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Comando</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Qué elimina</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>¿Admite WHERE?</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>¿Sigue existiendo la tabla?</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DROP TABLE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>La tabla completa: estructura + datos</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>No aplica</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>No</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>TRUNCATE TABLE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Todas las filas</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>No</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sí, vacía</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DELETE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Las filas indicadas (o todas, si no hay WHERE)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sí</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sí</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p214-cards">
+<div class="p214-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p214-card-inner">
+<div class="p214-card-front">
+<div class="p214-card-title">DROP TABLE</div>
+<div class="p214-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p214-card-back">
+<p><strong>Qué elimina:</strong> La tabla completa: estructura + datos</p><p><strong>¿Admite WHERE?:</strong> No aplica</p><p><strong>¿Sigue existiendo la tabla?:</strong> No</p>
+</div>
+</div>
+</div>
+<div class="p214-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p214-card-inner">
+<div class="p214-card-front">
+<div class="p214-card-title">TRUNCATE TABLE</div>
+<div class="p214-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p214-card-back">
+<p><strong>Qué elimina:</strong> Todas las filas</p><p><strong>¿Admite WHERE?:</strong> No</p><p><strong>¿Sigue existiendo la tabla?:</strong> Sí, vacía</p>
+</div>
+</div>
+</div>
+<div class="p214-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p214-card-inner">
+<div class="p214-card-front">
+<div class="p214-card-title">DELETE</div>
+<div class="p214-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p214-card-back">
+<p><strong>Qué elimina:</strong> Las filas indicadas (o todas, si no hay WHERE)</p><p><strong>¿Admite WHERE?:</strong> Sí</p><p><strong>¿Sigue existiendo la tabla?:</strong> Sí</p>
+</div>
+</div>
+</div>
+</div>
+
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Ejemplo cotidiano</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">DROP TABLE es como demoler un archivero completo, mueble incluido. TRUNCATE es vaciar todas las carpetas del archivero pero dejarlo en su lugar, listo para usarse. DELETE es sacar una a una solo las carpetas que cumplen cierto criterio.</p></div>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Error común</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Ejecutar <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">DROP TABLE</code> pensando que solo se borrarán los datos (como haría un DELETE), y descubrir después que la tabla y su definición ya no existen. Es uno de los comandos más peligrosos del lenguaje DDL: no pide confirmación y, salvo que exista un respaldo, no se puede deshacer.</p></div>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Listo para la certificación</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El examen espera que reconozcas la diferencia exacta entre DROP, TRUNCATE y DELETE frente a un escenario descrito en palabras ('quiero vaciar la tabla pero seguir usándola', 'quiero eliminar solo las ventas de 2023', etc.) y elijas el comando correcto.</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p214');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p214-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#pk21 .pk21-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#pk21 .pk21-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#pk21 .pk21-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#pk21 .pk21-card.is-flipped .pk21-card-inner{transform:rotateY(180deg);}
+#pk21 .pk21-card-front,#pk21 .pk21-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#pk21 .pk21-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#pk21 .pk21-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#pk21 .pk21-card:hover .pk21-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#pk21 .pk21-card.is-flipped:hover .pk21-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#pk21 .pk21-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#pk21 .pk21-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#pk21 .pk21-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#pk21 .pk21-card-back p:last-child{margin-bottom:0;}
+#pk21 .pk21-card-back strong{color:#123a5c;}
+</style>
+<div id="pk21" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Descripción de la lección</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Diseñar una base de datos en papel (Unidad 1) es solo la mitad del trabajo: hay que convertir ese diseño en objetos reales dentro del motor. Esta lección presenta el lenguaje DDL (Data Definition Language) a través de sus tres comandos fundamentales sobre tablas — CREATE TABLE, ALTER TABLE y DROP TABLE —, la diferencia entre NULL y NOT NULL, la distinción crítica entre DROP, TRUNCATE y DELETE, y cómo declarar claves primarias, foráneas y restricciones UNIQUE en la sintaxis ANSI SQL correcta. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva de práctica con SQL real.</p>
@@ -7,5 +23,128 @@
 <ul style="margin:0 0 12px;padding-left:22px;"><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Escribir sentencias CREATE TABLE con la sintaxis ANSI SQL correcta.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Distinguir cuándo una columna debe declararse NOT NULL y cuándo debe admitir NULL.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Modificar la estructura de una tabla existente con ALTER TABLE (agregar, modificar y eliminar columnas).</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Explicar la diferencia entre DROP TABLE, TRUNCATE TABLE y DELETE, y elegir el comando correcto según el escenario.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Declarar PRIMARY KEY, FOREIGN KEY y UNIQUE al crear una tabla.</li></ul>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Palabras clave</h3>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Palabra clave</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Significado</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DDL (Data Definition Language)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Familia de comandos SQL que definen la estructura de los objetos de la base de datos: CREATE, ALTER, DROP.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>CREATE TABLE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sentencia que crea una tabla nueva, vacía, con sus columnas, tipos y restricciones.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>NULL</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Marca que representa la ausencia de valor en una columna; no equivale a cero ni a cadena vacía.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>NOT NULL</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Restricción que obliga a que una columna siempre reciba un valor.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>ALTER TABLE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sentencia que modifica la estructura de una tabla existente sin perder sus datos.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>ADD COLUMN / DROP COLUMN</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Cláusulas de ALTER TABLE para agregar o eliminar una columna de una tabla existente.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>DROP TABLE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sentencia que elimina una tabla por completo: estructura y datos.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>TRUNCATE TABLE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sentencia que vacía todas las filas de una tabla conservando su estructura.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>UNIQUE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Restricción que impide valores repetidos en una columna, sin convertirla en clave primaria.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: palabras clave</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas su significado.</p>
+<div class="pk21-cards">
+<div class="pk21-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk21-card-inner">
+<div class="pk21-card-front">
+<div class="pk21-card-title">DDL (Data Definition Language)</div>
+<div class="pk21-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk21-card-back">
+<p>Familia de comandos SQL que definen la estructura de los objetos de la base de datos: CREATE, ALTER, DROP.</p>
 </div>
 </div>
+</div>
+<div class="pk21-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk21-card-inner">
+<div class="pk21-card-front">
+<div class="pk21-card-title">CREATE TABLE</div>
+<div class="pk21-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk21-card-back">
+<p>Sentencia que crea una tabla nueva, vacía, con sus columnas, tipos y restricciones.</p>
+</div>
+</div>
+</div>
+<div class="pk21-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk21-card-inner">
+<div class="pk21-card-front">
+<div class="pk21-card-title">NULL</div>
+<div class="pk21-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk21-card-back">
+<p>Marca que representa la ausencia de valor en una columna; no equivale a cero ni a cadena vacía.</p>
+</div>
+</div>
+</div>
+<div class="pk21-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk21-card-inner">
+<div class="pk21-card-front">
+<div class="pk21-card-title">NOT NULL</div>
+<div class="pk21-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk21-card-back">
+<p>Restricción que obliga a que una columna siempre reciba un valor.</p>
+</div>
+</div>
+</div>
+<div class="pk21-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk21-card-inner">
+<div class="pk21-card-front">
+<div class="pk21-card-title">ALTER TABLE</div>
+<div class="pk21-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk21-card-back">
+<p>Sentencia que modifica la estructura de una tabla existente sin perder sus datos.</p>
+</div>
+</div>
+</div>
+<div class="pk21-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk21-card-inner">
+<div class="pk21-card-front">
+<div class="pk21-card-title">ADD COLUMN / DROP COLUMN</div>
+<div class="pk21-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk21-card-back">
+<p>Cláusulas de ALTER TABLE para agregar o eliminar una columna de una tabla existente.</p>
+</div>
+</div>
+</div>
+<div class="pk21-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk21-card-inner">
+<div class="pk21-card-front">
+<div class="pk21-card-title">DROP TABLE</div>
+<div class="pk21-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk21-card-back">
+<p>Sentencia que elimina una tabla por completo: estructura y datos.</p>
+</div>
+</div>
+</div>
+<div class="pk21-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk21-card-inner">
+<div class="pk21-card-front">
+<div class="pk21-card-title">TRUNCATE TABLE</div>
+<div class="pk21-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk21-card-back">
+<p>Sentencia que vacía todas las filas de una tabla conservando su estructura.</p>
+</div>
+</div>
+</div>
+<div class="pk21-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk21-card-inner">
+<div class="pk21-card-front">
+<div class="pk21-card-title">UNIQUE</div>
+<div class="pk21-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk21-card-back">
+<p>Restricción que impide valores repetidos en una columna, sin convertirla en clave primaria.</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('pk21');
+  if(!root) return;
+  var cards = root.querySelectorAll('.pk21-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

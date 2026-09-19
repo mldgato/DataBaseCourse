@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#pk33 .pk33-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#pk33 .pk33-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#pk33 .pk33-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#pk33 .pk33-card.is-flipped .pk33-card-inner{transform:rotateY(180deg);}
+#pk33 .pk33-card-front,#pk33 .pk33-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#pk33 .pk33-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#pk33 .pk33-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#pk33 .pk33-card:hover .pk33-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#pk33 .pk33-card.is-flipped:hover .pk33-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#pk33 .pk33-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#pk33 .pk33-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#pk33 .pk33-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#pk33 .pk33-card-back p:last-child{margin-bottom:0;}
+#pk33 .pk33-card-back strong{color:#123a5c;}
+</style>
+<div id="pk33" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Descripción de la lección</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Esta lección cierra la Unidad 3 enseñando a resumir datos en vez de solo mostrarlos: las funciones de agregación COUNT, SUM, AVG, MIN y MAX, cómo producir un resumen por grupo con GROUP BY, cómo filtrar esos grupos con HAVING (a diferencia de WHERE), y cómo combinar todo lo anterior para construir reportes completos. Todos los ejemplos usan la concesionaria AutoPrisma, y cada uno de los cuatro temas cuenta con una actividad interactiva donde las consultas se escriben y se ejecutan de verdad, con resultados reales.</p>
@@ -7,5 +23,84 @@
 <ul style="margin:0 0 12px;padding-left:22px;"><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Calcular totales, promedios, conteos y extremos con COUNT, SUM, AVG, MIN y MAX.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Distinguir COUNT(*) de COUNT(columna) y entender cómo tratan las funciones de agregación a los valores NULL.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Producir un resumen por grupo con GROUP BY, respetando la regla de qué columnas pueden ir en el SELECT.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Filtrar grupos con HAVING, distinguiéndolo de WHERE.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Construir reportes completos combinando WHERE, GROUP BY, HAVING, ORDER BY y JOIN.</li></ul>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Palabras clave</h3>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Palabra clave</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Significado</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>COUNT / SUM / AVG / MIN / MAX</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Funciones de agregación: cuentan, suman, promedian o encuentran el extremo de un conjunto de filas.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>GROUP BY</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Cláusula que agrupa filas con el mismo valor en una o varias columnas, para calcular una agregación por grupo.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>HAVING</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Cláusula que filtra grupos ya formados, después de GROUP BY; a diferencia de WHERE, puede usar funciones de agregación.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Métrica</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>El valor que se calcula dentro de cada grupo (típicamente una función de agregación).</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Dimensión</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>La columna (o columnas) por la que se agrupa el resultado.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: palabras clave</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas su significado.</p>
+<div class="pk33-cards">
+<div class="pk33-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk33-card-inner">
+<div class="pk33-card-front">
+<div class="pk33-card-title">COUNT / SUM / AVG / MIN / MAX</div>
+<div class="pk33-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk33-card-back">
+<p>Funciones de agregación: cuentan, suman, promedian o encuentran el extremo de un conjunto de filas.</p>
 </div>
 </div>
+</div>
+<div class="pk33-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk33-card-inner">
+<div class="pk33-card-front">
+<div class="pk33-card-title">GROUP BY</div>
+<div class="pk33-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk33-card-back">
+<p>Cláusula que agrupa filas con el mismo valor en una o varias columnas, para calcular una agregación por grupo.</p>
+</div>
+</div>
+</div>
+<div class="pk33-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk33-card-inner">
+<div class="pk33-card-front">
+<div class="pk33-card-title">HAVING</div>
+<div class="pk33-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk33-card-back">
+<p>Cláusula que filtra grupos ya formados, después de GROUP BY; a diferencia de WHERE, puede usar funciones de agregación.</p>
+</div>
+</div>
+</div>
+<div class="pk33-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk33-card-inner">
+<div class="pk33-card-front">
+<div class="pk33-card-title">Métrica</div>
+<div class="pk33-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk33-card-back">
+<p>El valor que se calcula dentro de cada grupo (típicamente una función de agregación).</p>
+</div>
+</div>
+</div>
+<div class="pk33-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk33-card-inner">
+<div class="pk33-card-front">
+<div class="pk33-card-title">Dimensión</div>
+<div class="pk33-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk33-card-back">
+<p>La columna (o columnas) por la que se agrupa el resultado.</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('pk33');
+  if(!root) return;
+  var cards = root.querySelectorAll('.pk33-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

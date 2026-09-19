@@ -1,0 +1,106 @@
+<style>
+#pk53 .pk53-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#pk53 .pk53-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#pk53 .pk53-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#pk53 .pk53-card.is-flipped .pk53-card-inner{transform:rotateY(180deg);}
+#pk53 .pk53-card-front,#pk53 .pk53-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#pk53 .pk53-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#pk53 .pk53-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#pk53 .pk53-card:hover .pk53-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#pk53 .pk53-card.is-flipped:hover .pk53-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#pk53 .pk53-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#pk53 .pk53-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#pk53 .pk53-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#pk53 .pk53-card-back p:last-child{margin-bottom:0;}
+#pk53 .pk53-card-back strong{color:#123a5c;}
+</style>
+<div id="pk53" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Descripción de la lección</h3>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Esta lección cierra la Unidad 5 y el curso completo, aplicando el troubleshooting a la manipulación de datos (Unidad 4): INSERT, UPDATE y DELETE. Primero los errores de sintaxis más comunes de cada sentencia (falta VALUES, falta SET, falta FROM), y después los errores en TIEMPO DE EJECUCIÓN más importantes: violación de clave foránea (tanto al insertar una fila hija huérfana como al eliminar una fila padre todavía referenciada), violación de NOT NULL, y error de tipo de dato. Cada caso se presenta tanto en el formato amistoso de este simulador como en el formato de un motor real (SQL Server), porque el examen de certificación evalúa la capacidad de leer e interpretar mensajes de error reales.</p>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Objetivos generales</h3>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Al finalizar esta lección, el participante será capaz de:</p>
+<ul style="margin:0 0 12px;padding-left:22px;"><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Reconocer los errores de sintaxis más comunes de INSERT, UPDATE y DELETE: palabra conectora faltante (INTO/SET/FROM) y desajuste entre columnas y valores.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Explicar por qué una violación de clave foránea puede ocurrir tanto al insertar/actualizar como al eliminar, y en qué dirección va cada una.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Interpretar un mensaje de error real (formato SQL Server, con código Msg) e identificar la restricción violada: FOREIGN KEY, NOT NULL o tipo de dato.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Aplicar un método sistemático para diagnosticar un error runtime de DML: identificar la restricción y después la tabla/columna exacta señalada.</li></ul>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Palabras clave</h3>
+<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Palabra clave</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Significado</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Palabra conectora</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Palabra clave obligatoria entre la sentencia y la tabla: INTO (INSERT), SET (UPDATE, entre tabla y columnas), FROM (DELETE).</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Violación de FOREIGN KEY</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Error runtime al insertar/actualizar una FK que no existe, o al eliminar una fila padre todavía referenciada.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Violación de NOT NULL</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Error runtime al dejar sin valor una columna declarada obligatoria.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Error de tipo de dato</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Error al intentar guardar un valor que no coincide con el tipo declarado de la columna.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Msg 547 / Msg 515</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Códigos de error de SQL Server para violación de FOREIGN KEY y de NOT NULL, respectivamente.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: palabras clave</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas su significado.</p>
+<div class="pk53-cards">
+<div class="pk53-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk53-card-inner">
+<div class="pk53-card-front">
+<div class="pk53-card-title">Palabra conectora</div>
+<div class="pk53-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk53-card-back">
+<p>Palabra clave obligatoria entre la sentencia y la tabla: INTO (INSERT), SET (UPDATE, entre tabla y columnas), FROM (DELETE).</p>
+</div>
+</div>
+</div>
+<div class="pk53-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk53-card-inner">
+<div class="pk53-card-front">
+<div class="pk53-card-title">Violación de FOREIGN KEY</div>
+<div class="pk53-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk53-card-back">
+<p>Error runtime al insertar/actualizar una FK que no existe, o al eliminar una fila padre todavía referenciada.</p>
+</div>
+</div>
+</div>
+<div class="pk53-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk53-card-inner">
+<div class="pk53-card-front">
+<div class="pk53-card-title">Violación de NOT NULL</div>
+<div class="pk53-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk53-card-back">
+<p>Error runtime al dejar sin valor una columna declarada obligatoria.</p>
+</div>
+</div>
+</div>
+<div class="pk53-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk53-card-inner">
+<div class="pk53-card-front">
+<div class="pk53-card-title">Error de tipo de dato</div>
+<div class="pk53-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk53-card-back">
+<p>Error al intentar guardar un valor que no coincide con el tipo declarado de la columna.</p>
+</div>
+</div>
+</div>
+<div class="pk53-card" tabindex="0" role="button" aria-pressed="false">
+<div class="pk53-card-inner">
+<div class="pk53-card-front">
+<div class="pk53-card-title">Msg 547 / Msg 515</div>
+<div class="pk53-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="pk53-card-back">
+<p>Códigos de error de SQL Server para violación de FOREIGN KEY y de NOT NULL, respectivamente.</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('pk53');
+  if(!root) return;
+  var cards = root.querySelectorAll('.pk53-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

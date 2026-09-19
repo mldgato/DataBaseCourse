@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p333 .p333-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p333 .p333-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p333 .p333-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p333 .p333-card.is-flipped .p333-card-inner{transform:rotateY(180deg);}
+#p333 .p333-card-front,#p333 .p333-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p333 .p333-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p333 .p333-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p333 .p333-card:hover .p333-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p333 .p333-card.is-flipped:hover .p333-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p333 .p333-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p333 .p333-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p333 .p333-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p333 .p333-card-back p:last-child{margin-bottom:0;}
+#p333 .p333-card-back strong{color:#123a5c;}
+</style>
+<div id="p333" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">3.3.3  HAVING (vs. WHERE)</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">WHERE filtra <strong style="color:#123a5c;font-weight:700;">filas individuales</strong>, antes de agrupar. Pero, ¿cómo se filtra por el resultado de una función de agregación — por ejemplo, 'solo las marcas con 2 o más vehículos'? Para eso existe <strong style="color:#123a5c;font-weight:700;">HAVING</strong>: filtra <strong style="color:#123a5c;font-weight:700;">grupos completos</strong>, después de que GROUP BY ya los formó.</p>
@@ -15,6 +31,33 @@ ORDER BY marca;</code></pre>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Por qué WHERE no puede hacer esto</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Intentar <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">WHERE COUNT(*) &gt;= 2</code> es un error de sintaxis: en el momento en que WHERE se evalúa, todavía no se han formado los grupos, así que <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">COUNT(*)</code> no tiene ningún significado. El orden lógico de evaluación de una consulta con agregación es siempre: <strong style="color:#123a5c;font-weight:700;">FROM/JOIN → WHERE → GROUP BY → HAVING → ORDER BY</strong>.</p>
 <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Cláusula</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>¿Cuándo actúa?</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>¿Puede usar funciones de agregación?</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>WHERE</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Antes de agrupar, fila por fila.</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>No.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>HAVING</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Después de agrupar, grupo por grupo.</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sí.</strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p333-cards">
+<div class="p333-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p333-card-inner">
+<div class="p333-card-front">
+<div class="p333-card-title">WHERE</div>
+<div class="p333-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p333-card-back">
+<p><strong>¿Cuándo actúa?:</strong> Antes de agrupar, fila por fila.</p><p><strong>¿Puede usar funciones de agregación?:</strong> No.</p>
+</div>
+</div>
+</div>
+<div class="p333-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p333-card-inner">
+<div class="p333-card-front">
+<div class="p333-card-title">HAVING</div>
+<div class="p333-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p333-card-back">
+<p><strong>¿Cuándo actúa?:</strong> Después de agrupar, grupo por grupo.</p><p><strong>¿Puede usar funciones de agregación?:</strong> Sí.</p>
+</div>
+</div>
+</div>
+</div>
+
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Ejemplo cotidiano</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Es como organizar un torneo: primero se descalifica a jugadores individuales que no cumplen un requisito (WHERE, antes de formar los equipos), y después, ya con los equipos formados, se descalifica a los equipos que no llegan a cierto puntaje total (HAVING, sobre el resultado ya agrupado).</p></div>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">WHERE y HAVING juntos</h3>
 <pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- De los vehículos DISPONIBLES, solo las sucursales con 2 o más
@@ -30,3 +73,22 @@ ORDER BY id_sucursal;</code></pre>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Listo para la certificación</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo ITS 3.3 pide explícitamente distinguir HAVING de WHERE. La pregunta clave para decidir cuál usar es: ¿la condición depende de una función de agregación? Si sí, HAVING; si no, WHERE.</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p333');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p333-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

@@ -1,4 +1,18 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p231 .p231-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p231 .p231-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p231 .p231-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p231 .p231-card.is-flipped .p231-card-inner{transform:rotateY(180deg);}
+#p231 .p231-card-front,#p231 .p231-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p231 .p231-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p231 .p231-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p231 .p231-card:hover .p231-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p231 .p231-card.is-flipped:hover .p231-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p231 .p231-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p231 .p231-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p231 .p231-card-back p{margin:0;font-size:13.5px;line-height:1.5;}
+</style>
+<div id="p231" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">2.3.1  ¿Qué son y por qué usarlos?</h2>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">En la Lección 2.2 se resolvió un problema muy concreto: cuando el mismo SELECT se repite una y otra vez, conviene guardarlo con un nombre (una vista) en lugar de reescribirlo cada vez. Un <strong style="color:#123a5c;font-weight:700;">procedimiento almacenado</strong> resuelve un problema parecido, pero un paso más allá: en vez de guardar solo una consulta de lectura, guarda <strong style="color:#123a5c;font-weight:700;">una o varias sentencias SQL completas</strong>, con un nombre, listas para ejecutarse con una sola instrucción — y que además pueden recibir información distinta cada vez que se ejecutan.</p>
@@ -12,6 +26,65 @@
 <p style="margin:0 0 8px;padding-left:4px;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong style="color:#1a6fa3;font-weight:700;">3.&nbsp;&nbsp;</strong><strong style="color:#123a5c;font-weight:700;">Parámetros</strong>: a diferencia de una vista (que siempre devuelve la misma definición), un procedimiento puede recibir datos distintos en cada llamada — por ejemplo, un id de sucursal diferente — y adaptar su comportamiento sin que nadie tenga que tocar el código SQL guardado.</p>
 <p style="margin:0 0 8px;padding-left:4px;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong style="color:#1a6fa3;font-weight:700;">4.&nbsp;&nbsp;</strong><strong style="color:#123a5c;font-weight:700;">Centralizar la lógica de negocio</strong>: cuando una operación necesita varios pasos relacionados, guardarlos juntos en un procedimiento evita que cada aplicación o cada persona tenga que repetir (y mantener sincronizados) esos mismos pasos por su cuenta.</p>
 <p style="margin:0 0 8px;padding-left:4px;color:#1e2f3f;font-size:15px;line-height:1.6;"><strong style="color:#1a6fa3;font-weight:700;">5.&nbsp;&nbsp;</strong><strong style="color:#123a5c;font-weight:700;">Rendimiento</strong>: en un motor real, un procedimiento almacenado se compila una sola vez y su plan de ejecución se guarda para reutilizarse en las siguientes llamadas, en vez de que el motor tenga que analizar el SQL desde cero cada vez. Además, como una aplicación envía una sola instrucción (<code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">CALL</code>) en lugar de varias sentencias SQL sueltas, se reduce el tráfico de red entre la aplicación y el servidor de base de datos.</p>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada razón.</p>
+<div class="p231-cards">
+<div class="p231-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p231-card-inner">
+<div class="p231-card-front">
+<div class="p231-card-title">Reutilización</div>
+<div class="p231-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p231-card-back">
+<p>Una operación frecuente se escribe una sola vez y se invoca por su nombre, en vez de reescribir el SQL completo cada ocasión.</p>
+</div>
+</div>
+</div>
+<div class="p231-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p231-card-inner">
+<div class="p231-card-front">
+<div class="p231-card-title">Consistencia</div>
+<div class="p231-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p231-card-back">
+<p>Todos obtienen el mismo resultado porque llaman al mismo procedimiento, no a diez versiones distintas de un SELECT escrito a mano.</p>
+</div>
+</div>
+</div>
+<div class="p231-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p231-card-inner">
+<div class="p231-card-front">
+<div class="p231-card-title">Parámetros</div>
+<div class="p231-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p231-card-back">
+<p>A diferencia de una vista, un procedimiento puede recibir datos distintos en cada llamada y adaptar su comportamiento.</p>
+</div>
+</div>
+</div>
+<div class="p231-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p231-card-inner">
+<div class="p231-card-front">
+<div class="p231-card-title">Centralizar la lógica de negocio</div>
+<div class="p231-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p231-card-back">
+<p>Cuando una operación necesita varios pasos relacionados, guardarlos juntos evita que cada quien repita esos pasos por su cuenta.</p>
+</div>
+</div>
+</div>
+<div class="p231-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p231-card-inner">
+<div class="p231-card-front">
+<div class="p231-card-title">Rendimiento</div>
+<div class="p231-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p231-card-back">
+<p>Se compila una sola vez y reutiliza su plan de ejecución; además reduce el tráfico de red al enviar una sola llamada (CALL).</p>
+</div>
+</div>
+</div>
+</div>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Listo para la certificación</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Si una pregunta del examen presenta 'mejorar el rendimiento' como ventaja de un procedimiento almacenado, es la reutilización del plan de ejecución compilado (y el menor tráfico de red al enviar una sola llamada) lo que la sustenta — no confundirlo con 'minimizar espacio de almacenamiento' (un procedimiento no reduce el tamaño de los datos) ni con 'omitir mayúsculas/minúsculas' (no tiene relación con esto).</p></div>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Ejemplo con AutoPrisma</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">El equipo de ventas de AutoPrisma consulta constantemente los vehículos disponibles de una sucursal específica, cambiando solo el número de sucursal según a quién atienden. Sin procedimientos, cada persona escribe algo como esto, cambiando el valor a mano cada vez:</p>
@@ -25,3 +98,22 @@ WHERE id_sucursal = 1 AND disponible = 1;</code></pre>
 <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Buena práctica</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Así como las vistas de este curso usan el prefijo <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">vw_</code>, es una convención muy extendida anteponer <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">sp_</code> al nombre de un procedimiento almacenado (de 'stored procedure') y <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">fn_</code> al de una función, para que cualquiera que lea el SQL identifique de inmediato qué tipo de objeto está usando.</p></div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p231');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p231-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>

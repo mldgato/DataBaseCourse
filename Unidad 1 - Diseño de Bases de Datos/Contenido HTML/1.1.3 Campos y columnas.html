@@ -1,4 +1,20 @@
-<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<style>
+#p113 .p113-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
+#p113 .p113-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
+#p113 .p113-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
+#p113 .p113-card.is-flipped .p113-card-inner{transform:rotateY(180deg);}
+#p113 .p113-card-front,#p113 .p113-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+#p113 .p113-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
+#p113 .p113-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
+#p113 .p113-card:hover .p113-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
+#p113 .p113-card.is-flipped:hover .p113-card-inner{transform:rotateY(180deg) translateY(-2px);}
+#p113 .p113-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
+#p113 .p113-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
+#p113 .p113-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
+#p113 .p113-card-back p:last-child{margin-bottom:0;}
+#p113 .p113-card-back strong{color:#123a5c;}
+</style>
+<div id="p113" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
     <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">1.1.3 Campos y
         columnas: los atributos</h2>
@@ -92,6 +108,55 @@
                 <strong>Valor</strong></td>
         </tr>
     </table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
+<div class="p113-cards">
+<div class="p113-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p113-card-inner">
+<div class="p113-card-front">
+<div class="p113-card-title">Tabla</div>
+<div class="p113-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p113-card-back">
+<p><strong>Qué es:</strong> Almacena una entidad</p><p><strong>Sinónimos:</strong> Relación</p>
+</div>
+</div>
+</div>
+<div class="p113-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p113-card-inner">
+<div class="p113-card-front">
+<div class="p113-card-title">Fila</div>
+<div class="p113-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p113-card-back">
+<p><strong>Qué es:</strong> Una instancia de la entidad</p><p><strong>Sinónimos:</strong> Registro, record, tupla</p>
+</div>
+</div>
+</div>
+<div class="p113-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p113-card-inner">
+<div class="p113-card-front">
+<div class="p113-card-title">Columna</div>
+<div class="p113-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p113-card-back">
+<p><strong>Qué es:</strong> Un atributo de la entidad</p><p><strong>Sinónimos:</strong> Campo, field, atributo</p>
+</div>
+</div>
+</div>
+<div class="p113-card" tabindex="0" role="button" aria-pressed="false">
+<div class="p113-card-inner">
+<div class="p113-card-front">
+<div class="p113-card-title">Celda</div>
+<div class="p113-card-hint">Toca para ver el detalle</div>
+</div>
+<div class="p113-card-back">
+<p><strong>Qué es:</strong> Un valor concreto (fila × columna)</p><p><strong>Sinónimos:</strong> Valor</p>
+</div>
+</div>
+</div>
+</div>
+
     <div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
         <p
             style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
@@ -116,3 +181,22 @@
     </div>
 </div>
 </div>
+<script>
+(function(){
+  var root = document.getElementById('p113');
+  if(!root) return;
+  var cards = root.querySelectorAll('.p113-card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      function toggle(){
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    })(cards[i]);
+  }
+})();
+</script>
