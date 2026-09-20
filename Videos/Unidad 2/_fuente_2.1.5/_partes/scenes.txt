@@ -1,0 +1,150 @@
+      <!-- ESCENA 1 · Gancho -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 2.1.5 · Claves y restricciones</div>
+        <div class="h1" id="s1-h" style="font-size:108px">Una tabla que se <em>protege</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1">PRIMARY KEY</span><span class="chip" id="a2">FOREIGN KEY</span><span class="chip fill" id="a3">UNIQUE</span><span class="chip fill" id="a4">CHECK</span></div>
+            <div class="nb" id="a5" style="width:900px;height:170px"><div class="k">dentro de</div><div class="v serif">CREATE TABLE</div></div>
+            <span class="chip" id="a6" style="font-size:38px">la tabla protege la calidad de sus datos</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 2 · PRIMARY KEY -->
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h"><em>PRIMARY KEY</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="b1" style="width:1300px"><div class="k">identidad</div><div class="ti serif">Identifica cada fila</div></div>
+            <div class="code" id="code2a" style="width:1300px;font-size:36px">
+              <span class="ln2" id="b2"><i>-- simple: junto a la columna</i></span>
+              <span class="ln2" id="b3">id_cliente INTEGER <b>PRIMARY KEY</b>,</span>
+            </div>
+            <div class="code" id="code2b" style="width:1300px;font-size:36px">
+              <span class="ln2" id="b4"><i>-- compuesta: al final, aparte</i></span>
+              <span class="ln2" id="b5"><b>PRIMARY KEY</b> (id_vehiculo, id_promocion)</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 3 · FOREIGN KEY -->
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h"><em>FOREIGN KEY</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="c1" style="width:1300px"><div class="k">enlace</div><div class="ti serif">Conecta con otra tabla</div></div>
+            <div class="code" id="code3" style="width:1500px;font-size:36px">
+              <span class="ln2" id="c2">id_sucursal INTEGER,</span>
+              <span class="ln2" id="c3"><b>FOREIGN KEY</b> (id_sucursal) <b>REFERENCES</b> sucursales(id_sucursal)</span>
+            </div>
+            <span class="chip fill" id="c4" style="font-size:38px">empleados apunta a sucursales</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 4 · UNIQUE -->
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h"><em>UNIQUE</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="d1" style="width:1300px"><div class="k">sin repetidos</div><div class="ti serif" style="font-size:46px">No hay dos filas con el mismo valor</div></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="d2">varias por tabla</span><span class="chip" id="d3">permite NULL</span></div>
+            <div class="code" id="code4" style="width:1300px"><span class="ln2" id="d4">email  VARCHAR(100)  <b>UNIQUE</b></span></div>
+            <span class="chip fill" id="d5" style="font-size:38px">dos clientes no comparten correo</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 5 · CHECK -->
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h"><em>CHECK</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="e1" style="width:1300px"><div class="k">ninguna otra valida el negocio</div><div class="ti serif" style="font-size:46px">¿Tiene sentido este valor?</div></div>
+            <span class="chip" id="e2" style="font-size:36px">cada fila debe cumplir la condición</span>
+            <div class="code" id="code5" style="width:1300px">
+              <span class="ln2" id="e3">precio  DECIMAL(10,2)  <b>NOT NULL</b></span>
+              <span class="ln2" id="e4">        <b>CHECK</b> (precio &gt; 0)</span>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="e5" style="font-size:34px">nunca un precio negativo</span><span class="chip fill" id="e6" style="font-size:34px">la más flexible: cualquier condición</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 6 · PK vs UNIQUE -->
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Dos claves <em>distintas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1400px">
+              <div class="tr th" style="grid-template-columns:440px 480px 480px"><span>por tabla</span><span>PRIMARY KEY</span><span>UNIQUE</span></div>
+              <div class="tr" id="f1" style="grid-template-columns:440px 480px 480px"><span>cuántas</span><span>una</span><span class="yes">varias</span></div>
+              <div class="tr" id="f2" style="grid-template-columns:440px 480px 480px"><span>valor NULL</span><span class="no">nunca</span><span class="yes">se permite</span></div>
+            </div>
+            <span class="chip fill" id="f3" style="font-size:38px">no son intercambiables</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 7 · CONSTRAINT -->
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h" style="font-size:104px">Nombrar con <em>CONSTRAINT</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="g1" style="font-size:34px">el motor asigna un nombre automático</span><span class="chip fill" id="g2" style="font-size:34px">tú eliges el nombre</span></div>
+            <div class="code" id="code7" style="width:1600px;font-size:34px">
+              <span class="ln2" id="g3"><b>CONSTRAINT</b> pk_promociones <b>PRIMARY KEY</b> (id_promocion),</span>
+              <span class="ln2" id="g4"><b>CONSTRAINT</b> fk_promociones_vehiculo <b>FOREIGN KEY</b> (id_vehiculo)</span>
+            </div>
+            <span class="chip" id="g5" style="font-size:34px">forma general: CONSTRAINT nombre tipo (...)</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 8 · Eliminarla -->
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h" style="font-size:104px">Para poder <em>eliminarla</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="h1" style="font-size:36px">el comportamiento no cambia</span>
+            <div class="code" id="code8" style="width:1600px;font-size:34px">
+              <span class="ln2" id="h2"><b>ALTER TABLE</b> promociones</span>
+              <span class="ln2" id="h3"><b>DROP CONSTRAINT</b> fk_promociones_vehiculo;</span>
+            </div>
+            <span class="chip fill" id="h4" style="font-size:36px">sin un nombre conocido no hay cómo referirse a ella</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 9 · Prefijos -->
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">Prefijos <em>claros</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:30px;width:1640px">
+              <div class="nb" id="i1" style="width:380px;height:220px"><div class="k">pk_</div><div class="v serif" style="font-size:38px">clave primaria</div></div>
+              <div class="nb" id="i2" style="width:380px;height:220px"><div class="k">fk_</div><div class="v serif" style="font-size:38px">clave foránea</div></div>
+              <div class="nb" id="i3" style="width:380px;height:220px"><div class="k">uq_</div><div class="v serif" style="font-size:38px">UNIQUE</div></div>
+              <div class="nb" id="i4" style="width:380px;height:220px"><div class="k">chk_</div><div class="v serif" style="font-size:38px">CHECK</div></div>
+            </div>
+            <span class="chip fill" id="i5" style="font-size:36px">seguido de la tabla · un error las identifica</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 10 · Resumen -->
+      <section class="scene" id="s10"><div class="pad">
+        <div><div class="h1" id="s10-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="j1" style="font-size:36px"><b>1</b><span>PRIMARY KEY identifica</span></div>
+            <div class="stp" id="j2" style="font-size:36px"><b>2</b><span>FOREIGN KEY enlaza</span></div>
+            <div class="stp" id="j3" style="font-size:36px"><b>3</b><span>UNIQUE evita repetidos</span></div>
+            <div class="stp" id="j4" style="font-size:36px"><b>4</b><span>CHECK valida condiciones</span></div>
+            <div class="stp" id="j5" style="font-size:36px"><b>5</b><span>CONSTRAINT les pone nombre</span></div>
+            <span class="chip fill" id="j6" style="font-size:36px">siguiente lección: vistas</span>
+          </div>
+        </div>
+      </div></section>

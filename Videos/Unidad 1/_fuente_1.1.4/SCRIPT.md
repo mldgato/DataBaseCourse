@@ -1,0 +1,11 @@
+[curious] Ya tienes las piezas: entidades, filas y columnas. Ahora vamos a juntarlas en un método para pasar de la descripción de un negocio a un diseño de tablas. Y este proceso es exactamente lo que evalúa el objetivo ITS uno punto uno.
+
+[warmly] El método tiene cinco pasos. Uno: lee el escenario y comprende de qué trata el negocio. Dos: identifica las entidades, los sustantivos que son cosas; cada una será una tabla. Tres: lista los atributos de cada entidad; cada uno será una columna. Cuatro: elige la clave primaria de cada tabla. Y cinco: anota las relaciones entre las entidades.
+
+Apliquémoslo a un encargo: diseña una base de datos para AutoPrisma. Se necesita almacenar la información de los empleados, el inventario de vehículos y las ventas realizadas. Cada empleado pertenece a una sucursal y tiene un porcentaje de comisión distinto.
+
+Paso dos, las entidades: empleado, sucursal, vehículo, cliente y venta. Pasos tres y cuatro: para cada entidad listamos sus atributos y elegimos su clave primaria. La tabla sucursales tiene su identificador, que es la clave primaria, el nombre y la ciudad. La tabla empleados: su identificador, el nombre, el puesto, la sucursal y el porcentaje de comisión. La tabla vehículos: su identificador, marca, modelo, año, precio, sucursal y si está disponible. La tabla clientes: su identificador, nombre, ciudad y correo. Y la tabla ventas: su identificador, el vehículo, el cliente, el empleado, la fecha y el precio de venta.
+
+[warmly] Paso cinco, las relaciones. Cada empleado pertenece a una sucursal, y cada venta conecta un vehículo, un cliente y un empleado. Esas conexiones se hacen con claves foráneas, y las estudiaremos en la lección de relaciones. Y fíjate en un detalle clave del buen diseño: la comisión se guarda una sola vez por empleado, no repetida en cada venta.
+
+[softly] Una última buena práctica: antes de crear las tablas, dibuja el diseño en papel o en un diagrama. Verifica que cada dato se guarde una sola vez y que cada tabla represente una sola entidad. Corregir el diseño en papel cuesta minutos; corregirlo con datos ya cargados cuesta mucho más. Con esto cerramos la lección uno punto uno. En la siguiente lección hablaremos de las claves primarias.

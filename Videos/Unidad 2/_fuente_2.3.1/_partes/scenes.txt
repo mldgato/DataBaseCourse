@@ -1,0 +1,125 @@
+      <!-- ESCENA 1 · Gancho -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 2.3.1 · Procedimientos almacenados</div>
+        <div class="h1" id="s1-h" style="font-size:108px">Más allá de la <em>vista</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px">
+              <div class="nb" id="a1" style="width:560px;height:190px"><div class="k">vista</div><div class="v serif" style="font-size:42px">un SELECT con nombre</div></div>
+              <div class="nb" id="a2" style="width:560px;height:190px;border-color:#4fb3ea"><div class="k">procedimiento</div><div class="v serif" style="font-size:42px">sentencias con nombre</div></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 2 · Procedimiento -->
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h" style="font-size:104px">Procedimiento <em>almacenado</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="b1" style="width:1400px"><div class="k">guarda</div><div class="ti serif" style="font-size:46px">Una o varias sentencias SQL, con nombre</div></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="b2">una sola instrucción</span><span class="chip" id="b3">información distinta cada vez</span></div>
+            <div class="code" id="code2" style="width:1300px"><span class="ln2" id="b4"><b>CALL</b> nombre_procedimiento(...);</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 3 · Función -->
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Y la <em>función</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="c1" style="width:1300px"><div class="k">función almacenada</div><div class="ti serif">Entrega un único valor</div></div>
+            <span class="chip" id="c2" style="font-size:38px">se usa dentro de una consulta</span>
+            <span class="chip fill" id="c3" style="font-size:36px">la diferencia, más adelante</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 4 · Máquina expendedora -->
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">La máquina <em>expendedora</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:36px;width:1640px">
+              <div class="nb" id="d1" style="width:500px;height:230px"><div class="k">el botón</div><div class="v serif" style="font-size:44px">CALL</div></div>
+              <div class="nb" id="d2" style="width:500px;height:230px"><div class="k">qué quieres</div><div class="v serif" style="font-size:44px">los parámetros</div></div>
+              <div class="nb" id="d3" style="width:500px;height:230px"><div class="k">pasos internos</div><div class="v serif" style="font-size:44px">el procedimiento</div></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 5 · Cinco razones -->
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Cinco <em>razones</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="e1"><b>1</b><span>Reutilización: se escribe una sola vez</span></div>
+            <div class="stp" id="e2"><b>2</b><span>Consistencia: el mismo resultado para todos</span></div>
+            <div class="stp" id="e3"><b>3</b><span>Parámetros: datos distintos en cada llamada</span></div>
+            <div class="stp" id="e4"><b>4</b><span>Lógica de negocio centralizada</span></div>
+            <div class="stp" id="e5"><b>5</b><span>Rendimiento: plan compilado y reutilizado</span></div>
+            <span class="chip fill" id="e6" style="font-size:32px">un solo CALL: menos tráfico de red</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 6 · Caso AutoPrisma -->
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">El caso de <em>AutoPrisma</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="f1" style="font-size:36px">vehículos disponibles por sucursal</span>
+            <div class="code" id="code6a" style="width:1500px;font-size:32px">
+              <span class="ln2" id="f2"><i>-- sin procedimiento: el valor, a mano</i></span>
+              <span class="ln2" id="f3"><b>SELECT</b> id_vehiculo, marca, modelo, precio</span>
+              <span class="ln2" id="f4"><b>FROM</b> vehiculos</span>
+              <span class="ln2" id="f5"><b>WHERE</b> id_sucursal = 1 <b>AND</b> disponible = 1;</span>
+            </div>
+            <div class="code" id="code6b" style="width:1500px;font-size:34px">
+              <span class="ln2" id="f6"><i>-- con procedimiento</i></span>
+              <span class="ln2" id="f7"><b>CALL</b> sp_vehiculos_disponibles_por_sucursal(1);</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 7 · Vista o procedimiento -->
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h" style="font-size:104px">¿Vista o <em>procedimiento</em>?</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:40px">
+              <div class="nb" id="g1" style="width:660px;height:200px"><div class="k">vista</div><div class="v serif" style="font-size:40px">se consulta con SELECT</div></div>
+              <div class="nb" id="g2" style="width:660px;height:200px"><div class="k">procedimiento</div><div class="v serif" style="font-size:40px">se invoca con CALL</div></div>
+            </div>
+            <span class="chip fill" id="g3" style="font-size:36px">recibe parámetros · puede incluir varios pasos</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 8 · Prefijos -->
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Prefijos <em>claros</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:40px">
+              <div class="nb" id="h1" style="width:560px;height:200px"><div class="k">vista</div><div class="v serif" style="font-size:44px">vw_</div></div>
+              <div class="nb" id="h2" style="width:560px;height:200px;border-color:#4fb3ea"><div class="k">procedimiento</div><div class="v serif" style="font-size:44px">sp_</div></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 9 · Resumen -->
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="i1" style="width:1400px"><div class="k">procedimiento almacenado</div><div class="ti serif" style="font-size:46px">Sentencias SQL con nombre</div></div>
+            <span class="chip" id="i2" style="font-size:40px">se ejecuta con CALL</span>
+            <span class="chip fill" id="i3" style="font-size:38px">siguiente: parámetros de entrada y de salida</span>
+          </div>
+        </div>
+      </div></section>

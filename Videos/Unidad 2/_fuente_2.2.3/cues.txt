@@ -1,0 +1,39 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.10-   2.10  Las necesidades de un reporte cambian.
+   2.58-   7.02  Quizás la vista de vehículos disponibles ahora también debe mostrar el año del vehículo.
+   7.40-  10.76  O quizás una vista ya no le sirve a nadie y conviene retirarla.
+  11.12-  16.54  Para esto existen ALTER VIEW y DROP VIEW, con una lógica muy parecida a la de las tablas.
+  17.00-  22.06  Empecemos con ALTER VIEW, que reemplaza por completo la consulta que define una vista que ya existe.
+  22.62-  27.12  La sintaxis es igual a la de CREATE VIEW, cambiando solo la palabra clave inicial.
+  27.64-  34.22  Escribimos ALTER VIEW, el nombre de la vista, AS y el nuevo SELECT, ahora con la columna del año incluida.
+  34.78-  43.24  Después de este cambio, cualquier consulta que use la vista obtiene automáticamente la nueva definición, sin que nadie tenga que tocar los reportes que ya la usaban.
+  43.60-  48.48  Esa es precisamente una de las grandes ventajas de centralizar la lógica en una vista.
+  48.90-  50.98  Piensa otra vez en el menú del restaurante.
+  51.48-  55.76  ALTER VIEW es como corregir la receta de la ensalada de la casa sin cambiarle el nombre.
+  56.10-  59.88  El cliente sigue pidiendo lo mismo, pero ahora recibe la versión mejorada.
+  60.32-  61.72  Una nota sobre los motores:
+  62.16-  65.54  ALTER VIEW existe en MySQL y en SQL Server.
+  65.98-  72.30  En Oracle, para redefinir una vista, se usa CREATE OR REPLACE VIEW, que también funciona en MySQL.
+  72.74-  76.00  Ahora, DROP VIEW elimina la definición de la vista.
+  76.36-  78.46  Escribimos DROP VIEW y el nombre.
+  78.78-  81.28  Y aquí hay una diferencia importante con DROP TABLE:
+  81.72-  84.98  no se pierde ningún dato, porque la vista nunca almacenó filas.
+  85.42-  90.68  Eso sí, cualquier consulta o reporte que dependiera de esa vista dejará de funcionar en cuanto se elimine.
+  91.02-  96.42  Algunos motores admiten DROP VIEW IF EXISTS para evitar un error si la vista ya no existía.
+  96.76- 100.84  Es muy útil dentro de un script que quieres poder ejecutar varias veces sin que falle.
+ 101.24- 104.68  DROP VIEW es sencillamente quitar ese plato del menú.
+ 105.02- 106.94  Resumamos cuándo usar cada comando.
+ 107.44- 111.74  Si la vista ya no da la información correcta y hay que cambiar su SELECT, ALTER VIEW.
+ 112.16- 115.12  Si la vista ya no es necesaria para nadie, DROP VIEW.
+ 115.48- 120.26  Y si quieres eliminarla sin saber con certeza si existe, la variante con IF EXISTS.
+ 120.70- 121.48  Un error común:
+ 121.82- 126.54  confundir DROP VIEW con DROP TABLE y temer perder datos al eliminar una vista.
+ 126.86- 135.12  Como la vista no guarda filas propias, eliminarla nunca borra información de las tablas base, solo deja de existir el atajo con nombre hacia esa consulta.
+ 135.52- 140.92  En resumen, ALTER VIEW redefine una vista y DROP VIEW la elimina sin tocar los datos.
+ 141.36- 144.50  En el siguiente tema veremos para qué sirven las vistas en la práctica:
+ 144.92- 146.34  seguridad y simplificación
+
+## Palabras (inicio:palabra)
+0.1:Las 0.3:necesidades 1.0:de 1.1:un 1.2:reporte 1.7:cambian. 2.6:Quizás 2.9:la 3.0:vista 3.3:de 3.4:vehículos 3.9:disponibles 4.8:ahora 5.0:también 5.4:debe 5.6:mostrar 6.0:el 6.2:año 6.4:del 6.6:vehículo. 7.4:O 7.5:quizás 8.0:una 8.2:vista 8.6:ya 8.7:no 8.8:le 8.9:sirve 9.2:a 9.3:nadie 9.7:y 9.8:conviene 10.2:retirarla. 11.1:Para 11.4:esto 11.8:existen 12.5:ALTER 12.8:VIEW 13.2:y 13.3:DROP 13.6:VIEW, 14.1:con 14.3:una 14.4:lógica 14.9:muy 15.1:parecida 15.6:a 15.7:la 15.8:de 15.9:las 16.1:tablas. 17.0:Empecemos 17.5:con 17.8:ALTER 18.1:VIEW, 18.5:que 18.7:reemplaza 19.2:por 19.3:completo 19.8:la 19.9:consulta 20.3:que 20.4:define 20.8:una 21.0:vista 21.3:que 21.4:ya 21.6:existe. 22.6:La 22.7:sintaxis 23.3:es 23.5:igual 23.7:a 23.8:la 23.9:de 24.1:CREATE 24.5:VIEW, 25.1:cambiando 25.5:solo 25.8:la 25.9:palabra 26.3:clave 26.6:inicial. 27.6:Escribimos 28.4:ALTER 28.7:VIEW, 29.2:el 29.4:nombre 29.7:de 29.8:la 29.9:vista, 30.7:AS 31.1:y 31.2:el 31.4:nuevo 31.7:SELECT, 32.4:ahora 32.7:con 32.8:la 32.9:columna 33.3:del 33.5:año 33.7:incluida. 34.8:Después 35.2:de 35.3:este 35.6:cambio, 36.0:cualquier 36.4:consulta 36.8:que 37.0:use 37.2:la 37.3:vista 37.7:obtiene 38.1:automáticamente 39.0:la 39.2:nueva 39.4:definición, 40.4:sin 40.6:que 40.7:nadie 41.0:tenga 41.2:que 41.4:tocar 41.7:los 41.8:reportes 42.3:que 42.5:ya 42.6:la 42.7:usaban. 43.6:Esa 44.0:es 44.2:precisamente 45.2:una 45.3:de 45.4:las 45.6:grandes 46.0:ventajas 46.4:de 46.6:centralizar 47.2:la 47.3:lógica 47.7:en 47.8:una 48.0:vista. 48.9:Piensa 49.2:otra 49.5:vez 49.6:en 49.7:el 49.9:menú 50.1:del 50.3:restaurante. 51.5:ALTER 51.8:VIEW 52.1:es 52.2:como 52.4:corregir 52.8:la 53.0:receta 53.3:de 53.4:la 53.5:ensalada 54.0:de 54.1:la 54.3:casa 54.7:sin 54.8:cambiarle 55.3:el 55.4:nombre. 56.1:El 56.3:cliente 56.7:sigue 57.0:pidiendo 57.4:lo 57.5:mismo, 58.0:pero 58.2:ahora 58.5:recibe 58.9:la 59.0:versión 59.3:mejorada. 60.3:Una 60.5:nota 60.8:sobre 61.1:los 61.2:motores: 62.2:ALTER 62.5:VIEW 62.7:existe 63.2:en 63.3:MySQL 64.3:y 64.3:en 64.6:SQL 65.2:Server. 66.0:En 66.1:Oracle, 66.6:para 66.8:redefinir 67.4:una 67.6:vista, 68.1:se 68.3:usa 68.6:CREATE 69.1:OR 69.3:REPLACE 69.8:VIEW, 70.3:que 70.5:también 70.8:funciona 71.3:en 71.5:MySQL. 72.7:Ahora, 73.3:DROP 73.6:VIEW 74.2:elimina 74.7:la 74.8:definición 75.4:de 75.5:la 75.6:vista. 76.4:Escribimos 77.1:DROP 77.4:VIEW 77.8:y 77.9:el 78.1:nombre. 78.8:Y 78.9:aquí 79.1:hay 79.2:una 79.4:diferencia 79.9:importante 80.4:con 80.6:DROP 81.0:TABLE: 81.7:no 81.9:se 82.0:pierde 82.3:ningún 82.7:dato, 83.1:porque 83.4:la 83.5:vista 83.8:nunca 84.0:almacenó 84.6:filas. 85.4:Eso 85.7:sí, 86.2:cualquier 86.5:consulta 87.0:o 87.1:reporte 87.5:que 87.6:dependiera 88.1:de 88.2:esa 88.4:vista 88.8:dejará 89.1:de 89.2:funcionar 89.7:en 89.8:cuanto 90.1:se 90.2:elimine. 91.0:Algunos 91.4:motores 91.9:admiten 92.4:DROP 92.7:VIEW 93.1:IF 93.2:EXISTS 94.1:para 94.2:evitar 94.6:un 94.7:error 95.0:si 95.1:la 95.3:vista 95.6:ya 95.7:no 95.8:existía. 96.8:Es 96.9:muy 97.1:útil 97.4:dentro 97.7:de 97.8:un 98.0:script 98.4:que 98.5:quieres 98.8:poder 99.1:ejecutar 99.6:varias 99.9:veces 100.2:sin 100.3:que 100.5:falle. 101.2:DROP 101.6:VIEW 101.9:es 102.3:sencillamente 103.4:quitar 103.7:ese 103.9:plato 104.2:del 104.4:menú. 105.0:Resumamos 105.6:cuándo 105.9:usar 106.2:cada 106.4:comando. 107.4:Si 107.6:la 107.7:vista 108.0:ya 108.1:no 108.2:da 108.4:la 108.4:información 109.0:correcta 109.7:y 109.7:hay 109.8:que 110.0:cambiar 110.3:su 110.4:SELECT, 111.2:ALTER 111.5:VIEW. 112.2:Si 112.3:la 112.4:vista 112.8:ya 112.9:no 113.0:es 113.1:necesaria 113.7:para 113.9:nadie, 114.5:DROP 114.8:VIEW. 115.5:Y 115.6:si 115.7:quieres 116.0:eliminarla 116.6:sin 116.8:saber 117.1:con 117.2:certeza 117.7:si 117.8:existe, 118.6:la 118.7:variante 119.1:con 119.4:IF 119.6:EXISTS. 120.7:Un 120.8:error 121.1:común: 121.8:confundir 122.5:DROP 122.8:VIEW 123.1:con 123.3:DROP 123.6:TABLE 124.3:y 124.4:temer 124.7:perder 125.0:datos 125.4:al 125.5:eliminar 125.9:una 126.1:vista. 126.9:Como 127.1:la 127.2:vista 127.5:no 127.6:guarda 128.0:filas 128.3:propias, 128.9:eliminarla 129.6:nunca 129.9:borra 130.1:información 130.7:de 130.8:las 131.0:tablas 131.3:base, 132.1:solo 132.3:deja 132.5:de 132.6:existir 133.1:el 133.2:atajo 133.6:con 133.7:nombre 134.0:hacia 134.3:esa 134.5:consulta. 135.5:En 135.6:resumen, 136.5:ALTER 136.8:VIEW 137.0:redefine 137.5:una 137.7:vista 138.4:y 138.5:DROP 138.8:VIEW 139.0:la 139.2:elimina 139.8:sin 140.0:tocar 140.3:los 140.5:datos. 141.4:En 141.5:el 141.6:siguiente 142.0:tema 142.3:veremos 142.6:para 142.9:qué 143.0:sirven 143.3:las 143.5:vistas 143.8:en 143.9:la 144.1:práctica: 144.9:seguridad 145.5:y 145.6:simplificación

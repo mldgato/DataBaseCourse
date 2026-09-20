@@ -1,0 +1,100 @@
+      <!-- ESCENA 1 · Gancho -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 2.4.4 · CREATE INDEX</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Cerrando la <em>lección</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px">
+              <div class="nb" id="a1" style="width:560px;height:190px"><div class="k">primero</div><div class="v serif" style="font-size:40px">la sintaxis completa</div></div>
+              <div class="nb" id="a2" style="width:560px;height:190px;border-color:#4fb3ea"><div class="k">después</div><div class="v serif" style="font-size:40px">una guía para decidir</div></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 2 · Sintaxis completa -->
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">CREATE <em>INDEX</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code2" style="width:1700px;font-size:31px">
+              <span class="ln2" id="b1"><b>CREATE</b> [<b>UNIQUE</b>] [<b>CLUSTERED</b> | <b>NONCLUSTERED</b>] <b>INDEX</b> nombre_indice</span>
+              <span class="ln2" id="b2">  <b>ON</b> tabla (columna1 [ASC|DESC], columna2 [ASC|DESC], ...);</span>
+            </div>
+            <span class="chip" id="b3" style="font-size:32px">UNIQUE: no se repiten valores</span>
+            <span class="chip" id="b4" style="font-size:32px">CLUSTERED | NONCLUSTERED: el tipo (por defecto, NONCLUSTERED)</span>
+            <span class="chip fill" id="b5" style="font-size:32px">el nombre es único dentro de la base de datos</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 3 · Por motor y DROP -->
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Por motor, y <em>DROP</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="c1" style="font-size:36px">CLUSTERED: propio de SQL Server</span>
+            <span class="chip fill" id="c2" style="font-size:36px">MySQL: el clustered lo define la clave primaria</span>
+            <div class="code" id="code3" style="width:1300px;font-size:36px">
+              <span class="ln2" id="c3"><i>-- eliminar un índice</i></span>
+              <span class="ln2" id="c4"><b>DROP INDEX</b> ix_marca <b>ON</b> vehiculos;</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 4 · Guía de decisión -->
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Guía de <em>decisión</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="d1" style="width:1640px;font-size:32px"><b>1</b><span>Orden natural, rangos o clave primaria: CLUSTERED</span></div>
+            <div class="stp" id="d2" style="width:1640px;font-size:32px"><b>2</b><span>Se filtra o se une con frecuencia: NONCLUSTERED</span></div>
+            <div class="stp" id="d3" style="width:1640px;font-size:32px"><b>3</b><span>Casi no se usa: probablemente, ningún índice</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="d4" style="font-size:30px">solo puede haber uno</span><span class="chip" id="d5" style="font-size:30px">se pueden crear varios</span><span class="chip" id="d6" style="font-size:30px">el costo no se justifica</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 5 · Caso ventas -->
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">El caso de <em>ventas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="e1" style="font-size:34px">la tabla ventas crece constantemente</span>
+            <div class="tags" style="min-height:0"><span class="chip" id="e2" style="font-size:32px">por rango de fecha</span><span class="chip" id="e3" style="font-size:32px">por cliente</span><span class="chip" id="e4" style="font-size:32px">por empleado</span></div>
+            <div class="code" id="code5" style="width:1500px;font-size:31px">
+              <span class="ln2" id="e5"><b>CREATE CLUSTERED INDEX</b> ix_ventas_fecha</span>
+              <span class="ln2" id="e6">  <b>ON</b> ventas (fecha);</span>
+              <span class="ln2" id="e7"><b>CREATE NONCLUSTERED INDEX</b> ix_ventas_cliente</span>
+              <span class="ln2" id="e8">  <b>ON</b> ventas (id_cliente);</span>
+              <span class="ln2" id="e9"><b>CREATE NONCLUSTERED INDEX</b> ix_ventas_empleado</span>
+              <span class="ln2" id="e10">  <b>ON</b> ventas (id_empleado);</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 6 · Error común -->
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">¿Sin tipo, sin <em>índice</em>?</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="f1" style="width:1500px"><div class="k">error común</div><div class="ti serif" style="font-size:44px">CREATE INDEX sin CLUSTERED ni NONCLUSTERED</div></div>
+            <span class="chip fill" id="f2" style="font-size:36px">el motor usa NONCLUSTERED por defecto</span>
+            <span class="chip" id="f3" style="font-size:36px">el índice sí se crea</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 7 · Cierre de unidad -->
+      <section class="scene" id="s7"><div class="pad">
+        <div class="eyebrow" id="s7-eyebrow">Unidad 2 completa</div>
+        <div class="h1" id="s7-h" style="font-size:104px">Objetos con <em>DDL</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="g1">tablas</span><span class="chip" id="g2">vistas</span><span class="chip" id="g3">procedimientos</span><span class="chip" id="g4">funciones</span><span class="chip" id="g5">índices</span></div>
+            <span class="chip fill" id="g6" style="font-size:40px">siguiente unidad: recuperar datos con SELECT</span>
+          </div>
+        </div>
+      </div></section>

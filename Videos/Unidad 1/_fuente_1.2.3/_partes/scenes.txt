@@ -1,0 +1,138 @@
+      <!-- ================= ESCENA 1 · Gancho ================= -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 1.2.3 · Claves compuestas</div>
+        <div class="swap" style="min-height:130px">
+          <div class="h1" id="s1-h-a">Cuando una columna <em>no basta</em></div>
+          <div class="h1" id="s1-h-b" style="opacity:0">La clave <em>compuesta</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg" id="sA">
+            <div id="eq">
+              <div class="nb" id="e1"><div class="k">columna 1</div><div class="v serif">Sola no basta</div></div>
+              <div class="sym" id="plus">+</div>
+              <div class="nb" id="e2"><div class="k">columna 2</div><div class="v serif">Sola no basta</div></div>
+              <div class="sym" id="eqs">=</div>
+              <div class="nb" id="e3" style="border-color:#4fb3ea"><div class="k">la combinación</div><div class="v serif" style="color:#4fb3ea">Identifica la fila</div></div>
+            </div>
+          </div>
+          <div class="stg" id="sB" style="opacity:0">
+            <span class="chip fill" id="cc1" style="font-size:60px;padding:22px 54px">clave compuesta</span>
+            <span class="chip" id="cc2" style="font-size:46px;padding:18px 44px">en inglés, compound key</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 2 · Ejemplo ================= -->
+      <section class="scene" id="s2"><div class="pad">
+        <div>
+          <div class="swap">
+            <div class="h1" id="s2-h-a">Ejemplo: <em>detalle_venta</em></div>
+            <div class="h1" id="s2-h-b" style="opacity:0;font-size:104px">La <em>combinación</em> sí es única</div>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stg" id="cA">
+            <div id="ctx">
+              <span class="chip fill" id="x1">tabla detalle_venta</span>
+              <span class="chip" id="x2">cada vehículo incluido en una venta</span>
+              <span class="chip" id="x3">una venta puede tener varios vehículos</span>
+            </div>
+          </div>
+          <div class="stg" id="cB" style="opacity:0">
+            <div class="tbx" id="tbx">
+              <div class="tr th" id="t0"><div>id_venta</div><div>id_vehiculo</div><div>precio_linea</div></div>
+              <div class="tbody-bg">
+                <div class="tr" id="t1"><div>1</div><div>1</div><div>142000</div></div>
+                <div class="tr" id="t2"><div>1</div><div>7</div><div>133000</div></div>
+                <div class="tr" id="t3" style="border-bottom:none"><div>2</div><div>3</div><div>148000</div></div>
+              </div>
+              <div class="ov" id="o_id"></div><div class="ov" id="o_veh"></div><div class="ov" id="o_pair"></div><div class="ov" id="o_r1"></div>
+            </div>
+            <div class="tags">
+              <span class="chip" id="y1">id_venta se repite</span>
+              <span class="chip" id="y2">id_vehiculo también podría</span>
+              <span class="chip" id="y3">ninguna es única por sí sola</span>
+              <span class="chip fill" id="y4">la pareja no se repite nunca</span>
+              <span class="chip" id="y5">el mismo vehículo, dos veces en la misma venta: sin sentido</span>
+              <span class="chip fill" id="y6">clave primaria = (id_venta, id_vehiculo)</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 3 · SQL ================= -->
+      <section class="scene" id="s3"><div class="pad">
+        <div>
+          <div class="h1" id="s3-h">Dos columnas, <em>una clave</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div id="sql">
+              <span class="ln" id="l0"><b>CREATE TABLE</b> detalle_venta (</span>
+              <span class="ln ind" id="l1">id_venta&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>INTEGER</b>,</span>
+              <span class="ln ind" id="l2">id_vehiculo&nbsp; <b>INTEGER</b>,</span>
+              <span class="ln ind" id="l3">precio_linea <b>DECIMAL</b>(10,2),</span>
+              <span class="ln ind" id="l4"><b>PRIMARY KEY</b> (id_venta, id_vehiculo)</span>
+              <span class="ln" id="l5">);</span>
+            </div>
+            <div class="tags">
+              <span class="chip" id="u1">puede repetirse una venta</span>
+              <span class="chip" id="u2">puede repetirse un vehículo</span>
+              <span class="chip fill" id="u3">la pareja (1, 7) solo aparece una vez</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 4 · Tablas puente ================= -->
+      <section class="scene" id="s4"><div class="pad">
+        <div>
+          <div class="h1" id="s4-h">¿Dónde aparecen? <em>Tablas puente</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div id="bridge">
+              <div class="nb" id="b1"><div class="k">tabla</div><div class="v serif">ventas</div></div>
+              <div class="cn" id="cn1"><i id="ci1"></i><span class="fk" id="fk1">id_venta · FK</span></div>
+              <div class="nb" id="b2" style="border-color:#4fb3ea"><div class="k">tabla puente</div><div class="v serif" style="color:#4fb3ea">detalle_venta</div></div>
+              <div class="cn" id="cn2"><i id="ci2"></i><span class="fk" id="fk2">id_vehiculo · FK</span></div>
+              <div class="nb" id="b3"><div class="k">tabla</div><div class="v serif">vehiculos</div></div>
+            </div>
+            <div class="tags">
+              <span class="chip fill" id="w1">resuelven relaciones de muchos a muchos</span>
+              <span class="chip" id="w2">se ven en la lección de relaciones</span>
+              <span class="chip" id="w3">sus columnas suelen ser claves foráneas</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 5 · Cuándo evitarlas ================= -->
+      <section class="scene" id="s5"><div class="pad">
+        <div>
+          <div class="h1" id="s5-h">¿Cuándo <em>evitarlas</em>?</div>
+          <div class="sub" id="s5-s" style="opacity:0">Son correctas, pero pueden ser incómodas</div>
+        </div>
+        <div class="stage">
+          <div class="stg" id="vA">
+            <div class="two">
+              <div class="card" id="z1"><div class="k">problema</div><div class="ti serif">Otras tablas necesitan referenciarla</div></div>
+              <div class="card" id="z2"><div class="k">consecuencia</div><div class="ti serif">Repetir todas sus columnas</div><div class="v" style="font-family:'JetBrains Mono',monospace;font-size:38px;color:#4fb3ea">id_venta + id_vehiculo</div></div>
+            </div>
+          </div>
+          <div class="stg" id="vB" style="opacity:0">
+            <div class="two">
+              <div class="card" id="z3"><div class="k">opción</div><div class="ti serif">Añadir una clave sustituta</div><div class="de">Por ejemplo, id_detalle</div></div>
+              <div class="card" id="z4"><div class="k">y además</div><div class="ti serif">La combinación como UNIQUE</div><div class="de">Sigue sin repetirse</div></div>
+            </div>
+            <div class="tags"><span class="chip fill" id="z5">ambas soluciones son válidas</span><span class="chip" id="z6">depende del contexto</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 6 · Puente ================= -->
+      <section class="scene" id="s6"><div class="pad">
+        <div class="eyebrow" id="s6-eyebrow">Siguiente tema</div>
+        <div class="h1" id="s6-h" style="font-size:124px">Elegir la <em>clave primaria</em></div>
+        <div class="sub" id="s6-s" style="opacity:0">Adecuada para cada escenario</div>
+      </div></section>

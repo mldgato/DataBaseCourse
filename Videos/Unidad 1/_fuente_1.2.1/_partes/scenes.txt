@@ -1,0 +1,132 @@
+      <!-- ================= ESCENA 1 · Gancho ================= -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 1.2.1 · Clave primaria</div>
+        <div class="h1" id="s1-h">Miles de filas <em>parecidas</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tbx" id="tbx1">
+              <div class="tr th" id="h0"><div>nombre</div><div>ciudad</div></div>
+              <div class="tbody-bg">
+                <div class="tr" id="w1"><div>Luis Toc</div><div>Guatemala</div></div>
+                <div class="tr" id="w2"><div>Ana López</div><div>Mixco</div></div>
+                <div class="tr" id="w3"><div>Luis Toc</div><div>Guatemala</div></div>
+                <div class="tr" id="w4" style="border-bottom:none"><div>Marta Pérez</div><div>Escuintla</div></div>
+              </div>
+              <div id="qmark" class="serif" style="opacity:0">?</div>
+            </div>
+            <div id="verbs"><span class="chip" id="v1">consultarla</span><span class="chip" id="v2">modificarla</span><span class="chip" id="v3">borrarla</span><span class="chip" id="v4">relacionarla</span></div>
+            <span class="chip fill" id="pkc" style="font-size:44px">clave primaria</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 2 · Qué es ================= -->
+      <section class="scene" id="s2"><div class="pad">
+        <div>
+          <div class="h1" id="s2-h">¿Qué es una <em>clave primaria</em>?</div>
+          <div class="sub" id="s2-s" style="opacity:0">Primary key · PK</div>
+        </div>
+        <div class="stage">
+          <div class="stg" id="stA">
+            <div id="defcard" class="serif">La <em>columna</em>, o el <em>conjunto de columnas</em>, cuyo valor identifica de forma <em>única</em> a cada fila.</div>
+          </div>
+          <div class="stg" id="stB" style="opacity:0">
+            <span class="chip fill" id="idc" style="font-size:40px">como tu número de identificación personal</span>
+            <div id="ppl">
+              <div class="pp" id="pa"><div class="n serif">Luis Toc</div><div class="same" id="pa1">Guatemala</div><div class="same" id="pa2">Nació el 12 de marzo</div><div class="idn" id="pa3">identificación: 10428</div></div>
+              <div class="pp" id="pb"><div class="n serif">Luis Toc</div><div class="same" id="pb1">Guatemala</div><div class="same" id="pb2">Nació el 12 de marzo</div><div class="idn" id="pb3">identificación: 10429</div></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 3 · Tres problemas ================= -->
+      <section class="scene" id="s3"><div class="pad">
+        <div>
+          <div class="h1" id="s3-h" style="font-size:104px">Sin clave primaria: <em>tres problemas</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div id="probs">
+              <div class="card" id="pr1"><div class="num">01</div><div class="ti serif">Filas duplicadas indistinguibles</div><div class="de">No podrías actualizar o borrar solo una</div></div>
+              <div class="card" id="pr2"><div class="num">02</div><div class="ti serif">No se relacionan las tablas</div><div class="de">Se conectan apuntando a la clave primaria de otra</div></div>
+              <div class="card" id="pr3"><div class="num">03</div><div class="ti serif">Consultas ambiguas</div><div class="de">La fila «del cliente Luis» puede ser varias</div></div>
+            </div>
+            <div class="tags">
+              <span class="chip" id="qa">WHERE nombre = 'Luis' → varias filas</span>
+              <span class="chip fill" id="qb">WHERE id_cliente = 2 → siempre una</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 4 · Tres condiciones ================= -->
+      <section class="scene" id="s4"><div class="pad">
+        <div>
+          <div class="h1" id="s4-h">Tres <em>condiciones</em> a la vez</div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div id="conds">
+              <div class="card" id="cd1"><div class="num">01</div><div class="ti serif">Única</div><div class="de">El valor no se repite en ninguna otra fila</div><div class="bar"></div></div>
+              <div class="card" id="cd2"><div class="num">02</div><div class="ti serif">No nula</div><div class="de">Nunca puede quedar vacía (NULL)</div><div class="bar"></div></div>
+              <div class="card" id="cd3"><div class="num">03</div><div class="ti serif">Estable</div><div class="de">Su valor no cambia con el tiempo</div><div class="bar"></div></div>
+            </div>
+            <div class="tags">
+              <span class="chip" id="ex1">id_cliente: 1, 2, 3</span>
+              <span class="chip fill" id="ex2">insertar otro 2: rechazado</span>
+              <span class="chip" id="ex3">correo y teléfono: malas claves</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 5 · SQL ================= -->
+      <section class="scene" id="s5"><div class="pad">
+        <div>
+          <div class="h1" id="s5-h" style="font-size:104px">Se declara con <em>PRIMARY KEY</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div id="sql">
+              <span class="ln" id="l0"><b>CREATE TABLE</b> clientes (</span>
+              <span class="ln ind pkl" id="l1">id_cliente&nbsp; <b>INTEGER PRIMARY KEY</b>,</span>
+              <span class="ln ind" id="l2">nombre&nbsp;&nbsp;&nbsp;&nbsp; <b>VARCHAR</b>(80) <b>NOT NULL</b>,</span>
+              <span class="ln ind" id="l3">ciudad&nbsp;&nbsp;&nbsp;&nbsp; <b>VARCHAR</b>(50),</span>
+              <span class="ln ind" id="l4">email&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>VARCHAR</b>(100)</span>
+              <span class="ln" id="l5">);</span>
+            </div>
+            <div class="tags"><span class="chip fill" id="g1">nunca dos clientes con el mismo identificador</span><span class="chip fill" id="g2">ninguno sin valor</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 6 · Error común ================= -->
+      <section class="scene" id="s6"><div class="pad">
+        <div>
+          <div class="h1" id="s6-h">Error <em>común</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div id="errcard" class="serif">Datos únicos <em>por casualidad</em> ≠ clave primaria</div>
+            <div id="mails">
+              <div class="mt" id="mtA">
+                <div class="lab">hoy · correos distintos</div>
+                <div class="r"><span>luis@correo.com</span></div><div class="r"><span>ana@correo.com</span></div><div class="r"><span>marta@correo.com</span></div>
+              </div>
+              <div class="mt" id="mtB">
+                <div class="lab">mañana · sin garantía</div>
+                <div class="r"><span class="dup">familia@correo.com</span></div><div class="r"><span class="dup">familia@correo.com</span></div><div class="r"><span class="dup">NULL</span></div>
+              </div>
+            </div>
+            <div class="tags"><span class="chip fill" id="ec">la clave garantiza la unicidad, no depende de la suerte</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 7 · Cierre ================= -->
+      <section class="scene" id="s7"><div class="pad">
+        <div class="eyebrow" id="s7-eyebrow">Para la certificación, recuerda</div>
+        <div id="tri"><span class="chip fill" id="t1">única</span><span class="chip fill" id="t2">no nula</span><span class="chip fill" id="t3">estable</span></div>
+        <div id="s7-next"><b>SIGUIENTE TEMA</b><span class="hl" id="nxt">Claves naturales y sustitutas</span></div>
+      </div></section>

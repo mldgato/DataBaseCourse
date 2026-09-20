@@ -1,0 +1,105 @@
+﻿      <!-- ================= ESCENA 1 · Gancho ================= -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 1.5.2 · Primera forma normal</div>
+        <div class="h1" id="s1-h" style="font-size:104px">¿Cuántos datos en <em>una celda</em>?</div>
+        <div class="stage">
+          <div class="stg">
+            <div class="nb" id="a1" style="width:1000px;height:180px"><div class="k">columna productos</div><div class="v" style="font-size:54px;font-family:'JetBrains Mono',monospace">Corolla, Llantas, Seguro</div></div>
+            <span class="chip" id="a2" style="font-size:40px">separados por comas… tenemos un problema</span>
+            <div class="card" id="a3"><div class="k">nos vamos a la</div><div class="ti serif">Primera forma normal · 1FN</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 2 · Tres condiciones ================= -->
+      <section class="scene" id="s2"><div class="pad">
+        <div>
+          <div class="h1" id="s2-h">Tres condiciones de la <em>1FN</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="c1"><b>1</b><span>Un solo valor por celda · atomicidad</span></div>
+            <div class="stp" id="c2"><b>2</b><span>Sin grupos de datos repetidos</span></div>
+            <div class="stp" id="c3"><b>3</b><span>Cada fila única: tiene clave primaria</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 3 · Tabla de pedidos ================= -->
+      <section class="scene" id="s3"><div class="pad">
+        <div>
+          <div class="h1" id="s3-h">Una tabla de <em>pedidos</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" id="tp">
+              <div class="tr th" id="p0"><span>id_pedido</span><span>cliente</span><span>productos</span></div>
+              <div class="tr" id="p1"><span>1</span><span>María Gómez</span><span class="pv">Corolla, Llantas, Seguro</span></div>
+              <div class="tr" id="p2"><span>2</span><span>Luis Toc</span><span class="pv">Civic, Alarma</span></div>
+            </div>
+            <div class="tags"><span class="chip fill" id="p3" style="font-size:42px">productos guarda una lista: viola la 1FN</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 4 · Consecuencias ================= -->
+      <section class="scene" id="s4"><div class="pad">
+        <div>
+          <div class="h1" id="s4-h">¿Qué <em>consecuencias</em> tiene?</div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="q1">no puedes buscar los pedidos con seguro</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="q2">no puedes contar los productos de cada pedido</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="q3">no puedes relacionar cada producto con su tabla</span></div>
+            <div class="tb" id="rg">
+              <div class="tr th"><span>id_pedido</span><span>producto1</span><span>producto2</span><span>producto3</span></div>
+              <div class="tr"><span>1</span><span>Corolla</span><span>Llantas</span><span>Seguro</span></div>
+            </div>
+            <div class="tags"><span class="chip" id="q4">grupos repetidos: producto1, producto2, producto3…</span><span class="chip fill" id="q5">¿y si el pedido lleva cuatro?</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 5 · Solución ================= -->
+      <section class="scene" id="s5"><div class="pad">
+        <div>
+          <div class="h1" id="s5-h">Una fila por <em>dato</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" id="td">
+              <div class="tr th" id="d0"><span>id_pedido</span><span>producto</span></div>
+              <div class="tr" id="d1"><span class="kc">1</span><span class="kc">Corolla</span></div>
+              <div class="tr" id="d2"><span class="kc">1</span><span class="kc">Llantas</span></div>
+              <div class="tr" id="d3"><span class="kc">1</span><span class="kc">Seguro</span></div>
+              <div class="tr" id="d4"><span class="kc">2</span><span class="kc">Civic</span></div>
+              <div class="tr" id="d5"><span class="kc">2</span><span class="kc">Alarma</span></div>
+            </div>
+            <div class="tags"><span class="chip" id="d6">tabla de detalle</span><span class="chip fill" id="d7">ahora sí: filtrar, contar y relacionar</span></div>
+            <div class="tags"><span class="chip" id="d8">clave primaria compuesta: pedido + producto</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 6 · Buena práctica ================= -->
+      <section class="scene" id="s6"><div class="pad">
+        <div>
+          <div class="h1" id="s6-h">Buena <em>práctica</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g0" style="width:1450px"><div class="k">señales de que falta la 1FN</div><div class="ti serif" style="font-size:46px">Valores separados con comas en una celda</div></div>
+            <div class="card" id="g1" style="width:1450px"><div class="k">otra señal</div><div class="ti serif" style="font-size:46px">Columnas numeradas: teléfono1, teléfono2</div></div>
+            <div class="tags"><span class="chip fill" id="g2">deben ir en filas separadas</span></div>
+            <div class="tags"><span class="chip" id="g3">igual en MySQL, SQL Server y Oracle</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 7 · Puente ================= -->
+      <section class="scene" id="s7"><div class="pad">
+        <div class="eyebrow" id="s7-eyebrow">Siguiente tema</div>
+        <div class="h1" id="s7-h" style="font-size:124px">Segunda forma <em>normal</em></div>
+        <span class="chip fill" id="s7-c" style="font-size:44px;align-self:flex-start">las claves compuestas</span>
+      </div></section>

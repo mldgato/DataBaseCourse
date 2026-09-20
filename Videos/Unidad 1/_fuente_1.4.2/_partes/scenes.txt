@@ -1,0 +1,107 @@
+﻿      <!-- ================= ESCENA 1 · Gancho ================= -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 1.4.2 · Tipos de relación</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Tres tipos de <em>relación</em></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="q1" style="font-size:40px">¿cuántas filas se asocian con cuántas?</span>
+            <div id="tri">
+              <div class="nb" id="n1"><div class="k">uno a muchos</div><div class="v">1 : N</div></div>
+              <div class="nb" id="n2"><div class="k">uno a uno</div><div class="v">1 : 1</div></div>
+              <div class="nb" id="n3"><div class="k">muchos a muchos</div><div class="v">N : M</div></div>
+            </div>
+            <span class="chip fill" id="q2" style="font-size:40px">reconocerlos es clave para diseñar bien</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 2 · Uno a muchos ================= -->
+      <section class="scene" id="s2"><div class="pad">
+        <div>
+          <div class="h1" id="s2-h">Uno a <em>muchos</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div id="od">
+              <svg width="1500" height="300" viewBox="0 0 1500 300">
+                <path class="ln" id="la" pathLength="1" d="M420 150 L1000 58" />
+                <path class="ln" id="lb" pathLength="1" d="M420 150 L1000 150" />
+                <path class="ln" id="lc" pathLength="1" d="M420 150 L1000 242" />
+              </svg>
+              <div class="card" id="lt"><div class="k">lado uno</div><div class="ti serif">sucursales</div></div>
+              <div class="er" id="e1" style="top:20px"><span>Marta</span><b>id_sucursal 1</b></div>
+              <div class="er" id="e2" style="top:112px"><span>Luis</span><b>id_sucursal 1</b></div>
+              <div class="er" id="e3" style="top:204px"><span>Sofía</span><b>id_sucursal 1</b></div>
+            </div>
+            <div class="tags"><span class="chip fill" id="c1">la clave foránea va en el lado de los muchos: empleados</span></div>
+            <div class="tags"><span class="chip" id="c2">cliente → ventas</span><span class="chip" id="c3">vehículo → ventas</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 3 · Uno a uno ================= -->
+      <section class="scene" id="s3"><div class="pad">
+        <div>
+          <div class="h1" id="s3-h">Uno a <em>uno</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags"><span class="chip fill" id="u1">cada fila con como máximo una fila de la otra</span><span class="chip" id="u2">esos datos podrían estar en una sola tabla</span></div>
+            <div class="r11" id="o1"><div class="nb"><div class="v serif">persona</div></div><div class="cn"><i id="k1"></i></div><div class="nb"><div class="v serif">pasaporte</div></div></div>
+            <div class="r11" id="o2"><div class="nb"><div class="v serif">empleado</div></div><div class="cn"><i id="k2"></i></div><div class="nb" style="border-color:#4fb3ea"><div class="v serif" style="color:#4fb3ea">credencial</div></div></div>
+            <div class="tags"><span class="chip" id="u3">la clave foránea va en la tabla que depende de la otra</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 4 · Muchos a muchos ================= -->
+      <section class="scene" id="s4"><div class="pad">
+        <div>
+          <div class="h1" id="s4-h">Muchos a <em>muchos</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg" id="sA">
+            <div id="mrow">
+              <div class="nb" id="ma"><div class="k">tabla A</div><div class="v serif">vehiculos</div></div>
+              <div class="cn"><i id="mc"></i><span id="mq" class="serif">N : M</span></div>
+              <div class="nb" id="mb"><div class="k">tabla B</div><div class="v serif">promociones</div></div>
+            </div>
+            <div class="tags"><span class="chip" id="m1">una promoción → muchos vehículos</span><span class="chip" id="m2">un vehículo → muchas promociones</span></div>
+            <div class="tags"><span class="chip fill" id="m3">una sola clave foránea no alcanza</span></div>
+          </div>
+          <div class="stg" id="sB" style="opacity:0">
+            <div id="br">
+              <div class="nb" id="bA"><div class="k">tabla padre</div><div class="v serif">vehiculos</div></div>
+              <div class="cn"><i id="c1b"></i></div>
+              <div class="card" id="bcard"><div class="tt">vehiculo_promocion</div>
+                <div class="fr" id="f1"><span>id_vehiculo</span><b>PK · FK</b></div><div class="fr" id="f2"><span>id_promocion</span><b>PK · FK</b></div></div>
+              <div class="cn"><i id="c2b"></i></div>
+              <div class="nb" id="bC"><div class="k">tabla padre</div><div class="v serif">promociones</div></div>
+            </div>
+            <div class="tags"><span class="chip" id="b1">clave primaria compuesta</span><span class="chip" id="b2">dos relaciones 1 : N</span></div>
+            <div class="tags"><span class="chip fill" id="b3">misma sintaxis en MySQL, SQL Server y Oracle</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 5 · Resumen ================= -->
+      <section class="scene" id="s5"><div class="pad">
+        <div>
+          <div class="h1" id="s5-h" style="font-size:100px">¿Dónde va la <em>clave foránea</em>?</div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row3">
+              <div class="card" id="r1"><div class="k">uno a uno</div><div class="big">1 : 1</div><div class="ti serif">En una de las dos tablas</div></div>
+              <div class="card" id="r2"><div class="k">uno a muchos</div><div class="big">1 : N</div><div class="ti serif">En el lado de los muchos</div></div>
+              <div class="card" id="r3"><div class="k">muchos a muchos</div><div class="big">N : M</div><div class="ti serif">Tabla puente con dos claves foráneas</div></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 6 · Puente ================= -->
+      <section class="scene" id="s6"><div class="pad">
+        <div class="eyebrow" id="s6-eyebrow">Siguiente tema</div>
+        <div class="h1" id="s6-h" style="font-size:104px">Diagramas <em>entidad-relación</em></div>
+      </div></section>

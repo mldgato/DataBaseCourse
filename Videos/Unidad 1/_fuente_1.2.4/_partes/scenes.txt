@@ -1,0 +1,117 @@
+      <!-- ================= ESCENA 1 · Gancho ================= -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 1.2.4 · Elegir la clave primaria</div>
+        <div class="h1" id="s1-h">¿Cómo elegir la <em>mejor clave</em>?</div>
+        <div class="stage">
+          <div class="stg">
+            <div id="hk">
+              <div class="nb" id="a1"><div class="k">una tabla</div><div class="v serif">Columna candidata</div></div>
+              <div class="cn"><i id="ac1"></i></div>
+              <div class="nb" id="a2" style="border-color:#4fb3ea"><div class="k">evalúala con</div><div class="v serif" style="color:#4fb3ea">Tres preguntas</div></div>
+              <div class="cn"><i id="ac2"></i></div>
+              <div class="nb" id="a3"><div class="k">si falla en una</div><div class="v serif">Descartada</div></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 2 · Tres preguntas ================= -->
+      <section class="scene" id="s2"><div class="pad">
+        <div>
+          <div class="h1" id="s2-h">Tres <em>preguntas</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div id="qs">
+              <div class="card" id="q1"><div class="num">pregunta 1</div><div class="ti serif">¿Puede repetirse su valor entre dos filas?</div><div class="de">Si es sí, no sirve</div><div class="bar"></div></div>
+              <div class="card" id="q2"><div class="num">pregunta 2</div><div class="ti serif">¿Puede quedar vacía (NULL)?</div><div class="de">Si es sí, no sirve</div><div class="bar"></div></div>
+              <div class="card" id="q3"><div class="num">pregunta 3</div><div class="ti serif">¿Podría cambiar con el tiempo?</div><div class="de">Si cambia con frecuencia, mala elección</div><div class="bar"></div></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 3 · Caso vehiculos ================= -->
+      <section class="scene" id="s3"><div class="pad">
+        <div>
+          <div class="h1" id="s3-h">Caso: tabla <em>vehiculos</em></div>
+          <div class="sub" id="s3-s" style="opacity:0">¿Cuál columna sirve como clave?</div>
+        </div>
+        <div class="stage">
+          <div class="stg" id="cA">
+            <div id="cols">
+              <span class="cl" id="cl1">marca</span><span class="cl" id="cl2">modelo</span><span class="cl" id="cl3">anio</span><span class="cl" id="cl4">vin</span><span class="cl" id="cl5">precio</span>
+            </div>
+          </div>
+          <div class="stg" id="cB" style="opacity:0">
+            <div id="cand">
+              <div class="ch" id="ch0"><span>Candidata</span><span>¿Sirve?</span><span>Razón</span></div>
+              <div class="cd" id="d1"><div class="n">marca</div><span class="chip">No</span><div class="v">Muchos vehículos comparten marca. Se repite</div></div>
+              <div class="cd" id="d2"><div class="n">modelo</div><span class="chip">No</span><div class="v">Dos autos pueden ser el mismo modelo. Se repite</div></div>
+              <div class="cd" id="d3"><div class="n">anio</div><span class="chip">No</span><div class="v">Muchos vehículos son del mismo año. Se repite</div></div>
+              <div class="cd" id="d4"><div class="n">precio</div><span class="chip">No</span><div class="v">Se repite y además cambia con el tiempo</div></div>
+              <div class="cd" id="d5"><div class="n">vin</div><span class="chip fill">Sí</span><div class="v">Único en el mundo; no cambia. Clave natural ideal</div></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 4 · VIN y sustituta ================= -->
+      <section class="scene" id="s4"><div class="pad">
+        <div>
+          <div class="h1" id="s4-h">El <em>VIN</em> cumple las tres</div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div id="three"><span class="chip fill" id="t1">única</span><span class="chip fill" id="t2">no nula</span><span class="chip fill" id="t3">estable</span></div>
+            <div id="combo">
+              <div class="card" id="o1"><div class="num">clave primaria · sustituta</div><div class="v">id_vehiculo</div><div class="de">Más corto y cómodo de referenciar</div></div>
+              <div class="card" id="o2"><div class="num">columna UNIQUE · natural</div><div class="v">vin</div><div class="de">Se conserva sin repetirse</div></div>
+            </div>
+            <span class="chip fill" id="o3" style="font-size:40px">ambas decisiones son válidas</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 5 · Errores frecuentes ================= -->
+      <section class="scene" id="s5"><div class="pad">
+        <div>
+          <div class="h1" id="s5-h">Errores <em>frecuentes</em></div>
+          <div class="sub" id="s5-s" style="opacity:0">Evita usar como clave primaria</div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div id="anti">
+              <div class="card" id="e1"><div class="num">evita</div><div class="ti serif">Nombres</div><div class="de">Se repiten</div></div>
+              <div class="card" id="e2"><div class="num">evita</div><div class="ti serif">Correos o teléfonos</div><div class="de">Cambian y pueden faltar</div></div>
+              <div class="card" id="e3"><div class="num">evita</div><div class="ti serif">Nombre + fecha</div><div class="de">No garantizan unicidad</div></div>
+              <div class="card" id="e4"><div class="num">evita</div><div class="ti serif">Datos que el usuario edita</div><div class="de">Una clave debe ser estable</div></div>
+            </div>
+            <span class="chip fill" id="e5" style="font-size:40px">tan estable como sea posible</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 6 · Repaso ================= -->
+      <section class="scene" id="s6"><div class="pad">
+        <div>
+          <div class="h1" id="s6-h">Recuerda las tres <em>preguntas</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div id="rq">
+              <span class="chip" id="r1">¿se puede repetir?</span>
+              <span class="chip" id="r2">¿puede quedar vacía?</span>
+              <span class="chip" id="r3">¿podría cambiar?</span>
+            </div>
+            <span class="chip fill" id="r4" style="font-size:42px">un sí a cualquiera: no sirve como clave por sí sola</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 7 · Cierre de la lección ================= -->
+      <section class="scene" id="s7"><div class="pad">
+        <div class="eyebrow" id="s7-eyebrow">Lección 1.2 · Claves primarias</div>
+        <div class="h1" id="s7-h" style="font-size:124px">Lección <em>completada</em></div>
+        <div id="s7-next"><b>SIGUIENTE LECCIÓN</b><span class="hl" id="nxt">Tipos de datos</span></div>
+      </div></section>

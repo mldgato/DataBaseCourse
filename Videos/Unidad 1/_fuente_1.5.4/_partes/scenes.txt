@@ -1,0 +1,126 @@
+      <!-- ================= ESCENA 1 · Gancho ================= -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 1.5.4 · Tercera forma normal</div>
+        <div class="h1" id="s1-h" style="font-size:112px">¿Queda algo <em>repetido</em>?</div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1">✓ sin listas en las celdas</span><span class="chip" id="a2">✓ sin dependencias parciales</span></div>
+            <span class="chip fill" id="a3" style="font-size:42px">una columna depende de otra columna que no es clave</span>
+            <div class="card" id="a4" style="width:1100px;align-items:center;text-align:center"><div class="k">llegamos a la</div><div class="ti serif">Tercera forma normal · 3FN</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 2 · Definición ================= -->
+      <section class="scene" id="s2"><div class="pad">
+        <div>
+          <div class="h1" id="s2-h">La <em>3FN</em> en una frase</div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="c1"><b>1</b><span>La tabla ya cumple la 2FN</span></div>
+            <div class="stp" id="c2"><b>2</b><span>Ninguna columna no clave depende de otra columna no clave</span></div>
+            <div class="tags"><span class="chip fill" id="c3">toda columna depende directamente de la clave</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 3 · Tabla empleados ================= -->
+      <section class="scene" id="s3"><div class="pad">
+        <div>
+          <div class="h1" id="s3-h">Tabla de <em>empleados</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" id="em">
+              <div class="tr th" id="e0"><span>id_empleado ·PK</span><span>nombre</span><span>id_sucursal</span><span>ciudad_sucursal</span></div>
+              <div class="tr" id="e1"><span>1</span><span>Ana López</span><span>1</span><span>Guatemala</span></div>
+              <div class="tr" id="e2"><span>2</span><span>Bruno Díaz</span><span>1</span><span>Guatemala</span></div>
+              <div class="tr" id="e3"><span>3</span><span>Carla Ruiz</span><span>2</span><span>Quetzaltenango</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 4 · Transitiva ================= -->
+      <section class="scene" id="s4"><div class="pad">
+        <div>
+          <div class="h1" id="s4-h">¿Quién determina la <em>ciudad</em>?</div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="q1">no depende del empleado</span><span class="chip fill" id="q2">depende de la sucursal, que no es la clave</span></div>
+            <div id="ch">
+              <div class="nb" id="k1"><div class="k">clave primaria</div><div class="v serif">empleado</div></div>
+              <div class="cn"><i id="w1"></i></div>
+              <div class="nb" id="k2"><div class="k">no es clave</div><div class="v serif">sucursal</div></div>
+              <div class="cn"><i id="w2"></i></div>
+              <div class="nb" id="k3"><div class="k">no es clave</div><div class="v serif">ciudad</div></div>
+            </div>
+            <div class="tags"><span class="chip fill" id="q3" style="font-size:42px">dependencia transitiva</span><span class="chip" id="q4">una cadena de dos eslabones</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 5 · Por qué es problema ================= -->
+      <section class="scene" id="s5"><div class="pad">
+        <div>
+          <div class="h1" id="s5-h">¿Por qué es un <em>problema</em>?</div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="p1">la ciudad se repite en cada empleado de la sucursal</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="p2">la sucursal 1 cambia de ciudad: hay que corregir cada fila</span></div>
+            <div class="row" id="inc">
+              <div class="nb" id="n1"><div class="v">sucursal 1 → Guatemala</div></div>
+              <div class="cn"><span id="ne" class="serif">≠</span></div>
+              <div class="nb" id="n2" style="border-style:dashed"><div class="v" style="color:#9fbdd6">sucursal 1 → otra ciudad</div></div>
+            </div>
+            <div class="tags"><span class="chip fill" id="p3">si se te pasa una fila, la misma sucursal aparece en dos ciudades</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 6 · Solución ================= -->
+      <section class="scene" id="s6"><div class="pad">
+        <div>
+          <div class="h1" id="s6-h">Cada dato en su <em>entidad</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="two">
+              <div class="card box" id="r1"><div class="tt">sucursales</div>
+                <div class="fr"><span>id_sucursal</span><b>PK</b></div><div class="fr" id="cr"><span>ciudad</span></div></div>
+              <div class="card box" id="r2"><div class="tt">empleados</div>
+                <div class="fr"><span>id_empleado</span><b>PK</b></div><div class="fr"><span>nombre</span></div><div class="fr" id="fkr"><span>id_sucursal</span><b>FK</b></div></div>
+            </div>
+            <div class="tags"><span class="chip fill" id="r3">la ciudad se guarda una sola vez</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 7 · Regla de oro ================= -->
+      <section class="scene" id="s7"><div class="pad">
+        <div>
+          <div class="h1" id="s7-h">La regla de <em>oro</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="o0" style="width:1500px;align-items:center;text-align:center"><div class="ti serif" style="font-size:44px">Depende de la clave, de toda la clave y de nada más que la clave</div></div>
+            <div class="row3">
+              <div class="card" id="o1"><div class="k">1FN</div><div class="ti serif">La clave</div></div>
+              <div class="card" id="o2"><div class="k">2FN</div><div class="ti serif">Toda la clave</div></div>
+              <div class="card" id="o3"><div class="k">3FN</div><div class="ti serif">Nada más que la clave</div></div>
+            </div>
+            <div class="tags"><span class="chip fill" id="o4" style="font-size:34px">depende de otra columna no clave: dependencia transitiva</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="o5" style="font-size:32px">igual en MySQL, SQL Server y Oracle</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 8 · Puente ================= -->
+      <section class="scene" id="s8"><div class="pad">
+        <div class="eyebrow" id="s8-eyebrow">Siguiente tema</div>
+        <div class="h1" id="s8-h" style="font-size:124px">Taller de <em>normalización</em></div>
+        <span class="chip fill" id="s8-c" style="font-size:44px;align-self:flex-start">todo en práctica</span>
+      </div></section>

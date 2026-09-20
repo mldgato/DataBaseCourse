@@ -1,0 +1,38 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.12-   1.94  No todos los números son iguales.
+   2.32-   7.74  Un identificador, un precio y una medida científica tienen necesidades distintas.
+   8.04-  10.86  Por eso los tipos numéricos se dividen en tres grupos:
+  11.20-  14.88  enteros, decimales exactos y decimales aproximados.
+  15.20-  18.44  Primero, los enteros, números sin parte decimal.
+  18.68-  22.04  Los tipos son int, smallint y bigint.
+  22.32-  26.16  Se usan para identificadores, contadores, edades o años.
+  26.44-  28.40  La diferencia entre ellos es el rango.
+  28.76-  35.60  Smallint para valores pequeños, int para la mayoría de los casos y bigint para cantidades enormes.
+  35.96-  38.16  Segundo, los decimales exactos.
+  38.48-  44.76  Decimal de p, s, equivalente a numeric, guarda números con decimales de forma exacta.
+  45.04-  51.18  La p es la precisión, el total de dígitos, y la s es la escala, los dígitos decimales.
+  51.46-  56.38  Así, decimal de diez y dos admite hasta diez dígitos con dos decimales.
+  56.60-  59.90  Perfecto para dinero, donde cada centavo debe ser exacto.
+  60.20-  62.78  En Oracle, este tipo se llama number.
+  63.08-  66.72  Tercero, los decimales aproximados o de punto flotante.
+  67.00-  68.68  Float, real y double.
+  68.94-  71.32  Guardan números con decimales de forma aproximada.
+  71.60-  79.18  Son adecuados para valores científicos o medidas donde una pequeñísima imprecisión no importa, pero nunca deben usarse para dinero.
+  79.50-  80.92  Y aquí va el error común:
+  81.18-  82.60  guardar precios con float.
+  82.88-  85.42  El punto flotante introduce errores diminutos.
+  85.62-  95.62  Por ejemplo, cero punto uno más cero punto dos no da exactamente cero punto tres, sino cero punto tres seguido de una larga cola de ceros y un cuatro al final.
+  95.92-  97.74  En dinero eso es inaceptable.
+  97.98- 100.76  Para valores monetarios usa siempre decimal.
+ 101.16- 103.50  Veamos las recomendaciones para Autoprisma.
+ 103.84- 106.20  El identificador de cliente, un entero.
+ 106.56- 109.94  El año, un smallint, un entero de rango pequeño.
+ 110.24- 114.28  El precio, decimal de diez y dos con exactitud al centavo.
+ 114.58- 121.06  La comisión como porcentaje exacto, por ejemplo, cuatro punto cincuenta, decimal de cuatro y dos.
+ 121.32- 125.12  Y la medición de un sensor, float, un valor científico aproximado.
+ 125.52- 128.16  En el siguiente tema veremos las fechas y las horas
+
+## Palabras (inicio:palabra)
+0.1:No 0.4:todos 0.6:los 0.8:números 1.2:son 1.4:iguales. 2.3:Un 2.5:identificador, 3.5:un 3.7:precio 4.3:y 4.5:una 4.6:medida 5.1:científica 6.0:tienen 6.3:necesidades 7.1:distintas. 8.0:Por 8.2:eso 8.4:los 8.6:tipos 8.9:numéricos 9.4:se 9.6:dividen 10.0:en 10.2:tres 10.4:grupos: 11.2:enteros, 12.0:decimales 12.6:exactos 13.4:y 13.5:decimales 14.1:aproximados. 15.2:Primero, 15.9:los 16.1:enteros, 17.0:números 17.4:sin 17.6:parte 17.9:decimal. 18.7:Los 18.9:tipos 19.2:son 19.7:int, 20.3:smallint 21.2:y 21.4:bigint. 22.3:Se 22.5:usan 22.8:para 23.0:identificadores, 24.0:contadores, 24.9:edades 25.6:o 25.8:años. 26.4:La 26.5:diferencia 27.0:entre 27.3:ellos 27.7:es 27.9:el 28.1:rango. 28.8:Smallint 29.6:para 29.8:valores 30.2:pequeños, 31.2:int 31.5:para 31.7:la 31.8:mayoría 32.2:de 32.3:los 32.5:casos 33.2:y 33.4:bigint 34.2:para 34.4:cantidades 35.1:enormes. 36.0:Segundo, 36.7:los 36.9:decimales 37.5:exactos. 38.5:Decimal 39.3:de 39.5:p, 40.5:s, 40.9:equivalente 41.6:a 41.7:numeric, 42.4:guarda 42.7:números 43.1:con 43.2:decimales 43.8:de 43.9:forma 44.2:exacta. 45.0:La 45.3:p 45.7:es 45.8:la 46.0:precisión, 46.9:el 47.0:total 47.3:de 47.5:dígitos, 48.2:y 48.3:la 48.6:s 49.0:es 49.1:la 49.2:escala, 49.9:los 50.1:dígitos 50.6:decimales. 51.5:Así, 52.0:decimal 52.5:de 52.6:diez 53.1:y 53.2:dos 53.7:admite 54.1:hasta 54.4:diez 54.6:dígitos 55.3:con 55.5:dos 55.7:decimales. 56.6:Perfecto 57.1:para 57.3:dinero, 57.9:donde 58.2:cada 58.4:centavo 59.0:debe 59.3:ser 59.4:exacto. 60.2:En 60.4:Oracle, 61.1:este 61.3:tipo 61.6:se 61.7:llama 62.3:number. 63.1:Tercero, 63.9:los 64.0:decimales 64.6:aproximados 65.5:o 65.6:de 65.8:punto 66.2:flotante. 67.0:Float, 67.6:real 68.1:y 68.2:double. 68.9:Guardan 69.3:números 69.6:con 69.8:decimales 70.3:de 70.4:forma 70.7:aproximada. 71.6:Son 71.8:adecuados 72.3:para 72.5:valores 72.8:científicos 73.8:o 73.9:medidas 74.6:donde 74.8:una 75.0:pequeñísima 75.7:imprecisión 76.4:no 76.5:importa, 77.2:pero 77.5:nunca 77.9:deben 78.2:usarse 78.6:para 78.8:dinero. 79.5:Y 79.6:aquí 80.0:va 80.1:el 80.2:error 80.6:común: 81.2:guardar 81.6:precios 82.0:con 82.2:float. 82.9:El 83.0:punto 83.4:flotante 83.9:introduce 84.4:errores 84.8:diminutos. 85.6:Por 85.8:ejemplo, 86.5:cero 86.8:punto 87.3:uno 87.6:más 87.8:cero 88.1:punto 88.4:dos 88.9:no 89.1:da 89.2:exactamente 90.0:cero 90.2:punto 90.6:tres, 91.1:sino 91.5:cero 91.7:punto 92.1:tres 92.5:seguido 92.9:de 93.0:una 93.2:larga 93.5:cola 93.8:de 93.9:ceros 94.5:y 94.6:un 94.8:cuatro 95.1:al 95.2:final. 95.9:En 96.0:dinero 96.7:eso 96.9:es 97.0:inaceptable. 98.0:Para 98.2:valores 98.6:monetarios 99.5:usa 99.8:siempre 100.2:decimal. 101.2:Veamos 101.7:las 101.9:recomendaciones 102.7:para 102.9:Autoprisma. 103.8:El 104.0:identificador 104.7:de 104.8:cliente, 105.6:un 105.8:entero. 106.6:El 106.8:año, 107.4:un 107.6:smallint, 108.5:un 108.6:entero 109.0:de 109.2:rango 109.5:pequeño. 110.2:El 110.4:precio, 111.1:decimal 111.7:de 111.8:diez 112.3:y 112.5:dos 112.9:con 113.0:exactitud 113.7:al 113.8:centavo. 114.6:La 114.7:comisión 115.5:como 115.7:porcentaje 116.2:exacto, 117.0:por 117.1:ejemplo, 117.7:cuatro 118.1:punto 118.4:cincuenta, 119.3:decimal 119.8:de 120.0:cuatro 120.6:y 120.7:dos. 121.3:Y 121.4:la 121.5:medición 122.0:de 122.0:un 122.1:sensor, 122.8:float, 123.5:un 123.6:valor 123.9:científico 124.5:aproximado. 125.5:En 125.6:el 125.8:siguiente 126.2:tema 126.5:veremos 126.9:las 127.1:fechas 127.5:y 127.6:las 127.8:horas

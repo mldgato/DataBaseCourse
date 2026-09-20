@@ -1,0 +1,124 @@
+      <!-- ESCENA 1 · Gancho -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 2.2.1 · Vistas</div>
+        <div class="h1" id="s1-h" style="font-size:108px">Cada quien, su <em>consulta</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1">vehículos disponibles</span><span class="chip" id="a2">historial de ventas</span><span class="chip" id="a3">reporte de comisiones</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="a4">se pierde tiempo</span><span class="chip" id="a5">resultados distintos</span></div>
+            <span class="chip fill" id="a6" style="font-size:44px">la solución: una vista</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 2 · Tabla virtual -->
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Una <em>tabla virtual</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="b1" style="width:1300px"><div class="k">vista</div><div class="ti serif">Se comporta como una tabla</div></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="b2">SELECT</span><span class="chip" id="b3">JOIN</span><span class="chip" id="b4">WHERE</span></div>
+            <div class="card" id="b5" style="width:1300px"><div class="k">no almacena datos</div><div class="ti serif">Solo guarda la definición</div></div>
+            <span class="chip fill" id="b6" style="font-size:36px">cada consulta ejecuta el SELECT guardado</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 3 · Restaurante -->
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">El <em>menú</em> del restaurante</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:36px;width:1640px">
+              <div class="nb" id="c1" style="width:500px;height:230px"><div class="k">cliente pide</div><div class="v serif" style="font-size:40px">la ensalada de la casa</div></div>
+              <div class="nb" id="c2" style="width:500px;height:230px"><div class="k">la receta</div><div class="v serif" style="font-size:40px">el SELECT</div></div>
+              <div class="nb" id="c3" style="width:500px;height:230px"><div class="k">la cocina</div><div class="v serif" style="font-size:40px">la base de datos</div></div>
+            </div>
+            <span class="chip fill" id="c4" style="font-size:38px">el cliente solo ve el resultado final</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 4 · Seguridad -->
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">¿Por qué una <em>vista</em>?</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="d1" style="width:1300px"><div class="k">razón 1 · seguridad</div><div class="ti serif">Control de acceso</div></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="d2">solo algunas columnas</span><span class="chip" id="d3">solo algunas filas</span></div>
+            <span class="chip" id="d4" style="font-size:36px">se oculta el resto</span>
+            <span class="chip fill" id="d5" style="font-size:36px">ventas sin el precio exacto de venta</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 5 · Simplicidad -->
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Razón 2: <em>simplicidad</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="e1" style="width:1300px"><div class="k">reutilización</div><div class="ti serif">Una consulta larga, guardada</div></div>
+            <span class="chip" id="e2" style="font-size:36px">varios JOIN y condiciones</span>
+            <div class="code" id="code5" style="width:1100px"><span class="ln2" id="e3"><b>SELECT</b> * <b>FROM</b> nombre_de_la_vista;</span></div>
+            <span class="chip fill" id="e4" style="font-size:36px">si la lógica cambia, se corrige en un solo lugar</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 6 · Ejemplo -->
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Vehículos <em>disponibles</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code6a" style="width:1560px;font-size:32px">
+              <span class="ln2" id="f1"><b>SELECT</b> v.marca, v.modelo, v.precio, s.nombre <b>AS</b> sucursal</span>
+              <span class="ln2" id="f2"><b>FROM</b> vehiculos v</span>
+              <span class="ln2" id="f3"><b>INNER JOIN</b> sucursales s <b>ON</b> v.id_sucursal = s.id_sucursal</span>
+              <span class="ln2" id="f4"><b>WHERE</b> v.disponible = 1;</span>
+            </div>
+            <div class="code" id="code6b" style="width:1560px;font-size:36px">
+              <span class="ln2" id="f5"><i>-- con la vista</i></span>
+              <span class="ln2" id="f6"><b>SELECT</b> * <b>FROM</b> vehiculos_disponibles;</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 7 · Sin vista / con vista -->
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Sin vista, <em>con vista</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1560px">
+              <div class="tr th" style="grid-template-columns:780px 780px"><span>sin vista</span><span>con vista</span></div>
+              <div class="tr" id="g1" style="grid-template-columns:780px 780px;font-size:30px"><span>cada quien escribe el JOIN</span><span class="yes">todos usan el mismo</span></div>
+              <div class="tr" id="g2" style="grid-template-columns:780px 780px;font-size:30px"><span>cambia la regla: corregir todo</span><span class="yes">se corrige una sola vez</span></div>
+              <div class="tr" id="g3" style="grid-template-columns:780px 780px;font-size:30px"><span>se ven todas las columnas</span><span class="yes">solo las que se deben mostrar</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 8 · Error común -->
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Una vista no <em>copia</em> datos</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="h1" style="width:1400px"><div class="k">error común</div><div class="ti serif" style="font-size:46px">Creer que guarda los datos al crearla</div></div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="h2">no es así</span><span class="chip" id="h3">solo guarda el SELECT</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="h4">si las tablas base cambian</span><span class="chip fill" id="h5">la vista lo refleja</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 9 · Resumen -->
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="i1" style="width:1300px"><div class="k">una vista</div><div class="ti serif">Tabla virtual que guarda una consulta</div></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="i2">seguridad</span><span class="chip" id="i3">simplicidad</span></div>
+            <span class="chip fill" id="i4" style="font-size:38px">siguiente: CREATE VIEW</span>
+          </div>
+        </div>
+      </div></section>

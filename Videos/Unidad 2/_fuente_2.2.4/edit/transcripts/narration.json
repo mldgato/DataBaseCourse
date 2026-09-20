@@ -1,0 +1,6145 @@
+{
+  "language_code": "spa",
+  "language_probability": 1.0,
+  "text": "Ya sabes que las vistas sirven para dos cosas: seguridad y simplificaci\u00f3n. Ahora veamos tres casos concretos de Autoprisma para que aprendas a reconocer cu\u00e1ndo una vista es la soluci\u00f3n natural. Caso uno: limitar columnas por seguridad. El equipo de atenci\u00f3n al cliente necesita consultar el historial de ventas para responder a los clientes, pero no deber\u00eda ver la comisi\u00f3n de cada vendedor ni datos internos de los empleados. En vez de darles acceso directo a las tablas de ventas y empleados, se les da acceso a una vista que solo muestra lo necesario: la fecha, el cliente, la marca, el modelo y el precio de venta. Quien consulta esa vista nunca ve el vendedor ni la comisi\u00f3n, aunque esas columnas s\u00ed existan en las tablas reales. La vista act\u00faa como una ventana que solo deja ver una parte de la informaci\u00f3n. Caso dos: limitar filas por seguridad. De forma parecida, una vista puede filtrar filas en lugar de columnas. Por ejemplo, una vista que solo muestre las ventas de la sucursal centro con un where sobre el nombre de la sucursal. As\u00ed, el personal de esa sucursal no ve las cifras de las otras. Caso tres: simplificar un reporte que se repite. La gerencia pide cada mes un reporte por sucursal. En lugar de que cada persona reescriba el join entre veh\u00edculos y sucursales, se guarda como vista una sola vez con el nombre de la sucursal, la marca y el precio. A partir de ah\u00ed, cualquier reporte mensual parte simplemente de select asterisco from esa vista sin reconstruir el cruce. Resumamos los tres casos. La vista de historial de ventas oculta columnas internas. La vista de ventas de la sucursal centro oculta filas de otras sucursales y la vista de resumen por sucursal evita repetir un join usado en varios reportes. Los dos primeros son casos de seguridad, el tercero, de simplificaci\u00f3n. Y una buena pr\u00e1ctica: antes de dar acceso directo a una tabla completa, preg\u00fantate si esa persona necesita ver todas las columnas y todas las filas. Si la respuesta es no, una vista bien dise\u00f1ada suele ser m\u00e1s segura y m\u00e1s simple que gestionar permisos columna por columna. Con esto cerramos la lecci\u00f3n de vistas. En la siguiente lecci\u00f3n conocer\u00e1s otro objeto muy \u00fatil: los procedimientos almacenados y las funciones.",
+  "words": [
+    {
+      "text": "Ya",
+      "start": 0.14,
+      "end": 0.3,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -9.417489309271332e-06
+    },
+    {
+      "text": " ",
+      "start": 0.3,
+      "end": 0.36,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -8.344646857949556e-07
+    },
+    {
+      "text": "sabes",
+      "start": 0.36,
+      "end": 0.68,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -8.344646857949556e-07
+    },
+    {
+      "text": " ",
+      "start": 0.68,
+      "end": 0.7,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "que",
+      "start": 0.7,
+      "end": 0.78,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 0.78,
+      "end": 0.82,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "las",
+      "start": 0.82,
+      "end": 0.98,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 0.98,
+      "end": 1.02,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00011491115583339706
+    },
+    {
+      "text": "vistas",
+      "start": 1.02,
+      "end": 1.34,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00011491115583339706
+    },
+    {
+      "text": " ",
+      "start": 1.34,
+      "end": 1.38,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -7.629365427419543e-06
+    },
+    {
+      "text": "sirven",
+      "start": 1.38,
+      "end": 1.7,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -7.629365427419543e-06
+    },
+    {
+      "text": " ",
+      "start": 1.7,
+      "end": 1.72,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.960462772236497e-07
+    },
+    {
+      "text": "para",
+      "start": 1.72,
+      "end": 1.9,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.960462772236497e-07
+    },
+    {
+      "text": " ",
+      "start": 1.9,
+      "end": 2.04,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.50339189733495e-06
+    },
+    {
+      "text": "dos",
+      "start": 2.04,
+      "end": 2.22,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.50339189733495e-06
+    },
+    {
+      "text": " ",
+      "start": 2.22,
+      "end": 2.32,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -9.762764238985255e-05
+    },
+    {
+      "text": "cosas:",
+      "start": 2.32,
+      "end": 2.68,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -8.330344235218945e-05
+    },
+    {
+      "text": " ",
+      "start": 2.68,
+      "end": 2.68,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.960462772236497e-07
+    },
+    {
+      "text": "seguridad",
+      "start": 3.12,
+      "end": 3.7,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.960462772236497e-07
+    },
+    {
+      "text": " ",
+      "start": 3.7,
+      "end": 4.019,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "y",
+      "start": 4.019,
+      "end": 4.04,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 4.04,
+      "end": 4.12,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -6.580135959666222e-05
+    },
+    {
+      "text": "simplificaci\u00f3n.",
+      "start": 4.12,
+      "end": 4.96,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.3629486507749483e-05
+    },
+    {
+      "text": " ",
+      "start": 4.96,
+      "end": 5.48,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.3351351299206726e-05
+    },
+    {
+      "text": "Ahora",
+      "start": 5.48,
+      "end": 5.72,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.3351351299206726e-05
+    },
+    {
+      "text": " ",
+      "start": 5.72,
+      "end": 5.76,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.0636318115284666e-05
+    },
+    {
+      "text": "veamos",
+      "start": 5.76,
+      "end": 6.24,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.0636318115284666e-05
+    },
+    {
+      "text": " ",
+      "start": 6.24,
+      "end": 6.28,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.2993727978027891e-05
+    },
+    {
+      "text": "tres",
+      "start": 6.28,
+      "end": 6.54,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.2993727978027891e-05
+    },
+    {
+      "text": " ",
+      "start": 6.54,
+      "end": 6.58,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -8.702239938429557e-06
+    },
+    {
+      "text": "casos",
+      "start": 6.58,
+      "end": 6.86,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -8.702239938429557e-06
+    },
+    {
+      "text": " ",
+      "start": 6.86,
+      "end": 6.9,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0015167410019785166
+    },
+    {
+      "text": "concretos",
+      "start": 6.9,
+      "end": 7.34,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0011797139369349452
+    },
+    {
+      "text": " ",
+      "start": 7.34,
+      "end": 7.38,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "de",
+      "start": 7.38,
+      "end": 7.42,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 7.42,
+      "end": 7.46,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.32721710205078125
+    },
+    {
+      "text": "Autoprisma",
+      "start": 7.46,
+      "end": 8.06,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.15566657881645368
+    },
+    {
+      "text": " ",
+      "start": 8.06,
+      "end": 8.24,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": "para",
+      "start": 8.24,
+      "end": 8.42,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": " ",
+      "start": 8.42,
+      "end": 8.44,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": "que",
+      "start": 8.44,
+      "end": 8.5,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": " ",
+      "start": 8.5,
+      "end": 8.54,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.815939246327616e-05
+    },
+    {
+      "text": "aprendas",
+      "start": 8.54,
+      "end": 8.88,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.614934666806846e-05
+    },
+    {
+      "text": " ",
+      "start": 8.88,
+      "end": 8.92,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "a",
+      "start": 8.92,
+      "end": 8.96,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 8.96,
+      "end": 9.0,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0001380348257953301
+    },
+    {
+      "text": "reconocer",
+      "start": 9.0,
+      "end": 9.62,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0001380348257953301
+    },
+    {
+      "text": " ",
+      "start": 9.62,
+      "end": 9.68,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.008617713116109371
+    },
+    {
+      "text": "cu\u00e1ndo",
+      "start": 9.68,
+      "end": 9.92,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.008617713116109371
+    },
+    {
+      "text": " ",
+      "start": 9.92,
+      "end": 9.96,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.50339189733495e-06
+    },
+    {
+      "text": "una",
+      "start": 9.96,
+      "end": 10.14,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.50339189733495e-06
+    },
+    {
+      "text": " ",
+      "start": 10.14,
+      "end": 10.18,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.4543427823809907e-05
+    },
+    {
+      "text": "vista",
+      "start": 10.18,
+      "end": 10.6,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.4543427823809907e-05
+    },
+    {
+      "text": " ",
+      "start": 10.6,
+      "end": 10.66,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "es",
+      "start": 10.66,
+      "end": 10.76,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 10.76,
+      "end": 10.82,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "la",
+      "start": 10.82,
+      "end": 10.9,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 10.9,
+      "end": 10.94,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.019333258271217346
+    },
+    {
+      "text": "soluci\u00f3n",
+      "start": 10.94,
+      "end": 11.4,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.019333258271217346
+    },
+    {
+      "text": " ",
+      "start": 11.4,
+      "end": 11.44,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.311301275563892e-06
+    },
+    {
+      "text": "natural.",
+      "start": 11.44,
+      "end": 11.92,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.415609233390569e-06
+    },
+    {
+      "text": " ",
+      "start": 11.92,
+      "end": 12.46,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0004963834653608501
+    },
+    {
+      "text": "Caso",
+      "start": 12.46,
+      "end": 12.74,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0004963834653608501
+    },
+    {
+      "text": " ",
+      "start": 12.74,
+      "end": 12.92,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0005237876321189106
+    },
+    {
+      "text": "uno:",
+      "start": 12.92,
+      "end": 13.14,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00039287052640979425
+    },
+    {
+      "text": " ",
+      "start": 13.14,
+      "end": 13.56,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.008313099853694439
+    },
+    {
+      "text": "limitar",
+      "start": 13.56,
+      "end": 13.96,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.008313099853694439
+    },
+    {
+      "text": " ",
+      "start": 13.96,
+      "end": 14.0,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.397406908334233e-05
+    },
+    {
+      "text": "columnas",
+      "start": 14.0,
+      "end": 14.48,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.397406908334233e-05
+    },
+    {
+      "text": " ",
+      "start": 14.48,
+      "end": 14.52,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": "por",
+      "start": 14.52,
+      "end": 14.62,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": " ",
+      "start": 14.62,
+      "end": 14.66,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.099436753473128e-06
+    },
+    {
+      "text": "seguridad.",
+      "start": 14.66,
+      "end": 15.24,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.385537752365053e-06
+    },
+    {
+      "text": " ",
+      "start": 15.24,
+      "end": 15.62,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.960462772236497e-07
+    },
+    {
+      "text": "El",
+      "start": 15.62,
+      "end": 15.68,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.960462772236497e-07
+    },
+    {
+      "text": " ",
+      "start": 15.68,
+      "end": 15.72,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.9073468138230965e-06
+    },
+    {
+      "text": "equipo",
+      "start": 15.72,
+      "end": 16.0,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.9073468138230965e-06
+    },
+    {
+      "text": " ",
+      "start": 16.0,
+      "end": 16.02,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "de",
+      "start": 16.02,
+      "end": 16.059,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 16.059,
+      "end": 16.1,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0002053765201708302
+    },
+    {
+      "text": "atenci\u00f3n",
+      "start": 16.1,
+      "end": 16.5,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0002053765201708302
+    },
+    {
+      "text": " ",
+      "start": 16.5,
+      "end": 16.56,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": "al",
+      "start": 16.56,
+      "end": 16.66,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": " ",
+      "start": 16.66,
+      "end": 16.7,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5020257706055418e-05
+    },
+    {
+      "text": "cliente",
+      "start": 16.7,
+      "end": 17.04,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5020257706055418e-05
+    },
+    {
+      "text": " ",
+      "start": 17.04,
+      "end": 17.08,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1086402082582936e-05
+    },
+    {
+      "text": "necesita",
+      "start": 17.08,
+      "end": 17.52,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1086402082582936e-05
+    },
+    {
+      "text": " ",
+      "start": 17.52,
+      "end": 17.56,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00013815402053296566
+    },
+    {
+      "text": "consultar",
+      "start": 17.56,
+      "end": 18.0,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00013815402053296566
+    },
+    {
+      "text": " ",
+      "start": 18.0,
+      "end": 18.06,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "el",
+      "start": 18.06,
+      "end": 18.12,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 18.12,
+      "end": 18.16,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -6.508615479106084e-05
+    },
+    {
+      "text": "historial",
+      "start": 18.18,
+      "end": 18.56,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -6.508615479106084e-05
+    },
+    {
+      "text": " ",
+      "start": 18.56,
+      "end": 18.6,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841830625315197e-06
+    },
+    {
+      "text": "de",
+      "start": 18.6,
+      "end": 18.66,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841830625315197e-06
+    },
+    {
+      "text": " ",
+      "start": 18.66,
+      "end": 18.72,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.875540980719961e-05
+    },
+    {
+      "text": "ventas",
+      "start": 18.72,
+      "end": 19.04,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.875540980719961e-05
+    },
+    {
+      "text": " ",
+      "start": 19.04,
+      "end": 19.06,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.960462772236497e-07
+    },
+    {
+      "text": "para",
+      "start": 19.06,
+      "end": 19.22,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.960462772236497e-07
+    },
+    {
+      "text": " ",
+      "start": 19.22,
+      "end": 19.26,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -9.775113539944869e-06
+    },
+    {
+      "text": "responder",
+      "start": 19.26,
+      "end": 19.64,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -9.775113539944869e-06
+    },
+    {
+      "text": " ",
+      "start": 19.64,
+      "end": 19.68,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "a",
+      "start": 19.68,
+      "end": 19.72,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 19.72,
+      "end": 19.76,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "los",
+      "start": 19.76,
+      "end": 19.9,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 19.9,
+      "end": 19.94,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -8.702239938429557e-06
+    },
+    {
+      "text": "clientes,",
+      "start": 19.94,
+      "end": 20.42,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -7.7618153397907e-06
+    },
+    {
+      "text": " ",
+      "start": 20.42,
+      "end": 20.78,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": "pero",
+      "start": 20.78,
+      "end": 20.94,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": " ",
+      "start": 20.94,
+      "end": 21.0,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "no",
+      "start": 21.0,
+      "end": 21.1,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 21.1,
+      "end": 21.14,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.410734163684538e-06
+    },
+    {
+      "text": "deber\u00eda",
+      "start": 21.14,
+      "end": 21.48,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.410734163684538e-06
+    },
+    {
+      "text": " ",
+      "start": 21.48,
+      "end": 21.52,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.03804359585046768
+    },
+    {
+      "text": "ver",
+      "start": 21.52,
+      "end": 21.66,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.03804359585046768
+    },
+    {
+      "text": " ",
+      "start": 21.66,
+      "end": 21.72,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": "la",
+      "start": 21.72,
+      "end": 21.8,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": " ",
+      "start": 21.8,
+      "end": 21.84,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -8.034383063204587e-05
+    },
+    {
+      "text": "comisi\u00f3n",
+      "start": 21.84,
+      "end": 22.26,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -8.034383063204587e-05
+    },
+    {
+      "text": " ",
+      "start": 22.26,
+      "end": 22.28,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "de",
+      "start": 22.28,
+      "end": 22.36,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 22.36,
+      "end": 22.4,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.9073468138230965e-06
+    },
+    {
+      "text": "cada",
+      "start": 22.4,
+      "end": 22.6,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.9073468138230965e-06
+    },
+    {
+      "text": " ",
+      "start": 22.6,
+      "end": 22.64,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.113947918289341e-05
+    },
+    {
+      "text": "vendedor",
+      "start": 22.64,
+      "end": 23.32,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.113947918289341e-05
+    },
+    {
+      "text": " ",
+      "start": 23.32,
+      "end": 23.38,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.0265373677830212e-05
+    },
+    {
+      "text": "ni",
+      "start": 23.38,
+      "end": 23.46,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.0265373677830212e-05
+    },
+    {
+      "text": " ",
+      "start": 23.46,
+      "end": 23.5,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.589452510117553e-05
+    },
+    {
+      "text": "datos",
+      "start": 23.5,
+      "end": 23.76,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.589452510117553e-05
+    },
+    {
+      "text": " ",
+      "start": 23.76,
+      "end": 23.84,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00010239553375868127
+    },
+    {
+      "text": "internos",
+      "start": 23.84,
+      "end": 24.28,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00010239553375868127
+    },
+    {
+      "text": " ",
+      "start": 24.28,
+      "end": 24.32,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "de",
+      "start": 24.32,
+      "end": 24.38,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 24.38,
+      "end": 24.42,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "los",
+      "start": 24.42,
+      "end": 24.52,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 24.52,
+      "end": 24.58,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.7788631743751466e-05
+    },
+    {
+      "text": "empleados.",
+      "start": 24.58,
+      "end": 25.1,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.400976856937632e-05
+    },
+    {
+      "text": " ",
+      "start": 25.1,
+      "end": 25.48,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": "En",
+      "start": 25.48,
+      "end": 25.54,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": " ",
+      "start": 25.54,
+      "end": 25.58,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "vez",
+      "start": 25.58,
+      "end": 25.7,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 25.7,
+      "end": 25.72,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "de",
+      "start": 25.72,
+      "end": 25.8,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 25.8,
+      "end": 25.84,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.276871418871451e-05
+    },
+    {
+      "text": "darles",
+      "start": 25.84,
+      "end": 26.18,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1741984849322762e-05
+    },
+    {
+      "text": " ",
+      "start": 26.18,
+      "end": 26.24,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -6.496695277746767e-05
+    },
+    {
+      "text": "acceso",
+      "start": 26.24,
+      "end": 26.58,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -6.496695277746767e-05
+    },
+    {
+      "text": " ",
+      "start": 26.58,
+      "end": 26.62,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.2159273865108844e-05
+    },
+    {
+      "text": "directo",
+      "start": 26.62,
+      "end": 26.96,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.2159273865108844e-05
+    },
+    {
+      "text": " ",
+      "start": 26.96,
+      "end": 26.98,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "a",
+      "start": 26.98,
+      "end": 27.02,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 27.02,
+      "end": 27.06,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -7.152555099310121e-07
+    },
+    {
+      "text": "las",
+      "start": 27.06,
+      "end": 27.18,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -7.152555099310121e-07
+    },
+    {
+      "text": " ",
+      "start": 27.18,
+      "end": 27.22,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -6.318072337307967e-06
+    },
+    {
+      "text": "tablas",
+      "start": 27.22,
+      "end": 27.48,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -6.318072337307967e-06
+    },
+    {
+      "text": " ",
+      "start": 27.48,
+      "end": 27.52,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": "de",
+      "start": 27.52,
+      "end": 27.58,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": " ",
+      "start": 27.58,
+      "end": 27.64,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.349725011503324e-05
+    },
+    {
+      "text": "ventas",
+      "start": 27.64,
+      "end": 27.92,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.349725011503324e-05
+    },
+    {
+      "text": " ",
+      "start": 27.92,
+      "end": 27.94,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "y",
+      "start": 27.94,
+      "end": 27.96,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 27.96,
+      "end": 28.0,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.658331868587993e-05
+    },
+    {
+      "text": "empleados,",
+      "start": 28.0,
+      "end": 28.46,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.4342218466699705e-05
+    },
+    {
+      "text": " ",
+      "start": 28.46,
+      "end": 28.78,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.960462772236497e-07
+    },
+    {
+      "text": "se",
+      "start": 28.78,
+      "end": 28.86,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.960462772236497e-07
+    },
+    {
+      "text": " ",
+      "start": 28.86,
+      "end": 28.9,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -8.344646857949556e-07
+    },
+    {
+      "text": "les",
+      "start": 28.9,
+      "end": 29.04,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -8.344646857949556e-07
+    },
+    {
+      "text": " ",
+      "start": 29.04,
+      "end": 29.08,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.311301275563892e-06
+    },
+    {
+      "text": "da",
+      "start": 29.08,
+      "end": 29.16,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.311301275563892e-06
+    },
+    {
+      "text": " ",
+      "start": 29.16,
+      "end": 29.22,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -9.60780744208023e-05
+    },
+    {
+      "text": "acceso",
+      "start": 29.22,
+      "end": 29.62,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -9.60780744208023e-05
+    },
+    {
+      "text": " ",
+      "start": 29.62,
+      "end": 29.66,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "a",
+      "start": 29.66,
+      "end": 29.72,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 29.72,
+      "end": 29.78,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -8.344646857949556e-07
+    },
+    {
+      "text": "una",
+      "start": 29.78,
+      "end": 29.92,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -8.344646857949556e-07
+    },
+    {
+      "text": " ",
+      "start": 29.92,
+      "end": 29.98,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -8.821448318485636e-06
+    },
+    {
+      "text": "vista",
+      "start": 29.98,
+      "end": 30.28,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -8.821448318485636e-06
+    },
+    {
+      "text": " ",
+      "start": 30.28,
+      "end": 30.32,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": "que",
+      "start": 30.32,
+      "end": 30.42,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": " ",
+      "start": 30.42,
+      "end": 30.48,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.264974000354414e-06
+    },
+    {
+      "text": "solo",
+      "start": 30.48,
+      "end": 30.66,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.264974000354414e-06
+    },
+    {
+      "text": " ",
+      "start": 30.66,
+      "end": 30.72,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.883488948806189e-05
+    },
+    {
+      "text": "muestra",
+      "start": 30.72,
+      "end": 31.06,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.883488948806189e-05
+    },
+    {
+      "text": " ",
+      "start": 31.06,
+      "end": 31.1,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.814689989667386e-06
+    },
+    {
+      "text": "lo",
+      "start": 31.1,
+      "end": 31.18,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.814689989667386e-06
+    },
+    {
+      "text": " ",
+      "start": 31.18,
+      "end": 31.22,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00027056847466155887
+    },
+    {
+      "text": "necesario:",
+      "start": 31.22,
+      "end": 31.76,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00024351162719540297
+    },
+    {
+      "text": " ",
+      "start": 31.76,
+      "end": 32.299,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "la",
+      "start": 32.299,
+      "end": 32.4,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 32.4,
+      "end": 32.479,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0728830375228426e-06
+    },
+    {
+      "text": "fecha,",
+      "start": 32.479,
+      "end": 32.78,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0331466455681948e-06
+    },
+    {
+      "text": " ",
+      "start": 32.78,
+      "end": 33.1,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "el",
+      "start": 33.1,
+      "end": 33.22,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 33.22,
+      "end": 33.26,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.6491513785440475e-06
+    },
+    {
+      "text": "cliente,",
+      "start": 33.26,
+      "end": 33.7,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.246821262654521e-06
+    },
+    {
+      "text": " ",
+      "start": 33.7,
+      "end": 34.06,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "la",
+      "start": 34.06,
+      "end": 34.16,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 34.16,
+      "end": 34.24,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.861018856492592e-06
+    },
+    {
+      "text": "marca,",
+      "start": 34.24,
+      "end": 34.54,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.582864415974958e-06
+    },
+    {
+      "text": " ",
+      "start": 34.54,
+      "end": 34.9,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "el",
+      "start": 34.9,
+      "end": 34.98,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 34.98,
+      "end": 35.04,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.264974000354414e-06
+    },
+    {
+      "text": "modelo",
+      "start": 35.04,
+      "end": 35.62,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.264974000354414e-06
+    },
+    {
+      "text": " ",
+      "start": 35.62,
+      "end": 35.68,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "y",
+      "start": 35.68,
+      "end": 35.7,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 35.7,
+      "end": 35.76,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": "el",
+      "start": 35.76,
+      "end": 35.86,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": " ",
+      "start": 35.86,
+      "end": 35.9,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -7.390703103737906e-05
+    },
+    {
+      "text": "precio",
+      "start": 35.9,
+      "end": 36.16,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -7.390703103737906e-05
+    },
+    {
+      "text": " ",
+      "start": 36.16,
+      "end": 36.2,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "de",
+      "start": 36.2,
+      "end": 36.26,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 36.26,
+      "end": 36.3,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00012289722508285195
+    },
+    {
+      "text": "venta.",
+      "start": 36.3,
+      "end": 36.7,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00010243422244945084
+    },
+    {
+      "text": " ",
+      "start": 36.7,
+      "end": 37.14,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.8596476365928538e-05
+    },
+    {
+      "text": "Quien",
+      "start": 37.14,
+      "end": 37.28,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -7.939269357848388e-06
+    },
+    {
+      "text": " ",
+      "start": 37.28,
+      "end": 37.32,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00017414960893802345
+    },
+    {
+      "text": "consulta",
+      "start": 37.32,
+      "end": 37.76,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00017414960893802345
+    },
+    {
+      "text": " ",
+      "start": 37.76,
+      "end": 37.82,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.722029527532868e-06
+    },
+    {
+      "text": "esa",
+      "start": 37.82,
+      "end": 38.0,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.722029527532868e-06
+    },
+    {
+      "text": " ",
+      "start": 38.0,
+      "end": 38.06,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.123234637314454e-05
+    },
+    {
+      "text": "vista",
+      "start": 38.06,
+      "end": 38.36,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.123234637314454e-05
+    },
+    {
+      "text": " ",
+      "start": 38.36,
+      "end": 38.44,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.7881377516459906e-06
+    },
+    {
+      "text": "nunca",
+      "start": 38.44,
+      "end": 38.68,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.7881377516459906e-06
+    },
+    {
+      "text": " ",
+      "start": 38.68,
+      "end": 38.72,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.7881377516459906e-06
+    },
+    {
+      "text": "ve",
+      "start": 38.72,
+      "end": 38.8,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.7881377516459906e-06
+    },
+    {
+      "text": " ",
+      "start": 38.8,
+      "end": 38.84,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -9.536738616588991e-07
+    },
+    {
+      "text": "el",
+      "start": 38.84,
+      "end": 38.92,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -9.536738616588991e-07
+    },
+    {
+      "text": " ",
+      "start": 38.92,
+      "end": 38.96,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5616295058862306e-05
+    },
+    {
+      "text": "vendedor",
+      "start": 38.96,
+      "end": 39.44,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5616295058862306e-05
+    },
+    {
+      "text": " ",
+      "start": 39.44,
+      "end": 39.48,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.490105023549404e-05
+    },
+    {
+      "text": "ni",
+      "start": 39.48,
+      "end": 39.58,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.490105023549404e-05
+    },
+    {
+      "text": " ",
+      "start": 39.58,
+      "end": 39.62,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.4305104514278355e-06
+    },
+    {
+      "text": "la",
+      "start": 39.62,
+      "end": 39.7,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.4305104514278355e-06
+    },
+    {
+      "text": " ",
+      "start": 39.7,
+      "end": 39.74,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.2914423829643056e-05
+    },
+    {
+      "text": "comisi\u00f3n,",
+      "start": 39.74,
+      "end": 40.26,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.880842637550409e-05
+    },
+    {
+      "text": " ",
+      "start": 40.26,
+      "end": 40.66,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -6.9141146923357155e-06
+    },
+    {
+      "text": "aunque",
+      "start": 40.66,
+      "end": 40.88,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -6.9141146923357155e-06
+    },
+    {
+      "text": " ",
+      "start": 40.88,
+      "end": 40.94,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0609570381348021e-05
+    },
+    {
+      "text": "esas",
+      "start": 40.94,
+      "end": 41.16,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0609570381348021e-05
+    },
+    {
+      "text": " ",
+      "start": 41.16,
+      "end": 41.2,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.972207145532593e-05
+    },
+    {
+      "text": "columnas",
+      "start": 41.2,
+      "end": 41.7,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.972207145532593e-05
+    },
+    {
+      "text": " ",
+      "start": 41.7,
+      "end": 41.76,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -6.9141146923357155e-06
+    },
+    {
+      "text": "s\u00ed",
+      "start": 41.76,
+      "end": 41.84,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -6.9141146923357155e-06
+    },
+    {
+      "text": " ",
+      "start": 41.84,
+      "end": 41.9,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0001212284987559542
+    },
+    {
+      "text": "existan",
+      "start": 41.9,
+      "end": 42.36,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -8.662584462066596e-05
+    },
+    {
+      "text": " ",
+      "start": 42.36,
+      "end": 42.4,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": "en",
+      "start": 42.4,
+      "end": 42.46,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": " ",
+      "start": 42.46,
+      "end": 42.5,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.622600959512056e-06
+    },
+    {
+      "text": "las",
+      "start": 42.5,
+      "end": 42.64,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.622600959512056e-06
+    },
+    {
+      "text": " ",
+      "start": 42.64,
+      "end": 42.7,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.364403477869928e-06
+    },
+    {
+      "text": "tablas",
+      "start": 42.7,
+      "end": 42.98,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.364403477869928e-06
+    },
+    {
+      "text": " ",
+      "start": 42.98,
+      "end": 43.04,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.729855441430118e-05
+    },
+    {
+      "text": "reales.",
+      "start": 43.04,
+      "end": 43.54,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.485942319717391e-05
+    },
+    {
+      "text": " ",
+      "start": 43.54,
+      "end": 43.9,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.960462772236497e-07
+    },
+    {
+      "text": "La",
+      "start": 43.9,
+      "end": 43.98,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.960462772236497e-07
+    },
+    {
+      "text": " ",
+      "start": 43.98,
+      "end": 44.02,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3364747903542593e-05
+    },
+    {
+      "text": "vista",
+      "start": 44.02,
+      "end": 44.32,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3364747903542593e-05
+    },
+    {
+      "text": " ",
+      "start": 44.32,
+      "end": 44.38,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.410646579344757e-05
+    },
+    {
+      "text": "act\u00faa",
+      "start": 44.38,
+      "end": 44.74,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.410646579344757e-05
+    },
+    {
+      "text": " ",
+      "start": 44.74,
+      "end": 44.78,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -7.152555099310121e-07
+    },
+    {
+      "text": "como",
+      "start": 44.78,
+      "end": 44.96,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -7.152555099310121e-07
+    },
+    {
+      "text": " ",
+      "start": 44.96,
+      "end": 45.02,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.0531076592742465e-06
+    },
+    {
+      "text": "una",
+      "start": 45.02,
+      "end": 45.16,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.0531076592742465e-06
+    },
+    {
+      "text": " ",
+      "start": 45.16,
+      "end": 45.2,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -8.821448318485636e-06
+    },
+    {
+      "text": "ventana",
+      "start": 45.2,
+      "end": 45.66,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -8.821448318485636e-06
+    },
+    {
+      "text": " ",
+      "start": 45.66,
+      "end": 45.68,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": "que",
+      "start": 45.68,
+      "end": 45.8,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": " ",
+      "start": 45.8,
+      "end": 45.86,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5497195136049413e-06
+    },
+    {
+      "text": "solo",
+      "start": 45.86,
+      "end": 46.06,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5497195136049413e-06
+    },
+    {
+      "text": " ",
+      "start": 46.06,
+      "end": 46.1,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -8.821448318485636e-06
+    },
+    {
+      "text": "deja",
+      "start": 46.1,
+      "end": 46.3,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -8.821448318485636e-06
+    },
+    {
+      "text": " ",
+      "start": 46.3,
+      "end": 46.34,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "ver",
+      "start": 46.34,
+      "end": 46.46,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 46.46,
+      "end": 46.5,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.7418097943154862e-06
+    },
+    {
+      "text": "una",
+      "start": 46.5,
+      "end": 46.7,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.7418097943154862e-06
+    },
+    {
+      "text": " ",
+      "start": 46.7,
+      "end": 46.76,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.7881377516459906e-06
+    },
+    {
+      "text": "parte",
+      "start": 46.76,
+      "end": 47.02,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.7881377516459906e-06
+    },
+    {
+      "text": " ",
+      "start": 47.02,
+      "end": 47.06,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "de",
+      "start": 47.06,
+      "end": 47.12,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 47.12,
+      "end": 47.16,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "la",
+      "start": 47.16,
+      "end": 47.2,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 47.2,
+      "end": 47.24,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.50339189733495e-06
+    },
+    {
+      "text": "informaci\u00f3n.",
+      "start": 47.24,
+      "end": 47.94,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.149104751779911e-06
+    },
+    {
+      "text": " ",
+      "start": 47.94,
+      "end": 48.54,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00056429672986269
+    },
+    {
+      "text": "Caso",
+      "start": 48.54,
+      "end": 48.84,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00056429672986269
+    },
+    {
+      "text": " ",
+      "start": 48.84,
+      "end": 48.9,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.006777428206988e-06
+    },
+    {
+      "text": "dos:",
+      "start": 48.9,
+      "end": 49.16,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -6.645891517109703e-06
+    },
+    {
+      "text": " ",
+      "start": 49.16,
+      "end": 49.54,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0015000768471509218
+    },
+    {
+      "text": "limitar",
+      "start": 49.54,
+      "end": 49.98,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0015000768471509218
+    },
+    {
+      "text": " ",
+      "start": 49.98,
+      "end": 50.04,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0013530300057027e-05
+    },
+    {
+      "text": "filas",
+      "start": 50.04,
+      "end": 50.32,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0013530300057027e-05
+    },
+    {
+      "text": " ",
+      "start": 50.32,
+      "end": 50.36,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": "por",
+      "start": 50.36,
+      "end": 50.46,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": " ",
+      "start": 50.46,
+      "end": 50.5,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.0265558760002023e-06
+    },
+    {
+      "text": "seguridad.",
+      "start": 50.5,
+      "end": 51.14,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.7656492193273153e-06
+    },
+    {
+      "text": " ",
+      "start": 51.14,
+      "end": 51.38,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5497195136049413e-06
+    },
+    {
+      "text": "De",
+      "start": 51.38,
+      "end": 51.46,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5497195136049413e-06
+    },
+    {
+      "text": " ",
+      "start": 51.46,
+      "end": 51.52,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -7.152531907195225e-06
+    },
+    {
+      "text": "forma",
+      "start": 51.52,
+      "end": 51.78,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -7.152531907195225e-06
+    },
+    {
+      "text": " ",
+      "start": 51.78,
+      "end": 51.82,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0005171154043637216
+    },
+    {
+      "text": "parecida,",
+      "start": 51.82,
+      "end": 52.3,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00023188211182261712
+    },
+    {
+      "text": " ",
+      "start": 52.3,
+      "end": 52.7,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.172316494077677e-06
+    },
+    {
+      "text": "una",
+      "start": 52.7,
+      "end": 52.86,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.172316494077677e-06
+    },
+    {
+      "text": " ",
+      "start": 52.86,
+      "end": 52.9,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.3470558769768104e-05
+    },
+    {
+      "text": "vista",
+      "start": 52.9,
+      "end": 53.2,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.3470558769768104e-05
+    },
+    {
+      "text": " ",
+      "start": 53.2,
+      "end": 53.24,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.8490614567999728e-05
+    },
+    {
+      "text": "puede",
+      "start": 53.24,
+      "end": 53.42,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.8490614567999728e-05
+    },
+    {
+      "text": " ",
+      "start": 53.42,
+      "end": 53.48,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0002236116270069033
+    },
+    {
+      "text": "filtrar",
+      "start": 53.48,
+      "end": 53.9,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0002236116270069033
+    },
+    {
+      "text": " ",
+      "start": 53.9,
+      "end": 53.96,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.3378546504536644e-06
+    },
+    {
+      "text": "filas",
+      "start": 53.96,
+      "end": 54.24,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.3378546504536644e-06
+    },
+    {
+      "text": " ",
+      "start": 54.24,
+      "end": 54.3,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "en",
+      "start": 54.3,
+      "end": 54.36,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 54.36,
+      "end": 54.4,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "lugar",
+      "start": 54.4,
+      "end": 54.66,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 54.66,
+      "end": 54.68,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "de",
+      "start": 54.68,
+      "end": 54.76,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 54.76,
+      "end": 54.8,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.875540980719961e-05
+    },
+    {
+      "text": "columnas.",
+      "start": 54.8,
+      "end": 55.38,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.335138752667136e-05
+    },
+    {
+      "text": " ",
+      "start": 55.38,
+      "end": 55.82,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": "Por",
+      "start": 55.82,
+      "end": 55.92,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": " ",
+      "start": 55.92,
+      "end": 55.96,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841830625315197e-06
+    },
+    {
+      "text": "ejemplo,",
+      "start": 55.96,
+      "end": 56.34,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.5033920110217878e-06
+    },
+    {
+      "text": " ",
+      "start": 56.34,
+      "end": 56.7,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576272320060525e-06
+    },
+    {
+      "text": "una",
+      "start": 56.7,
+      "end": 56.86,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576272320060525e-06
+    },
+    {
+      "text": " ",
+      "start": 56.86,
+      "end": 56.9,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.364403477869928e-06
+    },
+    {
+      "text": "vista",
+      "start": 56.9,
+      "end": 57.14,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.364403477869928e-06
+    },
+    {
+      "text": " ",
+      "start": 57.14,
+      "end": 57.16,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": "que",
+      "start": 57.16,
+      "end": 57.26,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": " ",
+      "start": 57.26,
+      "end": 57.32,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.602820692729438e-06
+    },
+    {
+      "text": "solo",
+      "start": 57.32,
+      "end": 57.52,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.602820692729438e-06
+    },
+    {
+      "text": " ",
+      "start": 57.52,
+      "end": 57.58,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0001705739414319396
+    },
+    {
+      "text": "muestre",
+      "start": 57.58,
+      "end": 57.96,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00012187258938922696
+    },
+    {
+      "text": " ",
+      "start": 57.96,
+      "end": 58.0,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.6689286894688848e-06
+    },
+    {
+      "text": "las",
+      "start": 58.0,
+      "end": 58.14,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.6689286894688848e-06
+    },
+    {
+      "text": " ",
+      "start": 58.14,
+      "end": 58.18,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.851700214203447e-05
+    },
+    {
+      "text": "ventas",
+      "start": 58.18,
+      "end": 58.48,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.851700214203447e-05
+    },
+    {
+      "text": " ",
+      "start": 58.48,
+      "end": 58.52,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.960462772236497e-07
+    },
+    {
+      "text": "de",
+      "start": 58.52,
+      "end": 58.58,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.960462772236497e-07
+    },
+    {
+      "text": " ",
+      "start": 58.58,
+      "end": 58.62,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": "la",
+      "start": 58.62,
+      "end": 58.7,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": " ",
+      "start": 58.7,
+      "end": 58.74,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -7.510157047363464e-06
+    },
+    {
+      "text": "sucursal",
+      "start": 58.74,
+      "end": 59.22,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -9.100602915168565e-05
+    },
+    {
+      "text": " ",
+      "start": 59.22,
+      "end": 59.28,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.04309822618961334
+    },
+    {
+      "text": "centro",
+      "start": 59.28,
+      "end": 59.94,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.04309822618961334
+    },
+    {
+      "text": " ",
+      "start": 59.94,
+      "end": 60.0,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -6.9141146923357155e-06
+    },
+    {
+      "text": "con",
+      "start": 60.0,
+      "end": 60.12,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -6.9141146923357155e-06
+    },
+    {
+      "text": " ",
+      "start": 60.12,
+      "end": 60.16,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.8000440832111053e-05
+    },
+    {
+      "text": "un",
+      "start": 60.16,
+      "end": 60.24,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.8000440832111053e-05
+    },
+    {
+      "text": " ",
+      "start": 60.24,
+      "end": 60.3,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.28988024592399597
+    },
+    {
+      "text": "where",
+      "start": 60.3,
+      "end": 60.48,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.28988024592399597
+    },
+    {
+      "text": " ",
+      "start": 60.48,
+      "end": 60.52,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.8715683836489916e-05
+    },
+    {
+      "text": "sobre",
+      "start": 60.52,
+      "end": 60.74,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.8715683836489916e-05
+    },
+    {
+      "text": " ",
+      "start": 60.74,
+      "end": 60.76,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": "el",
+      "start": 60.76,
+      "end": 60.86,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": " ",
+      "start": 60.86,
+      "end": 60.9,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.264974000354414e-06
+    },
+    {
+      "text": "nombre",
+      "start": 60.9,
+      "end": 61.14,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.264974000354414e-06
+    },
+    {
+      "text": " ",
+      "start": 61.14,
+      "end": 61.18,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "de",
+      "start": 61.18,
+      "end": 61.24,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 61.24,
+      "end": 61.28,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": "la",
+      "start": 61.28,
+      "end": 61.36,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": " ",
+      "start": 61.36,
+      "end": 61.4,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.311301275563892e-06
+    },
+    {
+      "text": "sucursal.",
+      "start": 61.4,
+      "end": 61.94,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.602809709317727e-06
+    },
+    {
+      "text": " ",
+      "start": 61.94,
+      "end": 62.32,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -7.510157047363464e-06
+    },
+    {
+      "text": "As\u00ed,",
+      "start": 62.32,
+      "end": 62.58,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -6.020047663923833e-06
+    },
+    {
+      "text": " ",
+      "start": 62.58,
+      "end": 62.96,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0728830375228426e-06
+    },
+    {
+      "text": "el",
+      "start": 62.96,
+      "end": 63.04,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0728830375228426e-06
+    },
+    {
+      "text": " ",
+      "start": 63.04,
+      "end": 63.08,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0728830375228426e-06
+    },
+    {
+      "text": "personal",
+      "start": 63.08,
+      "end": 63.52,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0728830375228426e-06
+    },
+    {
+      "text": " ",
+      "start": 63.52,
+      "end": 63.56,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": "de",
+      "start": 63.56,
+      "end": 63.62,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": " ",
+      "start": 63.62,
+      "end": 63.68,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.722029527532868e-06
+    },
+    {
+      "text": "esa",
+      "start": 63.68,
+      "end": 63.84,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.722029527532868e-06
+    },
+    {
+      "text": " ",
+      "start": 63.84,
+      "end": 63.88,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": "sucursal",
+      "start": 63.88,
+      "end": 64.42,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.9935761602928324e-05
+    },
+    {
+      "text": " ",
+      "start": 64.42,
+      "end": 64.48,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "no",
+      "start": 64.48,
+      "end": 64.58,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 64.58,
+      "end": 64.62,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": "ve",
+      "start": 64.62,
+      "end": 64.7,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": " ",
+      "start": 64.7,
+      "end": 64.739,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.4305104514278355e-06
+    },
+    {
+      "text": "las",
+      "start": 64.739,
+      "end": 64.86,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.4305104514278355e-06
+    },
+    {
+      "text": " ",
+      "start": 64.86,
+      "end": 64.9,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -6.961580220377073e-05
+    },
+    {
+      "text": "cifras",
+      "start": 64.9,
+      "end": 65.239,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -6.961580220377073e-05
+    },
+    {
+      "text": " ",
+      "start": 65.239,
+      "end": 65.28,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": "de",
+      "start": 65.28,
+      "end": 65.36,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": " ",
+      "start": 65.36,
+      "end": 65.4,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "las",
+      "start": 65.4,
+      "end": 65.54,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 65.54,
+      "end": 65.64,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.2676016164477915e-05
+    },
+    {
+      "text": "otras.",
+      "start": 65.64,
+      "end": 66.08,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.743094854750476e-05
+    },
+    {
+      "text": " ",
+      "start": 66.08,
+      "end": 66.6,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00034683887497521937
+    },
+    {
+      "text": "Caso",
+      "start": 66.6,
+      "end": 66.98,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00034683887497521937
+    },
+    {
+      "text": " ",
+      "start": 66.98,
+      "end": 67.04,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.9934315282152966e-05
+    },
+    {
+      "text": "tres:",
+      "start": 67.04,
+      "end": 67.32,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.230507977605157e-05
+    },
+    {
+      "text": " ",
+      "start": 67.32,
+      "end": 67.72,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00041059168870560825
+    },
+    {
+      "text": "simplificar",
+      "start": 67.72,
+      "end": 68.34,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0001922245564029171
+    },
+    {
+      "text": " ",
+      "start": 68.34,
+      "end": 68.38,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "un",
+      "start": 68.38,
+      "end": 68.46,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 68.46,
+      "end": 68.5,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -7.343022298300639e-05
+    },
+    {
+      "text": "reporte",
+      "start": 68.5,
+      "end": 68.9,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -7.343022298300639e-05
+    },
+    {
+      "text": " ",
+      "start": 68.9,
+      "end": 68.92,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": "que",
+      "start": 68.92,
+      "end": 69.02,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": " ",
+      "start": 69.02,
+      "end": 69.06,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.9073468138230965e-06
+    },
+    {
+      "text": "se",
+      "start": 69.06,
+      "end": 69.14,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.9073468138230965e-06
+    },
+    {
+      "text": " ",
+      "start": 69.14,
+      "end": 69.2,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.9073468138230965e-06
+    },
+    {
+      "text": "repite.",
+      "start": 69.2,
+      "end": 69.7,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0609333376773325e-05
+    },
+    {
+      "text": " ",
+      "start": 69.7,
+      "end": 70.0,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": "La",
+      "start": 70.0,
+      "end": 70.08,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": " ",
+      "start": 70.08,
+      "end": 70.14,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.708655978902243e-05
+    },
+    {
+      "text": "gerencia",
+      "start": 70.14,
+      "end": 70.58,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.2500318550555676e-05
+    },
+    {
+      "text": " ",
+      "start": 70.58,
+      "end": 70.62,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.728519782773219e-05
+    },
+    {
+      "text": "pide",
+      "start": 70.64,
+      "end": 71.06,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.728519782773219e-05
+    },
+    {
+      "text": " ",
+      "start": 71.06,
+      "end": 71.12,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.014175907708704472
+    },
+    {
+      "text": "cada",
+      "start": 71.12,
+      "end": 71.34,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.014175907708704472
+    },
+    {
+      "text": " ",
+      "start": 71.34,
+      "end": 71.4,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.4570634852570947e-06
+    },
+    {
+      "text": "mes",
+      "start": 71.4,
+      "end": 71.8,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.4570634852570947e-06
+    },
+    {
+      "text": " ",
+      "start": 71.8,
+      "end": 71.88,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "un",
+      "start": 71.88,
+      "end": 71.96,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 71.96,
+      "end": 72.0,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -9.083335316972807e-05
+    },
+    {
+      "text": "reporte",
+      "start": 72.0,
+      "end": 72.4,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -9.083335316972807e-05
+    },
+    {
+      "text": " ",
+      "start": 72.4,
+      "end": 72.44,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "por",
+      "start": 72.44,
+      "end": 72.56,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 72.56,
+      "end": 72.6,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -9.536738616588991e-07
+    },
+    {
+      "text": "sucursal.",
+      "start": 72.6,
+      "end": 73.14,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -7.324701527977595e-06
+    },
+    {
+      "text": " ",
+      "start": 73.14,
+      "end": 73.48,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "En",
+      "start": 73.48,
+      "end": 73.54,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 73.54,
+      "end": 73.58,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "lugar",
+      "start": 73.6,
+      "end": 73.82,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 73.82,
+      "end": 73.88,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "de",
+      "start": 73.88,
+      "end": 73.96,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 73.96,
+      "end": 73.98,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "que",
+      "start": 73.98,
+      "end": 74.1,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 74.1,
+      "end": 74.14,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.3378044463461265e-05
+    },
+    {
+      "text": "cada",
+      "start": 74.14,
+      "end": 74.34,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.3378044463461265e-05
+    },
+    {
+      "text": " ",
+      "start": 74.34,
+      "end": 74.38,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.9682672902708873e-05
+    },
+    {
+      "text": "persona",
+      "start": 74.38,
+      "end": 74.76,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.9682672902708873e-05
+    },
+    {
+      "text": " ",
+      "start": 74.76,
+      "end": 74.8,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0006403064471669495
+    },
+    {
+      "text": "reescriba",
+      "start": 74.8,
+      "end": 75.24,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0008631349774077535
+    },
+    {
+      "text": " ",
+      "start": 75.24,
+      "end": 75.28,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "el",
+      "start": 75.28,
+      "end": 75.38,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 75.38,
+      "end": 75.44,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0003948624071199447
+    },
+    {
+      "text": "join",
+      "start": 75.44,
+      "end": 75.66,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0003948624071199447
+    },
+    {
+      "text": " ",
+      "start": 75.66,
+      "end": 75.72,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.861018856492592e-06
+    },
+    {
+      "text": "entre",
+      "start": 75.72,
+      "end": 75.92,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.861018856492592e-06
+    },
+    {
+      "text": " ",
+      "start": 75.92,
+      "end": 75.96,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00021050144277978688
+    },
+    {
+      "text": "veh\u00edculos",
+      "start": 75.96,
+      "end": 76.42,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00021050144277978688
+    },
+    {
+      "text": " ",
+      "start": 76.42,
+      "end": 76.46,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "y",
+      "start": 76.46,
+      "end": 76.52,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 76.52,
+      "end": 76.56,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.8265450712060556e-05
+    },
+    {
+      "text": "sucursales,",
+      "start": 76.56,
+      "end": 77.16,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.1849598707884233e-05
+    },
+    {
+      "text": " ",
+      "start": 77.16,
+      "end": 77.52,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.0265558760002023e-06
+    },
+    {
+      "text": "se",
+      "start": 77.52,
+      "end": 77.62,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.0265558760002023e-06
+    },
+    {
+      "text": " ",
+      "start": 77.62,
+      "end": 77.64,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -6.198863957251888e-06
+    },
+    {
+      "text": "guarda",
+      "start": 77.64,
+      "end": 77.88,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -6.198863957251888e-06
+    },
+    {
+      "text": " ",
+      "start": 77.88,
+      "end": 77.92,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.933898824470816e-06
+    },
+    {
+      "text": "como",
+      "start": 77.92,
+      "end": 78.12,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.933898824470816e-06
+    },
+    {
+      "text": " ",
+      "start": 78.12,
+      "end": 78.16,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.2649508537142538e-05
+    },
+    {
+      "text": "vista",
+      "start": 78.16,
+      "end": 78.44,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.2649508537142538e-05
+    },
+    {
+      "text": " ",
+      "start": 78.44,
+      "end": 78.5,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -7.033323527139146e-06
+    },
+    {
+      "text": "una",
+      "start": 78.5,
+      "end": 78.64,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -7.033323527139146e-06
+    },
+    {
+      "text": " ",
+      "start": 78.64,
+      "end": 78.68,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.764281842042692e-05
+    },
+    {
+      "text": "sola",
+      "start": 78.68,
+      "end": 78.88,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.764281842042692e-05
+    },
+    {
+      "text": " ",
+      "start": 78.88,
+      "end": 78.92,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.245195097813848e-06
+    },
+    {
+      "text": "vez",
+      "start": 78.92,
+      "end": 79.12,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.245195097813848e-06
+    },
+    {
+      "text": " ",
+      "start": 79.12,
+      "end": 79.44,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.123234637314454e-05
+    },
+    {
+      "text": "con",
+      "start": 79.44,
+      "end": 79.56,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.123234637314454e-05
+    },
+    {
+      "text": " ",
+      "start": 79.56,
+      "end": 79.6,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -8.344646857949556e-07
+    },
+    {
+      "text": "el",
+      "start": 79.6,
+      "end": 79.7,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -8.344646857949556e-07
+    },
+    {
+      "text": " ",
+      "start": 79.7,
+      "end": 79.74,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.483612312673358e-06
+    },
+    {
+      "text": "nombre",
+      "start": 79.74,
+      "end": 79.96,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.483612312673358e-06
+    },
+    {
+      "text": " ",
+      "start": 79.96,
+      "end": 80.0,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "de",
+      "start": 80.0,
+      "end": 80.06,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 80.06,
+      "end": 80.1,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": "la",
+      "start": 80.1,
+      "end": 80.18,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": " ",
+      "start": 80.18,
+      "end": 80.22,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0728830375228426e-06
+    },
+    {
+      "text": "sucursal,",
+      "start": 80.22,
+      "end": 80.74,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.9350767590585747e-05
+    },
+    {
+      "text": " ",
+      "start": 80.74,
+      "end": 81.1,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": "la",
+      "start": 81.1,
+      "end": 81.2,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": " ",
+      "start": 81.2,
+      "end": 81.26,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.410734163684538e-06
+    },
+    {
+      "text": "marca",
+      "start": 81.26,
+      "end": 81.58,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.410734163684538e-06
+    },
+    {
+      "text": " ",
+      "start": 81.58,
+      "end": 81.6,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "y",
+      "start": 81.6,
+      "end": 81.64,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 81.64,
+      "end": 81.7,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -9.536738616588991e-07
+    },
+    {
+      "text": "el",
+      "start": 81.7,
+      "end": 81.8,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -9.536738616588991e-07
+    },
+    {
+      "text": " ",
+      "start": 81.8,
+      "end": 81.82,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00010430268594063818
+    },
+    {
+      "text": "precio.",
+      "start": 81.82,
+      "end": 82.24,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -8.970884008314377e-05
+    },
+    {
+      "text": " ",
+      "start": 82.24,
+      "end": 82.5,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "A",
+      "start": 82.5,
+      "end": 82.56,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 82.56,
+      "end": 82.6,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": "partir",
+      "start": 82.6,
+      "end": 82.92,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": " ",
+      "start": 82.92,
+      "end": 82.96,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": "de",
+      "start": 82.96,
+      "end": 83.02,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": " ",
+      "start": 83.02,
+      "end": 83.08,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.529942543740617e-06
+    },
+    {
+      "text": "ah\u00ed,",
+      "start": 83.08,
+      "end": 83.22,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.5464684771113753e-06
+    },
+    {
+      "text": " ",
+      "start": 83.22,
+      "end": 83.58,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.145764938177308e-06
+    },
+    {
+      "text": "cualquier",
+      "start": 83.58,
+      "end": 83.9,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.145764938177308e-06
+    },
+    {
+      "text": " ",
+      "start": 83.9,
+      "end": 83.94,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.4450891689630225e-05
+    },
+    {
+      "text": "reporte",
+      "start": 83.96,
+      "end": 84.32,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.4450891689630225e-05
+    },
+    {
+      "text": " ",
+      "start": 84.32,
+      "end": 84.38,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.000125281119835563
+    },
+    {
+      "text": "mensual",
+      "start": 84.38,
+      "end": 84.78,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.000125281119835563
+    },
+    {
+      "text": " ",
+      "start": 84.78,
+      "end": 84.82,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.887569048150908e-06
+    },
+    {
+      "text": "parte",
+      "start": 84.82,
+      "end": 85.08,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.887569048150908e-06
+    },
+    {
+      "text": " ",
+      "start": 85.08,
+      "end": 85.12,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.169585604860913e-05
+    },
+    {
+      "text": "simplemente",
+      "start": 85.12,
+      "end": 85.68,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.169585604860913e-05
+    },
+    {
+      "text": " ",
+      "start": 85.68,
+      "end": 85.72,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.622600959512056e-06
+    },
+    {
+      "text": "de",
+      "start": 85.72,
+      "end": 85.8,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.622600959512056e-06
+    },
+    {
+      "text": " ",
+      "start": 85.8,
+      "end": 85.86,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.03348507732152939
+    },
+    {
+      "text": "select",
+      "start": 85.86,
+      "end": 86.22,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.03348507732152939
+    },
+    {
+      "text": " ",
+      "start": 86.22,
+      "end": 86.28,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.14103344082832336
+    },
+    {
+      "text": "asterisco",
+      "start": 86.28,
+      "end": 86.78,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.07946039312001732
+    },
+    {
+      "text": " ",
+      "start": 86.78,
+      "end": 86.84,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0728830375228426e-06
+    },
+    {
+      "text": "from",
+      "start": 86.84,
+      "end": 87.0,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0728830375228426e-06
+    },
+    {
+      "text": " ",
+      "start": 87.0,
+      "end": 87.06,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -8.67805938469246e-05
+    },
+    {
+      "text": "esa",
+      "start": 87.06,
+      "end": 87.24,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -8.67805938469246e-05
+    },
+    {
+      "text": " ",
+      "start": 87.24,
+      "end": 87.28,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5139465176616795e-05
+    },
+    {
+      "text": "vista",
+      "start": 87.28,
+      "end": 87.84,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5139465176616795e-05
+    },
+    {
+      "text": " ",
+      "start": 87.84,
+      "end": 87.92,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.023246144875884056
+    },
+    {
+      "text": "sin",
+      "start": 87.92,
+      "end": 88.06,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.023246144875884056
+    },
+    {
+      "text": " ",
+      "start": 88.06,
+      "end": 88.1,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -9.07141511561349e-05
+    },
+    {
+      "text": "reconstruir",
+      "start": 88.1,
+      "end": 88.7,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -7.467583129089854e-05
+    },
+    {
+      "text": " ",
+      "start": 88.7,
+      "end": 88.74,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "el",
+      "start": 88.74,
+      "end": 88.84,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 88.84,
+      "end": 88.88,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.829164365422912e-05
+    },
+    {
+      "text": "cruce.",
+      "start": 88.88,
+      "end": 89.32,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.9503449316810777e-05
+    },
+    {
+      "text": " ",
+      "start": 89.32,
+      "end": 89.78,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.766942609217949e-05
+    },
+    {
+      "text": "Resumamos",
+      "start": 89.78,
+      "end": 90.34,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5179074226681325e-05
+    },
+    {
+      "text": " ",
+      "start": 90.34,
+      "end": 90.4,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "los",
+      "start": 90.4,
+      "end": 90.56,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 90.56,
+      "end": 90.62,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.125986263010418e-06
+    },
+    {
+      "text": "tres",
+      "start": 90.62,
+      "end": 90.84,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.125986263010418e-06
+    },
+    {
+      "text": " ",
+      "start": 90.84,
+      "end": 90.9,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.4305104514278355e-06
+    },
+    {
+      "text": "casos.",
+      "start": 90.9,
+      "end": 91.32,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -9.397462899111511e-06
+    },
+    {
+      "text": " ",
+      "start": 91.32,
+      "end": 91.84,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.9073468138230965e-06
+    },
+    {
+      "text": "La",
+      "start": 91.84,
+      "end": 91.92,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.9073468138230965e-06
+    },
+    {
+      "text": " ",
+      "start": 91.92,
+      "end": 91.96,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.7523612768854946e-05
+    },
+    {
+      "text": "vista",
+      "start": 91.96,
+      "end": 92.22,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.7523612768854946e-05
+    },
+    {
+      "text": " ",
+      "start": 92.22,
+      "end": 92.24,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": "de",
+      "start": 92.24,
+      "end": 92.3,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": " ",
+      "start": 92.3,
+      "end": 92.34,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -7.581423415103927e-05
+    },
+    {
+      "text": "historial",
+      "start": 92.34,
+      "end": 92.74,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -7.581423415103927e-05
+    },
+    {
+      "text": " ",
+      "start": 92.74,
+      "end": 92.78,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": "de",
+      "start": 92.78,
+      "end": 92.84,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": " ",
+      "start": 92.84,
+      "end": 92.9,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.7404405298293568e-05
+    },
+    {
+      "text": "ventas",
+      "start": 92.9,
+      "end": 93.18,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.7404405298293568e-05
+    },
+    {
+      "text": " ",
+      "start": 93.18,
+      "end": 93.26,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.9788545614574105e-05
+    },
+    {
+      "text": "oculta",
+      "start": 93.26,
+      "end": 93.6,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.3271868738229387e-05
+    },
+    {
+      "text": " ",
+      "start": 93.6,
+      "end": 93.64,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.124556289752945e-05
+    },
+    {
+      "text": "columnas",
+      "start": 93.64,
+      "end": 94.06,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.124556289752945e-05
+    },
+    {
+      "text": " ",
+      "start": 94.06,
+      "end": 94.12,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0002623452164698392
+    },
+    {
+      "text": "internas.",
+      "start": 94.12,
+      "end": 94.72,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.000275520229479298
+    },
+    {
+      "text": " ",
+      "start": 94.72,
+      "end": 95.08,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": "La",
+      "start": 95.08,
+      "end": 95.16,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": " ",
+      "start": 95.16,
+      "end": 95.2,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3364747903542593e-05
+    },
+    {
+      "text": "vista",
+      "start": 95.2,
+      "end": 95.44,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3364747903542593e-05
+    },
+    {
+      "text": " ",
+      "start": 95.44,
+      "end": 95.48,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "de",
+      "start": 95.48,
+      "end": 95.56,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 95.56,
+      "end": 95.6,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.9788545614574105e-05
+    },
+    {
+      "text": "ventas",
+      "start": 95.6,
+      "end": 95.9,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.9788545614574105e-05
+    },
+    {
+      "text": " ",
+      "start": 95.9,
+      "end": 95.94,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "de",
+      "start": 95.94,
+      "end": 96.0,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 96.0,
+      "end": 96.04,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.483612312673358e-06
+    },
+    {
+      "text": "la",
+      "start": 96.04,
+      "end": 96.14,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.483612312673358e-06
+    },
+    {
+      "text": " ",
+      "start": 96.14,
+      "end": 96.18,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -8.344646857949556e-07
+    },
+    {
+      "text": "sucursal",
+      "start": 96.18,
+      "end": 96.68,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.9354609438314583e-05
+    },
+    {
+      "text": " ",
+      "start": 96.68,
+      "end": 96.74,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0008543655276298523
+    },
+    {
+      "text": "centro",
+      "start": 96.74,
+      "end": 97.02,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0008543655276298523
+    },
+    {
+      "text": " ",
+      "start": 97.02,
+      "end": 97.08,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -8.940656698541716e-06
+    },
+    {
+      "text": "oculta",
+      "start": 97.08,
+      "end": 97.46,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1960591412692642e-05
+    },
+    {
+      "text": " ",
+      "start": 97.46,
+      "end": 97.52,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5139465176616795e-05
+    },
+    {
+      "text": "filas",
+      "start": 97.52,
+      "end": 97.8,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5139465176616795e-05
+    },
+    {
+      "text": " ",
+      "start": 97.8,
+      "end": 97.84,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "de",
+      "start": 97.84,
+      "end": 97.9,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 97.9,
+      "end": 97.98,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -7.724463648628443e-05
+    },
+    {
+      "text": "otras",
+      "start": 97.98,
+      "end": 98.16,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -7.724463648628443e-05
+    },
+    {
+      "text": " ",
+      "start": 98.16,
+      "end": 98.2,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.0874729418428615e-05
+    },
+    {
+      "text": "sucursales",
+      "start": 98.2,
+      "end": 98.84,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.66784256155006e-05
+    },
+    {
+      "text": " ",
+      "start": 98.84,
+      "end": 99.22,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.023620061576366425
+    },
+    {
+      "text": "y",
+      "start": 99.22,
+      "end": 99.28,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.023620061576366425
+    },
+    {
+      "text": " ",
+      "start": 99.28,
+      "end": 99.32,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": "la",
+      "start": 99.32,
+      "end": 99.42,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": " ",
+      "start": 99.42,
+      "end": 99.46,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.1457441107486375e-05
+    },
+    {
+      "text": "vista",
+      "start": 99.46,
+      "end": 99.7,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.1457441107486375e-05
+    },
+    {
+      "text": " ",
+      "start": 99.7,
+      "end": 99.74,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.50339189733495e-06
+    },
+    {
+      "text": "de",
+      "start": 99.74,
+      "end": 99.82,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.50339189733495e-06
+    },
+    {
+      "text": " ",
+      "start": 99.82,
+      "end": 99.86,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -9.298280929215252e-06
+    },
+    {
+      "text": "resumen",
+      "start": 99.86,
+      "end": 100.26,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -9.298280929215252e-06
+    },
+    {
+      "text": " ",
+      "start": 100.26,
+      "end": 100.3,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0728830375228426e-06
+    },
+    {
+      "text": "por",
+      "start": 100.3,
+      "end": 100.4,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0728830375228426e-06
+    },
+    {
+      "text": " ",
+      "start": 100.4,
+      "end": 100.44,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841830625315197e-06
+    },
+    {
+      "text": "sucursal",
+      "start": 100.44,
+      "end": 101.0,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.734066825700211e-05
+    },
+    {
+      "text": " ",
+      "start": 101.0,
+      "end": 101.08,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00010048838157672435
+    },
+    {
+      "text": "evita",
+      "start": 101.08,
+      "end": 101.34,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00010048838157672435
+    },
+    {
+      "text": " ",
+      "start": 101.34,
+      "end": 101.38,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00016735584358684719
+    },
+    {
+      "text": "repetir",
+      "start": 101.4,
+      "end": 101.74,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00016735584358684719
+    },
+    {
+      "text": " ",
+      "start": 101.74,
+      "end": 101.8,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -8.583032467868179e-06
+    },
+    {
+      "text": "un",
+      "start": 101.8,
+      "end": 101.9,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -8.583032467868179e-06
+    },
+    {
+      "text": " ",
+      "start": 101.9,
+      "end": 101.96,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.60137271147687e-05
+    },
+    {
+      "text": "join",
+      "start": 101.96,
+      "end": 102.16,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.60137271147687e-05
+    },
+    {
+      "text": " ",
+      "start": 102.16,
+      "end": 102.2,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -6.97350042173639e-05
+    },
+    {
+      "text": "usado",
+      "start": 102.2,
+      "end": 102.48,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -6.97350042173639e-05
+    },
+    {
+      "text": " ",
+      "start": 102.48,
+      "end": 102.52,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "en",
+      "start": 102.52,
+      "end": 102.58,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 102.58,
+      "end": 102.64,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.589452510117553e-05
+    },
+    {
+      "text": "varios",
+      "start": 102.64,
+      "end": 102.92,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.589452510117553e-05
+    },
+    {
+      "text": " ",
+      "start": 102.92,
+      "end": 102.96,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0006623458466492593
+    },
+    {
+      "text": "reportes.",
+      "start": 102.96,
+      "end": 103.54,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0004422394150020005
+    },
+    {
+      "text": " ",
+      "start": 103.54,
+      "end": 103.96,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -7.986990567587782e-06
+    },
+    {
+      "text": "Los",
+      "start": 103.96,
+      "end": 104.1,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -7.986990567587782e-06
+    },
+    {
+      "text": " ",
+      "start": 104.1,
+      "end": 104.14,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.2186455882765586e-06
+    },
+    {
+      "text": "dos",
+      "start": 104.14,
+      "end": 104.28,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.2186455882765586e-06
+    },
+    {
+      "text": " ",
+      "start": 104.28,
+      "end": 104.32,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00032074074260890484
+    },
+    {
+      "text": "primeros",
+      "start": 104.32,
+      "end": 104.68,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00032074074260890484
+    },
+    {
+      "text": " ",
+      "start": 104.68,
+      "end": 104.72,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0728830375228426e-06
+    },
+    {
+      "text": "son",
+      "start": 104.72,
+      "end": 104.88,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0728830375228426e-06
+    },
+    {
+      "text": " ",
+      "start": 104.88,
+      "end": 104.92,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -6.318072337307967e-06
+    },
+    {
+      "text": "casos",
+      "start": 104.92,
+      "end": 105.18,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -6.318072337307967e-06
+    },
+    {
+      "text": " ",
+      "start": 105.18,
+      "end": 105.22,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": "de",
+      "start": 105.22,
+      "end": 105.28,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": " ",
+      "start": 105.28,
+      "end": 105.34,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920922133867862e-06
+    },
+    {
+      "text": "seguridad,",
+      "start": 105.34,
+      "end": 105.86,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.372255789850897e-06
+    },
+    {
+      "text": " ",
+      "start": 105.86,
+      "end": 106.28,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920922133867862e-06
+    },
+    {
+      "text": "el",
+      "start": 106.28,
+      "end": 106.38,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920922133867862e-06
+    },
+    {
+      "text": " ",
+      "start": 106.38,
+      "end": 106.42,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.2291887944447808e-05
+    },
+    {
+      "text": "tercero,",
+      "start": 106.42,
+      "end": 106.82,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00477468200574549
+    },
+    {
+      "text": " ",
+      "start": 106.82,
+      "end": 107.06,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "de",
+      "start": 107.06,
+      "end": 107.12,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 107.12,
+      "end": 107.18,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.585470999998506e-05
+    },
+    {
+      "text": "simplificaci\u00f3n.",
+      "start": 107.18,
+      "end": 108.06,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.2095692485066441e-05
+    },
+    {
+      "text": " ",
+      "start": 108.06,
+      "end": 108.52,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "Y",
+      "start": 108.52,
+      "end": 108.58,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 108.58,
+      "end": 108.62,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.9802276912960224e-06
+    },
+    {
+      "text": "una",
+      "start": 108.62,
+      "end": 108.78,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.9802276912960224e-06
+    },
+    {
+      "text": " ",
+      "start": 108.78,
+      "end": 108.8,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00028534632292576134
+    },
+    {
+      "text": "buena",
+      "start": 108.8,
+      "end": 109.06,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00028534632292576134
+    },
+    {
+      "text": " ",
+      "start": 109.06,
+      "end": 109.1,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -9.512448741588742e-05
+    },
+    {
+      "text": "pr\u00e1ctica:",
+      "start": 109.1,
+      "end": 109.56,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -8.58663943290594e-05
+    },
+    {
+      "text": " ",
+      "start": 109.56,
+      "end": 110.0,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5020257706055418e-05
+    },
+    {
+      "text": "antes",
+      "start": 110.0,
+      "end": 110.24,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5020257706055418e-05
+    },
+    {
+      "text": " ",
+      "start": 110.24,
+      "end": 110.26,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "de",
+      "start": 110.26,
+      "end": 110.34,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 110.34,
+      "end": 110.38,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -8.344646857949556e-07
+    },
+    {
+      "text": "dar",
+      "start": 110.38,
+      "end": 110.48,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -8.344646857949556e-07
+    },
+    {
+      "text": " ",
+      "start": 110.48,
+      "end": 110.54,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00019226610311307013
+    },
+    {
+      "text": "acceso",
+      "start": 110.54,
+      "end": 110.88,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00019226610311307013
+    },
+    {
+      "text": " ",
+      "start": 110.88,
+      "end": 110.92,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.074220174108632e-05
+    },
+    {
+      "text": "directo",
+      "start": 110.92,
+      "end": 111.28,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.074220174108632e-05
+    },
+    {
+      "text": " ",
+      "start": 111.28,
+      "end": 111.32,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": "a",
+      "start": 111.32,
+      "end": 111.36,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": " ",
+      "start": 111.36,
+      "end": 111.4,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.50339189733495e-06
+    },
+    {
+      "text": "una",
+      "start": 111.4,
+      "end": 111.56,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.50339189733495e-06
+    },
+    {
+      "text": " ",
+      "start": 111.56,
+      "end": 111.6,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -7.009260298218578e-05
+    },
+    {
+      "text": "tabla",
+      "start": 111.6,
+      "end": 111.84,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -7.009260298218578e-05
+    },
+    {
+      "text": " ",
+      "start": 111.84,
+      "end": 111.88,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.8636207793606445e-05
+    },
+    {
+      "text": "completa,",
+      "start": 111.88,
+      "end": 112.32,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.4238836380827706e-05
+    },
+    {
+      "text": " ",
+      "start": 112.32,
+      "end": 112.66,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.792098479811102e-05
+    },
+    {
+      "text": "preg\u00fantate",
+      "start": 112.66,
+      "end": 113.18,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.7073090106787275e-05
+    },
+    {
+      "text": " ",
+      "start": 113.18,
+      "end": 113.22,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "si",
+      "start": 113.22,
+      "end": 113.3,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 113.3,
+      "end": 113.34,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841830625315197e-06
+    },
+    {
+      "text": "esa",
+      "start": 113.34,
+      "end": 113.52,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841830625315197e-06
+    },
+    {
+      "text": " ",
+      "start": 113.52,
+      "end": 113.56,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.2186455882765586e-06
+    },
+    {
+      "text": "persona",
+      "start": 113.56,
+      "end": 113.9,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.2186455882765586e-06
+    },
+    {
+      "text": " ",
+      "start": 113.9,
+      "end": 113.94,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.1709168979432434e-05
+    },
+    {
+      "text": "necesita",
+      "start": 113.94,
+      "end": 114.38,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.1709168979432434e-05
+    },
+    {
+      "text": " ",
+      "start": 114.38,
+      "end": 114.42,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "ver",
+      "start": 114.42,
+      "end": 114.64,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 114.64,
+      "end": 114.68,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.2278481335670222e-05
+    },
+    {
+      "text": "todas",
+      "start": 114.68,
+      "end": 114.96,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.2278481335670222e-05
+    },
+    {
+      "text": " ",
+      "start": 114.96,
+      "end": 115.0,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -7.152555099310121e-07
+    },
+    {
+      "text": "las",
+      "start": 115.0,
+      "end": 115.14,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -7.152555099310121e-07
+    },
+    {
+      "text": " ",
+      "start": 115.14,
+      "end": 115.16,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.1020273531321436e-05
+    },
+    {
+      "text": "columnas",
+      "start": 115.16,
+      "end": 115.7,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.1020273531321436e-05
+    },
+    {
+      "text": " ",
+      "start": 115.7,
+      "end": 115.74,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "y",
+      "start": 115.74,
+      "end": 115.88,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 115.88,
+      "end": 115.94,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.2159273865108844e-05
+    },
+    {
+      "text": "todas",
+      "start": 115.94,
+      "end": 116.22,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.2159273865108844e-05
+    },
+    {
+      "text": " ",
+      "start": 116.22,
+      "end": 116.28,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -9.536738616588991e-07
+    },
+    {
+      "text": "las",
+      "start": 116.28,
+      "end": 116.42,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -9.536738616588991e-07
+    },
+    {
+      "text": " ",
+      "start": 116.42,
+      "end": 116.46,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -6.556489552167477e-06
+    },
+    {
+      "text": "filas.",
+      "start": 116.46,
+      "end": 116.86,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.900841453391574e-06
+    },
+    {
+      "text": " ",
+      "start": 116.86,
+      "end": 117.26,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0728830375228426e-06
+    },
+    {
+      "text": "Si",
+      "start": 117.26,
+      "end": 117.34,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.0728830375228426e-06
+    },
+    {
+      "text": " ",
+      "start": 117.34,
+      "end": 117.4,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "la",
+      "start": 117.4,
+      "end": 117.48,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 117.48,
+      "end": 117.52,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -7.510157047363464e-06
+    },
+    {
+      "text": "respuesta",
+      "start": 117.52,
+      "end": 118.0,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -7.510157047363464e-06
+    },
+    {
+      "text": " ",
+      "start": 118.0,
+      "end": 118.02,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "es",
+      "start": 118.02,
+      "end": 118.14,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 118.14,
+      "end": 118.2,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": "no,",
+      "start": 118.2,
+      "end": 118.3,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.589457004532354e-07
+    },
+    {
+      "text": " ",
+      "start": 118.3,
+      "end": 118.66,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.0531076592742465e-06
+    },
+    {
+      "text": "una",
+      "start": 118.66,
+      "end": 118.8,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.0531076592742465e-06
+    },
+    {
+      "text": " ",
+      "start": 118.8,
+      "end": 118.84,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5616295058862306e-05
+    },
+    {
+      "text": "vista",
+      "start": 118.84,
+      "end": 119.1,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5616295058862306e-05
+    },
+    {
+      "text": " ",
+      "start": 119.1,
+      "end": 119.14,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920922133867862e-06
+    },
+    {
+      "text": "bien",
+      "start": 119.14,
+      "end": 119.3,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920922133867862e-06
+    },
+    {
+      "text": " ",
+      "start": 119.3,
+      "end": 119.34,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00010513706365600228
+    },
+    {
+      "text": "dise\u00f1ada",
+      "start": 119.34,
+      "end": 119.84,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00010513706365600228
+    },
+    {
+      "text": " ",
+      "start": 119.84,
+      "end": 119.88,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.172316494077677e-06
+    },
+    {
+      "text": "suele",
+      "start": 119.9,
+      "end": 120.1,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.172316494077677e-06
+    },
+    {
+      "text": " ",
+      "start": 120.1,
+      "end": 120.16,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.364403477869928e-06
+    },
+    {
+      "text": "ser",
+      "start": 120.16,
+      "end": 120.32,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.364403477869928e-06
+    },
+    {
+      "text": " ",
+      "start": 120.32,
+      "end": 120.4,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -6.556489552167477e-06
+    },
+    {
+      "text": "m\u00e1s",
+      "start": 120.4,
+      "end": 120.54,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -6.556489552167477e-06
+    },
+    {
+      "text": " ",
+      "start": 120.54,
+      "end": 120.56,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.2186455882765586e-06
+    },
+    {
+      "text": "segura",
+      "start": 120.56,
+      "end": 120.9,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.2186455882765586e-06
+    },
+    {
+      "text": " ",
+      "start": 120.9,
+      "end": 120.92,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "y",
+      "start": 120.92,
+      "end": 120.98,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 120.98,
+      "end": 121.04,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.933898824470816e-06
+    },
+    {
+      "text": "m\u00e1s",
+      "start": 121.04,
+      "end": 121.18,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.933898824470816e-06
+    },
+    {
+      "text": " ",
+      "start": 121.18,
+      "end": 121.24,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5497195136049413e-06
+    },
+    {
+      "text": "simple",
+      "start": 121.24,
+      "end": 121.52,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.5497195136049413e-06
+    },
+    {
+      "text": " ",
+      "start": 121.52,
+      "end": 121.56,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "que",
+      "start": 121.56,
+      "end": 121.64,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 121.64,
+      "end": 121.68,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00027807659353129566
+    },
+    {
+      "text": "gestionar",
+      "start": 121.68,
+      "end": 122.12,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00027807659353129566
+    },
+    {
+      "text": " ",
+      "start": 122.12,
+      "end": 122.16,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00017569905321579427
+    },
+    {
+      "text": "permisos",
+      "start": 122.16,
+      "end": 122.62,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00017569905321579427
+    },
+    {
+      "text": " ",
+      "start": 122.62,
+      "end": 122.66,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0003480305604171008
+    },
+    {
+      "text": "columna",
+      "start": 122.66,
+      "end": 123.06,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0003480305604171008
+    },
+    {
+      "text": " ",
+      "start": 123.06,
+      "end": 123.1,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": "por",
+      "start": 123.1,
+      "end": 123.22,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.3841855067985307e-07
+    },
+    {
+      "text": " ",
+      "start": 123.22,
+      "end": 123.26,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00011514954530866817
+    },
+    {
+      "text": "columna.",
+      "start": 123.26,
+      "end": 123.7,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00010087506137779201
+    },
+    {
+      "text": " ",
+      "start": 123.7,
+      "end": 124.18,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": "Con",
+      "start": 124.18,
+      "end": 124.3,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": " ",
+      "start": 124.3,
+      "end": 124.36,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -5.125986263010418e-06
+    },
+    {
+      "text": "esto",
+      "start": 124.38,
+      "end": 124.58,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -5.125986263010418e-06
+    },
+    {
+      "text": " ",
+      "start": 124.58,
+      "end": 124.62,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00037853704998269677
+    },
+    {
+      "text": "cerramos",
+      "start": 124.62,
+      "end": 125.04,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00017853267354439595
+    },
+    {
+      "text": " ",
+      "start": 125.04,
+      "end": 125.08,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "la",
+      "start": 125.08,
+      "end": 125.16,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 125.16,
+      "end": 125.2,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.0517112463712692e-05
+    },
+    {
+      "text": "lecci\u00f3n",
+      "start": 125.2,
+      "end": 125.56,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -9.40037060510284e-06
+    },
+    {
+      "text": " ",
+      "start": 125.56,
+      "end": 125.58,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "de",
+      "start": 125.58,
+      "end": 125.66,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 125.66,
+      "end": 125.72,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0006322053959593177
+    },
+    {
+      "text": "vistas.",
+      "start": 125.72,
+      "end": 126.22,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0005424523249400538
+    },
+    {
+      "text": " ",
+      "start": 126.22,
+      "end": 126.6,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "En",
+      "start": 126.6,
+      "end": 126.66,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 126.66,
+      "end": 126.7,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": "la",
+      "start": 126.7,
+      "end": 126.78,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.1920928244535389e-07
+    },
+    {
+      "text": " ",
+      "start": 126.78,
+      "end": 126.82,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -6.16293036728166e-05
+    },
+    {
+      "text": "siguiente",
+      "start": 126.82,
+      "end": 127.18,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -6.16293036728166e-05
+    },
+    {
+      "text": " ",
+      "start": 127.18,
+      "end": 127.22,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.109982233378105e-05
+    },
+    {
+      "text": "lecci\u00f3n",
+      "start": 127.22,
+      "end": 127.58,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -8.412702559975774e-06
+    },
+    {
+      "text": " ",
+      "start": 127.58,
+      "end": 127.62,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0016642066184431314
+    },
+    {
+      "text": "conocer\u00e1s",
+      "start": 127.62,
+      "end": 128.1,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00129562799672082
+    },
+    {
+      "text": " ",
+      "start": 128.1,
+      "end": 128.18,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -2.002696055569686e-05
+    },
+    {
+      "text": "otro",
+      "start": 128.18,
+      "end": 128.32,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -2.002696055569686e-05
+    },
+    {
+      "text": " ",
+      "start": 128.32,
+      "end": 128.36,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.3112935448589269e-05
+    },
+    {
+      "text": "objeto",
+      "start": 128.36,
+      "end": 128.78,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.3112935448589269e-05
+    },
+    {
+      "text": " ",
+      "start": 128.78,
+      "end": 128.86,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -1.6689286894688848e-06
+    },
+    {
+      "text": "muy",
+      "start": 128.86,
+      "end": 129.039,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -1.6689286894688848e-06
+    },
+    {
+      "text": " ",
+      "start": 129.039,
+      "end": 129.1,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -6.6756979322235566e-06
+    },
+    {
+      "text": "\u00fatil:",
+      "start": 129.1,
+      "end": 129.36,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -9.036012124852278e-06
+    },
+    {
+      "text": " ",
+      "start": 129.36,
+      "end": 129.74,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": "los",
+      "start": 129.74,
+      "end": 129.86,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -4.768370445162873e-07
+    },
+    {
+      "text": " ",
+      "start": 129.86,
+      "end": 129.9,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0003331344632897526
+    },
+    {
+      "text": "procedimientos",
+      "start": 129.9,
+      "end": 130.56,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0003331344632897526
+    },
+    {
+      "text": " ",
+      "start": 130.56,
+      "end": 130.6,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00017474555352237076
+    },
+    {
+      "text": "almacenados",
+      "start": 130.6,
+      "end": 131.28,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.0001114184599786809
+    },
+    {
+      "text": " ",
+      "start": 131.28,
+      "end": 131.32,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": "y",
+      "start": 131.32,
+      "end": 131.36,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": 0.0
+    },
+    {
+      "text": " ",
+      "start": 131.36,
+      "end": 131.4,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": "las",
+      "start": 131.4,
+      "end": 131.54,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -3.576278118089249e-07
+    },
+    {
+      "text": " ",
+      "start": 131.54,
+      "end": 131.58,
+      "type": "spacing",
+      "speaker_id": "speaker_0",
+      "logprob": -0.00019596086349338293
+    },
+    {
+      "text": "funciones.",
+      "start": 131.58,
+      "end": 132.18,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "logprob": -0.057770389912184326
+    }
+  ],
+  "transcription_id": "emQffLXgmZe6SkgEUdOp",
+  "audio_duration_secs": 132.24
+}

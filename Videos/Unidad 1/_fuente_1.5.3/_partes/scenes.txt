@@ -1,0 +1,108 @@
+      <!-- ================= ESCENA 1 · Gancho ================= -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 1.5.3 · Segunda forma normal</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Un problema más <em>sutil</em></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="a1" style="font-size:40px">✓ un valor por celda (1FN)</span>
+            <span class="chip" id="a2" style="font-size:40px">¿ya está lista? todavía no necesariamente</span>
+            <span class="chip fill" id="a3" style="font-size:42px">una columna depende solo de una parte de la clave</span>
+            <div class="card" id="a4" style="width:1100px;align-items:center;text-align:center"><div class="k">nos vamos a la</div><div class="ti serif">Segunda forma normal · 2FN</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 2 · Definición ================= -->
+      <section class="scene" id="s2"><div class="pad">
+        <div>
+          <div class="h1" id="s2-h">La <em>2FN</em> en una frase</div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="c1"><b>1</b><span>La tabla ya cumple la 1FN</span></div>
+            <div class="stp" id="c2"><b>2</b><span>Cada columna no clave depende de la clave completa</span></div>
+            <div class="tags"><span class="chip" id="c3">solo aplica con clave primaria compuesta</span></div>
+            <div class="tags"><span class="chip" id="c4">compuesta = formada por varias columnas</span><span class="chip fill" id="c5">dependencia parcial: hay que eliminarla</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 3 · Ejemplo ================= -->
+      <section class="scene" id="s3"><div class="pad">
+        <div>
+          <div class="h1" id="s3-h">Detalle de <em>venta</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" id="dv">
+              <div class="tr th" id="v0"><span class="pkc">id_venta ·PK</span><span class="pkc">id_vehiculo ·PK</span><span>modelo</span><span>cantidad</span></div>
+              <div class="tr" id="v1"><span>1</span><span>1</span><span>Corolla</span><span>1</span></div>
+              <div class="tr" id="v2"><span>1</span><span>7</span><span>Sentra</span><span>2</span></div>
+              <div class="tr" id="v3"><span>2</span><span>1</span><span>Corolla</span><span>1</span></div>
+            </div>
+            <div class="tags"><span class="chip fill" id="v4">clave compuesta: número de venta + número de vehículo</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 4 · Dependencia parcial ================= -->
+      <section class="scene" id="s4"><div class="pad">
+        <div>
+          <div class="h1" id="s4-h">¿De qué <em>depende</em> el modelo?</div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div id="dep">
+              <svg width="1500" height="300" viewBox="0 0 1500 300">
+                <path class="ln dash" id="la" pathLength="1" d="M420 55 L1080 145" />
+                <path class="ln" id="lb" pathLength="1" d="M420 245 L1080 155" />
+              </svg>
+              <div class="db" id="b1" style="left:0;top:5px;border-style:dashed;color:#9fbdd6">id_venta</div>
+              <div class="db" id="b2" style="left:0;top:195px;border-color:#4fb3ea;color:#4fb3ea">id_vehiculo</div>
+              <div class="db" id="b3" style="left:1080px;top:100px">modelo</div>
+              <div id="dashx" class="serif">✕</div>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="q1">el modelo del vehículo 1 siempre es Corolla</span><span class="chip fill" id="q2">dependencia parcial</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="q3">el dato se repite y puede volverse inconsistente</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 5 · Solución ================= -->
+      <section class="scene" id="s5"><div class="pad">
+        <div>
+          <div class="h1" id="s5-h">Su propia <em>tabla</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="two">
+              <div class="card box" id="r1"><div class="tt">vehiculos</div>
+                <div class="fr"><span>id_vehiculo</span><b>PK</b></div><div class="fr" id="mr" style="background:transparent"><span>modelo</span></div></div>
+              <div class="card box" id="r2"><div class="tt">detalle_venta</div>
+                <div class="fr"><span>id_venta</span><b>PK</b></div><div class="fr"><span>id_vehiculo</span><b>PK</b></div><div class="fr" id="cr"><span>cantidad</span></div></div>
+            </div>
+            <div class="tags"><span class="chip fill" id="r3">la cantidad sí depende de toda la clave</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 6 · Regla práctica ================= -->
+      <section class="scene" id="s6"><div class="pad">
+        <div>
+          <div class="h1" id="s6-h">Regla <em>práctica</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1450px"><div class="k">si la clave es compuesta</div><div class="ti serif" style="font-size:46px">y una columna depende solo de una parte de la clave</div></div>
+            <div class="card" id="g2" style="width:1450px"><div class="k">entonces está en el lugar equivocado</div><div class="ti serif" style="font-size:46px">Muévela a la tabla donde esa parte es la clave completa</div></div>
+            <div class="tags"><span class="chip" id="g3">igual en MySQL, SQL Server y Oracle</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 7 · Puente ================= -->
+      <section class="scene" id="s7"><div class="pad">
+        <div class="eyebrow" id="s7-eyebrow">Siguiente tema</div>
+        <div class="h1" id="s7-h" style="font-size:124px">Tercera forma <em>normal</em></div>
+        <span class="chip fill" id="s7-c" style="font-size:44px;align-self:flex-start">otro tipo de dependencia</span>
+      </div></section>

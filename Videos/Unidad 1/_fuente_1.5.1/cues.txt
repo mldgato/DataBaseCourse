@@ -1,0 +1,47 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.20-   4.24  Ya sabes repartir la información en varias tablas y relacionarlas con claves.
+   5.06-   8.82  Pero ¿cómo saber si un diseño está realmente bien hecho?
+   9.72-  11.64  Hoy empezamos una nueva lección:
+  12.24-  13.26  la normalización.
+  14.06-  16.80  Y lo primero es entender por qué hace falta.
+  17.66-  29.58  La normalización es el proceso de organizar las tablas de una base de datos para reducir la redundancia, es decir, los datos repetidos, y evitar los problemas que esa repetición provoca.
+  30.28-  34.92  En el fondo, es lo que ya venías haciendo al separar la información en tablas relacionadas.
+  35.84-  38.20  Ahora le pondremos reglas precisas.
+  38.98-  39.80  Veamos el problema.
+  40.42-  50.16  Imagina que Autoprisma registra todas sus ventas en una sola tabla, que repite en cada fila los datos del cliente, del vehículo y de la sucursal.
+  50.86-  52.28  Tenemos la venta uno:
+  52.80-  59.96  la cliente María Gómez, con su correo electrónico, compró un Corolla en la sucursal centro de la ciudad de Guatemala.
+  60.78-  61.46  La venta dos:
+  62.12-  68.08  la misma María Gómez, con el mismo correo, compra una Hilux en la misma sucursal centro.
+  68.92-  69.70  Y la venta tres:
+  70.42-  74.64  Luis Toc compra un Civic en la sucursal norte, en Quetzaltenango.
+  75.40-  80.52  Fíjate, los datos de María y los de la sucursal centro se repiten en varias filas.
+  81.24-  85.82  Esa redundancia es la raíz de tres problemas llamados anomalías.
+  86.82-  89.22  La primera es la anomalía de actualización.
+  89.94-  93.74  Si María cambia de correo, hay que corregirlo en todas sus filas.
+  94.32-  96.88  Si se te olvida una, la tabla se contradice.
+  97.46- 102.44  El mismo cliente aparece con dos correos distintos y ya no sabes cuál es el verdadero.
+ 103.34- 105.56  La segunda es la anomalía de inserción.
+ 106.34- 113.12  No puedes registrar un vehículo nuevo en el inventario hasta que se venda, porque la fila solo existe cuando hay una venta.
+ 113.78- 116.96  Datos que deberían existir por sí solos quedan atrapados.
+ 117.88- 120.20  Y la tercera es la anomalía de borrado.
+ 120.90- 126.92  Si borras la única venta de un cliente, pierdes también sus datos de contacto, aunque siga siendo cliente.
+ 127.62- 130.46  Borrar una cosa elimina sin querer otra.
+ 131.36- 136.38  Piensa en una hoja de cálculo donde reescribes el nombre y el teléfono de tu médico en cada cita.
+ 137.24- 141.34  Si el médico cambia de teléfono, tienes que corregir decenas de filas.
+ 142.00- 145.00  Y si borras la última cita, pierdes su contacto.
+ 145.90- 149.60  Organizar la información en fichas separadas resuelve todo eso.
+ 150.30- 151.24  Esa es la solución:
+ 151.92- 157.94  separar la información en tablas relacionadas por claves, de modo que cada hecho se guarde una sola vez.
+ 158.82- 163.64  La normalización nos dice cómo hacerlo por pasos, llamados formas normales:
+ 164.34- 166.82  la primera, la segunda y la tercera.
+ 167.64- 169.52  Se aplican siempre en ese orden.
+ 170.06- 175.12  Primero, la primera forma normal, luego la segunda y por último, la tercera.
+ 175.84- 184.42  Y estas ideas son las mismas en MySQL, SQL Server y Oracle, porque son principios de diseño, no de un motor en particular.
+ 185.30- 189.48  En el siguiente tema veremos la primera forma normal con su regla de oro:
+ 190.24- 191.72  un solo valor por celda.
+
+## Palabras (inicio:palabra)
+0.2:Ya 0.4:sabes 0.7:repartir 1.2:la 1.2:información 1.8:en 1.9:varias 2.3:tablas 2.9:y 3.0:relacionarlas 3.7:con 3.9:claves. 5.1:Pero 5.9:¿cómo 6.2:saber 6.6:si 6.7:un 6.8:diseño 7.4:está 7.8:realmente 8.4:bien 8.6:hecho? 9.7:Hoy 9.9:empezamos 10.8:una 11.0:nueva 11.3:lección: 12.2:la 12.5:normalización. 14.1:Y 14.1:lo 14.2:primero 15.0:es 15.1:entender 15.8:por 16.0:qué 16.1:hace 16.4:falta. 17.7:La 17.8:normalización 18.5:es 18.6:el 18.8:proceso 19.2:de 19.3:organizar 19.9:las 20.1:tablas 20.4:de 20.5:una 20.7:base 21.0:de 21.1:datos 21.7:para 22.0:reducir 22.6:la 22.7:redundancia, 24.0:es 24.1:decir, 24.9:los 25.1:datos 25.6:repetidos, 26.7:y 26.8:evitar 27.1:los 27.3:problemas 27.9:que 28.2:esa 28.5:repetición 29.1:provoca. 30.3:En 30.4:el 30.6:fondo, 31.2:es 31.3:lo 31.5:que 31.7:ya 31.9:venías 32.2:haciendo 32.6:al 32.7:separar 33.1:la 33.2:información 33.8:en 33.9:tablas 34.3:relacionadas. 35.8:Ahora 36.3:le 36.5:pondremos 37.3:reglas 37.6:precisas. 39.0:Veamos 39.3:el 39.4:problema. 40.4:Imagina 40.9:que 41.3:Autoprisma 42.2:registra 42.8:todas 43.1:sus 43.3:ventas 43.8:en 43.9:una 44.1:sola 44.4:tabla, 45.2:que 45.3:repite 45.9:en 46.1:cada 46.4:fila 46.9:los 47.1:datos 47.4:del 47.6:cliente, 48.4:del 48.5:vehículo 49.3:y 49.4:de 49.5:la 49.6:sucursal. 50.9:Tenemos 51.6:la 51.7:venta 52.1:uno: 52.8:la 53.0:cliente 53.5:María 53.8:Gómez, 54.4:con 54.6:su 54.7:correo 55.0:electrónico, 56.1:compró 56.5:un 56.7:Corolla 57.3:en 57.4:la 57.5:sucursal 58.0:centro 58.6:de 58.7:la 58.8:ciudad 59.3:de 59.4:Guatemala. 60.8:La 60.9:venta 61.2:dos: 62.1:la 62.3:misma 62.7:María 63.0:Gómez, 63.6:con 63.8:el 63.9:mismo 64.2:correo, 65.1:compra 65.6:una 65.8:Hilux 66.4:en 66.6:la 66.8:misma 67.1:sucursal 67.7:centro. 68.9:Y 69.0:la 69.1:venta 69.4:tres: 70.4:Luis 70.8:Toc 71.5:compra 71.8:un 72.0:Civic 72.4:en 72.5:la 72.6:sucursal 73.2:norte, 73.7:en 73.8:Quetzaltenango. 75.4:Fíjate, 76.3:los 76.5:datos 76.8:de 76.9:María 77.4:y 77.5:los 77.6:de 77.7:la 77.8:sucursal 78.3:centro 79.0:se 79.1:repiten 79.6:en 79.7:varias 80.1:filas. 81.2:Esa 81.5:redundancia 82.4:es 82.5:la 82.7:raíz 83.2:de 83.5:tres 83.7:problemas 84.4:llamados 85.2:anomalías. 86.8:La 87.0:primera 87.6:es 87.7:la 87.8:anomalía 88.4:de 88.5:actualización. 89.9:Si 90.1:María 90.4:cambia 90.7:de 90.8:correo, 91.5:hay 91.7:que 91.8:corregirlo 92.6:en 92.8:todas 93.1:sus 93.3:filas. 94.3:Si 94.5:se 94.6:te 94.7:olvida 95.1:una, 95.5:la 95.8:tabla 96.1:se 96.2:contradice. 97.5:El 97.6:mismo 97.9:cliente 98.3:aparece 98.8:con 99.1:dos 99.3:correos 99.7:distintos 100.7:y 100.8:ya 100.9:no 101.0:sabes 101.4:cuál 101.7:es 101.8:el 101.9:verdadero. 103.3:La 103.5:segunda 104.1:es 104.3:la 104.4:anomalía 104.9:de 105.0:inserción. 106.3:No 106.5:puedes 107.0:registrar 107.6:un 107.7:vehículo 108.1:nuevo 108.4:en 108.5:el 108.6:inventario 109.4:hasta 109.6:que 109.8:se 109.9:venda, 110.6:porque 110.9:la 111.0:fila 111.3:solo 111.5:existe 112.1:cuando 112.4:hay 112.5:una 112.7:venta. 113.8:Datos 114.2:que 114.3:deberían 114.7:existir 115.2:por 115.4:sí 115.5:solos 116.1:quedan 116.4:atrapados. 117.9:Y 117.9:la 118.1:tercera 118.8:es 118.9:la 119.0:anomalía 119.6:de 119.7:borrado. 120.9:Si 121.1:borras 121.6:la 121.8:única 122.1:venta 122.4:de 122.5:un 122.6:cliente, 123.5:pierdes 123.9:también 124.3:sus 124.4:datos 124.7:de 124.8:contacto, 125.6:aunque 125.9:siga 126.2:siendo 126.5:cliente. 127.6:Borrar 128.0:una 128.2:cosa 128.6:elimina 129.3:sin 129.5:querer 130.1:otra. 131.4:Piensa 131.7:en 131.8:una 132.0:hoja 132.2:de 132.4:cálculo 132.9:donde 133.2:reescribes 133.9:el 134.0:nombre 134.4:y 134.5:el 134.6:teléfono 135.0:de 135.2:tu 135.3:médico 135.7:en 135.8:cada 136.0:cita. 137.2:Si 137.4:el 137.5:médico 137.9:cambia 138.2:de 138.3:teléfono, 139.2:tienes 139.4:que 139.6:corregir 140.2:decenas 140.8:de 140.9:filas. 142.0:Y 142.1:si 142.2:borras 142.7:la 142.8:última 143.2:cita, 143.8:pierdes 144.3:su 144.4:contacto. 145.9:Organizar 146.4:la 146.5:información 147.2:en 147.3:fichas 147.6:separadas 148.4:resuelve 149.0:todo 149.3:eso. 150.3:Esa 150.6:es 150.7:la 150.8:solución: 151.9:separar 152.5:la 152.5:información 153.1:en 153.3:tablas 153.7:relacionadas 154.4:por 154.6:claves, 155.4:de 155.5:modo 155.7:que 156.0:cada 156.2:hecho 156.5:se 156.7:guarde 157.3:una 157.5:sola 157.7:vez. 158.8:La 158.9:normalización 159.7:nos 159.9:dice 160.3:cómo 160.6:hacerlo 161.0:por 161.2:pasos, 162.0:llamados 162.8:formas 163.2:normales: 164.3:la 164.5:primera, 165.2:la 165.4:segunda 166.1:y 166.2:la 166.3:tercera. 167.6:Se 167.8:aplican 168.3:siempre 168.7:en 168.9:ese 169.1:orden. 170.1:Primero, 170.5:la 170.7:primera 171.1:forma 171.3:normal, 172.4:luego 172.6:la 172.8:segunda 173.6:y 173.7:por 173.9:último, 174.5:la 174.6:tercera. 175.8:Y 175.9:estas 176.3:ideas 176.8:son 176.9:las 177.1:mismas 177.5:en 177.6:MySQL, 178.8:SQL 179.4:Server 180.1:y 180.2:Oracle, 181.1:porque 181.3:son 181.5:principios 182.1:de 182.2:diseño, 183.0:no 183.1:de 183.3:un 183.4:motor 183.7:en 183.8:particular. 185.3:En 185.4:el 185.5:siguiente 185.9:tema 186.2:veremos 186.8:la 187.0:primera 187.4:forma 187.7:normal 188.5:con 188.7:su 188.9:regla 189.2:de 189.3:oro: 190.2:un 190.5:solo 190.8:valor 191.2:por 191.4:celda.

@@ -1,0 +1,124 @@
+      <!-- ESCENA 1 · Gancho -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 2.4.3 · Índice non-clustered</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Una estructura <em>aparte</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px">
+              <div class="nb" id="a1" style="width:560px;height:200px"><div class="k">clustered</div><div class="v serif" style="font-size:38px">el propio orden de la tabla</div></div>
+              <div class="nb" id="a2" style="width:560px;height:200px;border-color:#4fb3ea"><div class="k">non-clustered</div><div class="v serif" style="font-size:38px">no reordena los datos</div></div>
+            </div>
+            <span class="chip fill" id="a3" style="font-size:36px">separado del orden en que se guardan las filas</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 2 · Punteros -->
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Punteros a las <em>filas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="b1" style="width:1400px"><div class="k">guarda, ordenados</div><div class="ti serif" style="font-size:46px">Los valores de la columna indexada</div></div>
+            <span class="chip" id="b2" style="font-size:36px">junto con un localizador de fila</span>
+            <div class="stp" id="b3" style="width:1400px;font-size:36px"><b>1</b><span>Busca el valor en el índice: rápido, está ordenado</span></div>
+            <div class="stp" id="b4" style="width:1400px;font-size:36px"><b>2</b><span>Sigue el puntero hasta la fila completa</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 3 · Libro -->
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">El índice del <em>libro</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:40px">
+              <div class="nb" id="c1" style="width:640px;height:200px;border-color:#4fb3ea"><div class="k">el índice</div><div class="v serif" style="font-size:31px">lista aparte con el número de página</div></div>
+              <div class="nb" id="c2" style="width:640px;height:200px"><div class="k">el libro (la tabla)</div><div class="v serif" style="font-size:36px">no se reordena</div></div>
+            </div>
+            <span class="chip fill" id="c3" style="font-size:38px">el índice solo apunta hacia él</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 4 · Varios por tabla -->
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Varios por <em>tabla</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="d1" style="width:1400px"><div class="k">non-clustered</div><div class="ti serif" style="font-size:46px">Varios índices a la vez</div></div>
+            <span class="chip fill" id="d2" style="font-size:36px">uno por cada columna, o combinación, muy consultada</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 5 · Sintaxis -->
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">La <em>sintaxis</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code5a" style="width:1500px;font-size:36px">
+              <span class="ln2" id="e1"><b>CREATE NONCLUSTERED INDEX</b> ix_marca</span>
+              <span class="ln2" id="e2">  <b>ON</b> vehiculos (marca);</span>
+            </div>
+            <span class="chip" id="e3" style="font-size:32px">MySQL y Oracle: CREATE INDEX ya es non-clustered</span>
+            <div class="code" id="code5b" style="width:1500px;font-size:36px">
+              <span class="ln2" id="e4"><b>CREATE UNIQUE NONCLUSTERED INDEX</b> ix_email_cliente</span>
+              <span class="ln2" id="e5">  <b>ON</b> clientes (email);</span>
+            </div>
+            <span class="chip fill" id="e6" style="font-size:34px">UNIQUE: sin correos repetidos</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 6 · Varios ejemplos -->
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Un índice por <em>búsqueda</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code6" style="width:1660px;font-size:32px">
+              <span class="ln2" id="f1"><b>CREATE NONCLUSTERED INDEX</b> ix_marca <b>ON</b> vehiculos (marca);</span>
+              <span class="ln2" id="f2"><b>CREATE NONCLUSTERED INDEX</b> ix_sucursal <b>ON</b> vehiculos (id_sucursal);</span>
+              <span class="ln2" id="f3"><b>CREATE NONCLUSTERED INDEX</b> ix_disponible <b>ON</b> vehiculos (disponible);</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 7 · Comparación -->
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Uno frente a <em>otro</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1620px">
+              <div class="tr th" style="grid-template-columns:420px 600px 600px"><span>compara</span><span>clustered</span><span>non-clustered</span></div>
+              <div class="tr" id="g1" style="grid-template-columns:420px 600px 600px;font-size:28px"><span>reordena los datos</span><span>sí, es el orden</span><span class="yes">no, estructura aparte</span></div>
+              <div class="tr" id="g2" style="grid-template-columns:420px 600px 600px;font-size:28px"><span>cuántos por tabla</span><span>uno como máximo</span><span class="yes">varios</span></div>
+              <div class="tr" id="g3" style="grid-template-columns:420px 600px 600px;font-size:28px"><span>cómo llega a la fila</span><span>la fila ya está ahí</span><span class="yes">sigue un localizador</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 8 · Error común -->
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">¿Varios, sin <em>cuidado</em>?</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="h1" style="width:1500px"><div class="k">error común</div><div class="ti serif" style="font-size:44px">Un índice por cada columna, por si acaso</div></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="h2" style="font-size:34px">mismo costo de escritura</span><span class="chip" id="h3" style="font-size:34px">y de espacio</span></div>
+            <span class="chip fill" id="h4" style="font-size:36px">no es una buena práctica</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 9 · Resumen -->
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="i1" style="font-size:38px">estructura separada con punteros a las filas</span>
+            <span class="chip" id="i2" style="font-size:38px">se pueden crear varios</span>
+            <span class="chip fill" id="i3" style="font-size:36px">siguiente: cuándo usar cada tipo · CREATE INDEX</span>
+          </div>
+        </div>
+      </div></section>

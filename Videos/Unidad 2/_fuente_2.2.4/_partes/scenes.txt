@@ -1,0 +1,104 @@
+      <!-- ESCENA 1 · Gancho -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 2.2.4 · Casos de uso</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Tres casos <em>reales</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1" style="font-size:42px">seguridad</span><span class="chip" id="a2" style="font-size:42px">simplificación</span></div>
+            <div class="nb" id="a3" style="width:900px;height:170px"><div class="k">AutoPrisma</div><div class="v serif" style="font-size:46px">tres casos concretos</div></div>
+            <span class="chip fill" id="a4" style="font-size:36px">reconocer cuándo una vista es la solución</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 2 · Caso 1 -->
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h" style="font-size:104px">Caso 1: limitar <em>columnas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="b1" style="width:1300px"><div class="k">atención al cliente</div><div class="ti serif" style="font-size:46px">No debe ver la comisión de cada vendedor</div></div>
+            <div class="code" id="code2" style="width:1640px;font-size:29px">
+              <span class="ln2" id="b2"><b>CREATE VIEW</b> vw_historial_ventas <b>AS</b></span>
+              <span class="ln2" id="b3">  <b>SELECT</b> ve.fecha, c.nombre <b>AS</b> cliente, v.marca, v.modelo, ve.precio_venta</span>
+              <span class="ln2" id="b4">  <b>FROM</b> ventas ve</span>
+              <span class="ln2" id="b5">  <b>INNER JOIN</b> clientes c <b>ON</b> ve.id_cliente = c.id_cliente</span>
+              <span class="ln2" id="b6">  <b>INNER JOIN</b> vehiculos v <b>ON</b> ve.id_vehiculo = v.id_vehiculo;</span>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="b7" style="font-size:32px">sin vendedor ni comisión</span><span class="chip" id="b8" style="font-size:32px">la vista es una ventana</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 3 · Caso 2 -->
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h" style="font-size:104px">Caso 2: limitar <em>filas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="c1" style="width:1300px"><div class="k">seguridad por filas</div><div class="ti serif" style="font-size:46px">Solo las ventas de la sucursal Centro</div></div>
+            <div class="code" id="code3" style="width:1500px;font-size:32px">
+              <span class="ln2" id="c2"><b>CREATE VIEW</b> vw_ventas_centro <b>AS</b></span>
+              <span class="ln2" id="c3">  <b>SELECT</b> ve.id_venta, ve.fecha, ve.precio_venta</span>
+              <span class="ln2" id="c4">  <b>FROM</b> ventas ve  ...  <i>(JOIN a vehiculos y sucursales)</i></span>
+              <span class="ln2" id="c5">  <b>WHERE</b> s.nombre = 'AutoPrisma Centro';</span>
+            </div>
+            <span class="chip fill" id="c6" style="font-size:34px">el personal no ve las cifras de las otras sucursales</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 4 · Caso 3 -->
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h" style="font-size:104px">Caso 3: <em>simplificar</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="d1" style="width:1300px"><div class="k">reporte mensual</div><div class="ti serif" style="font-size:46px">Un reporte por sucursal, sin reescribir el JOIN</div></div>
+            <div class="code" id="code4" style="width:1500px;font-size:32px">
+              <span class="ln2" id="d2"><b>CREATE VIEW</b> vw_resumen_sucursal <b>AS</b></span>
+              <span class="ln2" id="d3">  <b>SELECT</b> s.nombre <b>AS</b> sucursal, v.marca, v.precio</span>
+              <span class="ln2" id="d4">  <b>FROM</b> vehiculos v</span>
+              <span class="ln2" id="d5">  <b>INNER JOIN</b> sucursales s <b>ON</b> v.id_sucursal = s.id_sucursal;</span>
+            </div>
+            <div class="code" id="code4b" style="width:1500px;font-size:34px"><span class="ln2" id="d6"><b>SELECT</b> * <b>FROM</b> vw_resumen_sucursal;</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 5 · Resumen de casos -->
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Los tres <em>casos</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1500px">
+              <div class="tr th" style="grid-template-columns:560px 940px"><span>vista</span><span>qué hace</span></div>
+              <div class="tr" id="e1" style="grid-template-columns:560px 940px;font-size:32px"><span>vw_historial_ventas</span><span class="yes">oculta columnas internas</span></div>
+              <div class="tr" id="e2" style="grid-template-columns:560px 940px;font-size:32px"><span>vw_ventas_centro</span><span class="yes">oculta filas de otras sucursales</span></div>
+              <div class="tr" id="e3" style="grid-template-columns:560px 940px;font-size:32px"><span>vw_resumen_sucursal</span><span class="yes">evita repetir un JOIN</span></div>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="e4" style="font-size:34px">1 y 2: seguridad</span><span class="chip fill" id="e5" style="font-size:34px">3: simplificación</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 6 · Buena práctica -->
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Antes de dar <em>acceso</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="f1" style="width:1500px"><div class="k">pregúntate</div><div class="ti serif" style="font-size:44px">¿Necesita todas las columnas y todas las filas?</div></div>
+            <span class="chip fill" id="f2" style="font-size:38px">si la respuesta es no: una vista</span>
+            <span class="chip" id="f3" style="font-size:34px">más segura y más simple que permisos por columna</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 7 · Cierre de lección -->
+      <section class="scene" id="s7"><div class="pad">
+        <div class="eyebrow" id="s7-eyebrow">Lección 2.2 completa</div>
+        <div class="h1" id="s7-h" style="font-size:108px">Vistas: <em>listo</em></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="g1" style="font-size:40px">siguiente lección</span>
+            <span class="chip fill" id="g2" style="font-size:44px">procedimientos almacenados y funciones</span>
+          </div>
+        </div>
+      </div></section>

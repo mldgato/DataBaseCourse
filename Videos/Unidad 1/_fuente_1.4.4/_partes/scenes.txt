@@ -1,0 +1,129 @@
+﻿      <!-- ================= ESCENA 1 · Gancho ================= -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 1.4.4 · Integridad referencial</div>
+        <div class="h1" id="s1-h" style="font-size:112px">¿Una venta sin <em>cliente</em>?</div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row">
+              <div class="nb" id="n1"><div class="k">tabla ventas</div><div class="v serif">cliente 99</div></div>
+              <div class="cn"><i id="c1"></i><span id="x1" class="serif">?</span></div>
+              <div class="nb" id="n2b"><div class="k">tabla clientes</div><div class="v serif">no existe</div></div>
+            </div>
+            <div class="tags"><span class="chip" id="h1">venta huérfana</span><span class="chip fill" id="h2" style="font-size:44px">integridad referencial</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 2 · Qué es ================= -->
+      <section class="scene" id="s2"><div class="pad">
+        <div>
+          <div class="h1" id="s2-h">¿Qué <em>garantiza</em>?</div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="defcard"><div class="serif">Toda <em>clave foránea</em> apunta a una fila que <em>existe</em> en la tabla padre.</div></div>
+            <div class="tags"><span class="chip" id="d2">o es NULL, si se permite</span><span class="chip fill" id="d3">sin datos huérfanos</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 3 · Guardarropa ================= -->
+      <section class="scene" id="s3"><div class="pad">
+        <div>
+          <div class="h1" id="s3-h">De vuelta al <em>guardarropa</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row r2" id="w1"><div class="nb"><div class="k">ticket</div><div class="v">N.º 27</div></div><div class="cn"><i id="k1"></i></div><div class="nb" style="border-style:dashed"><div class="k">abrigo</div><div class="v serif" style="color:#9fbdd6">nadie lo dejó</div></div></div>
+            <div class="row r2" id="w2"><div class="nb"><div class="k">venta</div><div class="v">cliente 99</div></div><div class="cn"><i id="k2"></i></div><div class="nb" style="border-style:dashed"><div class="k">cliente</div><div class="v serif" style="color:#9fbdd6">no existe</div></div></div>
+            <div class="tags"><span class="chip fill" id="w3" style="font-size:42px">la base de datos lo rechaza</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 4 · Dos momentos ================= -->
+      <section class="scene" id="s4"><div class="pad">
+        <div>
+          <div class="h1" id="s4-h">Dos momentos <em>protegidos</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="two">
+              <div class="card" id="m1"><div class="k">al insertar una fila hija</div><div class="ti serif">La clave foránea debe apuntar a un padre existente</div></div>
+              <div class="card" id="m2"><div class="k">al borrar o modificar el padre</div><div class="ti serif">Se aplica la regla que definiste</div></div>
+            </div>
+            <span class="chip fill" id="m3" style="font-size:52px">ON DELETE</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 5 · ON DELETE ================= -->
+      <section class="scene" id="s5"><div class="pad">
+        <div>
+          <div class="h1" id="s5-h">Tres reglas de <em>ON DELETE</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row3">
+              <div class="card" id="r1"><div class="k">RESTRICT · NO ACTION</div><div class="ti serif">Bloquea el borrado</div><div class="de" id="r1d">por defecto y el más seguro</div></div>
+              <div class="card" id="r2"><div class="k">CASCADE</div><div class="ti serif">Borra también a los hijos</div><div class="de" id="r2d">con cuidado: puede eliminar muchas filas</div></div>
+              <div class="card" id="r3"><div class="k">SET NULL</div><div class="ti serif">Conserva a los hijos</div><div class="de" id="r3d">su clave foránea queda en NULL</div></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 6 · SQL ================= -->
+      <section class="scene" id="s6"><div class="pad">
+        <div>
+          <div class="h1" id="s6-h">Se escribe al final de la <em>FK</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div id="sql">
+              <span class="ln2" id="q0"><b>FOREIGN KEY</b> (id_cliente)</span>
+              <span class="ln2 ind" id="q1"><b>REFERENCES</b> clientes(id_cliente)</span>
+              <span class="ln2 ind" id="q2"><b>ON DELETE</b> CASCADE  <span style="color:#64748b">-- o RESTRICT / SET NULL</span></span>
+            </div>
+            <div class="tags"><span class="chip" id="y1">misma idea en MySQL, SQL Server y Oracle</span></div>
+            <div class="tags"><span class="chip fill" id="y2">Oracle no usa RESTRICT: bloquear ya es lo predeterminado</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 7 · Error común ================= -->
+      <section class="scene" id="s7"><div class="pad">
+        <div>
+          <div class="h1" id="s7-h">Error <em>común</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="e1" style="width:1500px"><div class="k">con RESTRICT</div><div class="ti serif">Borrar un cliente que ya tiene ventas registradas</div></div>
+            <div class="tags"><span class="chip fill" id="e2" style="font-size:40px">la base de datos lo rechaza para protegerte</span></div>
+            <div class="card" id="e3" style="width:1500px"><div class="k">solución</div><div class="ti serif">Borrar o reasignar antes las ventas</div></div>
+            <div class="tags"><span class="chip" id="e4">o definir CASCADE / SET NULL, si el negocio lo justifica</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 8 · Cierre de lección ================= -->
+      <section class="scene" id="s8"><div class="pad">
+        <div>
+          <div class="h1" id="s8-h">Relaciones <em>completas</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="v1"><b>✓</b><span>Conectar tablas con claves foráneas</span></div>
+            <div class="stp" id="v2"><b>✓</b><span>Reconocer los tipos de relación</span></div>
+            <div class="stp" id="v3"><b>✓</b><span>Dibujarlas en un diagrama</span></div>
+            <div class="stp" id="v4"><b>✓</b><span>Protegerlas con integridad referencial</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 9 · Puente ================= -->
+      <section class="scene" id="s9"><div class="pad">
+        <div class="eyebrow" id="s9-eyebrow">Siguiente lección</div>
+        <div class="h1" id="s9-h" style="font-size:140px"><em>Normalización</em></div>
+        <span class="chip fill" id="s9-c" style="font-size:44px;align-self:flex-start">cada dato en un solo lugar</span>
+      </div></section>

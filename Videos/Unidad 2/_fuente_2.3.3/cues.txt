@@ -1,0 +1,44 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.20-   6.00  Además de los parámetros OUT, existe una segunda forma de que un objeto almacenado entregue un resultado:
+   6.60-   8.36  la sentencia RETURN.
+   8.96-  12.08  Y es exclusiva de las funciones, no de los procedimientos.
+  12.74-  18.42  Entender esta diferencia es la base para decidir, en el siguiente tema, cuándo conviene cada uno.
+  19.28-  26.90  Una función siempre calcula y entrega exactamente un valor mediante RETURN, que además termina de inmediato la ejecución.
+  27.54-  34.50  Se declara con la cláusula RETURNS, que indica el tipo de dato que va a devolver y no admite parámetros OUT.
+  35.26-  37.82  Toda su salida es ese único valor.
+  38.60-  40.66  Veamos una función de Autoprisma.
+  41.22-  42.46  Recibe dos parámetros:
+  42.74-  46.40  un precio y un porcentaje de descuento, ambos decimales.
+  47.20-  51.14  Declara que devuelve un decimal y su cuerpo tiene una sola línea:
+  51.96-  56.88  RETURN, el precio, menos el precio por el porcentaje, dividido entre cien.
+  57.66-  60.46  Y aquí está la gran diferencia con un procedimiento.
+  61.06-  63.78  Un procedimiento se invoca aparte con CALL.
+  64.48-  70.26  Una función se usa dentro de una consulta exactamente donde iría cualquier otro valor.
+  70.80-  78.30  Por ejemplo, SELECT la función con un precio de doscientos mil y un 10 %, con el alias precio final.
+  79.04-  79.76  El resultado:
+  80.22-  81.38  ciento ochenta mil.
+  81.92-  85.58  Y todavía más útil, puedes aplicarla fila por fila.
+  86.10-  97.82  En un SELECT sobre la tabla de vehículos usas la columna del precio como argumento, con un 15 % y cada fila recibe su propio precio de oferta calculado a partir de su propio precio.
+  98.58- 102.82  Un procedimiento no puede hacer eso porque no se puede usar dentro de un SELECT.
+ 104.02- 109.08  El valor de RETURN también puede venir de una subconsulta que devuelva un único valor.
+ 109.56- 117.04  Por ejemplo, una función que recibe el número de una sucursal y devuelve su nombre con un RETURN de un SELECT del nombre.
+ 117.70- 123.38  Así, en una consulta de vehículos, puedes mostrar el nombre de la sucursal en lugar del número.
+ 124.22- 130.34  Comparemos RETURN en una función con SET sobre un parámetro OUT en un procedimiento.
+ 131.12- 136.68  RETURN entrega exactamente un valor, con OUT uno por cada parámetro declarado.
+ 137.28- 141.40  El resultado de RETURN se usa directamente dentro de una consulta.
+ 141.76- 144.82  El de OUT se recupera aparte después del CALL.
+ 145.66- 148.16  Y RETURN termina la función de inmediato.
+ 148.78- 152.24  SET solo asigna el valor y el procedimiento puede seguir.
+ 153.30- 154.20  Un error común:
+ 154.78- 160.22  escribir RETURN dentro de un procedimiento o declarar un parámetro OUT en una función.
+ 160.96- 164.72  RETURN y RETURNS son exclusivos de las funciones.
+ 165.40- 168.04  OUT e IN OUT, de los procedimientos.
+ 168.80- 171.32  Combinarlos es un error de sintaxis.
+ 172.16- 177.00  Ante un ejercicio, identifica primero si el objeto es un procedimiento o una función.
+ 177.62- 182.80  Eso te dice si la salida se espera con SET sobre un OUT o con RETURN.
+ 183.66- 187.96  En el siguiente tema compararemos los dos para decidir cuándo usar cada uno.
+
+## Palabras (inicio:palabra)
+0.2:Además 0.5:de 0.6:los 0.8:parámetros 1.5:OUT, 2.0:existe 2.4:una 2.6:segunda 3.1:forma 3.5:de 3.6:que 3.7:un 3.8:objeto 4.1:almacenado 4.9:entregue 5.4:un 5.5:resultado: 6.6:la 6.8:sentencia 7.8:RETURN. 9.0:Y 9.1:es 9.2:exclusiva 9.8:de 9.9:las 10.0:funciones, 11.0:no 11.1:de 11.2:los 11.4:procedimientos. 12.7:Entender 13.2:esta 13.4:diferencia 13.9:es 14.1:la 14.3:base 14.7:para 14.9:decidir, 15.5:en 15.6:el 15.8:siguiente 16.1:tema, 16.9:cuándo 17.4:conviene 17.9:cada 18.1:uno. 19.3:Una 19.5:función 19.9:siempre 20.3:calcula 20.8:y 20.9:entrega 21.4:exactamente 22.3:un 22.4:valor 23.1:mediante 23.7:RETURN, 24.5:que 24.6:además 25.0:termina 25.4:de 25.6:inmediato 26.2:la 26.3:ejecución. 27.5:Se 27.7:declara 28.1:con 28.2:la 28.4:cláusula 29.1:RETURNS, 29.9:que 30.1:indica 30.4:el 30.6:tipo 30.8:de 31.0:dato 31.3:que 31.4:va 31.6:a 31.7:devolver 32.5:y 32.7:no 33.0:admite 33.4:parámetros 34.3:OUT. 35.3:Toda 35.6:su 35.8:salida 36.4:es 36.8:ese 37.1:único 37.4:valor. 38.6:Veamos 38.9:una 39.1:función 39.5:de 39.9:Autoprisma. 41.2:Recibe 41.7:dos 41.9:parámetros: 42.7:un 42.9:precio 43.5:y 43.6:un 43.7:porcentaje 44.4:de 44.5:descuento, 45.3:ambos 45.7:decimales. 47.2:Declara 47.6:que 47.8:devuelve 48.4:un 48.6:decimal 49.3:y 49.4:su 49.6:cuerpo 50.0:tiene 50.3:una 50.6:sola 50.8:línea: 52.0:RETURN, 52.7:el 52.9:precio, 53.6:menos 53.9:el 54.1:precio 54.5:por 54.6:el 54.7:porcentaje, 55.7:dividido 56.2:entre 56.5:cien. 57.7:Y 57.8:aquí 58.1:está 58.4:la 58.6:gran 58.9:diferencia 59.4:con 59.6:un 59.7:procedimiento. 61.1:Un 61.2:procedimiento 61.9:se 62.0:invoca 62.5:aparte 63.1:con 63.5:CALL. 64.5:Una 64.7:función 65.3:se 65.5:usa 65.9:dentro 66.3:de 66.5:una 66.7:consulta 67.5:exactamente 68.4:donde 68.7:iría 69.1:cualquier 69.7:otro 69.9:valor. 70.8:Por 71.0:ejemplo, 72.0:SELECT 72.6:la 72.8:función 73.5:con 73.7:un 73.8:precio 74.2:de 74.3:doscientos 74.9:mil 75.3:y 75.4:un 75.6:10 76.4:%, 76.6:con 76.8:el 77.0:alias 77.5:precio 77.9:final. 79.0:El 79.2:resultado: 80.2:ciento 80.7:ochenta 81.1:mil. 81.9:Y 82.1:todavía 82.7:más 83.0:útil, 83.7:puedes 84.0:aplicarla 84.7:fila 85.0:por 85.2:fila. 86.1:En 86.2:un 86.4:SELECT 86.9:sobre 87.2:la 87.3:tabla 87.6:de 87.7:vehículos 88.6:usas 88.9:la 89.1:columna 89.5:del 89.7:precio 90.0:como 90.2:argumento, 91.0:con 91.2:un 91.4:15 92.2:% 92.6:y 92.7:cada 93.0:fila 93.3:recibe 93.8:su 94.0:propio 94.4:precio 94.7:de 94.8:oferta 95.4:calculado 96.0:a 96.1:partir 96.6:de 96.7:su 96.9:propio 97.3:precio. 98.6:Un 98.7:procedimiento 99.5:no 99.7:puede 99.9:hacer 100.2:eso 100.7:porque 100.9:no 101.1:se 101.2:puede 101.4:usar 101.8:dentro 102.2:de 102.3:un 102.4:SELECT. 104.0:El 104.1:valor 104.5:de 104.7:RETURN 105.3:también 105.6:puede 105.9:venir 106.2:de 106.4:una 106.6:subconsulta 107.4:que 107.5:devuelva 108.2:un 108.4:único 108.7:valor. 109.6:Por 109.7:ejemplo, 110.5:una 110.7:función 111.1:que 111.3:recibe 111.6:el 111.8:número 112.1:de 112.2:una 112.4:sucursal 113.1:y 113.2:devuelve 113.6:su 113.7:nombre 114.4:con 114.6:un 114.9:RETURN 115.6:de 115.8:un 115.9:SELECT 116.5:del 116.6:nombre. 117.7:Así, 118.2:en 118.3:una 118.5:consulta 119.0:de 119.1:vehículos, 120.0:puedes 120.3:mostrar 120.9:el 121.1:nombre 121.5:de 121.6:la 121.7:sucursal 122.4:en 122.5:lugar 122.9:del 123.0:número. 124.2:Comparemos 124.9:RETURN 125.6:en 125.7:una 125.9:función 126.7:con 127.2:SET 127.6:sobre 127.9:un 128.0:parámetro 128.9:OUT 129.3:en 129.4:un 129.5:procedimiento. 131.1:RETURN 131.7:entrega 132.2:exactamente 133.0:un 133.1:valor, 133.8:con 134.3:OUT 134.9:uno 135.1:por 135.3:cada 135.6:parámetro 136.1:declarado. 137.3:El 137.4:resultado 138.0:de 138.2:RETURN 138.9:se 139.1:usa 139.3:directamente 140.2:dentro 140.5:de 140.6:una 140.8:consulta. 141.8:El 141.9:de 142.2:OUT 142.6:se 142.8:recupera 143.3:aparte 143.9:después 144.4:del 144.6:CALL. 145.7:Y 145.8:RETURN 146.4:termina 146.8:la 146.9:función 147.4:de 147.5:inmediato. 148.8:SET 149.2:solo 149.5:asigna 149.8:el 149.9:valor 150.4:y 150.5:el 150.6:procedimiento 151.5:puede 151.8:seguir. 153.3:Un 153.5:error 153.8:común: 154.8:escribir 155.5:RETURN 156.2:dentro 156.5:de 156.6:un 156.7:procedimiento 157.7:o 157.8:declarar 158.3:un 158.4:parámetro 159.1:OUT 159.5:en 159.6:una 159.8:función. 161.0:RETURN 161.7:y 161.9:RETURNS 162.9:son 163.1:exclusivos 163.9:de 164.0:las 164.2:funciones. 165.4:OUT 165.9:e 166.2:IN 166.5:OUT, 166.9:de 167.1:los 167.2:procedimientos. 168.8:Combinarlos 169.7:es 169.9:un 170.1:error 170.5:de 170.6:sintaxis. 172.2:Ante 172.4:un 172.5:ejercicio, 173.3:identifica 173.9:primero 174.4:si 174.5:el 174.6:objeto 175.0:es 175.1:un 175.2:procedimiento 176.2:o 176.3:una 176.5:función. 177.6:Eso 177.8:te 178.0:dice 178.3:si 178.4:la 178.5:salida 178.9:se 179.0:espera 179.4:con 179.9:SET 180.3:sobre 180.6:un 181.0:OUT 181.6:o 181.7:con 182.3:RETURN. 183.7:En 183.8:el 183.9:siguiente 184.3:tema 184.6:compararemos 185.3:los 185.5:dos 185.9:para 186.1:decidir 186.7:cuándo 187.2:usar 187.5:cada 187.8:uno.

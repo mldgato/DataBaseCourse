@@ -1,0 +1,131 @@
+      <!-- ESCENA 1 · Gancho -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 2.1.3 · ALTER TABLE</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Tablas que <em>cambian</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1">agregar el color</span><span class="chip" id="a2">ampliar un campo de texto</span><span class="chip" id="a3">eliminar una columna</span></div>
+            <div class="nb" id="a4" style="width:1200px;height:170px"><div class="k">la pregunta</div><div class="v serif" style="font-size:46px">¿Cambiar la estructura sin perder los datos?</div></div>
+            <span class="chip fill" id="a5" style="font-size:44px">ALTER TABLE</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 2 · Analogía -->
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Remodelar una <em>casa</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:40px">
+              <div class="nb" id="b1" style="width:600px;height:180px"><div class="v serif">agregar un cuarto</div></div>
+              <div class="nb" id="b2" style="width:600px;height:180px"><div class="v serif">tapiar una puerta</div></div>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="b3">sin demoler el edificio</span><span class="chip" id="b4">sin desalojar a nadie</span></div>
+            <span class="chip fill" id="b5" style="font-size:40px">los que viven adentro son los datos</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 3 · ADD COLUMN -->
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Agregar: <em>ADD COLUMN</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code3" style="width:1300px">
+              <span class="ln2" id="c1"><b>ALTER TABLE</b> vehiculos</span>
+              <span class="ln2" id="c2"><b>ADD COLUMN</b> color VARCHAR(30);</span>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="c3">filas existentes: NULL en la columna nueva</span></div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="c4">o un valor con DEFAULT</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 4 · DROP COLUMN -->
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Eliminar: <em>DROP COLUMN</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code4" style="width:1300px">
+              <span class="ln2" id="d1"><b>ALTER TABLE</b> vehiculos</span>
+              <span class="ln2" id="d2"><b>DROP COLUMN</b> color;</span>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="d3">borra la columna y todos sus valores</span></div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="d4">las demás columnas y filas no cambian</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 5 · Modificar -->
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Modificar una <em>columna</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1300px">
+              <div class="tr th" style="grid-template-columns:520px 780px"><span>motor</span><span>sintaxis</span></div>
+              <div class="tr" id="m1" style="grid-template-columns:520px 780px"><span>ANSI / SQL Server</span><span>ALTER COLUMN col tipo;</span></div>
+              <div class="tr" id="m2" style="grid-template-columns:520px 780px"><span>MySQL</span><span>MODIFY COLUMN col tipo;</span></div>
+              <div class="tr" id="m3" style="grid-template-columns:520px 780px"><span>Oracle</span><span>MODIFY col tipo;</span></div>
+            </div>
+            <div class="code" id="code5" style="width:1300px;font-size:34px">
+              <span class="ln2" id="m4"><b>ALTER TABLE</b> vehiculos</span>
+              <span class="ln2" id="m5"><b>ALTER COLUMN</b> modelo VARCHAR(60);</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 6 · Quitar restricción -->
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Quitar una <em>restricción</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code6a" style="width:1400px;font-size:36px">
+              <span class="ln2" id="r1"><i>-- ANSI SQL</i></span>
+              <span class="ln2" id="r2"><b>ALTER TABLE</b> vehiculos <b>DROP CONSTRAINT</b> nombre_restriccion;</span>
+            </div>
+            <div class="code" id="code6b" style="width:1400px;font-size:36px">
+              <span class="ln2" id="r3"><i>-- MySQL, clave foránea</i></span>
+              <span class="ln2" id="r4"><b>ALTER TABLE</b> vehiculos <b>DROP FOREIGN KEY</b> fk_vehiculos_sucursal;</span>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="r5" style="text-decoration:line-through">DELETE FOREIGN KEY</span><span class="chip" id="r6" style="text-decoration:line-through">ALTER FOREIGN KEY</span><span class="chip fill" id="r7">no existen en ningún motor</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 7 · Nombrar -->
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h" style="font-size:104px">Nombra tus <em>restricciones</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="n1" style="width:1300px"><div class="k">para quitarla necesitas su nombre</div><div class="ti serif">Sin nombre no hay DROP</div></div>
+            <span class="chip fill" id="n2" style="font-size:40px">nómbrala al crearla, con CONSTRAINT</span>
+            <span class="chip" id="n3" style="font-size:34px">el motor asigna uno difícil de adivinar</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 8 · Error común -->
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h" style="font-size:104px">Antes de un <em>DROP COLUMN</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="e1" style="width:1300px"><div class="k">error común</div><div class="ti serif" style="font-size:46px">Eliminar una columna que está en uso</div><div class="de" id="e1d">por una vista, un procedimiento o una clave foránea</div></div>
+            <span class="chip" id="e2" style="font-size:38px">el motor rechaza el cambio</span>
+            <span class="chip fill" id="e3" style="font-size:38px">revisa qué depende de la columna</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 9 · Buena práctica y puente -->
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">Cambios con <em>cuidado</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="f1" style="width:1300px"><div class="k">buena práctica</div><div class="ti serif" style="font-size:46px">Respaldo antes de cambiar la estructura</div></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="f2" style="font-size:34px">prueba primero en una copia</span><span class="chip" id="f3" style="font-size:34px">no hay un simple deshacer</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="f4" style="font-size:32px">ADD</span><span class="chip" id="f5" style="font-size:32px">DROP</span><span class="chip" id="f6" style="font-size:32px">MODIFY</span><span class="chip" id="f7" style="font-size:32px">DROP CONSTRAINT</span></div>
+            <span class="chip fill" id="f8" style="font-size:38px">siguiente: DROP, TRUNCATE y DELETE</span>
+          </div>
+        </div>
+      </div></section>

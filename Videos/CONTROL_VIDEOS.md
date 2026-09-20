@@ -4,12 +4,12 @@ Generado por `_video_kit/kit.py` a partir de `control_videos.json` (NO editar a 
 
 Leyenda: `[x]` hecho (con intro y cierre) · `[~]` hecho SIN intro/cierre (pendiente de re-render) · `[>]` en progreso · `[ ]` pendiente
 
-**Avance: 0/90 hechos** (1 hecho(s) sin intro/cierre).
+**Avance: 52/90 hechos** (0 hecho(s) sin intro/cierre).
 
 | Unidad | Hechos | Total |
 |---|---|---|
-| 1 | 0 | 35 |
-| 2 | 0 | 17 |
+| 1 | 35 | 35 |
+| 2 | 17 | 17 |
 | 3 | 0 | 24 |
 | 4 | 0 | 8 |
 | 5 | 0 | 6 |
@@ -18,63 +18,63 @@ Leyenda: `[x]` hecho (con intro y cierre) · `[~]` hecho SIN intro/cierre (pendi
 
 | | Tema | Duración | Voz | Fecha | Notas |
 |---|---|---|---|---|---|
-| [~] | 1.0.1 Datos frente a información | 2:46 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 | Piloto aprobado por el usuario. Sin intro ni cierre; el usuario decidió dejarlo así por ahora. |
-| [ ] | 1.0.2 De la hoja de cálculo a la base de datos |  |  |  |  |
-| [ ] | 1.0.3 Tipos de bases de datos |  |  |  |  |
-| [ ] | 1.0.4 El DBMS y el modelo cliente-servidor |  |  |  |  |
-| [ ] | 1.0.5 Familias de comandos SQL |  |  |  |  |
-| [ ] | 1.0.6 Preparar el entorno de práctica |  |  |  |  |
-| [ ] | 1.1.1 Entidades |  |  |  |  |
-| [ ] | 1.1.2 Registros y filas |  |  |  |  |
-| [ ] | 1.1.3 Campos y columnas |  |  |  |  |
-| [ ] | 1.1.4 Taller de diseño |  |  |  |  |
-| [ ] | 1.2.1 Clave primaria |  |  |  |  |
-| [ ] | 1.2.2 Claves naturales y sustitutas |  |  |  |  |
-| [ ] | 1.2.3 Claves compuestas |  |  |  |  |
-| [ ] | 1.2.4 Elegir la clave primaria |  |  |  |  |
-| [ ] | 1.3.1 Qué son los tipos de datos |  |  |  |  |
-| [ ] | 1.3.2 Tipos de texto |  |  |  |  |
-| [ ] | 1.3.3 Tipos numéricos |  |  |  |  |
-| [ ] | 1.3.4 Fecha y hora |  |  |  |  |
-| [ ] | 1.3.5 Valores booleanos |  |  |  |  |
-| [ ] | 1.3.6 Elegir el tipo de dato |  |  |  |  |
-| [ ] | 1.4.1 Claves foráneas |  |  |  |  |
-| [ ] | 1.4.2 Tipos de relación |  |  |  |  |
-| [ ] | 1.4.3 Diagramas entidad-relación (ERD) |  |  |  |  |
-| [ ] | 1.4.4 Integridad referencial |  |  |  |  |
-| [ ] | 1.5.1 Por qué normalizar |  |  |  |  |
-| [ ] | 1.5.2 Primera Forma Normal (1FN) |  |  |  |  |
-| [ ] | 1.5.3 Segunda Forma Normal (2FN) |  |  |  |  |
-| [ ] | 1.5.4 Tercera Forma Normal (3FN) |  |  |  |  |
-| [ ] | 1.5.5 Taller de normalización |  |  |  |  |
-| [ ] | 1.6.1 Respaldos y restauración |  |  |  |  |
-| [ ] | 1.6.2 Principio de mínimo privilegio |  |  |  |  |
-| [ ] | 1.6.3 GRANT, WITH GRANT OPTION y REVOKE |  |  |  |  |
-| [ ] | 1.6.4 Roles |  |  |  |  |
-| [ ] | 1.6.5 Cifrado, hashing y enmascaramiento |  |  |  |  |
-| [ ] | 1.6.6 Auditoría |  |  |  |  |
+| [x] | 1.0.1 Datos frente a información | 2:53 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 | Rehecho con intro y cierre (2026-09-19); narracion original conservada |
+| [x] | 1.0.2 De la hoja de cálculo a la base de datos | 3:08 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
+| [x] | 1.0.3 Tipos de bases de datos | 2:47 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
+| [x] | 1.0.4 El DBMS y el modelo cliente-servidor | 2:48 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
+| [x] | 1.0.5 Familias de comandos SQL | 2:59 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
+| [x] | 1.0.6 Preparar el entorno de práctica | 2:33 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
+| [x] | 1.1.1 Entidades | 3:05 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
+| [x] | 1.1.2 Registros y filas | 2:22 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
+| [x] | 1.1.3 Campos y columnas | 2:40 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
+| [x] | 1.1.4 Taller de diseño | 3:12 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
+| [x] | 1.2.1 Clave primaria | 2:31 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-19 |  |
+| [x] | 1.2.2 Claves naturales y sustitutas | 2:36 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-19 |  |
+| [x] | 1.2.3 Claves compuestas | 2:17 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-19 |  |
+| [x] | 1.2.4 Elegir la clave primaria | 2:16 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-19 |  |
+| [x] | 1.3.1 Qué son los tipos de datos | 2:16 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-19 |  |
+| [x] | 1.3.2 Tipos de texto | 2:10 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-19 |  |
+| [x] | 1.3.3 Tipos numéricos | 2:16 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-19 |  |
+| [x] | 1.3.4 Fecha y hora | 2:12 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-19 |  |
+| [x] | 1.3.5 Valores booleanos | 2:01 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-19 |  |
+| [x] | 1.3.6 Elegir el tipo de dato | 2:10 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-19 |  |
+| [x] | 1.4.1 Claves foráneas | 2:12 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-19 |  |
+| [x] | 1.4.2 Tipos de relación | 2:28 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-19 |  |
+| [x] | 1.4.3 Diagramas entidad-relación (ERD) | 2:54 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-19 |  |
+| [x] | 1.4.4 Integridad referencial | 2:43 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-20 |  |
+| [x] | 1.5.1 Por qué normalizar | 3:20 | David (id7LQ3n0ft94moeTT1ER) | 2026-09-20 |  |
+| [x] | 1.5.2 Primera Forma Normal (1FN) | 2:39 | David (id7LQ3n0ft94moeTT1ER) | 2026-09-20 |  |
+| [x] | 1.5.3 Segunda Forma Normal (2FN) | 2:40 | David (id7LQ3n0ft94moeTT1ER) | 2026-09-20 |  |
+| [x] | 1.5.4 Tercera Forma Normal (3FN) | 3:02 | David (id7LQ3n0ft94moeTT1ER) | 2026-09-20 |  |
+| [x] | 1.5.5 Taller de normalización | 2:51 | David (id7LQ3n0ft94moeTT1ER) | 2026-09-20 |  |
+| [x] | 1.6.1 Respaldos y restauración | 2:31 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-20 |  |
+| [x] | 1.6.2 Principio de mínimo privilegio | 2:20 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-20 |  |
+| [x] | 1.6.3 GRANT, WITH GRANT OPTION y REVOKE | 2:35 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-20 |  |
+| [x] | 1.6.4 Roles | 2:22 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-20 |  |
+| [x] | 1.6.5 Cifrado, hashing y enmascaramiento | 2:28 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-20 |  |
+| [x] | 1.6.6 Auditoría | 2:26 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-20 |  |
 
 ## Unidad 2
 
 | | Tema | Duración | Voz | Fecha | Notas |
 |---|---|---|---|---|---|
-| [ ] | 2.1.1 CREATE TABLE con sintaxis ANSI SQL |  |  |  |  |
-| [ ] | 2.1.2 NULL frente a NOT NULL |  |  |  |  |
-| [ ] | 2.1.3 ALTER TABLE- agregar, modificar y eliminar columnas |  |  |  |  |
-| [ ] | 2.1.4 DROP TABLE, TRUNCATE y DELETE |  |  |  |  |
-| [ ] | 2.1.5 Claves y restricciones al crear la tabla |  |  |  |  |
-| [ ] | 2.2.1 ¿Qué es una vista y para qué sirve |  |  |  |  |
-| [ ] | 2.2.2 CREATE VIEW |  |  |  |  |
-| [ ] | 2.2.3 ALTER VIEW y DROP VIEW |  |  |  |  |
-| [ ] | 2.2.4 Casos de uso- seguridad y simplificación |  |  |  |  |
-| [ ] | 2.3.1 ¿Qué son y por qué usarlos |  |  |  |  |
-| [ ] | 2.3.2 Parámetros de entrada y de salida |  |  |  |  |
-| [ ] | 2.3.3 Valores de retorno |  |  |  |  |
-| [ ] | 2.3.4 Procedimiento vs. función- cuándo usar cada uno |  |  |  |  |
-| [ ] | 2.4.1 ¿Qué es un índice y por qué acelera las búsquedas |  |  |  |  |
-| [ ] | 2.4.2 Índice clustered |  |  |  |  |
-| [ ] | 2.4.3 Índice non-clustered |  |  |  |  |
-| [ ] | 2.4.4 Cuándo usar cada uno y sintaxis CREATE INDEX |  |  |  |  |
+| [x] | 2.1.1 CREATE TABLE con sintaxis ANSI SQL | 3:04 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-20 |  |
+| [x] | 2.1.2 NULL frente a NOT NULL | 3:03 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-20 |  |
+| [x] | 2.1.3 ALTER TABLE- agregar, modificar y eliminar columnas | 3:01 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-20 |  |
+| [x] | 2.1.4 DROP TABLE, TRUNCATE y DELETE | 3:06 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-20 |  |
+| [x] | 2.1.5 Claves y restricciones al crear la tabla | 3:16 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-20 |  |
+| [x] | 2.2.1 ¿Qué es una vista y para qué sirve | 3:21 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-20 |  |
+| [x] | 2.2.2 CREATE VIEW | 2:33 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-20 |  |
+| [x] | 2.2.3 ALTER VIEW y DROP VIEW | 2:34 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-20 |  |
+| [x] | 2.2.4 Casos de uso- seguridad y simplificación | 2:20 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-20 |  |
+| [x] | 2.3.1 ¿Qué son y por qué usarlos | 2:46 | David (id7LQ3n0ft94moeTT1ER) | 2026-09-20 |  |
+| [x] | 2.3.2 Parámetros de entrada y de salida | 3:00 | David (id7LQ3n0ft94moeTT1ER) | 2026-09-20 |  |
+| [x] | 2.3.3 Valores de retorno | 3:16 | David (id7LQ3n0ft94moeTT1ER) | 2026-09-20 |  |
+| [x] | 2.3.4 Procedimiento vs. función- cuándo usar cada uno | 3:18 | David (id7LQ3n0ft94moeTT1ER) | 2026-09-20 |  |
+| [x] | 2.4.1 ¿Qué es un índice y por qué acelera las búsquedas | 2:57 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-20 |  |
+| [x] | 2.4.2 Índice clustered | 3:03 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-20 |  |
+| [x] | 2.4.3 Índice non-clustered | 2:49 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-20 |  |
+| [x] | 2.4.4 Cuándo usar cada uno y sintaxis CREATE INDEX | 2:47 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-20 |  |
 
 ## Unidad 3
 

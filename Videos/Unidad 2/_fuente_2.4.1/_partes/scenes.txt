@@ -1,0 +1,107 @@
+      <!-- ESCENA 1 · Gancho -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 2.4.1 · Índices</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Miles de <em>filas</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1">un SELECT revisa fila por fila</span><span class="chip" id="a2">tablas pequeñas: no se nota</span></div>
+            <div class="nb" id="a3" style="width:1000px;height:170px"><div class="k">tabla ventas</div><div class="v serif" style="font-size:44px">miles o millones de filas</div></div>
+            <span class="chip" id="a4" style="font-size:36px">table scan: recorrido completo</span>
+            <span class="chip fill" id="a5" style="font-size:42px">la solución: un índice</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 2 · Qué es -->
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">¿Qué es un <em>índice</em>?</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="b1" style="width:1400px"><div class="k">estructura adicional</div><div class="ti serif" style="font-size:46px">Acelera la recuperación de datos</div></div>
+            <span class="chip" id="b2" style="font-size:36px">construido sobre una o varias columnas</span>
+            <div class="card" id="b3" style="width:1400px"><div class="k">internamente</div><div class="ti serif" style="font-size:46px">Un árbol B: estructura ordenada</div></div>
+            <span class="chip fill" id="b4" style="font-size:34px">encuentra un valor sin revisar todas las filas</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 3 · Libro -->
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">El índice de un <em>libro</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:40px">
+              <div class="nb" id="c1" style="width:640px;height:200px"><div class="k">sin índice</div><div class="v serif" style="font-size:38px">hojear página por página</div></div>
+              <div class="nb" id="c2" style="width:640px;height:200px;border-color:#4fb3ea"><div class="k">con índice</div><div class="v serif" style="font-size:38px">ir directo a la página</div></div>
+            </div>
+            <span class="chip fill" id="c3" style="font-size:36px">la tabla es el libro · el índice es la lista</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 4 · Caso AutoPrisma -->
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Buscar por <em>nombre</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code4" style="width:1400px;font-size:34px">
+              <span class="ln2" id="d1"><b>SELECT</b> id_cliente, nombre, email</span>
+              <span class="ln2" id="d2"><b>FROM</b> clientes <b>WHERE</b> nombre = 'Luis Toc';</span>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="d3" style="font-size:34px">sin índice: revisa cada fila</span><span class="chip" id="d4" style="font-size:34px">pocas filas: no se nota</span></div>
+            <div class="card" id="d5" style="width:1400px"><div class="k">tabla ventas real</div><div class="ti serif" style="font-size:42px">Años de historial: índice en fecha o cliente</div></div>
+            <span class="chip fill" id="d6" style="font-size:34px">consulta instantánea, o varios segundos</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 5 · Costo -->
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Un índice no es <em>gratis</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:40px">
+              <div class="card" id="e1" style="width:740px;min-height:300px"><div class="k">costo 1</div><div class="ti serif" style="font-size:46px">Espacio de almacenamiento</div><div class="de" id="e1d">estructura adicional, aparte de los datos</div></div>
+              <div class="card" id="e2" style="width:740px;min-height:300px"><div class="k">costo 2</div><div class="ti serif" style="font-size:46px">Escrituras más lentas</div><div class="de" id="e2d">INSERT · UPDATE · DELETE actualizan el índice</div></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 6 · Comparación -->
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Sin índice, <em>con índice</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1620px">
+              <div class="tr th" style="grid-template-columns:480px 570px 570px"><span>situación</span><span>sin índice</span><span>con índice</span></div>
+              <div class="tr" id="f1" style="grid-template-columns:480px 570px 570px;font-size:28px"><span>buscar por la columna</span><span>revisa todas las filas</span><span class="yes">encuentra la fila directo</span></div>
+              <div class="tr" id="f2" style="grid-template-columns:480px 570px 570px;font-size:28px"><span>insertar una fila</span><span class="yes">solo escribe la fila</span><span>escribe la fila y el índice</span></div>
+              <div class="tr" id="f3" style="grid-template-columns:480px 570px 570px;font-size:28px"><span>espacio en disco</span><span class="yes">solo los datos</span><span>datos + estructura</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 7 · Error común -->
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">¿Más índices, <em>mejor</em>?</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1400px"><div class="k">error común</div><div class="ti serif" style="font-size:46px">Un índice en cada columna</div><div class="de" id="g1d">escrituras más lentas y más espacio</div></div>
+            <span class="chip fill" id="g2" style="font-size:36px">solo donde se filtra o se une</span>
+            <div class="tags" style="min-height:0"><span class="chip" id="g3">WHERE</span><span class="chip" id="g4">JOIN</span><span class="chip" id="g5">ORDER BY</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 8 · Resumen -->
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="h1" style="width:1500px"><div class="k">un índice</div><div class="ti serif" style="font-size:42px">Acelera las lecturas, a cambio de espacio y escrituras</div></div>
+            <span class="chip fill" id="h2" style="font-size:38px">siguiente: índice clustered</span>
+          </div>
+        </div>
+      </div></section>

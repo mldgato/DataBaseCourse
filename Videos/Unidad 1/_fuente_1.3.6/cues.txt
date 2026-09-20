@@ -1,0 +1,39 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.22-   7.76  Elegir el tipo de dato no es solo cuestión de que funcione, también afecta al espacio que ocupa la base de datos y a su rendimiento.
+   8.10-  12.42  Un tipo bien elegido ahorra almacenamiento y acelera las consultas.
+  12.72-  15.12  Cada tipo reserva una cantidad de espacio.
+  15.38-  18.06  Un smallint ocupa menos que un bigint.
+  18.40-  23.38  Un varchar de cincuenta ocupa menos que un varchar de quinientos mal dimensionado.
+  23.68-  36.08  En una tabla de pocas filas la diferencia es imperceptible, pero en una de millones de filas, elegir tipos innecesariamente grandes puede significar gigabytes desperdiciados y consultas más lentas.
+  36.34-  39.48  Para elegir bien, sigue un método de cuatro preguntas.
+  39.72-  40.14  Primera:
+  40.38-  41.52  ¿qué clase de valor es?
+  41.80-  44.40  Texto, número, fecha o sí y no.
+  44.70-  46.52  Eso define la familia del tipo.
+  46.86-  47.32  Segunda:
+  47.56-  49.26  ¿qué rango o tamaño necesita?
+  49.58-  53.56  Un año cabe en un smallint, un nombre en un varchar de ochenta.
+  53.86-  54.30  Tercera:
+  54.54-  55.76  ¿necesita exactitud?
+  56.04-  57.46  El dinero exige decimal.
+  57.72-  60.12  Una medida aproximada admite float.
+  60.40-  60.94  Y cuarta:
+  61.28-  66.16  elige el tipo más pequeño que cubra con holgura la necesidad sin quedarte corto.
+  66.52-  69.46  Apliquemos el método a la tabla vehículos de Autoprisma.
+  69.76-  73.38  El identificador del vehículo, la clave primaria, un entero.
+  73.70-  78.66  La marca y el modelo, texto, varchar de cuarenta y no pueden quedar vacíos.
+  78.98-  80.58  El año, un smallint.
+  80.86-  84.96  El precio, decimal de diez y dos por la exactitud monetaria.
+  85.24-  89.28  La sucursal a la que pertenece, un entero, igual que su identificador.
+  89.58-  91.56  Y la disponibilidad, un booleano.
+  91.84-  98.68  Según el motor, será bit en SQL Server, tinyint en MySQL o un number de un dígito en Oracle.
+  99.02- 100.56  Fíjate en cada decisión.
+ 100.82- 109.86  Identificadores enteros, textos en varchar con un tamaño razonable, el año en un smallint, el precio en decimal y la disponibilidad como booleano.
+ 110.18- 112.88  Cada columna con el tipo que mejor la representa.
+ 113.22- 115.76  Con esto cierras la lección de tipos de datos.
+ 116.04- 121.48  En la siguiente lección aprenderás cómo se relacionan las tablas entre sí con las claves foráneas
+
+## Palabras (inicio:palabra)
+0.2:Elegir 0.6:el 0.7:tipo 1.0:de 1.1:dato 1.5:no 1.6:es 1.8:solo 2.0:cuestión 2.5:de 2.6:que 2.8:funcione, 3.5:también 3.9:afecta 4.3:al 4.4:espacio 5.0:que 5.1:ocupa 5.5:la 5.7:base 6.0:de 6.1:datos 6.7:y 6.8:a 6.9:su 7.0:rendimiento. 8.1:Un 8.3:tipo 8.6:bien 8.8:elegido 9.6:ahorra 9.9:almacenamiento 10.9:y 11.1:acelera 11.5:las 11.7:consultas. 12.7:Cada 13.0:tipo 13.3:reserva 13.7:una 13.9:cantidad 14.5:de 14.6:espacio. 15.4:Un 15.6:smallint 16.3:ocupa 16.8:menos 17.2:que 17.3:un 17.5:bigint. 18.4:Un 18.6:varchar 19.0:de 19.1:cincuenta 19.9:ocupa 20.4:menos 20.7:que 20.9:un 21.0:varchar 21.4:de 21.5:quinientos 22.4:mal 22.6:dimensionado. 23.7:En 23.8:una 24.0:tabla 24.3:de 24.5:pocas 24.8:filas 25.4:la 25.5:diferencia 26.1:es 26.4:imperceptible, 27.5:pero 27.7:en 27.8:una 28.0:de 28.2:millones 28.6:de 28.8:filas, 29.3:elegir 29.8:tipos 30.3:innecesariamente 31.3:grandes 31.9:puede 32.2:significar 32.8:gigabytes 33.5:desperdiciados 34.5:y 34.6:consultas 35.3:más 35.5:lentas. 36.3:Para 36.5:elegir 36.9:bien, 37.4:sigue 37.7:un 37.8:método 38.2:de 38.4:cuatro 38.8:preguntas. 39.7:Primera: 40.4:¿qué 40.6:clase 40.9:de 41.0:valor 41.4:es? 41.8:Texto, 42.5:número, 43.2:fecha 43.7:o 43.9:sí 44.1:y 44.2:no. 44.7:Eso 44.9:define 45.3:la 45.5:familia 45.9:del 46.1:tipo. 46.9:Segunda: 47.6:¿qué 47.8:rango 48.1:o 48.3:tamaño 48.7:necesita? 49.6:Un 49.8:año 50.1:cabe 50.4:en 50.5:un 50.7:smallint, 51.5:un 51.6:nombre 52.2:en 52.3:un 52.5:varchar 52.9:de 53.0:ochenta. 53.9:Tercera: 54.5:¿necesita 55.1:exactitud? 56.0:El 56.2:dinero 56.5:exige 56.9:decimal. 57.7:Una 57.9:medida 58.3:aproximada 59.2:admite 59.7:float. 60.4:Y 60.5:cuarta: 61.3:elige 61.6:el 61.8:tipo 62.1:más 62.4:pequeño 63.0:que 63.2:cubra 63.5:con 63.6:holgura 64.0:la 64.1:necesidad 65.0:sin 65.2:quedarte 65.8:corto. 66.5:Apliquemos 67.1:el 67.2:método 67.6:a 67.7:la 67.9:tabla 68.2:vehículos 68.7:de 68.8:Autoprisma. 69.8:El 69.9:identificador 70.6:del 70.8:vehículo, 71.5:la 71.7:clave 72.0:primaria, 72.8:un 72.9:entero. 73.7:La 73.9:marca 74.2:y 74.3:el 74.4:modelo, 75.1:texto, 75.7:varchar 76.1:de 76.3:cuarenta 77.1:y 77.3:no 77.5:pueden 77.8:quedar 78.1:vacíos. 79.0:El 79.2:año, 79.7:un 79.9:smallint. 80.9:El 81.0:precio, 81.7:decimal 82.2:de 82.4:diez 82.8:y 82.9:dos 83.4:por 83.5:la 83.6:exactitud 84.3:monetaria. 85.2:La 85.4:sucursal 85.9:a 85.9:la 86.0:que 86.2:pertenece, 87.1:un 87.2:entero, 87.9:igual 88.2:que 88.4:su 88.5:identificador. 89.6:Y 89.7:la 89.8:disponibilidad, 90.9:un 91.0:booleano. 91.8:Según 92.1:el 92.3:motor, 92.8:será 93.2:bit 93.5:en 93.7:SQL 94.2:Server, 94.8:tinyint 95.5:en 95.7:MySQL 96.8:o 96.9:un 97.0:number 97.4:de 97.6:un 97.7:dígito 98.1:en 98.3:Oracle. 99.0:Fíjate 99.4:en 99.6:cada 99.9:decisión. 100.8:Identificadores 101.7:enteros, 102.4:textos 102.9:en 103.0:varchar 103.5:con 103.6:un 103.8:tamaño 104.2:razonable, 105.1:el 105.3:año 105.5:en 105.6:un 105.8:smallint, 106.5:el 106.7:precio 107.0:en 107.1:decimal 108.0:y 108.1:la 108.2:disponibilidad 109.1:como 109.3:booleano. 110.2:Cada 110.5:columna 110.9:con 111.0:el 111.2:tipo 111.5:que 111.7:mejor 112.1:la 112.2:representa. 113.2:Con 113.4:esto 113.9:cierras 114.2:la 114.3:lección 114.7:de 114.9:tipos 115.2:de 115.3:datos. 116.0:En 116.1:la 116.2:siguiente 116.7:lección 117.3:aprenderás 117.9:cómo 118.2:se 118.3:relacionan 118.9:las 119.1:tablas 119.4:entre 119.7:sí 120.1:con 120.3:las 120.5:claves 120.9:foráneas

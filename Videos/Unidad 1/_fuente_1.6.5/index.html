@@ -1,0 +1,370 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!--
+      PLANTILLA DE VIDEO POR TEMA · Tema 1.6.5 · Cifrado, hashing y enmascaramiento
+      ESTRUCTURA FIJA (no cambiar): [INTRO 3.0s con LogoCurso.png] → [CONTENIDO = narración 0s] → [pausa] → [CIERRE con logo ETC Iberoamérica].
+      Lo que SÍ se escribe por tema: las escenas de contenido (bloque "ESCENAS DE CONTENIDO") y sus animaciones (bloque "ANIMACIONES DE CONTENIDO").
+      Todas las marcas de tiempo de contenido se escriben como at(t), donde t = segundo dentro de la NARRACIÓN (ver cues.txt); at() suma la intro.
+      Patrones de escena ya resueltos (fichas, tabla, tarjetas, barrido, cambio de encabezado): Videos/Unidad 1/_fuente_1.0.1/index.html
+      Reglas de HyperFrames: sin exits antes de un barrido, sin Math.random, timelines síncronos, ver Videos/GUIA_PRODUCCION_VIDEOS.md
+    -->
+    <style>
+      @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-style: normal; }
+      :root { --bg: #0b2238; --surface: #123a5c; --text: #eaf4fb; --muted: #9fbdd6; --accent: #4fb3ea; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Fraunces", serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+
+      /* ---------- fondo persistente del contenido (navy + cuadrícula) ---------- */
+      #bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+      #grid { position: absolute; inset: -80px;
+        background-image: linear-gradient(rgba(79,179,234,0.07) 2px, transparent 2px), linear-gradient(90deg, rgba(79,179,234,0.07) 2px, transparent 2px);
+        background-size: 80px 80px; }
+      .glow { position: absolute; border-radius: 50%; }
+      #glow1 { width: 1100px; height: 1100px; left: -300px; top: -400px; background: radial-gradient(circle, rgba(79,179,234,0.16) 0%, rgba(79,179,234,0) 65%); }
+      #glow2 { width: 1000px; height: 1000px; right: -300px; bottom: -450px; background: radial-gradient(circle, rgba(26,111,163,0.28) 0%, rgba(26,111,163,0) 65%); }
+      #progress { position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: var(--accent); transform-origin: left center; z-index: 100; visibility: hidden; }
+      #brand { position: absolute; left: 100px; bottom: 30px; z-index: 100; font-family: "JetBrains Mono", monospace; font-size: 22px;
+        letter-spacing: .12em; color: var(--muted); opacity: .7; text-transform: uppercase; visibility: hidden; }
+
+      /* ---------- bloques base de contenido ---------- */
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      #s1 { z-index: 1; visibility: hidden; } /* se muestra con tl.set al inicio (ver abajo); evita falsos avisos de contraste del validador */
+      /* escenas 2+: opacity:0 + visibility:hidden + clip-path inset(0 100% 0 0) y z-index ascendente (ver wipe(); visibility evita falsos avisos de contraste del validador) */
+      .pad { width: 100%; height: 100%; padding: 90px 140px 100px; display: flex; flex-direction: column; }
+      .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 28px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+      .chip { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 38px; color: var(--text); background: rgba(18,58,92,.85);
+        border: 3px solid rgba(79,179,234,.55); border-radius: 999px; padding: 14px 34px; white-space: nowrap; }
+      .chip.fill { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+      .swap { display: grid; } .swap > * { grid-area: 1 / 1; }
+      .h1 { font-size: 118px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+      .h1 em { font-style: normal; color: var(--accent); }
+      .sub { font-size: 42px; font-weight: 300; color: var(--muted); margin-top: 12px; }
+
+      /* ---------- escenas de contenido (tema 1.6.5) ---------- */
+      .serif { font-family: "Fraunces", serif; }
+      #s2, #s3, #s4, #s5, #s6, #s7 { opacity: 0; visibility: hidden; clip-path: inset(0 100% 0 0); }
+      #s2 { z-index: 2; } #s3 { z-index: 3; } #s4 { z-index: 4; } #s5 { z-index: 5; } #s6 { z-index: 6; } #s7 { z-index: 7; }
+      .stg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+      .stage { position: relative; flex: 1; margin-top: 20px; }
+      .nb { width: 480px; height: 230px; flex: none; background: var(--surface); border: 3px solid rgba(79,179,234,.4); border-radius: 30px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+      .nb .k { font-family: "JetBrains Mono", monospace; font-size: 26px; letter-spacing: .12em; color: var(--accent); text-transform: uppercase; }
+      .nb .v { font-size: 48px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+      .nb .m { font-family: "JetBrains Mono", monospace; font-size: 40px; font-weight: 700; }
+      .cn { flex: 1; position: relative; height: 8px; margin: 0 22px; }
+      .cn i { position: absolute; left: 0; right: 0; top: 0; height: 8px; border-radius: 4px; background: var(--accent); transform-origin: left center; }
+      .cn span { position: absolute; left: 50%; top: -60px; transform: translateX(-50%); font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+      .card { background: var(--surface); border: 3px solid rgba(79,179,234,.3); border-radius: 28px; padding: 26px 30px; display: flex; flex-direction: column; gap: 10px; }
+      .card .k { font-family: "JetBrains Mono", monospace; font-size: 28px; color: var(--accent); letter-spacing: .14em; text-transform: uppercase; }
+      .card .ti { font-size: 52px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+      .tags { display: flex; flex-wrap: wrap; gap: 14px 22px; justify-content: center; width: 1560px; min-height: 76px; }
+      .tags .chip { font-size: 36px; }
+      .row { display: flex; align-items: center; width: 1500px; }
+      .row .nb { width: 400px; height: 200px; }
+
+      /* ---------- S1 ---------- */
+      #s1 .stg { gap: 22px; }
+
+      /* ---------- S3 ---------- */
+      #hb { position: relative; }
+      #x1 { position: absolute; left: 50%; top: 20px; transform: translateX(-50%); font-size: 54px; font-weight: 800; color: #9fbdd6; white-space: nowrap; }
+
+      /* ---------- S4 ---------- */
+      #s4 .row .nb { width: 640px; height: 210px; }
+
+      /* ---------- S5 ---------- */
+      .cmp { width: 1500px; display: flex; flex-direction: column; gap: 10px; }
+      .cr { display: grid; grid-template-columns: 420px 520px 560px; gap: 8px; font-size: 38px; font-weight: 600; }
+      .cr span { height: 88px; display: flex; align-items: center; padding: 0 26px; background: var(--surface); border: 2px solid rgba(79,179,234,.25); border-radius: 14px; white-space: nowrap; }
+      .cr.th span { background: #163a5c; color: var(--accent); font-family: "JetBrains Mono", monospace; font-size: 30px; height: 64px; letter-spacing: .08em; text-transform: uppercase; }
+
+      /* ---------- S7 ---------- */
+      #s7 .pad { justify-content: center; gap: 30px; }
+
+      /* ---------- INTRO y CIERRE (pantallas de marca sobre fondo claro) ---------- */
+      .brandscreen { position: absolute; inset: 0; z-index: 200; background: #fbfdff; overflow: hidden;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .brandscreen .lgrid { position: absolute; inset: 0;
+        background-image: linear-gradient(#e3edf5 2px, transparent 2px), linear-gradient(90deg, #e3edf5 2px, transparent 2px); background-size: 80px 80px; }
+      .bwrap { position: relative; display: flex; flex-direction: column; align-items: center; }
+      .bbar { width: 280px; height: 8px; border-radius: 4px; background: #1a6fa3; transform-origin: left center; margin-top: 56px; }
+      #intro-logo { width: 1040px; height: auto; display: block; }
+      #outro { opacity: 0; visibility: hidden; clip-path: inset(0 100% 0 0); }
+      #outro-kicker { font-family: "JetBrains Mono", monospace; font-size: 34px; letter-spacing: .24em; text-transform: uppercase; color: #123a5c; margin-bottom: 48px; }
+      #outro-logo { width: 900px; height: auto; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="148.93" data-width="1920" data-height="1080">
+      <!-- La pista de audio real se mezcla al final con `kit.py render` (el mezclador de HyperFrames recorta el audio); esta etiqueta solo sirve para la vista previa -->
+      <audio id="narr" data-start="3.0" data-duration="140.43" data-track-index="2" src="narration.mp3" data-volume="1"></audio>
+
+      <div id="bg"><div id="grid"></div><div class="glow" id="glow1"></div><div class="glow" id="glow2"></div></div>
+
+      <!-- ================= ESCENAS DE CONTENIDO (reemplazar/extender por tema) ================= -->
+      <!-- ================= ESCENA 1 · Gancho ================= -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 1.6.5 · Cifrado, hashing y enmascaramiento</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Proteger el <em>contenido</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1">alguien logra entrar</span><span class="chip" id="a2">se roba un respaldo</span></div>
+            <span class="chip fill" id="a3" style="font-size:40px">no basta con controlar el acceso</span>
+            <div class="card" id="a4" style="width:1200px;align-items:center;text-align:center"><div class="k">los datos sensibles</div><div class="ti serif">Tres técnicas, tres usos distintos</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 2 · Cifrado ================= -->
+      <section class="scene" id="s2"><div class="pad">
+        <div>
+          <div class="h1" id="s2-h"><em>Cifrado</em> · es reversible</div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row">
+              <div class="nb" id="b1"><div class="k">dato original</div><div class="v serif">dato</div></div>
+              <div class="cn"><i id="b2"></i><span id="b3">clave</span></div>
+              <div class="nb" id="b4"><div class="k">cifrado</div><div class="m">x7$Qp9!</div></div>
+              <div class="cn"><i id="b5"></i><span id="b6">clave</span></div>
+              <div class="nb" id="b7" style="border-color:#4fb3ea"><div class="k">recuperado</div><div class="v serif" style="color:#4fb3ea">dato original</div></div>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="b8">reversible con la clave correcta</span><span class="chip" id="b9">para lo que necesitas leer de nuevo</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="b10">en disco o en la red</span><span class="chip" id="b11">ej.: número de documento de un cliente</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 3 · Hashing ================= -->
+      <section class="scene" id="s3"><div class="pad">
+        <div>
+          <div class="h1" id="s3-h"><em>Hashing</em> · un solo sentido</div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" id="hb">
+              <div class="nb" id="c1"><div class="k">contraseña</div><div class="m">Clave123</div></div>
+              <div class="cn"><i id="c2"></i><span id="c3">hash →</span></div>
+              <div class="nb" id="c4"><div class="k">huella fija</div><div class="m">a94f…c3</div></div>
+              <div id="x1" class="serif" style="display:none">✕</div>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="c5">no se puede revertir</span><span class="chip" id="c6">se guarda la huella, no la contraseña</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="c7">huella de lo que escribe = huella guardada</span><span class="chip fill" id="c8">nunca en texto claro</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 4 · Enmascaramiento ================= -->
+      <section class="scene" id="s4"><div class="pad">
+        <div>
+          <div class="h1" id="s4-h"><em>Enmascaramiento</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="d1" style="font-size:40px">oculta parte del dato al mostrarlo</span>
+            <div class="row">
+              <div class="nb" id="d2"><div class="k">almacenado</div><div class="m">4512 8890 3345 1234</div></div>
+              <div class="cn"><i id="d3"></i></div>
+              <div class="nb" id="d4" style="border-color:#4fb3ea"><div class="k">se muestra</div><div class="m" style="color:#4fb3ea">**** **** **** 1234</div></div>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="d5">el original sigue guardado</span><span class="chip" id="d6">solo los últimos cuatro dígitos</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="d7">ej.: personal de atención al cliente</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 5 · Diferencias ================= -->
+      <section class="scene" id="s5"><div class="pad">
+        <div>
+          <div class="h1" id="s5-h">Las <em>diferencias</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="cmp">
+              <div class="cr th" id="e0"><span>técnica</span><span>¿reversible?</span><span>úsala para</span></div>
+              <div class="cr" id="e1"><span>Cifrado</span><span>Sí, con la clave</span><span class="us">leer de nuevo</span></div>
+              <div class="cr" id="e2"><span>Hashing</span><span>No, un solo sentido</span><span class="us">contraseñas</span></div>
+              <div class="cr" id="e3"><span>Enmascaramiento</span><span>Se conserva el original</span><span class="us">mostrar en parte</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 6 · Error común ================= -->
+      <section class="scene" id="s6"><div class="pad">
+        <div>
+          <div class="h1" id="s6-h">Error <em>común</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="f1" style="width:1450px"><div class="k">el error</div><div class="ti serif" style="font-size:46px">Guardar contraseñas cifradas</div></div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="f2">reversibles: con la clave se recuperan todas</span></div>
+            <div class="card" id="f3" style="width:1450px"><div class="k">lo correcto</div><div class="ti serif" style="font-size:46px">Guardarlas como hash</div></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="f4">MySQL</span><span class="chip" id="f5">SQL Server</span><span class="chip" id="f6">Oracle</span><span class="chip" id="f7">funciones distintas en cada motor</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 7 · Puente ================= -->
+      <section class="scene" id="s7"><div class="pad">
+        <div class="eyebrow" id="s7-eyebrow">Último tema de la unidad</div>
+        <div class="h1" id="s7-h" style="font-size:150px"><em>Auditoría</em></div>
+        <span class="chip fill" id="s7-c" style="font-size:44px;align-self:flex-start">dejar registro de quién hace qué</span>
+      </div></section>
+
+      <!-- ================= FIN ESCENAS DE CONTENIDO ================= -->
+
+      <div id="brand">AutoPrisma · Fundamentos de Bases de Datos</div>
+      <div id="progress"></div>
+
+      <!-- ================= INTRO (LogoCurso.png) ================= -->
+      <section class="brandscreen" id="intro">
+        <div class="lgrid"></div>
+        <div class="bwrap"><img id="intro-logo" src="assets/LogoCurso.png" alt="Databases Fundamentals" /><div class="bbar" id="intro-bar"></div></div>
+      </section>
+
+      <!-- ================= CIERRE (ETC Iberoamérica) ================= -->
+      <section class="brandscreen" id="outro">
+        <div class="lgrid"></div>
+        <div class="bwrap" id="outro-content">
+          <div id="outro-kicker">Un curso desarrollado por</div>
+          <img id="outro-logo" src="assets/etc_iberoamerica_logo.svg" alt="ETC Iberoamérica" />
+          <div class="bbar" id="outro-bar"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const ACC = "#4fb3ea", DIM = "rgba(79,179,234,0.25)";
+      const INTRO = 3.0;   // duración de la intro (≤ 3 s, incluye el barrido de salida)
+      const NARR  = 140.43;    // duración real de narration.mp3
+      const END   = 144.33;     // inicio del cierre = INTRO + NARR + pausa
+      const TOTAL = 148.93;   // duración total del video
+      const at = (t) => INTRO + t; // t = segundo dentro de la narración (cues.txt)
+
+      /* ---- helpers de contenido ---- */
+      // Barrido de escena: la nueva aparece de izquierda a derecha; la saliente se apaga al terminar (nunca antes).
+      function wipe(sel, t, prev) {
+        tl.set(sel, { opacity: 1, visibility: "visible" }, t);
+        tl.set(prev, { opacity: 0, visibility: "hidden", display: "none" }, t + 0.72);
+        tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.inOut" }, t);
+      }
+      // Cambio de encabezado/subtítulo dentro de una escena (elementos con opacity:0 inicial dentro de un .swap)
+      function swap(out, inn, t) {
+        tl.to(out, { opacity: 0, y: -28, duration: 0.35, ease: "power2.in" }, t);
+        tl.fromTo(inn, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, t + 0.25);
+      }
+
+      /* ---- ambiente del video (no tocar) ---- */
+      tl.to("#grid", { x: -80, y: -80, duration: TOTAL, ease: "none" }, 0);
+      tl.to("#glow1", { scale: 1.15, duration: TOTAL / 2, ease: "sine.inOut" }, 0);
+      tl.to("#glow1", { scale: 1.0, duration: TOTAL / 2, ease: "sine.inOut" }, TOTAL / 2);
+      tl.to("#glow2", { scale: 1.2, duration: TOTAL / 2, ease: "sine.inOut" }, 0);
+      tl.to("#glow2", { scale: 1.0, duration: TOTAL / 2, ease: "sine.inOut" }, TOTAL / 2);
+      tl.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: NARR, ease: "none" }, INTRO);
+
+      /* ---- INTRO: logo del curso; sale con barrido a INTRO (la narración arranca en INTRO) ---- */
+      tl.from("#intro-logo", { opacity: 0, scale: 0.94, y: 24, duration: 0.8, ease: "power3.out" }, 0.15);
+      tl.from("#intro-bar", { scaleX: 0, duration: 0.7, ease: "power2.inOut" }, 0.6);
+      tl.to("#intro", { clipPath: "inset(0 0 0 100%)", duration: 0.6, ease: "power3.inOut" }, INTRO - 0.6);
+      tl.set("#intro", { autoAlpha: 0 }, INTRO + 0.01);
+      // brand y progress solo existen mientras se ve el contenido (evita solaparse con las pantallas de marca claras)
+      tl.set("#brand, #progress", { visibility: "visible" }, INTRO);
+      tl.set("#s1", { visibility: "visible" }, 0.05);
+
+      /* ================= ANIMACIONES DE CONTENIDO (reemplazar/extender por tema) ================= */
+      /* =========== ESCENA 1 (0 – 18.0) =========== */
+      tl.from("#s1-eyebrow", { y: -24, opacity: 0, duration: 0.6, ease: "power2.out" }, at(0.3));
+      tl.from("#s1-h", { y: 60, opacity: 0, duration: 0.8, ease: "power3.out" }, at(0.5));
+      tl.from("#a1", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(3.4));
+      tl.from("#a2", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(5.6));
+      tl.from("#a3", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(8.0));
+      tl.from("#a4", { y: 50, opacity: 0, duration: 0.7, ease: "expo.out" }, at(13.2));
+
+      /* =========== ESCENA 2 (17.9 – 44.4) =========== */
+      wipe("#s2", at(17.9), "#s1");
+      tl.from("#s2-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(18.3));
+      tl.from("#b1", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(20.0));
+      tl.from("#b2", { scaleX: 0, duration: 0.5, ease: "power2.inOut" }, at(21.4));
+      tl.from("#b3", { opacity: 0, y: 14, duration: 0.4 }, at(21.8));
+      tl.from("#b4", { y: 50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(22.6));
+      tl.from("#b8", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(25.6));
+      tl.from("#b5", { scaleX: 0, duration: 0.5, ease: "power2.inOut" }, at(28.0));
+      tl.from("#b6", { opacity: 0, y: 14, duration: 0.4 }, at(28.4));
+      tl.from("#b7", { x: 60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(29.0));
+      tl.from("#b9", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(31.0));
+      tl.from("#b10", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(35.3));
+      tl.from("#b11", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(39.4));
+
+      /* =========== ESCENA 3 (44.3 – 70.0) =========== */
+      wipe("#s3", at(44.3), "#s2");
+      tl.from("#s3-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(44.7));
+      tl.from("#c1", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(46.4));
+      tl.from("#c2", { scaleX: 0, duration: 0.5, ease: "power2.inOut" }, at(47.4));
+      tl.from("#c3", { opacity: 0, y: 14, duration: 0.4 }, at(47.8));
+      tl.from("#c4", { x: 60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(48.6));
+      tl.from("#c5", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.8)" }, at(51.6));
+      tl.from("#c6", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(55.4));
+      tl.from("#c7", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(59.0));
+      tl.from("#c8", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(65.4));
+
+      /* =========== ESCENA 4 (69.9 – 94.6) =========== */
+      wipe("#s4", at(69.9), "#s3");
+      tl.from("#s4-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(70.3));
+      tl.from("#d1", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(72.4));
+      tl.from("#d2", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(76.5));
+      tl.from("#d3", { scaleX: 0, duration: 0.5, ease: "power2.inOut" }, at(80.4));
+      tl.from("#d4", { x: 60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(81.2));
+      tl.from("#d5", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(84.0));
+      tl.from("#d6", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(85.8));
+      tl.from("#d7", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(91.4));
+
+      /* =========== ESCENA 5 (94.5 – 113.3) =========== */
+      wipe("#s5", at(94.5), "#s4");
+      tl.from("#s5-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(94.9));
+      tl.from("#e0", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, at(96.0));
+      tl.from("#e1", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(96.6));
+      tl.from("#e2", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(99.3));
+      tl.from("#e3", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(102.0));
+      tl.to(".us", { backgroundColor: "rgba(79,179,234,0.28)", borderColor: ACC, duration: 0.4, ease: "power2.out" }, at(106.6));
+
+      /* =========== ESCENA 6 (113.2 – 134.6) =========== */
+      wipe("#s6", at(113.2), "#s5");
+      tl.from("#s6-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(113.6));
+      tl.from("#f1", { x: -60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(115.0));
+      tl.from("#f2", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(118.3));
+      tl.from("#f3", { x: -60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(122.1));
+      tl.from("#f4", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(127.6));
+      tl.from("#f5", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(128.6));
+      tl.from("#f6", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(129.8));
+      tl.from("#f7", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(131.0));
+
+      /* =========== ESCENA 7 (134.5 – 140.43) =========== */
+      wipe("#s7", at(134.5), "#s6");
+      tl.from("#s7-eyebrow", { y: -24, opacity: 0, duration: 0.6, ease: "power2.out" }, at(134.9));
+      tl.from("#s7-h", { y: 60, opacity: 0, duration: 0.8, ease: "power3.out" }, at(135.6));
+      tl.from("#s7-c", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(138.0));
+
+      /* ================= FIN ANIMACIONES DE CONTENIDO ================= */
+
+      /* ---- CIERRE: logo ETC Iberoamérica; único momento con salida (última escena) ---- */
+      tl.set("#brand, #progress", { visibility: "hidden" }, END);
+      tl.set("#outro", { autoAlpha: 1 }, END);
+      tl.fromTo("#outro", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.inOut" }, END);
+      tl.from("#outro-kicker", { y: -20, opacity: 0, duration: 0.6, ease: "power2.out" }, END + 0.8);
+      tl.from("#outro-logo", { opacity: 0, scale: 0.94, y: 24, duration: 0.8, ease: "power3.out" }, END + 1.0);
+      tl.from("#outro-bar", { scaleX: 0, duration: 0.7, ease: "power2.inOut" }, END + 1.5);
+      tl.to("#outro-content", { opacity: 0, duration: 0.6, ease: "power2.in" }, TOTAL - 0.7);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,121 @@
+      <!-- ESCENA 1 · Gancho -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 2.2.3 · ALTER VIEW y DROP VIEW</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Los reportes <em>cambian</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1">mostrar también el año</span><span class="chip" id="a2">una vista ya no sirve</span></div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="a3" style="font-size:44px">ALTER VIEW</span><span class="chip fill" id="a4" style="font-size:44px">DROP VIEW</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 2 · ALTER VIEW -->
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h"><em>ALTER VIEW</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="b1" style="width:1300px"><div class="k">reemplaza por completo</div><div class="ti serif" style="font-size:46px">La consulta que define la vista</div></div>
+            <div class="code" id="code2" style="width:1620px;font-size:32px">
+              <span class="ln2" id="b2"><b>ALTER VIEW</b> vw_vehiculos_disponibles <b>AS</b></span>
+              <span class="ln2" id="b3">  <b>SELECT</b> v.marca, v.modelo, <b>v.anio</b>, v.precio, s.nombre <b>AS</b> sucursal</span>
+              <span class="ln2" id="b4">  <b>FROM</b> vehiculos v</span>
+              <span class="ln2" id="b5">  <b>INNER JOIN</b> sucursales s <b>ON</b> v.id_sucursal = s.id_sucursal</span>
+              <span class="ln2" id="b6">  <b>WHERE</b> v.disponible = 1;</span>
+            </div>
+            <span class="chip fill" id="b7" style="font-size:34px">igual que CREATE VIEW: cambia la palabra inicial</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 3 · Receta corregida -->
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">La <em>receta</em> corregida</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="c1" style="width:1400px"><div class="k">ventaja de la vista</div><div class="ti serif" style="font-size:46px">Un solo lugar para cambiar la lógica</div></div>
+            <div class="row" style="gap:40px">
+              <div class="nb" id="c2" style="width:640px;height:170px"><div class="k">ALTER VIEW</div><div class="v serif" style="font-size:40px">corregir la receta</div></div>
+              <div class="nb" id="c3" style="width:640px;height:170px"><div class="k">mismo nombre</div><div class="v serif" style="font-size:40px">ensalada de la casa</div></div>
+            </div>
+            <span class="chip fill" id="c4" style="font-size:36px">el cliente recibe la versión mejorada</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 4 · Según el motor -->
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Según el <em>motor</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1400px">
+              <div class="tr th" style="grid-template-columns:420px 980px"><span>motor</span><span>redefinir una vista</span></div>
+              <div class="tr" id="d1" style="grid-template-columns:420px 980px;font-size:34px"><span>MySQL</span><span class="yes">ALTER VIEW · CREATE OR REPLACE VIEW</span></div>
+              <div class="tr" id="d2" style="grid-template-columns:420px 980px;font-size:34px"><span>SQL Server</span><span class="yes">ALTER VIEW</span></div>
+              <div class="tr" id="d3" style="grid-template-columns:420px 980px;font-size:34px"><span>Oracle</span><span class="yes">CREATE OR REPLACE VIEW</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 5 · DROP VIEW -->
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h"><em>DROP VIEW</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code5" style="width:1500px"><span class="ln2" id="e1"><b>DROP VIEW</b> vw_vehiculos_disponibles;</span></div>
+            <span class="chip fill" id="e2" style="font-size:38px">no se pierde ningún dato</span>
+            <span class="chip" id="e3" style="font-size:36px">la vista nunca almacenó filas</span>
+            <span class="chip" id="e4" style="font-size:36px">los reportes que la usaban dejan de funcionar</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 6 · IF EXISTS -->
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h"><em>IF EXISTS</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code6" style="width:1500px"><span class="ln2" id="f1"><b>DROP VIEW IF EXISTS</b> vw_vehiculos_disponibles;</span></div>
+            <span class="chip" id="f2" style="font-size:36px">evita un error si la vista ya no existía</span>
+            <span class="chip" id="f3" style="font-size:36px">scripts que se ejecutan varias veces</span>
+            <span class="chip fill" id="f4" style="font-size:36px">DROP VIEW = quitar el plato del menú</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 7 · Cuál uso -->
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">¿Cuál <em>uso</em>?</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="g1"><b>1</b><span>Cambiar su SELECT: ALTER VIEW</span></div>
+            <div class="stp" id="g2"><b>2</b><span>Ya no es necesaria: DROP VIEW</span></div>
+            <div class="stp" id="g3"><b>3</b><span>No sé si existe: DROP VIEW IF EXISTS</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 8 · Error común -->
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">¿Se pierden <em>datos</em>?</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="h1" style="width:1400px"><div class="k">error común</div><div class="ti serif" style="font-size:46px">Temer perder datos al eliminar una vista</div></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="h2">la vista no guarda filas</span><span class="chip" id="h3">las tablas base quedan intactas</span></div>
+            <span class="chip fill" id="h4" style="font-size:36px">solo desaparece el atajo con nombre</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 9 · Resumen -->
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="i1" style="font-size:40px">ALTER VIEW redefine</span><span class="chip" id="i2" style="font-size:40px">DROP VIEW elimina</span></div>
+            <span class="chip" id="i3" style="font-size:36px">sin tocar los datos</span>
+            <span class="chip fill" id="i4" style="font-size:38px">siguiente: seguridad y simplificación</span>
+          </div>
+        </div>
+      </div></section>

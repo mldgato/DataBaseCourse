@@ -1,0 +1,39 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.18-   4.30  Ya eliminaste las listas dentro de las celdas y las dependencias parciales.
+   5.12-   8.00  ¿Hay algo más que pueda estar repetido sin que te des cuenta?
+   9.18-  13.74  Sí, una columna que depende de otra columna que tampoco es la clave.
+  14.82-  16.84  Llegamos a la tercera forma normal.
+  17.88-  28.08  Una tabla está en tercera forma normal cuando ya cumple la segunda y además, ninguna columna que no es clave depende de otra columna que tampoco es clave.
+  28.80-  33.62  En otras palabras, toda columna depende directamente de la clave primaria.
+  34.60-  35.68  Veamos un ejemplo.
+  36.64-  41.86  Esta es una tabla de empleados de Autoprisma con clave primaria el número de empleado.
+  42.84-  48.54  Sus columnas son nombre, número de sucursal y ciudad de la sucursal.
+  49.56-  52.84  Ana López trabaja en la sucursal uno, que está en Guatemala.
+  53.84-  57.38  Bruno Díaz también trabaja en la sucursal uno, en Guatemala.
+  58.42-  62.38  Y Carla Ruiz trabaja en la sucursal dos, en Quetzaltenango.
+  63.52-  64.48  Ahora pregúntate:
+  65.10-  67.56  ¿de quién depende la ciudad de la sucursal?
+  68.80-  74.56  No depende del empleado, depende de la sucursal, que tampoco es la clave de esta tabla.
+  75.62-  79.86  El empleado determina la sucursal y la sucursal determina la ciudad.
+  81.02-  88.20  A esto se le llama dependencia transitiva, del empleado a la sucursal y de la sucursal a la ciudad.
+  89.18-  91.40  Es como una cadena de dos eslabones.
+  91.52-  93.68  ¿Y por qué es un problema?
+  94.70-  98.56  Porque la ciudad se repite en cada empleado de la misma sucursal.
+  99.58- 104.18  Si la sucursal uno cambia de ciudad, hay que corregir la fila de cada empleado.
+ 105.10- 110.18  Y si se te pasa una, aparece la misma sucursal en dos ciudades distintas.
+ 111.28- 114.24  La solución es mover el dato a su propia entidad.
+ 115.38- 120.32  La ciudad pertenece a la tabla de sucursales, donde el número de sucursal es la clave.
+ 121.38- 129.52  Se elimina de empleados, que conserva solo lo que depende directamente del empleado, su nombre y su sucursal como clave foránea.
+ 130.58- 134.38  Así, la ciudad de cada sucursal se guarda una sola vez.
+ 135.68- 139.00  Y ahora, la regla de oro de las tres formas normales:
+ 140.06- 146.82  cada columna que no es clave debe depender de la clave, de toda la clave y de nada más que la clave.
+ 147.88- 150.22  La clave es la primera forma normal.
+ 151.18- 156.22  Toda la clave es la segunda, y nada más que la clave es la tercera.
+ 157.44- 162.80  Si una columna depende de otra que no es clave, hay una dependencia transitiva que romper.
+ 163.84- 167.82  Esto es igual en MySQL, SQL Server y Oracle.
+ 168.94- 173.76  En el siguiente tema pondremos todo en práctica con un taller de normalización completo
+
+## Palabras (inicio:palabra)
+0.2:Ya 0.3:eliminaste 0.9:las 1.1:listas 1.5:dentro 1.8:de 1.9:las 2.0:celdas 2.8:y 3.0:las 3.2:dependencias 3.8:parciales. 5.1:¿Hay 5.4:algo 5.6:más 5.9:que 6.0:pueda 6.3:estar 6.6:repetido 7.1:sin 7.3:que 7.5:te 7.6:des 7.7:cuenta? 9.2:Sí, 9.9:una 10.1:columna 10.6:que 10.8:depende 11.3:de 11.5:otra 11.8:columna 12.3:que 12.5:tampoco 13.0:es 13.2:la 13.4:clave. 14.8:Llegamos 15.4:a 15.4:la 15.6:tercera 16.1:forma 16.4:normal. 17.9:Una 18.1:tabla 18.5:está 18.8:en 18.9:tercera 19.3:forma 19.6:normal 20.2:cuando 20.6:ya 20.8:cumple 21.2:la 21.3:segunda 22.1:y 22.2:además, 23.1:ninguna 23.7:columna 24.2:que 24.3:no 24.4:es 24.6:clave 25.3:depende 25.8:de 26.0:otra 26.3:columna 26.7:que 26.9:tampoco 27.5:es 27.7:clave. 28.8:En 29.0:otras 29.3:palabras, 30.2:toda 30.5:columna 31.0:depende 31.5:directamente 32.4:de 32.6:la 32.7:clave 33.0:primaria. 34.6:Veamos 35.0:un 35.1:ejemplo. 36.6:Esta 37.0:es 37.1:una 37.3:tabla 37.6:de 37.7:empleados 38.3:de 38.4:Autoprisma 39.3:con 39.6:clave 39.9:primaria 40.8:el 40.9:número 41.3:de 41.3:empleado. 42.8:Sus 43.1:columnas 43.6:son 44.5:nombre, 45.4:número 45.8:de 45.9:sucursal 46.9:y 47.1:ciudad 47.6:de 47.7:la 47.9:sucursal. 49.6:Ana 49.8:López 50.2:trabaja 50.6:en 50.7:la 50.8:sucursal 51.4:uno, 51.7:que 51.8:está 52.1:en 52.2:Guatemala. 53.8:Bruno 54.2:Díaz 54.7:también 55.1:trabaja 55.5:en 55.6:la 55.7:sucursal 56.2:uno, 56.6:en 56.7:Guatemala. 58.4:Y 58.6:Carla 59.0:Ruiz 59.5:trabaja 59.9:en 60.0:la 60.1:sucursal 60.7:dos, 61.2:en 61.3:Quetzaltenango. 63.5:Ahora 63.8:pregúntate: 65.1:¿de 65.3:quién 65.6:depende 66.1:la 66.3:ciudad 66.8:de 66.9:la 67.0:sucursal? 68.8:No 69.0:depende 69.4:del 69.5:empleado, 70.8:depende 71.3:de 71.4:la 71.5:sucursal, 72.3:que 72.5:tampoco 73.0:es 73.2:la 73.4:clave 73.7:de 73.9:esta 74.2:tabla. 75.6:El 75.7:empleado 76.3:determina 76.8:la 76.9:sucursal 77.7:y 77.8:la 78.0:sucursal 78.7:determina 79.3:la 79.4:ciudad. 81.0:A 81.2:esto 81.5:se 81.6:le 81.7:llama 82.1:dependencia 82.9:transitiva, 84.4:del 84.6:empleado 85.3:a 85.4:la 85.5:sucursal 86.4:y 86.5:de 86.6:la 86.7:sucursal 87.5:a 87.6:la 87.7:ciudad. 89.2:Es 89.3:como 89.6:una 89.9:cadena 90.3:de 90.5:dos 90.7:eslabones. 91.5:¿Y 92.7:por 92.8:qué 93.0:es 93.1:un 93.2:problema? 94.7:Porque 95.0:la 95.1:ciudad 95.7:se 95.9:repite 96.3:en 96.5:cada 96.8:empleado 97.3:de 97.4:la 97.6:misma 97.9:sucursal. 99.6:Si 99.7:la 99.8:sucursal 100.4:uno 100.7:cambia 101.0:de 101.2:ciudad, 101.9:hay 102.1:que 102.2:corregir 102.8:la 103.0:fila 103.2:de 103.4:cada 103.6:empleado. 105.1:Y 105.2:si 105.3:se 105.5:te 105.6:pasa 106.1:una, 106.7:aparece 107.2:la 107.4:misma 107.8:sucursal 108.5:en 108.7:dos 108.9:ciudades 109.4:distintas. 111.3:La 111.4:solución 112.0:es 112.2:mover 112.6:el 112.7:dato 113.0:a 113.1:su 113.3:propia 113.7:entidad. 115.4:La 115.5:ciudad 116.0:pertenece 116.5:a 116.6:la 116.7:tabla 117.0:de 117.1:sucursales, 118.1:donde 118.4:el 118.5:número 118.9:de 119.0:sucursal 119.6:es 119.8:la 119.9:clave. 121.4:Se 121.5:elimina 122.0:de 122.0:empleados, 122.8:que 123.0:conserva 123.6:solo 123.9:lo 124.0:que 124.1:depende 124.6:directamente 125.4:del 125.6:empleado, 126.7:su 126.9:nombre 127.2:y 127.3:su 127.5:sucursal 128.3:como 128.6:clave 129.0:foránea. 130.6:Así, 131.2:la 131.4:ciudad 131.9:de 132.0:cada 132.3:sucursal 133.0:se 133.1:guarda 133.6:una 133.8:sola 134.1:vez. 135.7:Y 135.8:ahora, 136.4:la 136.6:regla 137.0:de 137.1:oro 137.3:de 137.5:las 137.7:tres 138.0:formas 138.5:normales: 140.1:cada 140.4:columna 140.8:que 141.1:no 141.3:es 141.4:clave 142.1:debe 142.3:depender 142.9:de 143.0:la 143.1:clave, 143.9:de 144.2:toda 144.4:la 144.6:clave 145.3:y 145.4:de 145.6:nada 145.9:más 146.1:que 146.2:la 146.4:clave. 147.9:La 148.0:clave 148.6:es 148.8:la 148.9:primera 149.4:forma 149.7:normal. 151.2:Toda 151.4:la 151.6:clave 152.1:es 152.3:la 152.4:segunda, 153.9:y 154.0:nada 154.3:más 154.5:que 154.6:la 154.8:clave 155.4:es 155.6:la 155.8:tercera. 157.4:Si 157.6:una 157.8:columna 158.2:depende 158.7:de 158.9:otra 159.1:que 159.3:no 159.5:es 159.7:clave, 160.4:hay 160.6:una 160.7:dependencia 161.5:transitiva 162.1:que 162.3:romper. 163.8:Esto 164.1:es 164.3:igual 164.6:en 164.8:MySQL, 166.0:SQL 166.5:Server 167.1:y 167.3:Oracle. 168.9:En 169.0:el 169.2:siguiente 169.6:tema 170.0:pondremos 170.6:todo 170.9:en 171.0:práctica 171.7:con 171.9:un 172.0:taller 172.4:de 172.5:normalización 173.3:completo

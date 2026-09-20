@@ -1,0 +1,124 @@
+﻿      <!-- ================= ESCENA 1 · Gancho ================= -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 1.4.1 · Claves foráneas</div>
+        <div class="h1" id="s1-h" style="font-size:104px">Tablas separadas, ¿cómo <em>relacionarlas</em>?</div>
+        <div class="stage">
+          <div class="stg">
+            <div id="hk">
+              <div class="nb" id="h1"><div class="k">tabla</div><div class="v serif">vehiculos</div></div>
+              <div class="cn"><i id="hc"></i><span id="qm" class="serif">?</span></div>
+              <div class="nb" id="h2"><div class="k">tabla</div><div class="v serif">ventas</div></div>
+            </div>
+            <span class="chip fill" id="hf" style="font-size:46px">clave foránea</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 2 · Qué es ================= -->
+      <section class="scene" id="s2"><div class="pad">
+        <div>
+          <div class="h1" id="s2-h">¿Qué es una <em>clave foránea</em>?</div>
+        </div>
+        <div class="stage">
+          <div class="stg" id="sA">
+            <span class="chip" id="f0" style="font-size:44px">foreign key · FK</span>
+            <div class="card" id="defcard" class="serif"><div id="d1" class="serif">Una <em>columna</em> que apunta a la <em>clave primaria</em> de otra tabla.</div><div id="d2" class="serif" style="color:#9fbdd6;font-weight:300;margin-top:14px">Guarda el identificador de una fila que vive en esa otra tabla.</div></div>
+          </div>
+          <div class="stg" id="sB" style="opacity:0">
+            <div id="fkd">
+              <svg width="1500" height="350" viewBox="0 0 1500 350">
+                <path class="ln" id="la" pathLength="1" d="M520 200 L1000 60" />
+                <path class="ln" id="lb" pathLength="1" d="M520 262 L1000 180" />
+                <path class="ln" id="lc" pathLength="1" d="M520 324 L1000 300" />
+              </svg>
+              <div class="card" id="vcard"><div class="tt">ventas</div>
+                <div class="fr"><span>id_venta</span><b>PK</b></div><div class="fr"><span>id_vehiculo</span><b>FK</b></div><div class="fr"><span>id_cliente</span><b>FK</b></div><div class="fr"><span>id_empleado</span><b>FK</b></div></div>
+              <div class="pc" id="p1" style="top:10px"><span>vehiculos</span><b>PK id_vehiculo</b></div>
+              <div class="pc" id="p2" style="top:130px"><span>clientes</span><b>PK id_cliente</b></div>
+              <div class="pc" id="p3" style="top:250px"><span>empleados</span><b>PK id_empleado</b></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 3 · Guardarropa ================= -->
+      <section class="scene" id="s3"><div class="pad">
+        <div>
+          <div class="h1" id="s3-h">El ticket del <em>guardarropa</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div id="tk">
+              <div class="nb" id="t1"><div class="k">te dan un ticket</div><div class="v">N.º 27</div></div>
+              <div class="cn"><i id="tc"></i></div>
+              <div class="nb" id="t2" style="border-color:#4fb3ea"><div class="k">el perchero donde cuelga</div><div class="v serif" style="color:#4fb3ea">Perchero 27</div></div>
+            </div>
+            <div class="tags"><span class="chip" id="t3">el número no es el abrigo: es una referencia</span></div>
+            <div class="tags"><span class="chip fill" id="t4">la clave foránea es ese ticket</span><span class="chip" id="t5">guarda el número que permite encontrarlo en su tabla</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 4 · Padre e hija ================= -->
+      <section class="scene" id="s4"><div class="pad">
+        <div>
+          <div class="h1" id="s4-h">Tabla <em>padre</em> y tabla <em>hija</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="two">
+              <div class="card" id="r1"><div class="k">tabla padre · referenciada</div><div class="ti serif">Contiene la clave primaria</div><div class="de">Ejemplo: vehiculos</div></div>
+              <div class="card" id="r2"><div class="k">tabla hija · referenciante</div><div class="ti serif">Contiene la clave foránea</div><div class="de">Ejemplo: ventas</div></div>
+            </div>
+            <div id="rel">
+              <div class="nb" id="r3" style="height:170px"><div class="k">hija</div><div class="v serif" style="font-size:52px">ventas</div></div>
+              <div class="cn"><i id="rc"></i></div>
+              <div class="nb" id="r4" style="height:170px;border-color:#4fb3ea"><div class="k">padre</div><div class="v serif" style="font-size:52px;color:#4fb3ea">vehiculos</div></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 5 · SQL ================= -->
+      <section class="scene" id="s5"><div class="pad">
+        <div>
+          <div class="h1" id="s5-h" style="font-size:100px">Se declara con <em>FOREIGN KEY</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div id="sql">
+              <span class="ln2" id="q0"><b>CREATE TABLE</b> ventas (</span>
+              <span class="ln2 ind" id="q1">id_venta    INT <b>PRIMARY KEY</b>,</span>
+              <span class="ln2 ind" id="q2">id_vehiculo INT,  id_cliente INT,  id_empleado INT,</span>
+              <span class="ln2 ind" id="q3">fecha DATE,  precio_venta DECIMAL(10,2),</span>
+              <span class="ln2 ind" id="q4"><b>FOREIGN KEY</b> (id_vehiculo) <b>REFERENCES</b> vehiculos(id_vehiculo),</span>
+              <span class="ln2 ind" id="q5"><b>FOREIGN KEY</b> (id_cliente)  <b>REFERENCES</b> clientes(id_cliente),</span>
+              <span class="ln2 ind" id="q6"><b>FOREIGN KEY</b> (id_empleado) <b>REFERENCES</b> empleados(id_empleado)</span>
+              <span class="ln2" id="q7">);</span>
+            </div>
+            <div class="tags"><span class="chip" id="w1">misma sintaxis en MySQL, SQL Server y Oracle</span><span class="chip fill" id="w2">MySQL: la tabla debe usar el motor InnoDB</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 6 · Error común ================= -->
+      <section class="scene" id="s6"><div class="pad">
+        <div>
+          <div class="h1" id="s6-h">Error <em>común</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="two">
+              <div class="card" id="e1"><div class="k">error 1</div><div class="ti serif">Tipos de dato distintos</div><div class="v">FK VARCHAR ≠ PK INT</div></div>
+              <div class="card" id="e2"><div class="k">error 2</div><div class="ti serif">La columna referenciada no es clave primaria ni única</div></div>
+            </div>
+            <span class="chip fill" id="e3" style="font-size:40px">la FK apunta a una columna que identifica de forma única una fila</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 7 · Puente ================= -->
+      <section class="scene" id="s7"><div class="pad">
+        <div class="eyebrow" id="s7-eyebrow">Siguiente tema</div>
+        <div class="h1" id="s7-h" style="font-size:132px">Tipos de <em>relación</em></div>
+      </div></section>

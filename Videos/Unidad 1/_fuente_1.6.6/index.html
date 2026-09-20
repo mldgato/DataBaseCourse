@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!--
+      PLANTILLA DE VIDEO POR TEMA · Tema 1.6.6 · Auditoría
+      ESTRUCTURA FIJA (no cambiar): [INTRO 3.0s con LogoCurso.png] → [CONTENIDO = narración 0s] → [pausa] → [CIERRE con logo ETC Iberoamérica].
+      Lo que SÍ se escribe por tema: las escenas de contenido (bloque "ESCENAS DE CONTENIDO") y sus animaciones (bloque "ANIMACIONES DE CONTENIDO").
+      Todas las marcas de tiempo de contenido se escriben como at(t), donde t = segundo dentro de la NARRACIÓN (ver cues.txt); at() suma la intro.
+      Patrones de escena ya resueltos (fichas, tabla, tarjetas, barrido, cambio de encabezado): Videos/Unidad 1/_fuente_1.0.1/index.html
+      Reglas de HyperFrames: sin exits antes de un barrido, sin Math.random, timelines síncronos, ver Videos/GUIA_PRODUCCION_VIDEOS.md
+    -->
+    <style>
+      @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-style: normal; }
+      :root { --bg: #0b2238; --surface: #123a5c; --text: #eaf4fb; --muted: #9fbdd6; --accent: #4fb3ea; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Fraunces", serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+
+      /* ---------- fondo persistente del contenido (navy + cuadrícula) ---------- */
+      #bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+      #grid { position: absolute; inset: -80px;
+        background-image: linear-gradient(rgba(79,179,234,0.07) 2px, transparent 2px), linear-gradient(90deg, rgba(79,179,234,0.07) 2px, transparent 2px);
+        background-size: 80px 80px; }
+      .glow { position: absolute; border-radius: 50%; }
+      #glow1 { width: 1100px; height: 1100px; left: -300px; top: -400px; background: radial-gradient(circle, rgba(79,179,234,0.16) 0%, rgba(79,179,234,0) 65%); }
+      #glow2 { width: 1000px; height: 1000px; right: -300px; bottom: -450px; background: radial-gradient(circle, rgba(26,111,163,0.28) 0%, rgba(26,111,163,0) 65%); }
+      #progress { position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: var(--accent); transform-origin: left center; z-index: 100; visibility: hidden; }
+      #brand { position: absolute; left: 100px; bottom: 30px; z-index: 100; font-family: "JetBrains Mono", monospace; font-size: 22px;
+        letter-spacing: .12em; color: var(--muted); opacity: .7; text-transform: uppercase; visibility: hidden; }
+
+      /* ---------- bloques base de contenido ---------- */
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      #s1 { z-index: 1; visibility: hidden; } /* se muestra con tl.set al inicio (ver abajo); evita falsos avisos de contraste del validador */
+      /* escenas 2+: opacity:0 + visibility:hidden + clip-path inset(0 100% 0 0) y z-index ascendente (ver wipe(); visibility evita falsos avisos de contraste del validador) */
+      .pad { width: 100%; height: 100%; padding: 90px 140px 100px; display: flex; flex-direction: column; }
+      .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 28px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+      .chip { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 38px; color: var(--text); background: rgba(18,58,92,.85);
+        border: 3px solid rgba(79,179,234,.55); border-radius: 999px; padding: 14px 34px; white-space: nowrap; }
+      .chip.fill { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+      .swap { display: grid; } .swap > * { grid-area: 1 / 1; }
+      .h1 { font-size: 118px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+      .h1 em { font-style: normal; color: var(--accent); }
+      .sub { font-size: 42px; font-weight: 300; color: var(--muted); margin-top: 12px; }
+
+      /* ---------- escenas de contenido (tema 1.6.6) ---------- */
+      .serif { font-family: "Fraunces", serif; }
+      #s2, #s3, #s4, #s5, #s6, #s7, #s8 { opacity: 0; visibility: hidden; clip-path: inset(0 100% 0 0); }
+      #s2 { z-index: 2; } #s3 { z-index: 3; } #s4 { z-index: 4; } #s5 { z-index: 5; } #s6 { z-index: 6; } #s7 { z-index: 7; } #s8 { z-index: 8; }
+      .stg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+      .stage { position: relative; flex: 1; margin-top: 20px; }
+      .nb { width: 480px; height: 230px; flex: none; background: var(--surface); border: 3px solid rgba(79,179,234,.4); border-radius: 30px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+      .nb .k { font-family: "JetBrains Mono", monospace; font-size: 28px; letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
+      .nb .v { font-size: 52px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+      .card { background: var(--surface); border: 3px solid rgba(79,179,234,.3); border-radius: 28px; padding: 26px 30px; display: flex; flex-direction: column; gap: 10px; }
+      .card .k { font-family: "JetBrains Mono", monospace; font-size: 28px; color: var(--accent); letter-spacing: .14em; text-transform: uppercase; }
+      .card .ti { font-size: 52px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+      .card .de { font-size: 32px; font-weight: 300; color: var(--muted); line-height: 1.25; }
+      .tags { display: flex; flex-wrap: wrap; gap: 14px 22px; justify-content: center; width: 1560px; min-height: 76px; }
+      .tags .chip { font-size: 36px; }
+      .row { display: flex; align-items: center; justify-content: center; gap: 60px; width: 1500px; }
+      .stp { display: flex; align-items: center; gap: 24px; width: 1400px; background: var(--surface); border: 3px solid rgba(79,179,234,.3); border-radius: 22px; padding: 10px 28px; font-size: 40px; font-weight: 600; }
+      .stp b { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #0b2540; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 800; }
+
+      /* ---------- S1 ---------- */
+      #s1 .stg { gap: 22px; }
+
+      /* ---------- S4 ---------- */
+      #s4 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; width: 1500px; }
+      #s4 .grid2 .card { gap: 8px; min-height: 200px; }
+      #s4 .card .ti { font-size: 42px; }
+      #s4 .card .de { font-size: 30px; }
+
+      /* ---------- S5 ---------- */
+      #lg { width: 1300px; display: flex; flex-direction: column; gap: 8px; }
+      .lr { display: grid; grid-template-columns: 340px 360px 300px 300px; gap: 6px; font-family: "JetBrains Mono", monospace; font-size: 36px; }
+      .lr span { height: 78px; display: flex; align-items: center; padding: 0 22px; background: var(--surface); border: 2px solid rgba(79,179,234,.25); border-radius: 12px; }
+      .lr.th span { background: #163a5c; color: var(--accent); font-weight: 700; height: 60px; font-size: 28px; letter-spacing: .08em; text-transform: uppercase; }
+
+      /* ---------- S6 ---------- */
+      #s6 .row3 { display: flex; gap: 28px; width: 1560px; }
+      #s6 .row3 .card { flex: 1; gap: 12px; min-height: 300px; }
+      #s6 .card .v { font-family: "JetBrains Mono", monospace; font-size: 40px; font-weight: 800; color: var(--accent); }
+      #s6 .card .ti { font-size: 42px; }
+
+      /* ---------- S7 ---------- */
+      #s7 .stg { gap: 14px; }
+
+      /* ---------- S8 ---------- */
+      #s8 .pad { justify-content: center; gap: 30px; }
+
+      /* ---------- INTRO y CIERRE (pantallas de marca sobre fondo claro) ---------- */
+      .brandscreen { position: absolute; inset: 0; z-index: 200; background: #fbfdff; overflow: hidden;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .brandscreen .lgrid { position: absolute; inset: 0;
+        background-image: linear-gradient(#e3edf5 2px, transparent 2px), linear-gradient(90deg, #e3edf5 2px, transparent 2px); background-size: 80px 80px; }
+      .bwrap { position: relative; display: flex; flex-direction: column; align-items: center; }
+      .bbar { width: 280px; height: 8px; border-radius: 4px; background: #1a6fa3; transform-origin: left center; margin-top: 56px; }
+      #intro-logo { width: 1040px; height: auto; display: block; }
+      #outro { opacity: 0; visibility: hidden; clip-path: inset(0 100% 0 0); }
+      #outro-kicker { font-family: "JetBrains Mono", monospace; font-size: 34px; letter-spacing: .24em; text-transform: uppercase; color: #123a5c; margin-bottom: 48px; }
+      #outro-logo { width: 900px; height: auto; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="146.87" data-width="1920" data-height="1080">
+      <!-- La pista de audio real se mezcla al final con `kit.py render` (el mezclador de HyperFrames recorta el audio); esta etiqueta solo sirve para la vista previa -->
+      <audio id="narr" data-start="3.0" data-duration="138.37" data-track-index="2" src="narration.mp3" data-volume="1"></audio>
+
+      <div id="bg"><div id="grid"></div><div class="glow" id="glow1"></div><div class="glow" id="glow2"></div></div>
+
+      <!-- ================= ESCENAS DE CONTENIDO (reemplazar/extender por tema) ================= -->
+      <!-- ================= ESCENA 1 · Gancho ================= -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 1.6.6 · Auditoría</div>
+        <div class="h1" id="s1-h" style="font-size:112px">¿Quién borró esa <em>fila</em>?</div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1">respaldos</span><span class="chip" id="a2">permisos</span><span class="chip" id="a3">roles</span><span class="chip" id="a4">datos protegidos</span></div>
+            <div class="nb" id="a5" style="width:900px;height:170px"><div class="k">tabla ventas</div><div class="v serif">una fila desapareció</div></div>
+            <span class="chip fill" id="a6" style="font-size:42px">y nadie sabe quién la borró</span>
+            <div class="card" id="a7" style="width:1000px;align-items:center;text-align:center"><div class="k">la última medida</div><div class="ti serif">La auditoría</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 2 · Qué es ================= -->
+      <section class="scene" id="s2"><div class="pad">
+        <div>
+          <div class="h1" id="s2-h">¿Qué es la <em>auditoría</em>?</div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="d1" style="width:1450px"><div class="k">registrar</div><div class="ti serif" style="font-size:48px">Quién hizo qué, y cuándo</div></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="d2">accesos</span><span class="chip" id="d3">consultas</span><span class="chip" id="d4">cambios</span><span class="chip" id="d5">borrados</span></div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="d6">genera un registro (log) que se revisa después</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 3 · Analogía ================= -->
+      <section class="scene" id="s3"><div class="pad">
+        <div>
+          <div class="h1" id="s3-h">Las <em>cámaras</em> del edificio</div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row">
+              <div class="nb" id="e1" style="width:600px;height:190px"><div class="v serif">cámaras de seguridad</div></div>
+              <div class="nb" id="e2" style="width:600px;height:190px"><div class="v serif">libro de visitas</div></div>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="e3">no impiden que alguien entre</span></div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="e4">dejan constancia: quién, a qué hora y qué hizo</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 4 · Para qué sirve ================= -->
+      <section class="scene" id="s4"><div class="pad">
+        <div>
+          <div class="h1" id="s4-h">Cuatro <em>propósitos</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="grid2">
+              <div class="card" id="f1"><div class="k">1 · responsabilidad</div><div class="ti serif">Saber quién realizó cada acción</div></div>
+              <div class="card" id="f2"><div class="k">2 · detección</div><div class="ti serif">Identificar accesos sospechosos</div><div class="de" id="f2d">ej.: miles de clientes consultados fuera de horario</div></div>
+              <div class="card" id="f3"><div class="k">3 · cumplimiento</div><div class="ti serif">Normativas que exigen registros</div></div>
+              <div class="card" id="f4"><div class="k">4 · investigación</div><div class="ti serif">Reconstruir qué pasó tras un incidente</div></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 5 · Ejemplo ================= -->
+      <section class="scene" id="s5"><div class="pad">
+        <div>
+          <div class="h1" id="s5-h">La fila de <em>ventas</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div id="lg">
+              <div class="lr th"><span>momento</span><span>usuario</span><span>acción</span><span>tabla</span></div>
+              <div class="lr" id="g1"><span class="gm">14:32</span><span class="gu">vendedor2</span><span>DELETE</span><span>ventas</span></div>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="g2">corregir el problema</span><span class="chip" id="g3">restaurar desde un respaldo</span><span class="chip" id="g4">ajustar los permisos</span></div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="g5">las medidas de la lección se complementan</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 6 · Motores ================= -->
+      <section class="scene" id="s6"><div class="pad">
+        <div>
+          <div class="h1" id="s6-h">Auditoría en cada <em>motor</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row3">
+              <div class="card" id="m1"><div class="v">SQL Server</div><div class="ti serif">Componente de auditoría propio</div></div>
+              <div class="card" id="m2"><div class="v">Oracle</div><div class="ti serif">Auditoría unificada</div></div>
+              <div class="card" id="m3"><div class="v">MySQL</div><div class="ti serif">Opciones de registro y módulo empresarial</div></div>
+            </div>
+            <div class="tags"><span class="chip" id="m4">los nombres cambian</span><span class="chip fill" id="m5">el propósito es el mismo: dejar constancia</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 7 · Resumen de la unidad ================= -->
+      <section class="scene" id="s7"><div class="pad">
+        <div>
+          <div class="h1" id="s7-h">Unidad 1 <em>completa</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="h1"><b>✓</b><span>Tablas y claves primarias</span></div>
+            <div class="stp" id="h2"><b>✓</b><span>Tipos de datos adecuados</span></div>
+            <div class="stp" id="h3"><b>✓</b><span>Claves foráneas y relaciones</span></div>
+            <div class="stp" id="h4"><b>✓</b><span>Normalización: sin datos repetidos</span></div>
+            <div class="stp" id="h5"><b>✓</b><span>Protección de datos</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="h6" style="font-size:30px">respaldos</span><span class="chip" id="h7" style="font-size:30px">mínimo privilegio</span><span class="chip" id="h8" style="font-size:30px">roles</span><span class="chip" id="h9" style="font-size:30px">cifrado</span><span class="chip" id="h10" style="font-size:30px">auditoría</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 8 · Puente a la Unidad 2 ================= -->
+      <section class="scene" id="s8"><div class="pad">
+        <div class="eyebrow" id="s8-eyebrow">Siguiente unidad</div>
+        <div class="h1" id="s8-h" style="font-size:108px">De diseñar a <em>construir</em></div>
+        <span class="chip fill" id="s8-c" style="font-size:44px;align-self:flex-start">crear, modificar y eliminar tablas con SQL</span>
+      </div></section>
+
+      <!-- ================= FIN ESCENAS DE CONTENIDO ================= -->
+
+      <div id="brand">AutoPrisma · Fundamentos de Bases de Datos</div>
+      <div id="progress"></div>
+
+      <!-- ================= INTRO (LogoCurso.png) ================= -->
+      <section class="brandscreen" id="intro">
+        <div class="lgrid"></div>
+        <div class="bwrap"><img id="intro-logo" src="assets/LogoCurso.png" alt="Databases Fundamentals" /><div class="bbar" id="intro-bar"></div></div>
+      </section>
+
+      <!-- ================= CIERRE (ETC Iberoamérica) ================= -->
+      <section class="brandscreen" id="outro">
+        <div class="lgrid"></div>
+        <div class="bwrap" id="outro-content">
+          <div id="outro-kicker">Un curso desarrollado por</div>
+          <img id="outro-logo" src="assets/etc_iberoamerica_logo.svg" alt="ETC Iberoamérica" />
+          <div class="bbar" id="outro-bar"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const ACC = "#4fb3ea", DIM = "rgba(79,179,234,0.25)";
+      const INTRO = 3.0;   // duración de la intro (≤ 3 s, incluye el barrido de salida)
+      const NARR  = 138.37;    // duración real de narration.mp3
+      const END   = 142.27;     // inicio del cierre = INTRO + NARR + pausa
+      const TOTAL = 146.87;   // duración total del video
+      const at = (t) => INTRO + t; // t = segundo dentro de la narración (cues.txt)
+
+      /* ---- helpers de contenido ---- */
+      // Barrido de escena: la nueva aparece de izquierda a derecha; la saliente se apaga al terminar (nunca antes).
+      function wipe(sel, t, prev) {
+        tl.set(sel, { opacity: 1, visibility: "visible" }, t);
+        tl.set(prev, { opacity: 0, visibility: "hidden", display: "none" }, t + 0.72);
+        tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.inOut" }, t);
+      }
+      // Cambio de encabezado/subtítulo dentro de una escena (elementos con opacity:0 inicial dentro de un .swap)
+      function swap(out, inn, t) {
+        tl.to(out, { opacity: 0, y: -28, duration: 0.35, ease: "power2.in" }, t);
+        tl.fromTo(inn, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, t + 0.25);
+      }
+
+      /* ---- ambiente del video (no tocar) ---- */
+      tl.to("#grid", { x: -80, y: -80, duration: TOTAL, ease: "none" }, 0);
+      tl.to("#glow1", { scale: 1.15, duration: TOTAL / 2, ease: "sine.inOut" }, 0);
+      tl.to("#glow1", { scale: 1.0, duration: TOTAL / 2, ease: "sine.inOut" }, TOTAL / 2);
+      tl.to("#glow2", { scale: 1.2, duration: TOTAL / 2, ease: "sine.inOut" }, 0);
+      tl.to("#glow2", { scale: 1.0, duration: TOTAL / 2, ease: "sine.inOut" }, TOTAL / 2);
+      tl.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: NARR, ease: "none" }, INTRO);
+
+      /* ---- INTRO: logo del curso; sale con barrido a INTRO (la narración arranca en INTRO) ---- */
+      tl.from("#intro-logo", { opacity: 0, scale: 0.94, y: 24, duration: 0.8, ease: "power3.out" }, 0.15);
+      tl.from("#intro-bar", { scaleX: 0, duration: 0.7, ease: "power2.inOut" }, 0.6);
+      tl.to("#intro", { clipPath: "inset(0 0 0 100%)", duration: 0.6, ease: "power3.inOut" }, INTRO - 0.6);
+      tl.set("#intro", { autoAlpha: 0 }, INTRO + 0.01);
+      // brand y progress solo existen mientras se ve el contenido (evita solaparse con las pantallas de marca claras)
+      tl.set("#brand, #progress", { visibility: "visible" }, INTRO);
+      tl.set("#s1", { visibility: "visible" }, 0.05);
+
+      /* ================= ANIMACIONES DE CONTENIDO (reemplazar/extender por tema) ================= */
+      /* =========== ESCENA 1 (0 – 18.2) =========== */
+      tl.from("#s1-eyebrow", { y: -24, opacity: 0, duration: 0.6, ease: "power2.out" }, at(0.3));
+      tl.from("#s1-h", { y: 60, opacity: 0, duration: 0.8, ease: "power3.out" }, at(0.5));
+      tl.from("#a1", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(0.9));
+      tl.from("#a2", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(1.7));
+      tl.from("#a3", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(2.6));
+      tl.from("#a4", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(3.3));
+      tl.from("#a5", { y: 40, opacity: 0, duration: 0.6, ease: "expo.out" }, at(7.9));
+      tl.from("#a6", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(9.8));
+      tl.from("#a7", { y: 50, opacity: 0, duration: 0.7, ease: "expo.out" }, at(16.5));
+
+      /* =========== ESCENA 2 (18.1 – 32.0) =========== */
+      wipe("#s2", at(18.1), "#s1");
+      tl.from("#s2-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(18.4));
+      tl.from("#d1", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(19.6));
+      tl.from("#d2", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(23.5));
+      tl.from("#d3", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(24.4));
+      tl.from("#d4", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(25.5));
+      tl.from("#d5", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(26.5));
+      tl.from("#d6", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(28.4));
+
+      /* =========== ESCENA 3 (31.9 – 43.0) =========== */
+      wipe("#s3", at(31.9), "#s2");
+      tl.from("#s3-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(32.2));
+      tl.from("#e1", { x: -60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(33.0));
+      tl.from("#e2", { x: 60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(35.0));
+      tl.from("#e3", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(37.8));
+      tl.from("#e4", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(40.0));
+
+      /* =========== ESCENA 4 (42.9 – 68.3) =========== */
+      wipe("#s4", at(42.9), "#s3");
+      tl.from("#s4-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(43.2));
+      tl.from("#f1", { y: 50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(45.5));
+      tl.from("#f2", { y: 50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(49.7));
+      tl.from("#f2d", { opacity: 0, y: 14, duration: 0.5, ease: "power2.out" }, at(53.6));
+      tl.from("#f3", { y: 50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(57.8));
+      tl.from("#f4", { y: 50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(63.3));
+
+      /* =========== ESCENA 5 (68.2 – 88.0) =========== */
+      wipe("#s5", at(68.2), "#s4");
+      tl.from("#s5-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(68.5));
+      tl.from("#lg", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(69.9));
+      tl.to(".gu", { backgroundColor: "rgba(79,179,234,0.28)", borderColor: ACC, duration: 0.4, ease: "power2.out" }, at(74.0));
+      tl.to(".gm", { backgroundColor: "rgba(79,179,234,0.28)", borderColor: ACC, duration: 0.4, ease: "power2.out" }, at(75.0));
+      tl.from("#g2", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(78.1));
+      tl.from("#g3", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(79.3));
+      tl.from("#g4", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(81.5));
+      tl.from("#g5", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(84.7));
+
+      /* =========== ESCENA 6 (87.9 – 107.3) =========== */
+      wipe("#s6", at(87.9), "#s5");
+      tl.from("#s6-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(88.2));
+      tl.from("#m1", { y: 50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(91.8));
+      tl.from("#m2", { y: 50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(95.2));
+      tl.from("#m3", { y: 50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(97.4));
+      tl.from("#m4", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(102.9));
+      tl.from("#m5", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(105.0));
+
+      /* =========== ESCENA 7 (107.2 – 130.2) =========== */
+      wipe("#s7", at(107.2), "#s6");
+      tl.from("#s7-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(107.5));
+      tl.from("#h1", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(110.7));
+      tl.from("#h2", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(115.8));
+      tl.from("#h3", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(117.9));
+      tl.from("#h4", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(120.3));
+      tl.from("#h5", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(123.8));
+      tl.from("#h6", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(125.8));
+      tl.from("#h7", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(126.6));
+      tl.from("#h8", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(127.9));
+      tl.from("#h9", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(128.5));
+      tl.from("#h10", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(129.2));
+
+      /* =========== ESCENA 8 (130.1 – 138.37) =========== */
+      wipe("#s8", at(130.1), "#s7");
+      tl.from("#s8-eyebrow", { y: -24, opacity: 0, duration: 0.6, ease: "power2.out" }, at(130.4));
+      tl.from("#s8-h", { y: 60, opacity: 0, duration: 0.8, ease: "power3.out" }, at(131.1));
+      tl.from("#s8-c", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(133.6));
+
+      /* ================= FIN ANIMACIONES DE CONTENIDO ================= */
+
+      /* ---- CIERRE: logo ETC Iberoamérica; único momento con salida (última escena) ---- */
+      tl.set("#brand, #progress", { visibility: "hidden" }, END);
+      tl.set("#outro", { autoAlpha: 1 }, END);
+      tl.fromTo("#outro", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.inOut" }, END);
+      tl.from("#outro-kicker", { y: -20, opacity: 0, duration: 0.6, ease: "power2.out" }, END + 0.8);
+      tl.from("#outro-logo", { opacity: 0, scale: 0.94, y: 24, duration: 0.8, ease: "power3.out" }, END + 1.0);
+      tl.from("#outro-bar", { scaleX: 0, duration: 0.7, ease: "power2.inOut" }, END + 1.5);
+      tl.to("#outro-content", { opacity: 0, duration: 0.6, ease: "power2.in" }, TOTAL - 0.7);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

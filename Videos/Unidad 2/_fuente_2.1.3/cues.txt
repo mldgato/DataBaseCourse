@@ -1,0 +1,46 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.18-   3.24  Ninguna base de datos queda congelada el día que se crea.
+   3.52-  12.38  Autoprisma puede necesitar meses después registrar el color de los vehículos, ampliar un campo de texto o eliminar una columna que ya no se usa.
+  12.64-  16.84  ¿Cómo cambiar la estructura de una tabla que ya existe sin perder los datos?
+  17.12-  18.34  Con ALTER TABLE.
+  18.70-  20.72  Es como remodelar una casa habitada.
+  20.92-  26.94  Puedes agregar un cuarto o tapiar una puerta sin demoler el edificio ni desalojar a quienes viven adentro.
+  27.26-  29.64  Aquí, los que viven adentro son los datos.
+  29.94-  30.96  Primera operación:
+  31.26-  33.40  agregar una columna con ADD COLUMN.
+  33.66-  40.38  Escribimos ALTER TABLE vehículos y, en la siguiente línea, ADD COLUMN color VARCHAR de treinta caracteres.
+  40.66-  52.48  Las filas que ya existían reciben automáticamente NULL en la columna nueva, porque el motor no puede adivinar el color de vehículos ya registrados, a menos que especifiques un valor con la palabra DEFAULT.
+  52.92-  53.90  Segunda operación:
+  54.16-  56.32  eliminar una columna con DROP COLUMN.
+  56.64-  59.44  ALTER TABLE vehículos, DROP COLUMN color.
+  59.76-  63.44  Esto borra la columna y todos sus valores de forma permanente.
+  63.72-  66.42  Las demás columnas y filas no se ven afectadas.
+  66.70-  67.72  Tercera operación:
+  67.96-  72.24  modificar una columna existente, por ejemplo, para cambiar su tipo de dato.
+  72.54-  74.74  Aquí la sintaxis cambia según el motor.
+  75.02-  79.28  En ANSI SQL y en SQL Server se usa ALTER COLUMN.
+  79.56-  85.92  MySQL y Oracle usan la cláusula MODIFY, escrita M-O-D-I-F-Y.
+  86.22-  89.58  En MySQL va seguida de COLUMN y en Oracle no.
+  89.84-  95.32  Por ejemplo, si el modelo de un vehículo necesita más espacio, en SQL Server escribimos:
+  95.62- 100.04  ALTER TABLE vehículos, ALTER COLUMN modelo VARCHAR de sesenta.
+ 100.36- 101.56  Y una cuarta operación:
+ 101.82- 105.30  quitar una restricción que ya existe, como una clave foránea.
+ 105.58- 114.30  La instrucción sigue siendo ALTER TABLE, seguida de DROP, la palabra CONSTRAINT, que en inglés significa restricción, y el nombre de la restricción.
+ 114.58- 123.46  En MySQL, para una clave foránea, existe además DROP FOREIGN KEY, pero DELETE FOREIGN KEY o ALTER FOREIGN KEY no existen en ningún motor.
+ 123.72- 126.12  Para quitar una restricción necesitas su nombre.
+ 126.38- 133.66  Por eso conviene nombrarlas al crearlas con la palabra CONSTRAINT, en lugar de dejar que el motor les asigne uno difícil de adivinar.
+ 134.00- 134.80  Un error común:
+ 135.08- 142.38  intentar eliminar una columna que todavía es usada por una vista, un procedimiento almacenado o una clave foránea de otra tabla.
+ 142.66- 145.72  El motor rechaza el cambio porque rompería esos objetos.
+ 146.04- 149.42  Antes de un DROP COLUMN, revisa qué depende de esa columna.
+ 149.74- 150.78  Y una buena práctica:
+ 151.06- 156.12  haz un respaldo antes de una modificación estructural importante y prueba primero en una copia.
+ 156.38- 159.48  Un cambio de estructura no se deshace con un simple deshacer.
+ 159.76- 166.72  En resumen, ALTER TABLE agrega, elimina y modifica columnas y también quita restricciones sin perder los datos.
+ 167.04- 170.42  En el siguiente tema veremos tres formas de quitar datos o tablas:
+ 170.70- 172.64  DROP, TRUNCATE y DELETE.
+
+## Palabras (inicio:palabra)
+0.2:Ninguna 0.6:base 0.9:de 1.1:datos 1.5:queda 1.8:congelada 2.3:el 2.4:día 2.7:que 2.8:se 3.0:crea. 3.5:Autoprisma 4.4:puede 4.7:necesitar 5.3:meses 5.7:después 6.5:registrar 7.0:el 7.2:color 7.5:de 7.6:los 7.7:vehículos, 8.6:ampliar 8.9:un 9.1:campo 9.4:de 9.6:texto 10.2:o 10.3:eliminar 10.8:una 11.0:columna 11.5:que 11.7:ya 11.8:no 12.0:se 12.2:usa. 12.6:¿Cómo 12.9:cambiar 13.3:la 13.4:estructura 14.0:de 14.2:una 14.4:tabla 14.7:que 14.9:ya 15.1:existe 15.8:sin 16.0:perder 16.3:los 16.5:datos? 17.1:Con 17.5:ALTER 17.9:TABLE. 18.7:Es 18.8:como 19.1:remodelar 19.6:una 19.9:casa 20.2:habitada. 20.9:Puedes 21.3:agregar 21.6:un 21.8:cuarto 22.3:o 22.5:tapiar 22.8:una 23.1:puerta 23.7:sin 23.9:demoler 24.3:el 24.4:edificio 25.1:ni 25.2:desalojar 25.8:a 25.9:quienes 26.2:viven 26.5:adentro. 27.3:Aquí, 27.8:los 28.0:que 28.1:viven 28.4:adentro 28.9:son 29.1:los 29.2:datos. 29.9:Primera 30.4:operación: 31.3:agregar 31.7:una 31.9:columna 32.4:con 32.8:ADD 33.0:COLUMN. 33.7:Escribimos 34.5:ALTER 34.9:TABLE 35.4:vehículos 36.3:y, 36.4:en 36.5:la 36.6:siguiente 37.0:línea, 37.6:ADD 37.8:COLUMN 38.3:color 38.7:VARCHAR 39.2:de 39.4:treinta 39.8:caracteres. 40.7:Las 40.9:filas 41.2:que 41.3:ya 41.4:existían 42.1:reciben 42.5:automáticamente 43.6:NULL 43.9:en 44.1:la 44.2:columna 44.6:nueva, 45.2:porque 45.4:el 45.6:motor 46.0:no 46.2:puede 46.4:adivinar 46.9:el 47.1:color 47.4:de 47.5:vehículos 48.1:ya 48.3:registrados, 49.2:a 49.3:menos 49.6:que 49.8:especifiques 50.5:un 50.6:valor 51.0:con 51.1:la 51.3:palabra 51.9:DEFAULT. 52.9:Segunda 53.3:operación: 54.2:eliminar 54.7:una 54.9:columna 55.4:con 55.6:DROP 55.9:COLUMN. 56.6:ALTER 57.0:TABLE 57.4:vehículos, 58.3:DROP 58.6:COLUMN 59.1:color. 59.8:Esto 60.0:borra 60.3:la 60.5:columna 61.1:y 61.2:todos 61.5:sus 61.7:valores 62.3:de 62.5:forma 62.8:permanente. 63.7:Las 63.9:demás 64.2:columnas 64.7:y 64.8:filas 65.3:no 65.5:se 65.6:ven 65.8:afectadas. 66.7:Tercera 67.1:operación: 68.0:modificar 68.5:una 68.7:columna 69.1:existente, 69.9:por 70.0:ejemplo, 70.7:para 70.9:cambiar 71.3:su 71.5:tipo 71.8:de 71.9:dato. 72.5:Aquí 72.8:la 72.9:sintaxis 73.6:cambia 74.0:según 74.3:el 74.4:motor. 75.0:En 75.2:ANSI 75.7:SQL 76.4:y 76.5:en 76.7:SQL 77.2:Server 77.8:se 78.0:usa 78.5:ALTER 78.9:COLUMN. 79.6:MySQL 80.5:y 80.6:Oracle 81.3:usan 81.5:la 81.7:cláusula 82.2:MODIFY, 82.9:escrita 83.9:M-O-D-I-F-Y. 86.2:En 86.3:MySQL 87.4:va 87.6:seguida 87.9:de 88.1:COLUMN 88.7:y 88.8:en 89.0:Oracle 89.4:no. 89.8:Por 90.0:ejemplo, 90.7:si 90.8:el 90.9:modelo 91.3:de 91.4:un 91.5:vehículo 92.0:necesita 92.5:más 92.8:espacio, 93.5:en 93.7:SQL 94.2:Server 94.7:escribimos: 95.6:ALTER 96.0:TABLE 96.4:vehículos, 97.3:ALTER 97.7:COLUMN 98.2:modelo 98.9:VARCHAR 99.4:de 99.5:sesenta. 100.4:Y 100.5:una 100.7:cuarta 101.0:operación: 101.8:quitar 102.2:una 102.4:restricción 103.1:que 103.2:ya 103.4:existe, 104.0:como 104.3:una 104.5:clave 104.9:foránea. 105.6:La 105.7:instrucción 106.4:sigue 106.6:siendo 107.2:ALTER 107.6:TABLE, 108.3:seguida 108.7:de 108.8:DROP, 109.3:la 109.5:palabra 109.9:CONSTRAINT, 110.7:que 110.8:en 111.0:inglés 111.3:significa 111.9:restricción, 112.8:y 112.9:el 113.1:nombre 113.4:de 113.5:la 113.7:restricción. 114.6:En 114.7:MySQL, 115.6:para 115.9:una 116.1:clave 116.4:foránea, 117.0:existe 117.4:además 118.1:DROP 118.4:FOREIGN 118.8:KEY, 119.3:pero 119.5:DELETE 119.9:FOREIGN 120.3:KEY 120.6:o 120.8:ALTER 121.1:FOREIGN 121.5:KEY 121.9:no 122.1:existen 122.6:en 122.7:ningún 123.1:motor. 123.7:Para 123.9:quitar 124.3:una 124.5:restricción 125.1:necesitas 125.7:su 125.8:nombre. 126.4:Por 126.5:eso 126.8:conviene 127.2:nombrarlas 127.8:al 128.0:crearlas 128.7:con 128.8:la 129.0:palabra 129.4:CONSTRAINT, 130.2:en 130.4:lugar 130.6:de 130.7:dejar 131.1:que 131.2:el 131.3:motor 131.7:les 131.9:asigne 132.4:uno 132.6:difícil 133.1:de 133.2:adivinar. 134.0:Un 134.1:error 134.4:común: 135.1:intentar 135.6:eliminar 136.1:una 136.3:columna 136.8:que 136.9:todavía 137.3:es 137.5:usada 137.9:por 138.1:una 138.3:vista, 138.9:un 139.0:procedimiento 139.6:almacenado 140.5:o 140.6:una 140.9:clave 141.2:foránea 141.7:de 141.8:otra 142.0:tabla. 142.7:El 142.8:motor 143.1:rechaza 143.5:el 143.7:cambio 144.1:porque 144.4:rompería 144.9:esos 145.2:objetos. 146.0:Antes 146.3:de 146.5:un 146.6:DROP 146.9:COLUMN, 147.5:revisa 148.0:qué 148.2:depende 148.7:de 148.8:esa 149.0:columna. 149.7:Y 149.8:una 150.0:buena 150.3:práctica: 151.1:haz 151.2:un 151.3:respaldo 151.9:antes 152.2:de 152.3:una 152.4:modificación 153.1:estructural 153.7:importante 154.6:y 154.7:prueba 155.0:primero 155.4:en 155.5:una 155.8:copia. 156.4:Un 156.5:cambio 156.8:de 156.9:estructura 157.6:no 157.7:se 157.9:deshace 158.3:con 158.5:un 158.6:simple 159.0:deshacer. 159.8:En 159.9:resumen, 160.6:ALTER 161.0:TABLE 161.4:agrega, 162.0:elimina 162.5:y 162.6:modifica 163.1:columnas 163.8:y 164.0:también 164.4:quita 164.7:restricciones 165.6:sin 165.8:perder 166.2:los 166.3:datos. 167.0:En 167.1:el 167.3:siguiente 167.7:tema 168.0:veremos 168.5:tres 168.7:formas 169.1:de 169.2:quitar 169.5:datos 169.9:o 170.0:tablas: 170.7:DROP, 171.2:TRUNCATE 172.1:y 172.2:DELETE.

@@ -1,0 +1,130 @@
+      <!-- ESCENA 1 · Gancho -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 2.1.2 · NULL frente a NOT NULL</div>
+        <div class="h1" id="s1-h" style="font-size:112px">¿Vacía u <em>obligatoria</em>?</div>
+        <div class="stage">
+          <div class="stg">
+            <div class="nb" id="a1" style="width:900px;height:170px"><div class="k">cada columna</div><div class="v serif">¿tiene que tener un valor?</div></div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="a2" style="font-size:44px">NULL</span><span class="chip fill" id="a3" style="font-size:44px">NOT NULL</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 2 · Qué es NULL -->
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">¿Qué es <em>NULL</em>?</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="b1" style="width:1300px"><div class="k">NULL</div><div class="ti serif">La ausencia de valor</div></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="b2">no es 0</span><span class="chip" id="b3">no es una cadena vacía</span><span class="chip" id="b4">no es falso</span></div>
+            <div class="card" id="b5" style="width:1300px"><div class="k">significa</div><div class="ti serif" style="font-size:44px">No se conoce · no aplica · aún no se capturó</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 3 · Analogía -->
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">El campo en <em>blanco</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:36px">
+              <div class="nb" id="c1" style="width:440px;height:170px"><div class="k">escribir</div><div class="v serif">cero</div></div>
+              <div class="nb" id="c2" style="width:440px;height:170px"><div class="k">escribir</div><div class="v serif">ninguno</div></div>
+              <div class="nb" id="c3" style="width:440px;height:170px;border-color:#4fb3ea"><div class="k">nadie lo llenó</div><div class="v serif" style="font-size:44px">campo en blanco</div></div>
+            </div>
+            <span class="chip fill" id="c4" style="font-size:40px">NULL = ese campo en blanco</span>
+            <div class="card" id="c5" style="width:1300px"><div class="k">AutoPrisma · clientes</div><div class="ti serif" style="font-size:46px">El correo electrónico acepta NULL</div></div>
+            <span class="chip" id="c6">hay clientes sin correo</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 4 · NOT NULL -->
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">La restricción <em>NOT NULL</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="d1" style="width:1300px"><div class="k">NOT NULL</div><div class="ti serif">La columna siempre recibe un valor</div></div>
+            <div class="row" style="gap:40px">
+              <span class="chip" id="d2" style="font-size:40px">fila sin ese dato</span>
+              <span class="chip fill" id="d3" style="font-size:40px">rechazada por el motor</span>
+            </div>
+            <span class="chip" id="d4">se escribe justo después del tipo de dato</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 5 · Tabla clientes -->
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Tabla <em>clientes</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code5" style="font-size:38px;width:1360px">
+              <span class="ln2" id="q0"><b>CREATE TABLE</b> clientes (</span>
+              <span class="ln2" id="q1">  id_cliente  INTEGER      <b>PRIMARY KEY</b>,</span>
+              <span class="ln2" id="q2">  nombre      VARCHAR(80)  <b>NOT NULL</b>,</span>
+              <span class="ln2" id="q3">  ciudad      VARCHAR(50)  <b>NOT NULL</b>,</span>
+              <span class="ln2" id="q4">  email       VARCHAR(100)</span>
+              <span class="ln2" id="q5">);</span>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="q6" style="font-size:32px">sin NOT NULL: acepta NULL</span><span class="chip fill" id="q7" style="font-size:32px">obligatorios: nombre y ciudad</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="q8" style="font-size:32px">clave primaria: NOT NULL implícito</span><span class="chip fill" id="q9" style="font-size:32px">igual en MySQL, SQL Server y Oracle</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 6 · Cómo decidir -->
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Cómo <em>decidir</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="f1" style="width:1450px"><div class="k">pregúntate por cada columna</div><div class="ti serif" style="font-size:46px">¿Puede existir una fila válida sin este dato?</div></div>
+            <div class="row" style="gap:40px">
+              <span class="chip" id="f2" style="font-size:42px">No  →  NOT NULL</span>
+              <span class="chip fill" id="f3" style="font-size:42px">Sí  →  sin restricción</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 7 · Cuatro ejemplos -->
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Cuatro <em>ejemplos</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb">
+              <div class="tr th"><span>columna</span><span>¿NOT NULL?</span></div>
+              <div class="tr" id="t1"><span>vehiculos.marca</span><span class="yes">Sí</span></div>
+              <div class="tr" id="t2"><span>vehiculos.precio</span><span class="yes">Sí</span></div>
+              <div class="tr" id="t3"><span>clientes.email</span><span class="no">No</span></div>
+              <div class="tr" id="t4"><span>ventas.fecha</span><span class="yes">Sí</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 8 · Errores -->
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Dos errores <em>comunes</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:40px">
+              <div class="card" id="g1" style="width:740px;min-height:300px"><div class="k">error común</div><div class="ti serif" style="font-size:46px">NOT NULL sin darle valor</div><div class="de" id="g1d">el motor rechaza toda la operación</div></div>
+              <div class="card" id="g2" style="width:740px;min-height:300px"><div class="k">error contrario</div><div class="ti serif" style="font-size:46px">Olvidar NOT NULL</div><div class="de" id="g2d">información incompleta más adelante</div></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 9 · Buena práctica y puente -->
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">Empieza <em>estricto</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="h1" style="width:1300px"><div class="k">buena práctica</div><div class="ti serif" style="font-size:46px">Cuando dudes, declara NOT NULL</div></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="h2" style="font-size:34px">quitar la restricción después: fácil</span><span class="chip fill" id="h3" style="font-size:34px">descubrir datos faltantes: difícil</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="h4">NULL permite el vacío</span><span class="chip" id="h5">NOT NULL lo prohíbe</span></div>
+            <span class="chip fill" id="h6" style="font-size:40px">siguiente: ALTER TABLE</span>
+          </div>
+        </div>
+      </div></section>

@@ -1,0 +1,71 @@
+      /* =========== ESCENA 1 (0 – 13.9) =========== */
+      tl.from("#s1-eyebrow", { y: -24, opacity: 0, duration: 0.6, ease: "power2.out" }, at(0.3));
+      tl.from("#s1-h", { y: 60, opacity: 0, duration: 0.8, ease: "power3.out" }, at(0.5));
+      tl.from("#a1", { x: -60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(4.2));
+      tl.from("#ac1", { scaleX: 0, duration: 0.5, ease: "power2.inOut" }, at(6.6));
+      tl.from("#a2", { y: 40, opacity: 0, scale: 0.94, duration: 0.6, ease: "back.out(1.5)" }, at(7.4));
+      tl.from("#ac2", { scaleX: 0, duration: 0.5, ease: "power2.inOut" }, at(9.8));
+      tl.from("#a3", { x: 60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(10.4));
+
+      /* =========== ESCENA 2 (13.9 – 34.5) =========== */
+      wipe("#s2", at(13.9), "#s1");
+      tl.from("#s2-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(14.2));
+      const QS = [["#q1", 14.2, 20.9], ["#q2", 21.0, 27.7], ["#q3", 27.8, 0]];
+      QS.forEach(function (c, i) {
+        tl.from(c[0], { y: 70, opacity: 0, scale: 0.95, duration: 0.55, ease: i % 2 ? "power3.out" : "expo.out" }, at(c[1] + (i === 0 ? 0.9 : 0)));
+        tl.to(c[0], { borderColor: ACC, duration: 0.3, ease: "power2.out" }, at(c[1] + (i === 0 ? 1.2 : 0.3)));
+        tl.from(c[0] + " .bar", { scaleX: 0, duration: 1.0, ease: "power2.out" }, at(c[1] + 0.8));
+        if (i < 2) tl.to(c[0], { borderColor: DIM, duration: 0.5, ease: "power2.inOut" }, at(c[2]));
+      });
+
+      /* =========== ESCENA 3 (34.4 – 72.6) =========== */
+      wipe("#s3", at(34.4), "#s2");
+      tl.from("#s3-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(34.8));
+      tl.fromTo("#s3-s", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at(37.0));
+      ["#cl1", "#cl2", "#cl3", "#cl4", "#cl5"].forEach(function (id, i) {
+        tl.from(id, { y: 40, opacity: 0, scale: 0.9, duration: 0.45, ease: "back.out(1.6)" }, at([41.0, 41.8, 42.6, 43.1, 43.7][i]));
+      });
+      tl.to("#cA", { opacity: 0, duration: 0.4, ease: "power2.in" }, at(44.2));
+      tl.to("#cB", { opacity: 1, duration: 0.3 }, at(44.5));
+      tl.from("#ch0", { opacity: 0, duration: 0.5, ease: "power2.out" }, at(44.7));
+      const DD = [["#d1", 46.7, 52.4], ["#d2", 52.8, 56.5], ["#d3", 56.8, 60.5], ["#d4", 60.7, 65.3], ["#d5", 65.6, 0]];
+      DD.forEach(function (c, i) {
+        tl.from(c[0], { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(c[1]));
+        tl.to(c[0], { borderColor: ACC, duration: 0.3, ease: "power2.out" }, at(c[1] + 0.1));
+        if (i < 4) tl.to(c[0], { borderColor: DIM, duration: 0.5, ease: "power2.inOut" }, at(c[2]));
+      });
+
+      /* =========== ESCENA 4 (72.5 – 90.9) =========== */
+      wipe("#s4", at(72.5), "#s3");
+      tl.from("#s4-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(72.9));
+      tl.from("#t1", { y: 40, opacity: 0, scale: 0.9, duration: 0.5, ease: "back.out(1.6)" }, at(73.6));
+      tl.from("#t2", { y: 40, opacity: 0, scale: 0.9, duration: 0.5, ease: "back.out(1.6)" }, at(74.2));
+      tl.from("#t3", { y: 40, opacity: 0, scale: 0.9, duration: 0.5, ease: "back.out(1.6)" }, at(74.8));
+      tl.from("#o1", { x: -60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(80.0));
+      tl.from("#o2", { x: 60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(85.2));
+      tl.from("#o3", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(88.9));
+
+      /* =========== ESCENA 5 (90.8 – 110.7) =========== */
+      wipe("#s5", at(90.8), "#s4");
+      tl.from("#s5-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(91.2));
+      tl.fromTo("#s5-s", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at(92.8));
+      tl.from("#e1", { y: 60, opacity: 0, scale: 0.95, duration: 0.55, ease: "expo.out" }, at(93.8));
+      tl.from("#e2", { y: 60, opacity: 0, scale: 0.95, duration: 0.55, ease: "power3.out" }, at(96.0));
+      tl.from("#e3", { y: 60, opacity: 0, scale: 0.95, duration: 0.55, ease: "expo.out" }, at(99.6));
+      tl.from("#e4", { y: 60, opacity: 0, scale: 0.95, duration: 0.55, ease: "power3.out" }, at(103.2));
+      tl.from("#e5", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(107.6));
+
+      /* =========== ESCENA 6 (110.7 – 121.8) =========== */
+      wipe("#s6", at(110.7), "#s5");
+      tl.from("#s6-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(111.1));
+      tl.from("#r1", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(112.9));
+      tl.from("#r2", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(114.3));
+      tl.from("#r3", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(115.8));
+      tl.from("#r4", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(117.3));
+
+      /* =========== ESCENA 7 (121.8 – 127.9) =========== */
+      wipe("#s7", at(121.8), "#s6");
+      tl.from("#s7-eyebrow", { y: -24, opacity: 0, duration: 0.6, ease: "power2.out" }, at(122.3));
+      tl.from("#s7-h", { y: 60, opacity: 0, duration: 0.8, ease: "power3.out" }, at(122.7));
+      tl.from("#s7-next", { y: 50, opacity: 0, duration: 0.7, ease: "power3.out" }, at(124.7));
+      tl.to("#nxt", { textShadow: "0 0 30px rgba(79,179,234,0.9)", duration: 0.5, ease: "power2.out" }, at(126.6));

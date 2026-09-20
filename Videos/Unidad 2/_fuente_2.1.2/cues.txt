@@ -1,0 +1,56 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.12-   4.26  Al definir cada columna hay que decidir algo más que su tipo de dato.
+   4.50-   7.32  ¿Es obligatorio que tenga un valor o puede quedar vacía?
+   7.62-  10.36  Esa decisión se expresa con dos palabras clave:
+  10.74-  12.38  NULL y NOT NULL.
+  12.68-  13.68  Empecemos por NULL.
+  14.02-  15.66  Representa la ausencia de valor.
+  15.98-  18.74  No es cero, no es una cadena vacía, no es falso.
+  19.00-  20.74  Es la marca que usa el motor para decir:
+  21.00-  25.54  "Este dato no se conoce, no aplica o todavía no se ha capturado".
+  25.84-  27.56  Piensa en un formulario de papel.
+  27.86-  31.64  Un campo en blanco no es lo mismo que escribir cero o la palabra ninguno.
+  31.98-  33.88  Simplemente, nadie lo llenó.
+  34.24-  37.56  NULL es ese campo en blanco dentro de la base de datos.
+  37.82-  44.74  En Autoprisma, la columna del correo electrónico de los clientes acepta NULL, porque no todos los clientes registran uno.
+  44.96-  48.46  Hay clientes que sencillamente no tienen correo en la tabla.
+  48.78-  50.12  Ahora, NOT NULL.
+  50.40-  53.90  Esta restricción obliga a que la columna siempre reciba un valor.
+  54.14-  57.92  Cualquier intento de guardar una fila sin ese dato, el motor lo rechaza.
+  58.20-  60.68  Se escribe justo después del tipo de dato.
+  61.02-  62.48  Veamos la tabla de clientes.
+  62.76-  66.18  El nombre es un VARCHAR de ochenta caracteres con NOT NULL.
+  66.44-  70.00  La ciudad, un VARCHAR de cincuenta, también NOT NULL.
+  70.26-  73.78  Y el correo, un VARCHAR de cien sin ninguna restricción.
+  74.02-  77.82  Como no lleva NOT NULL, el motor acepta NULL en esa columna.
+  78.06-  81.78  Por eso el nombre y la ciudad son obligatorios y el correo es opcional.
+  82.04-  82.82  Y una cosa más:
+  83.12-  86.70  toda clave primaria es NOT NULL de forma implícita.
+  87.00-  93.58  No puede existir una fila sin identificador, así que muchos motores lo aplican automáticamente aunque no lo escribas.
+  93.88-  97.44  Esto es igual en MySQL, SQL Server y Oracle.
+  97.68-  99.98  ¿Cómo decidir cuándo usar NOT NULL?
+ 100.24- 102.12  Hazte esta pregunta por cada columna:
+ 102.36- 106.18  ¿puede existir una fila válida en la que este dato todavía no se conozca?
+ 106.48- 110.04  Si la respuesta es no, la columna debe ser NOT NULL.
+ 110.32- 113.34  Si la respuesta es sí, se deja sin esa restricción.
+ 113.66- 115.66  Veamos cuatro ejemplos de Autoprisma.
+ 115.98- 118.84  La marca de un vehículo, sí, es obligatoria.
+ 119.12- 120.50  Todo vehículo tiene marca.
+ 120.80- 124.90  El precio, también obligatorio, porque es indispensable para venderlo.
+ 125.20- 129.98  El correo del cliente no es obligatorio porque puede no haber proporcionado uno.
+ 130.20- 134.32  Y la fecha de una venta, sí, toda venta ocurre en una fecha conocida.
+ 134.62- 135.46  Un error común:
+ 135.76- 140.62  marcar una columna como NOT NULL y luego intentar insertar una fila sin darle valor.
+ 140.88- 145.20  El motor rechaza la operación completa, no deja la fila a medio llenar.
+ 145.52- 147.26  El error contrario también es común:
+ 147.56- 154.08  olvidar NOT NULL en una columna que siempre debería tener dato y abrir la puerta a información incompleta.
+ 154.34- 155.96  Por eso, una buena práctica:
+ 156.24- 158.40  cuando dudes, empieza siendo estricto.
+ 158.70- 165.26  Es más fácil quitar la restricción después que descubrir con miles de filas ya cargadas que faltan datos críticos.
+ 165.54- 169.78  En resumen, NULL permite el vacío y NOT NULL lo prohíbe.
+ 170.06- 174.90  En el siguiente tema aprenderás a modificar una tabla que ya existe con ALTER TABLE.
+
+## Palabras (inicio:palabra)
+0.1:Al 0.2:definir 0.7:cada 1.0:columna 1.7:hay 1.9:que 2.0:decidir 2.7:algo 3.0:más 3.2:que 3.3:su 3.5:tipo 3.8:de 3.9:dato. 4.5:¿Es 4.7:obligatorio 5.3:que 5.4:tenga 5.6:un 5.7:valor 6.3:o 6.4:puede 6.6:quedar 6.9:vacía? 7.6:Esa 7.8:decisión 8.3:se 8.4:expresa 9.0:con 9.2:dos 9.5:palabras 10.0:clave: 10.7:NULL 11.3:y 11.5:NOT 12.1:NULL. 12.7:Empecemos 13.2:por 13.4:NULL. 14.0:Representa 14.6:la 14.7:ausencia 15.2:de 15.3:valor. 16.0:No 16.1:es 16.2:cero, 16.7:no 16.8:es 17.0:una 17.2:cadena 17.5:vacía, 18.1:no 18.2:es 18.4:falso. 19.0:Es 19.1:la 19.2:marca 19.5:que 19.7:usa 19.8:el 19.9:motor 20.3:para 20.5:decir: 21.0:"Este 21.4:dato 22.0:no 22.2:se 22.4:conoce, 23.1:no 23.3:aplica 24.0:o 24.2:todavía 24.6:no 24.8:se 24.9:ha 25.0:capturado". 25.8:Piensa 26.2:en 26.4:un 26.5:formulario 27.1:de 27.2:papel. 27.9:Un 28.0:campo 28.2:en 28.3:blanco 28.9:no 29.0:es 29.1:lo 29.3:mismo 29.6:que 29.7:escribir 30.1:cero 30.6:o 30.7:la 30.8:palabra 31.2:ninguno. 32.0:Simplemente, 33.0:nadie 33.5:lo 33.6:llenó. 34.2:NULL 34.7:es 34.9:ese 35.2:campo 35.5:en 35.7:blanco 36.2:dentro 36.5:de 36.6:la 36.7:base 37.0:de 37.2:datos. 37.8:En 38.0:Autoprisma, 38.9:la 39.0:columna 39.4:del 39.6:correo 39.9:electrónico 40.5:de 40.6:los 40.8:clientes 41.5:acepta 42.0:NULL, 42.5:porque 42.8:no 43.0:todos 43.3:los 43.5:clientes 44.0:registran 44.6:uno. 45.0:Hay 45.2:clientes 45.6:que 45.9:sencillamente 47.0:no 47.2:tienen 47.6:correo 47.9:en 48.0:la 48.2:tabla. 48.8:Ahora, 49.4:NOT 49.8:NULL. 50.4:Esta 50.7:restricción 51.3:obliga 51.6:a 51.7:que 51.9:la 52.0:columna 52.6:siempre 53.1:reciba 53.5:un 53.6:valor. 54.1:Cualquier 54.5:intento 54.9:de 55.0:guardar 55.4:una 55.6:fila 55.9:sin 56.1:ese 56.3:dato, 56.8:el 56.9:motor 57.3:lo 57.5:rechaza. 58.2:Se 58.3:escribe 58.8:justo 59.2:después 59.7:del 59.9:tipo 60.2:de 60.4:dato. 61.0:Veamos 61.4:la 61.6:tabla 61.8:de 62.0:clientes. 62.8:El 62.9:nombre 63.2:es 63.4:un 63.6:VARCHAR 64.0:de 64.1:ochenta 64.5:caracteres 65.2:con 65.5:NOT 65.9:NULL. 66.4:La 66.6:ciudad, 67.1:un 67.3:VARCHAR 67.7:de 67.8:cincuenta, 68.5:también 69.3:NOT 69.7:NULL. 70.3:Y 70.3:el 70.5:correo, 71.1:un 71.3:VARCHAR 71.7:de 71.9:cien 72.4:sin 72.6:ninguna 73.1:restricción. 74.0:Como 74.2:no 74.4:lleva 74.8:NOT 75.1:NULL, 75.6:el 75.7:motor 76.1:acepta 76.6:NULL 77.0:en 77.2:esa 77.4:columna. 78.1:Por 78.2:eso 78.4:el 78.6:nombre 78.8:y 78.9:la 79.0:ciudad 79.4:son 79.6:obligatorios 80.5:y 80.6:el 80.7:correo 81.1:es 81.3:opcional. 82.0:Y 82.1:una 82.3:cosa 82.6:más: 83.1:toda 83.4:clave 83.8:primaria 84.5:es 84.9:NOT 85.3:NULL 85.7:de 85.9:forma 86.1:implícita. 87.0:No 87.2:puede 87.3:existir 87.7:una 87.9:fila 88.2:sin 88.4:identificador, 89.4:así 89.6:que 89.8:muchos 90.3:motores 90.7:lo 90.8:aplican 91.2:automáticamente 92.4:aunque 92.8:no 93.0:lo 93.0:escribas. 93.9:Esto 94.1:es 94.2:igual 94.5:en 94.7:MySQL, 95.8:SQL 96.3:Server 96.8:y 97.0:Oracle. 97.7:¿Cómo 98.0:decidir 98.5:cuándo 98.9:usar 99.4:NOT 99.7:NULL? 100.2:Hazte 100.6:esta 100.8:pregunta 101.3:por 101.5:cada 101.7:columna: 102.4:¿puede 102.6:existir 103.0:una 103.3:fila 103.5:válida 103.9:en 104.0:la 104.1:que 104.3:este 104.5:dato 105.0:todavía 105.5:no 105.6:se 105.7:conozca? 106.5:Si 106.6:la 106.7:respuesta 107.3:es 107.5:no, 107.9:la 108.1:columna 108.5:debe 108.8:ser 109.3:NOT 109.8:NULL. 110.3:Si 110.4:la 110.6:respuesta 111.1:es 111.2:sí, 111.7:se 111.8:deja 112.2:sin 112.5:esa 112.7:restricción. 113.7:Veamos 114.1:cuatro 114.5:ejemplos 114.9:de 115.0:Autoprisma. 116.0:La 116.1:marca 116.5:de 116.6:un 116.7:vehículo, 117.5:sí, 118.0:es 118.2:obligatoria. 119.1:Todo 119.4:vehículo 119.9:tiene 120.2:marca. 120.8:El 121.0:precio, 121.6:también 122.0:obligatorio, 122.9:porque 123.2:es 123.4:indispensable 124.2:para 124.4:venderlo. 125.2:El 125.4:correo 125.7:del 125.9:cliente 126.7:no 126.9:es 127.0:obligatorio 127.8:porque 128.2:puede 128.5:no 128.7:haber 129.0:proporcionado 129.8:uno. 130.2:Y 130.3:la 130.4:fecha 130.7:de 130.8:una 131.0:venta, 131.7:sí, 132.2:toda 132.5:venta 132.8:ocurre 133.1:en 133.3:una 133.5:fecha 133.8:conocida. 134.6:Un 134.8:error 135.1:común: 135.8:marcar 136.1:una 136.3:columna 136.7:como 137.1:NOT 137.5:NULL 138.0:y 138.1:luego 138.3:intentar 138.8:insertar 139.2:una 139.5:fila 139.8:sin 140.0:darle 140.3:valor. 140.9:El 141.0:motor 141.4:rechaza 141.9:la 142.0:operación 142.5:completa, 143.3:no 143.4:deja 143.7:la 143.9:fila 144.3:a 144.5:medio 144.9:llenar. 145.5:El 145.7:error 145.9:contrario 146.5:también 146.8:es 146.9:común: 147.6:olvidar 148.3:NOT 148.6:NULL 149.1:en 149.2:una 149.4:columna 149.9:que 150.1:siempre 150.6:debería 151.0:tener 151.3:dato 151.9:y 152.0:abrir 152.3:la 152.5:puerta 152.8:a 152.8:información 153.5:incompleta. 154.3:Por 154.6:eso, 155.0:una 155.2:buena 155.5:práctica: 156.2:cuando 156.6:dudes, 157.1:empieza 157.6:siendo 157.9:estricto. 158.7:Es 158.8:más 159.0:fácil 159.3:quitar 159.7:la 159.8:restricción 160.4:después 161.0:que 161.1:descubrir 161.8:con 162.1:miles 162.4:de 162.5:filas 162.9:ya 163.0:cargadas 163.7:que 163.9:faltan 164.3:datos 164.7:críticos. 165.5:En 165.7:resumen, 166.5:NULL 166.8:permite 167.2:el 167.4:vacío 168.0:y 168.3:NOT 168.8:NULL 169.2:lo 169.4:prohíbe. 170.1:En 170.2:el 170.3:siguiente 170.7:tema 171.0:aprenderás 171.5:a 171.6:modificar 172.1:una 172.3:tabla 172.6:que 172.8:ya 172.9:existe 173.6:con 174.1:ALTER 174.5:TABLE.

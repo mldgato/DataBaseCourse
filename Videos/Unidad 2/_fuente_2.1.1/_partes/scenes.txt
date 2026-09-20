@@ -1,0 +1,118 @@
+      <!-- ESCENA 1 · Gancho -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 2.1.1 · CREATE TABLE</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Del diseño a la <em>tabla</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1">entidades</span><span class="chip" id="a2">columnas</span><span class="chip" id="a3">clave primaria</span></div>
+            <div class="row">
+              <div class="nb" id="a4" style="width:620px;height:190px"><div class="k">unidad 1</div><div class="v serif">diseño en papel</div></div>
+              <div class="nb" id="a5" style="width:620px;height:190px"><div class="k">unidad 2</div><div class="v serif">objetos reales</div></div>
+            </div>
+            <span class="chip fill" id="a6" style="font-size:40px">DDL · lenguaje de definición de datos</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 2 · El comando -->
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h" style="font-size:112px">El comando <em>CREATE TABLE</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="d1" style="width:1300px"><div class="k">crea</div><div class="ti serif">Una tabla nueva y vacía</div></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="d2">nombre</span><span class="chip" id="d3">columnas</span><span class="chip" id="d4">tipo de dato</span><span class="chip" id="d5">restricciones</span></div>
+            <div class="card" id="d6" style="width:1300px"><div class="k">en el catálogo del motor</div><div class="ti serif">Existe, con cero filas</div></div>
+            <span class="chip fill" id="d7" style="font-size:40px">los datos llegan después, con INSERT</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 3 · Sintaxis general -->
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">La forma <em>general</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code3">
+              <span class="ln2" id="k1"><b>CREATE TABLE</b> nombre_tabla (</span>
+              <span class="ln2" id="k2">  columna1  tipo_dato  <i>[restricciones]</i>,</span>
+              <span class="ln2" id="k3">  columna2  tipo_dato  <i>[restricciones]</i>,</span>
+              <span class="ln2" id="k4">  ...</span>
+              <span class="ln2" id="k5">);</span>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="k6">NOT NULL</span><span class="chip" id="k7">PRIMARY KEY</span><span class="chip fill" id="k8">comas entre columnas · punto y coma al final</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 4 · Ejemplo -->
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Ejemplo: <em>promociones</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code4" style="font-size:36px;width:1560px">
+              <span class="ln2" id="p0"><b>CREATE TABLE</b> promociones (</span>
+              <span class="ln2" id="p1">  id_promocion   INTEGER       <b>PRIMARY KEY</b>,</span>
+              <span class="ln2" id="p2">  descripcion    VARCHAR(100)  <b>NOT NULL</b>,</span>
+              <span class="ln2" id="p3">  descuento_pct  DECIMAL(5,2)  <b>NOT NULL</b>,</span>
+              <span class="ln2" id="p4">  id_vehiculo    INTEGER,</span>
+              <span class="ln2" id="p5">  <b>FOREIGN KEY</b> (id_vehiculo) <b>REFERENCES</b> vehiculos(id_vehiculo)</span>
+              <span class="ln2" id="p6">);</span>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="p7">cinco columnas · una clave foránea</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 5 · Orden -->
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">El <em>orden</em> importa</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row">
+              <div class="card" id="o1" style="width:640px"><div class="k">primero</div><div class="ti serif">Las columnas</div></div>
+              <div class="card" id="o2" style="width:640px"><div class="k">al final</div><div class="ti serif">Restricciones aparte</div></div>
+            </div>
+            <span class="chip fill" id="o3" style="font-size:40px">después de la última coma: FOREIGN KEY</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 6 · Nombres -->
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Reglas de <em>nombres</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="n1"><b>1</b><span>Empiezan con una letra</span></div>
+            <div class="stp" id="n2"><b>2</b><span>Sin espacios: guion bajo entre palabras</span></div>
+            <div class="stp" id="n3"><b>3</b><span>Sin palabras reservadas de SQL</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="n4">SELECT</span><span class="chip" id="n5">TABLE</span><span class="chip" id="n6">ORDER</span></div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="n7" style="font-size:34px">singular o plural: elige una convención</span><span class="chip" id="n8" style="font-size:34px">vehiculos</span><span class="chip" id="n9" style="font-size:34px">clientes</span><span class="chip" id="n10" style="font-size:34px">ventas</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 7 · Error y buena práctica -->
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Cuidado con las <em>comas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:40px">
+              <div class="card" id="e1" style="width:740px;min-height:300px"><div class="k">error común</div><div class="ti serif" style="font-size:46px">Una coma de más o de menos</div><div class="de" id="e1d">el motor rechaza toda la sentencia</div></div>
+              <div class="card" id="e2" style="width:740px;min-height:300px"><div class="k">buena práctica</div><div class="ti serif" style="font-size:46px">Ten el diseño a la vista</div><div class="de" id="e2d">escribir es traducir, no improvisar</div></div>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="e3">error de sintaxis</span><span class="chip fill" id="e4">nunca una tabla a medias</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 8 · Resumen y puente -->
+      <section class="scene" id="s8"><div class="pad">
+        <div class="eyebrow" id="s8-eyebrow">Resumen</div>
+        <div class="h1" id="s8-h" style="font-size:108px">Tu diseño ya es <em>real</em></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="s8-a" style="font-size:44px">¿la columna acepta valores vacíos?</span>
+            <span class="chip fill" id="s8-c" style="font-size:44px">siguiente: NULL frente a NOT NULL</span>
+          </div>
+        </div>
+      </div></section>

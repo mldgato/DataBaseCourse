@@ -1,0 +1,43 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.14-   3.46  Ya conoces el índice clustered y el nonclustered por separado.
+   4.04-   6.20  Este tema cierra la lección con dos cosas:
+   6.72-  12.48  la sintaxis completa de create index y una guía para decidir ante un escenario cuál tipo conviene.
+  13.32-  14.84  La sintaxis completa es esta:
+  15.32-  22.84  create, opcionalmente unique, opcionalmente clustered o nonclustered, la palabra index y el nombre del índice.
+  23.30-  32.48  Luego, on, la tabla y, entre paréntesis, una o varias columnas, cada una con dirección ascendente, que es la de por defecto, o descendente.
+  32.94-  37.34  Unique, si lo escribes, exige además que no se repitan valores en esa columna.
+  37.80-  44.26  Clustered o nonclustered elige el tipo y, si no indicas ninguno, el motor usa nonclustered por defecto.
+  44.70-  47.18  El nombre debe ser único dentro de la base de datos.
+  47.70-  51.36  Ten en cuenta que la palabra clustered es propia de SQL Server.
+  51.80-  55.58  En MySQL, el índice clustered lo define la clave primaria.
+  56.22-  60.46  Para eliminar un índice se usa drop index con el nombre del índice y la tabla.
+  60.88-  64.66  Por ejemplo, drop index IX marca on vehículos.
+  65.42-  68.38  Ahora, la guía de decisión con tres preguntas.
+  68.88-  69.30  Primera:
+  69.72-  76.36  ¿la columna se usa para dar el orden natural de la tabla, se consulta por rangos o de forma secuencial o es la clave primaria?
+  76.86-  78.10  Entonces, clustered.
+  78.50-  80.38  Y recuerda, solo puede haber uno.
+  81.12-  81.56  Segunda:
+  81.90-  88.36  ¿la columna se filtra o se une con un join con frecuencia, pero no necesita definir el orden físico de toda la tabla?
+  88.96-  90.48  Entonces, nonclustered.
+  90.90-  94.00  Y se pueden crear varios, uno por cada necesidad de búsqueda.
+  94.70-  95.14  Tercera:
+  95.58-  98.80  ¿la columna casi no se usa en where, en join ni en order by?
+  99.28- 101.26  Probablemente no necesita ningún índice.
+ 101.78- 104.30  El costo en escrituras y en espacio no se justifica.
+ 104.90- 107.02  Veamos un ejemplo completo con Autoprisma.
+ 107.72- 109.78  La tabla de ventas crece constantemente.
+ 110.28- 120.98  Se consulta muy seguido por rango de fecha para los reportes mensuales y, por separado, se filtra por cliente para el historial de cada uno y por empleado para las comisiones de cada vendedor.
+ 121.48- 132.78  Entonces, un solo índice clustered sobre la fecha que define el orden físico y es ideal para rangos, y dos índices nonclustered adicionales, uno sobre el cliente y otro sobre el empleado.
+ 133.50- 134.22  Un error común:
+ 134.66- 140.16  escribir create index sin clustered ni nonclustered, pensando que no se crea ningún índice de verdad.
+ 140.64- 144.40  Omitir la palabra clave solo hace que el motor use nonclustered por defecto.
+ 144.92- 145.98  El índice sí se crea.
+ 146.68- 149.64  Con esto termina la unidad de gestión de objetos con DDL.
+ 150.14- 155.02  Ya sabes crear y modificar tablas, vistas, procedimientos, funciones e índices.
+ 155.52- 158.58  En la siguiente unidad aprenderás a recuperar datos con select
+
+## Palabras (inicio:palabra)
+0.1:Ya 0.3:conoces 0.7:el 0.9:índice 1.3:clustered 1.9:y 2.0:el 2.1:nonclustered 2.8:por 3.0:separado. 4.0:Este 4.3:tema 4.6:cierra 4.8:la 5.0:lección 5.4:con 5.6:dos 5.8:cosas: 6.7:la 6.9:sintaxis 7.4:completa 7.8:de 8.0:create 8.4:index 9.1:y 9.2:una 9.4:guía 9.6:para 9.8:decidir 10.4:ante 10.6:un 10.7:escenario 11.5:cuál 11.7:tipo 12.0:conviene. 13.3:La 13.5:sintaxis 14.0:completa 14.4:es 14.6:esta: 15.3:create, 16.2:opcionalmente 17.1:unique, 17.9:opcionalmente 18.8:clustered 19.3:o 19.5:nonclustered, 20.6:la 20.8:palabra 21.2:index 21.7:y 21.8:el 21.9:nombre 22.2:del 22.5:índice. 23.3:Luego, 23.8:on, 24.5:la 24.7:tabla 25.4:y, 25.5:entre 25.8:paréntesis, 26.7:una 26.9:o 27.0:varias 27.4:columnas, 28.3:cada 28.6:una 28.8:con 28.9:dirección 29.3:ascendente, 30.2:que 30.4:es 30.5:la 30.6:de 30.8:por 30.9:defecto, 31.6:o 31.7:descendente. 32.9:Unique, 33.5:si 33.6:lo 33.7:escribes, 34.5:exige 34.8:además 35.2:que 35.4:no 35.5:se 35.7:repitan 36.1:valores 36.5:en 36.6:esa 36.8:columna. 37.8:Clustered 38.3:o 38.5:nonclustered 39.4:elige 39.8:el 39.9:tipo 40.7:y, 40.8:si 40.9:no 41.0:indicas 41.4:ninguno, 42.1:el 42.2:motor 42.6:usa 42.9:nonclustered 43.6:por 43.7:defecto. 44.7:El 44.8:nombre 45.1:debe 45.3:ser 45.5:único 45.8:dentro 46.1:de 46.2:la 46.4:base 46.6:de 46.8:datos. 47.7:Ten 47.8:en 48.0:cuenta 48.2:que 48.4:la 48.5:palabra 48.9:clustered 49.8:es 49.9:propia 50.2:de 50.5:SQL 51.0:Server. 51.8:En 52.0:MySQL, 53.1:el 53.3:índice 53.6:clustered 54.1:lo 54.2:define 54.6:la 54.8:clave 55.1:primaria. 56.2:Para 56.4:eliminar 56.8:un 57.0:índice 57.3:se 57.5:usa 57.8:drop 58.1:index 58.8:con 59.0:el 59.1:nombre 59.4:del 59.6:índice 59.9:y 60.0:la 60.2:tabla. 60.9:Por 61.0:ejemplo, 62.0:drop 62.3:index 62.7:IX 63.2:marca 63.8:on 64.0:vehículos. 65.4:Ahora, 66.1:la 66.2:guía 66.4:de 66.5:decisión 67.3:con 67.5:tres 67.7:preguntas. 68.9:Primera: 69.7:¿la 69.9:columna 70.3:se 70.5:usa 70.7:para 70.9:dar 71.0:el 71.2:orden 71.4:natural 71.8:de 71.9:la 72.1:tabla, 72.7:se 72.9:consulta 73.3:por 73.5:rangos 73.8:o 73.9:de 74.1:forma 74.3:secuencial 75.2:o 75.3:es 75.4:la 75.6:clave 75.9:primaria? 76.9:Entonces, 77.6:clustered. 78.5:Y 78.6:recuerda, 79.4:solo 79.7:puede 79.9:haber 80.2:uno. 81.1:Segunda: 81.9:¿la 82.1:columna 82.5:se 82.6:filtra 83.2:o 83.3:se 83.5:une 83.7:con 83.8:un 84.0:join 84.5:con 84.7:frecuencia, 85.5:pero 85.7:no 85.8:necesita 86.3:definir 86.7:el 86.8:orden 87.1:físico 87.5:de 87.7:toda 87.9:la 88.1:tabla? 89.0:Entonces, 89.8:nonclustered. 90.9:Y 91.0:se 91.1:pueden 91.4:crear 91.7:varios, 92.3:uno 92.5:por 92.7:cada 92.9:necesidad 93.4:de 93.6:búsqueda. 94.7:Tercera: 95.6:¿la 95.8:columna 96.2:casi 96.4:no 96.6:se 96.8:usa 97.0:en 97.1:where, 97.6:en 97.8:join 98.1:ni 98.2:en 98.3:order 98.6:by? 99.3:Probablemente 99.9:no 100.0:necesita 100.5:ningún 100.9:índice. 101.8:El 101.9:costo 102.2:en 102.3:escrituras 102.8:y 102.9:en 103.0:espacio 103.4:no 103.6:se 103.7:justifica. 104.9:Veamos 105.3:un 105.4:ejemplo 105.8:completo 106.2:con 106.4:Autoprisma. 107.7:La 107.8:tabla 108.1:de 108.2:ventas 108.6:crece 108.9:constantemente. 110.3:Se 110.4:consulta 110.9:muy 111.1:seguido 111.4:por 111.6:rango 111.9:de 112.0:fecha 112.6:para 112.8:los 112.9:reportes 113.4:mensuales 114.2:y, 114.3:por 114.5:separado, 115.3:se 115.4:filtra 115.8:por 116.0:cliente 116.6:para 116.8:el 116.9:historial 117.3:de 117.4:cada 117.8:uno 118.3:y 118.4:por 118.5:empleado 119.3:para 119.5:las 119.6:comisiones 120.2:de 120.3:cada 120.5:vendedor. 121.5:Entonces, 122.3:un 122.4:solo 122.7:índice 123.1:clustered 123.5:sobre 123.8:la 123.9:fecha 124.6:que 124.7:define 125.1:el 125.2:orden 125.5:físico 126.0:y 126.1:es 126.3:ideal 126.6:para 126.9:rangos, 127.8:y 127.9:dos 128.2:índices 128.6:nonclustered 129.3:adicionales, 130.4:uno 130.6:sobre 130.8:el 130.9:cliente 131.6:y 131.7:otro 132.0:sobre 132.2:el 132.3:empleado. 133.5:Un 133.6:error 133.9:común: 134.7:escribir 135.2:create 135.6:index 136.0:sin 136.2:clustered 136.7:ni 136.8:nonclustered, 137.9:pensando 138.3:que 138.4:no 138.6:se 138.7:crea 138.9:ningún 139.3:índice 139.7:de 139.8:verdad. 140.6:Omitir 141.0:la 141.2:palabra 141.6:clave 141.9:solo 142.1:hace 142.4:que 142.4:el 142.6:motor 142.9:use 143.1:nonclustered 143.8:por 143.9:defecto. 144.9:El 145.1:índice 145.4:sí 145.6:se 145.7:crea. 146.7:Con 146.8:esto 147.1:termina 147.5:la 147.6:unidad 147.9:de 148.0:gestión 148.4:de 148.5:objetos 148.9:con 149.1:DDL. 150.1:Ya 150.3:sabes 150.6:crear 150.9:y 151.0:modificar 151.5:tablas, 152.2:vistas, 152.8:procedimientos, 153.8:funciones 154.4:e 154.5:índices. 155.5:En 155.6:la 155.7:siguiente 156.1:unidad 156.5:aprenderás 157.0:a 157.1:recuperar 157.7:datos 158.0:con 158.2:select

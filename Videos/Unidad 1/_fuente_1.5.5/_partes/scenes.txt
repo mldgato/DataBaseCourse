@@ -1,0 +1,139 @@
+      <!-- ================= ESCENA 1 · Gancho ================= -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 1.5.5 · Taller de normalización</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Las tres formas, <em>juntas</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip fill" id="a1">1FN</span><span class="chip fill" id="a2">2FN</span><span class="chip fill" id="a3">3FN</span></div>
+            <div id="jr">
+              <div class="nb" id="a4"><div class="k">punto de partida</div><div class="v serif">tabla desordenada</div></div>
+              <div class="cn"><i id="a5"></i><span id="jl" class="serif">3 pasos</span></div>
+              <div class="nb" id="a6"><div class="k">resultado</div><div class="v serif">diseño limpio</div></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 2 · Punto de partida ================= -->
+      <section class="scene" id="s2"><div class="pad">
+        <div>
+          <div class="h1" id="s2-h">El punto de <em>partida</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="b0" style="font-size:40px">tabla ventas_todo</span>
+            <div class="tb" id="t0">
+              <div class="tr th" id="b1"><span>id_venta</span><span>cliente</span><span>correo</span><span>vehiculos</span><span>sucursal</span><span>ciudad_suc</span></div>
+              <div class="tr" id="b2"><span>1</span><span>María Gómez</span><span>maria@correo.com</span><span class="vh">Corolla, Sentra</span><span>Centro</span><span>Guatemala</span></div>
+            </div>
+            <div class="tags"><span class="chip fill" id="b3" style="font-size:40px">todo en un solo lugar, y todo mezclado</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 3 · Paso 1 ================= -->
+      <section class="scene" id="s3"><div class="pad">
+        <div>
+          <div class="h1" id="s3-h">Paso 1 · <em>1FN</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div id="t1">
+              <div class="tr th" style="top:0"><span>id_venta</span><span>cliente</span><span>correo</span><span>vehiculos</span><span>sucursal</span><span>ciudad_suc</span></div>
+              <div class="tr" id="ra" style="top:68px"><span>1</span><span>María Gómez</span><span>maria@correo.com</span><span class="vh">Corolla, Sentra</span><span>Centro</span><span>Guatemala</span></div>
+              <div class="tr" id="rb1" style="top:68px"><span>1</span><span>María Gómez</span><span>maria@correo.com</span><span class="vh">Corolla</span><span>Centro</span><span>Guatemala</span></div>
+              <div class="tr" id="rb2" style="top:142px"><span>1</span><span>María Gómez</span><span>maria@correo.com</span><span class="vh">Sentra</span><span>Centro</span><span>Guatemala</span></div>
+            </div>
+            <div class="tags"><span class="chip" id="c1">la celda guarda una lista</span><span class="chip fill" id="c2">un vehículo por fila</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 4 · Paso 2 ================= -->
+      <section class="scene" id="s4"><div class="pad">
+        <div>
+          <div class="h1" id="s4-h">Paso 2 · <em>2FN</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="d1">clave compuesta: venta + vehículo</span><span class="chip fill" id="d2">dependencias parciales</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="d3">cliente y sucursal dependen solo de la venta</span></div>
+            <div class="row4">
+              <div class="card" id="d4"><div class="ti serif">detalle_venta</div><div class="de">venta + vehículo</div></div>
+              <div class="card" id="d5"><div class="ti serif">ventas</div><div class="de">cliente, sucursal</div></div>
+              <div class="card" id="d6"><div class="ti serif">clientes</div><div class="de">nombre, correo</div></div>
+              <div class="card" id="d7"><div class="ti serif">vehiculos</div><div class="de">modelo</div></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 5 · Paso 3 ================= -->
+      <section class="scene" id="s5"><div class="pad">
+        <div>
+          <div class="h1" id="s5-h">Paso 3 · <em>3FN</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="e1">la ciudad depende de la sucursal, no de la venta</span></div>
+            <span class="chip fill" id="e2" style="font-size:42px">dependencia transitiva</span>
+            <div class="card box" id="sc"><div class="tt">sucursales</div>
+              <div class="fr"><span>id_sucursal</span><b>PK</b></div><div class="fr"><span>nombre</span></div><div class="fr" id="cr"><span>ciudad</span></div></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="e3">se mueve a su propia tabla</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 6 · Resultado ================= -->
+      <section class="scene" id="s6"><div class="pad">
+        <div>
+          <div class="h1" id="s6-h">El diseño <em>limpio</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row5">
+              <div class="card box" id="f1"><div class="tt">clientes</div><div class="fr"><span>id_cliente</span><b>PK</b></div><div class="fr"><span>nombre</span></div><div class="fr"><span>correo</span></div></div>
+              <div class="card box" id="f2"><div class="tt">sucursales</div><div class="fr"><span>id_sucursal</span><b>PK</b></div><div class="fr"><span>nombre</span></div><div class="fr"><span>ciudad</span></div></div>
+              <div class="card box" id="f3"><div class="tt">vehiculos</div><div class="fr"><span>id_vehiculo</span><b>PK</b></div><div class="fr"><span>modelo</span></div><div class="fr"><span>id_sucursal</span><b>FK</b></div></div>
+              <div class="card box" id="f4"><div class="tt">ventas</div><div class="fr"><span>id_venta</span><b>PK</b></div><div class="fr"><span>id_cliente</span><b>FK</b></div><div class="fr"><span>fecha</span></div></div>
+              <div class="card box" id="f5"><div class="tt">detalle_venta</div><div class="fr"><span>id_venta</span><b>PK·FK</b></div><div class="fr"><span>id_vehiculo</span><b>PK·FK</b></div></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 7 · Beneficios ================= -->
+      <section class="scene" id="s7"><div class="pad">
+        <div>
+          <div class="h1" id="s7-h">Cada hecho, <em>una sola vez</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="g1"><b>✓</b><span>Cada hecho se guarda una sola vez</span></div>
+            <div class="stp" id="g2"><b>✓</b><span>Las anomalías desaparecen</span></div>
+            <div class="stp" id="g3"><b>✓</b><span>Las tablas se conectan por claves foráneas</span></div>
+            <div class="tags"><span class="chip" id="g4">igual en MySQL, SQL Server y Oracle</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 8 · Cierre del diseño ================= -->
+      <section class="scene" id="s8"><div class="pad">
+        <div>
+          <div class="h1" id="s8-h">Diseño de tablas <em>completo</em></div>
+        </div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="h1"><b>1</b><span>Qué guardar</span></div>
+            <div class="stp" id="h2"><b>2</b><span>Cómo relacionarlo</span></div>
+            <div class="stp" id="h3"><b>3</b><span>Cómo organizarlo sin repetir</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 9 · Puente ================= -->
+      <section class="scene" id="s9"><div class="pad">
+        <div class="eyebrow" id="s9-eyebrow">Siguiente lección</div>
+        <div class="h1" id="s9-h" style="font-size:124px">Protección de <em>datos</em></div>
+        <span class="chip fill" id="s9-c" style="font-size:44px;align-self:flex-start">proteger todo eso</span>
+      </div></section>

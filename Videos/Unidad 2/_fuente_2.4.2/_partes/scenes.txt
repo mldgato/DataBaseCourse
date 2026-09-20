@@ -1,0 +1,122 @@
+      <!-- ESCENA 1 · Gancho -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 2.4.2 · Índice clustered</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Dos tipos de <em>índice</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px">
+              <div class="nb" id="a1" style="width:560px;height:190px;border-color:#4fb3ea"><div class="k">agrupado</div><div class="v serif" style="font-size:42px">clustered</div></div>
+              <div class="nb" id="a2" style="width:560px;height:190px"><div class="k">no agrupado</div><div class="v serif" style="font-size:42px">non-clustered</div></div>
+            </div>
+            <span class="chip fill" id="a3" style="font-size:40px">este tema: el primero</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 2 · Orden físico -->
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Define el orden <em>físico</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="b1" style="width:1400px"><div class="k">índice clustered</div><div class="ti serif" style="font-size:46px">Los datos, ordenados en disco</div></div>
+            <span class="chip" id="b2" style="font-size:36px">según la columna elegida para el índice</span>
+            <span class="chip fill" id="b3" style="font-size:36px">solo hay una manera de ordenar</span>
+            <div class="card" id="b4" style="width:1400px"><div class="k">consecuencia</div><div class="ti serif" style="font-size:46px">Máximo un clustered por tabla</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 3 · Directorio -->
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">El directorio <em>telefónico</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:40px">
+              <div class="nb" id="c1" style="width:640px;height:200px;border-color:#4fb3ea"><div class="k">directorio impreso</div><div class="v serif" style="font-size:38px">ordenado por apellido</div></div>
+              <div class="nb" id="c2" style="width:640px;height:200px"><div class="k">al mismo tiempo</div><div class="v serif" style="font-size:38px">y por número de teléfono</div></div>
+            </div>
+            <span class="chip" id="c3" style="font-size:36px">imposible sin reimprimirlo completo</span>
+            <span class="chip fill" id="c4" style="font-size:38px">un solo orden físico</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 4 · Clave primaria -->
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h" style="font-size:100px">Clave primaria y <em>clustered</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="d1" style="width:1500px;font-size:36px"><b>1</b><span>SQL Server: la clave primaria crea un clustered</span></div>
+            <div class="stp" id="d2" style="width:1500px;font-size:36px"><b>2</b><span>MySQL (InnoDB): la clave primaria es el clustered</span></div>
+            <span class="chip fill" id="d3" style="font-size:36px">es única y se usa mucho para buscar filas</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 5 · Sintaxis -->
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">La <em>sintaxis</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code5" style="width:1300px;font-size:40px">
+              <span class="ln2" id="e1"><b>CREATE CLUSTERED INDEX</b> ix_id_venta</span>
+              <span class="ln2" id="e2">  <b>ON</b> ventas (id_venta);</span>
+            </div>
+            <span class="chip fill" id="e3" style="font-size:38px">CLUSTERED indica el tipo de índice</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 6 · Segundo clustered -->
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Un segundo <em>clustered</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code6" style="width:1560px;font-size:34px">
+              <span class="ln2" id="f1"><b>CREATE CLUSTERED INDEX</b> ix_fecha_venta</span>
+              <span class="ln2" id="f2">  <b>ON</b> ventas (fecha);</span>
+              <span class="ln2" id="f3"><i>-- Error: 'ventas' ya tiene un índice CLUSTERED.</i></span>
+            </div>
+            <span class="chip" id="f4" style="font-size:36px">no es un límite arbitrario</span>
+            <span class="chip fill" id="f5" style="font-size:36px">los datos solo tienen un orden físico</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 7 · Tres preguntas -->
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Tres <em>preguntas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1560px">
+              <div class="tr th" style="grid-template-columns:620px 940px"><span>pregunta</span><span>respuesta</span></div>
+              <div class="tr" id="g1" style="grid-template-columns:620px 940px;font-size:30px"><span>¿cuántos clustered?</span><span class="yes">exactamente uno, o ninguno</span></div>
+              <div class="tr" id="g2" style="grid-template-columns:620px 940px;font-size:30px"><span>¿qué determina?</span><span class="yes">el orden físico de los datos</span></div>
+              <div class="tr" id="g3" style="grid-template-columns:620px 940px;font-size:30px"><span>¿sobre qué columna?</span><span class="yes">la clave primaria, por defecto</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 8 · Buena práctica -->
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Elige la <em>columna</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="h1" style="width:1500px"><div class="k">buena práctica</div><div class="ti serif" style="font-size:42px">Una columna que se consulta por rangos o en orden</div></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="h2">una fecha</span><span class="chip" id="h3">un número secuencial</span></div>
+            <span class="chip fill" id="h4" style="font-size:36px">el orden físico favorece esa consulta</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 9 · Resumen -->
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="i1" style="width:1400px"><div class="k">clustered</div><div class="ti serif" style="font-size:46px">Solo uno · define el orden físico</div></div>
+            <span class="chip fill" id="i2" style="font-size:38px">siguiente: índice non-clustered</span>
+          </div>
+        </div>
+      </div></section>

@@ -1,0 +1,35 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.14-   2.16  Ya sabes que es el mínimo privilegio.
+   2.50-   7.66  Pero ¿cómo se le dice a la base de datos que un vendedor puede consultar ventas y nada más?
+   7.96-  15.32  Con tres instrucciones muy sencillas que forman parte de un grupo llamado DCL, el lenguaje de control de datos.
+  15.72-  18.88  La primera es GRANT, que significa conceder.
+  19.26-  24.42  Otorga un permiso o privilegio sobre un objeto a un usuario o a un rol.
+  24.76-  33.92  Los permisos más comunes son SELECT para consultar, INSERT para agregar filas, UPDATE para modificarlas y DELETE para borrarlas.
+  34.32-  39.32  Por ejemplo, GRANT SELECT, INSERT ON ventas TO vendedor uno.
+  39.66-  40.56  Lo leemos así:
+  40.92-  47.70  concede el permiso de consultar y de insertar sobre la tabla ventas al usuario vendedor uno y nada más.
+  48.02-  53.34  Este usuario no podrá modificar ni borrar ninguna venta, ni tocar ninguna otra tabla.
+  53.72-  56.10  La segunda es una opción que se agrega al final:
+  56.44-  57.62  WITH GRANT OPTION.
+  57.94-  64.20  Cuando la usas, el usuario no solo recibe el permiso, además, puede otorgárselo a otras personas.
+  64.52-  70.06  Por ejemplo, GRANT SELECT ON ventas TO gerente uno WITH GRANT OPTION.
+  70.42-  76.36  Ahora el gerente puede consultar las ventas y también puede dar ese mismo permiso a quien él decida.
+  76.70-  82.50  Es muy útil para delegar, pero úsala con cuidado porque pierdes control sobre quién termina con acceso.
+  82.90-  86.16  Y la tercera es REVOKE, que significa revocar.
+  86.48-  88.84  Retira un permiso que se había otorgado antes.
+  89.12-  93.16  Por ejemplo, REVOKE INSERT ON ventas FROM vendedor uno.
+  93.50-  94.70  Fíjate en un detalle:
+  95.04- 100.66  en GRANT se usa la palabra TO, hacia, y en REVOKE se usa FROM, desde.
+ 101.00- 107.28  Si mañana el vendedor deja de registrar ventas, se le quita el permiso de insertar, pero conserva el de consultar.
+ 107.70- 109.70  Un recordatorio para no confundirte.
+ 110.06- 116.88  GRANT da, REVOKE quita y WITH GRANT OPTION permite que quien recibe el permiso lo reparta.
+ 117.20- 123.66  Para aplicar el mínimo privilegio, otorga lo justo con GRANT y revoca con REVOKE lo que ya no haga falta.
+ 124.06- 130.08  Estas sentencias existen en MySQL, SQL Server y Oracle con la misma forma básica.
+ 130.44- 135.32  Eso sí, antes de conceder permisos, el usuario o el rol ya debe existir.
+ 135.64- 142.32  Y en SQL Server existe además una sentencia adicional, DENY, que prohíbe de forma explícita un permiso.
+ 142.68- 147.00  En el siguiente tema veremos los roles, una forma más cómoda de agrupar permisos.
+
+## Palabras (inicio:palabra)
+0.1:Ya 0.3:sabes 0.6:que 0.7:es 0.9:el 1.1:mínimo 1.5:privilegio. 2.5:Pero 2.9:¿cómo 3.1:se 3.2:le 3.3:dice 3.5:a 3.6:la 3.7:base 4.0:de 4.2:datos 4.6:que 4.7:un 4.8:vendedor 5.4:puede 5.6:consultar 6.2:ventas 7.0:y 7.1:nada 7.4:más? 8.0:Con 8.2:tres 8.4:instrucciones 9.1:muy 9.3:sencillas 10.1:que 10.3:forman 10.6:parte 10.9:de 11.0:un 11.1:grupo 11.5:llamado 12.1:DCL, 13.5:el 13.6:lenguaje 14.2:de 14.3:control 14.8:de 14.9:datos. 15.7:La 15.9:primera 16.4:es 16.7:GRANT, 17.4:que 17.6:significa 18.3:conceder. 19.3:Otorga 19.7:un 19.8:permiso 20.5:o 20.7:privilegio 21.5:sobre 21.8:un 22.0:objeto 22.6:a 22.8:un 22.9:usuario 23.6:o 23.8:a 23.9:un 24.1:rol. 24.8:Los 24.9:permisos 25.4:más 25.6:comunes 26.1:son 26.6:SELECT 27.2:para 27.5:consultar, 28.4:INSERT 29.1:para 29.3:agregar 29.7:filas, 30.4:UPDATE 31.1:para 31.3:modificarlas 32.3:y 32.5:DELETE 33.1:para 33.3:borrarlas. 34.3:Por 34.5:ejemplo, 35.3:GRANT 35.8:SELECT, 36.4:INSERT 37.1:ON 37.3:ventas 38.1:TO 38.6:vendedor 39.1:uno. 39.7:Lo 39.8:leemos 40.3:así: 40.9:concede 41.4:el 41.5:permiso 41.9:de 42.1:consultar 42.6:y 42.7:de 42.8:insertar 43.6:sobre 43.9:la 44.0:tabla 44.3:ventas 45.0:al 45.2:usuario 45.8:vendedor 46.4:uno 47.0:y 47.1:nada 47.4:más. 48.0:Este 48.3:usuario 48.8:no 49.0:podrá 49.3:modificar 50.0:ni 50.1:borrar 50.6:ninguna 51.0:venta, 51.6:ni 51.8:tocar 52.2:ninguna 52.7:otra 53.0:tabla. 53.7:La 53.9:segunda 54.4:es 54.6:una 54.7:opción 55.0:que 55.2:se 55.3:agrega 55.6:al 55.8:final: 56.4:WITH 56.7:GRANT 57.2:OPTION. 57.9:Cuando 58.2:la 58.4:usas, 59.0:el 59.1:usuario 59.7:no 59.9:solo 60.2:recibe 60.5:el 60.7:permiso, 61.4:además, 62.3:puede 62.5:otorgárselo 63.2:a 63.4:otras 63.7:personas. 64.5:Por 64.7:ejemplo, 65.4:GRANT 65.9:SELECT 66.5:ON 66.7:ventas 67.5:TO 67.7:gerente 68.2:uno 68.8:WITH 69.1:GRANT 69.6:OPTION. 70.4:Ahora 70.7:el 70.9:gerente 71.3:puede 71.6:consultar 72.1:las 72.3:ventas 72.9:y 73.1:también 73.6:puede 73.9:dar 74.1:ese 74.3:mismo 74.7:permiso 75.4:a 75.5:quien 75.8:él 75.9:decida. 76.7:Es 76.8:muy 77.0:útil 77.3:para 77.5:delegar, 78.1:pero 78.4:úsala 78.8:con 78.9:cuidado 79.6:porque 80.0:pierdes 80.4:control 80.8:sobre 81.2:quién 81.4:termina 81.9:con 82.1:acceso. 82.9:Y 83.0:la 83.1:tercera 83.6:es 83.9:REVOKE, 84.7:que 84.8:significa 85.7:revocar. 86.5:Retira 86.9:un 87.0:permiso 87.5:que 87.6:se 87.7:había 88.0:otorgado 88.5:antes. 89.1:Por 89.3:ejemplo, 90.0:REVOKE 90.7:INSERT 91.3:ON 91.5:ventas 92.2:FROM 92.5:vendedor 93.0:uno. 93.5:Fíjate 94.0:en 94.1:un 94.2:detalle: 95.0:en 95.2:GRANT 95.7:se 95.9:usa 96.1:la 96.3:palabra 96.8:TO, 97.4:hacia, 98.1:y 98.2:en 98.3:REVOKE 98.9:se 99.1:usa 99.6:FROM, 100.3:desde. 101.0:Si 101.1:mañana 101.5:el 101.6:vendedor 102.1:deja 102.4:de 102.5:registrar 103.1:ventas, 103.8:se 103.9:le 104.0:quita 104.3:el 104.4:permiso 104.8:de 104.9:insertar, 105.7:pero 105.9:conserva 106.5:el 106.6:de 106.7:consultar. 107.7:Un 107.8:recordatorio 108.6:para 108.8:no 109.0:confundirte. 110.1:GRANT 110.7:da, 111.4:REVOKE 112.1:quita 112.8:y 113.0:WITH 113.2:GRANT 113.7:OPTION 114.4:permite 114.9:que 115.0:quien 115.3:recibe 115.6:el 115.8:permiso 116.2:lo 116.4:reparta. 117.2:Para 117.4:aplicar 117.8:el 117.9:mínimo 118.3:privilegio, 119.2:otorga 119.6:lo 119.8:justo 120.2:con 120.4:GRANT 121.0:y 121.2:revoca 121.7:con 121.8:REVOKE 122.5:lo 122.6:que 122.8:ya 123.0:no 123.1:haga 123.3:falta. 124.1:Estas 124.3:sentencias 125.0:existen 125.5:en 125.6:MySQL, 126.8:SQL 127.3:Server 127.8:y 127.9:Oracle 128.6:con 128.8:la 128.9:misma 129.3:forma 129.6:básica. 130.4:Eso 130.7:sí, 131.2:antes 131.4:de 131.6:conceder 132.0:permisos, 132.8:el 132.9:usuario 133.6:o 133.7:el 133.9:rol 134.4:ya 134.6:debe 134.8:existir. 135.6:Y 135.7:en 136.0:SQL 136.4:Server 136.7:existe 137.2:además 137.6:una 137.8:sentencia 138.4:adicional, 139.3:DENY, 140.0:que 140.2:prohíbe 140.6:de 140.7:forma 141.0:explícita 141.7:un 141.8:permiso. 142.7:En 142.8:el 142.9:siguiente 143.3:tema 143.6:veremos 144.0:los 144.2:roles, 144.8:una 145.0:forma 145.3:más 145.6:cómoda 146.0:de 146.1:agrupar 146.5:permisos.

@@ -34,8 +34,8 @@
 
       /* ---------- bloques base de contenido ---------- */
       .scene { position: absolute; inset: 0; overflow: hidden; }
-      #s1 { z-index: 1; }
-      /* escenas 2+: opacity:0 + clip-path inset(0 100% 0 0) y z-index ascendente (ver wipe()) */
+      #s1 { z-index: 1; visibility: hidden; } /* se muestra con tl.set al inicio (ver abajo); evita falsos avisos de contraste del validador */
+      /* escenas 2+: opacity:0 + visibility:hidden + clip-path inset(0 100% 0 0) y z-index ascendente (ver wipe(); visibility evita falsos avisos de contraste del validador) */
       .pad { width: 100%; height: 100%; padding: 90px 140px 100px; display: flex; flex-direction: column; }
       .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 28px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
       .chip { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 38px; color: var(--text); background: rgba(18,58,92,.85);
@@ -106,8 +106,8 @@
       /* ---- helpers de contenido ---- */
       // Barrido de escena: la nueva aparece de izquierda a derecha; la saliente se apaga al terminar (nunca antes).
       function wipe(sel, t, prev) {
-        tl.set(sel, { opacity: 1 }, t);
-        tl.set(prev, { opacity: 0 }, t + 0.72);
+        tl.set(sel, { opacity: 1, visibility: "visible" }, t);
+        tl.set(prev, { opacity: 0, visibility: "hidden", display: "none" }, t + 0.72);
         tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.inOut" }, t);
       }
       // Cambio de encabezado/subtítulo dentro de una escena (elementos con opacity:0 inicial dentro de un .swap)
@@ -131,6 +131,7 @@
       tl.set("#intro", { autoAlpha: 0 }, INTRO + 0.01);
       // brand y progress solo existen mientras se ve el contenido (evita solaparse con las pantallas de marca claras)
       tl.set("#brand, #progress", { visibility: "visible" }, INTRO);
+      tl.set("#s1", { visibility: "visible" }, 0.05);
 
       /* ================= ANIMACIONES DE CONTENIDO (reemplazar/extender por tema) ================= */
       tl.from("#s1-eyebrow", { y: -24, opacity: 0, duration: 0.6, ease: "power2.out" }, at(0.3));

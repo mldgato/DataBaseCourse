@@ -1,0 +1,437 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!--
+      PLANTILLA DE VIDEO POR TEMA · Tema 1.0.5 · Familias de comandos SQL
+      ESTRUCTURA FIJA (no cambiar): [INTRO 3.0s con LogoCurso.png] → [CONTENIDO = narración 0s] → [pausa] → [CIERRE con logo ETC Iberoamérica].
+      Lo que SÍ se escribe por tema: las escenas de contenido (bloque "ESCENAS DE CONTENIDO") y sus animaciones (bloque "ANIMACIONES DE CONTENIDO").
+      Todas las marcas de tiempo de contenido se escriben como at(t), donde t = segundo dentro de la NARRACIÓN (ver cues.txt); at() suma la intro.
+      Patrones de escena ya resueltos (fichas, tabla, tarjetas, barrido, cambio de encabezado): Videos/Unidad 1/_fuente_1.0.1/index.html
+      Reglas de HyperFrames: sin exits antes de un barrido, sin Math.random, timelines síncronos, ver Videos/GUIA_PRODUCCION_VIDEOS.md
+    -->
+    <style>
+      @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-style: normal; }
+      :root { --bg: #0b2238; --surface: #123a5c; --text: #eaf4fb; --muted: #9fbdd6; --accent: #4fb3ea; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Fraunces", serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+
+      /* ---------- fondo persistente del contenido (navy + cuadrícula) ---------- */
+      #bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+      #grid { position: absolute; inset: -80px;
+        background-image: linear-gradient(rgba(79,179,234,0.07) 2px, transparent 2px), linear-gradient(90deg, rgba(79,179,234,0.07) 2px, transparent 2px);
+        background-size: 80px 80px; }
+      .glow { position: absolute; border-radius: 50%; }
+      #glow1 { width: 1100px; height: 1100px; left: -300px; top: -400px; background: radial-gradient(circle, rgba(79,179,234,0.16) 0%, rgba(79,179,234,0) 65%); }
+      #glow2 { width: 1000px; height: 1000px; right: -300px; bottom: -450px; background: radial-gradient(circle, rgba(26,111,163,0.28) 0%, rgba(26,111,163,0) 65%); }
+      #progress { position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: var(--accent); transform-origin: left center; z-index: 100; visibility: hidden; }
+      #brand { position: absolute; left: 100px; bottom: 30px; z-index: 100; font-family: "JetBrains Mono", monospace; font-size: 22px;
+        letter-spacing: .12em; color: var(--muted); opacity: .7; text-transform: uppercase; visibility: hidden; }
+
+      /* ---------- bloques base de contenido ---------- */
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      #s1 { z-index: 1; visibility: hidden; } /* se muestra con tl.set al inicio (ver abajo); evita falsos avisos de contraste del validador */
+      /* escenas 2+: opacity:0 + visibility:hidden + clip-path inset(0 100% 0 0) y z-index ascendente (ver wipe(); visibility evita falsos avisos de contraste del validador) */
+      .pad { width: 100%; height: 100%; padding: 90px 140px 100px; display: flex; flex-direction: column; }
+      .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 28px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+      .chip { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 38px; color: var(--text); background: rgba(18,58,92,.85);
+        border: 3px solid rgba(79,179,234,.55); border-radius: 999px; padding: 14px 34px; white-space: nowrap; }
+      .chip.fill { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+      .swap { display: grid; } .swap > * { grid-area: 1 / 1; }
+      .h1 { font-size: 118px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+      .h1 em { font-style: normal; color: var(--accent); }
+      .sub { font-size: 42px; font-weight: 300; color: var(--muted); margin-top: 12px; }
+
+      /* ---------- escenas de contenido (tema 1.0.5) ---------- */
+      .serif { font-family: "Fraunces", serif; }
+      #s2, #s3, #s4, #s5, #s6 { opacity: 0; visibility: hidden; clip-path: inset(0 100% 0 0); }
+      #s2 { z-index: 2; } #s3 { z-index: 3; } #s4 { z-index: 4; } #s5 { z-index: 5; } #s6 { z-index: 6; }
+      .stg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
+      .nb { width: 400px; height: 260px; flex: none; background: var(--surface); border: 3px solid rgba(79,179,234,.4); border-radius: 30px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+      .nb .k { font-family: "JetBrains Mono", monospace; font-size: 28px; letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
+      .nb .v { font-size: 64px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+
+      /* ---------- S1 · gancho ---------- */
+      #s1 .pad { gap: 26px; }
+      #s1-flow { display: flex; align-items: center; justify-content: space-between; flex: 1; }
+      #s1-mid { display: grid; width: 560px; justify-items: center; align-items: center; }
+      #s1-mid > * { grid-area: 1 / 1; }
+      #qm { font-size: 280px; font-weight: 800; color: var(--accent); line-height: 1; }
+      #sqlm { font-family: "JetBrains Mono", monospace; font-size: 170px; font-weight: 800; color: var(--accent); line-height: 1; letter-spacing: -0.02em; }
+      #s1-flow .lnk { width: 150px; height: 8px; border-radius: 4px; background: var(--accent); transform-origin: left center; }
+
+      /* ---------- S2 · qué es SQL ---------- */
+      #s2-stage { position: relative; flex: 1; margin-top: 20px; }
+      #sq-en { display: flex; gap: 30px; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 84px; }
+      #sq-en span:nth-child(2) { color: var(--accent); }
+      #sq-es { display: flex; gap: 24px; font-size: 64px; font-weight: 600; }
+      #sq-es span:nth-child(3) { color: var(--accent); }
+      #verbs { display: flex; gap: 30px; }
+      .vb { background: var(--surface); border: 3px solid rgba(79,179,234,.5); border-radius: 28px; padding: 40px 54px; font-size: 68px; font-weight: 800; letter-spacing: -0.02em; }
+      #vb-cap { font-size: 40px; }
+
+      /* ---------- S3 · ANSI SQL ---------- */
+      #s3-stage { position: relative; flex: 1; margin-top: 20px; }
+      #ansi-big { font-size: 190px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+      #ansi-big em { font-style: normal; color: var(--accent); }
+      #ansi-tags { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+      #ansi-tags .chip, #mot-cap .chip { font-size: 36px; }
+      #mot { display: flex; align-items: center; gap: 30px; }
+      .mo { background: var(--surface); border: 3px solid rgba(79,179,234,.5); border-radius: 28px; padding: 40px 54px; font-size: 60px; font-weight: 800; letter-spacing: -0.02em; }
+      #mot-cap { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+      #vr { display: flex; gap: 40px; align-items: stretch; }
+      .vr1 { width: 620px; background: var(--surface); border: 3px solid rgba(79,179,234,.45); border-radius: 30px; padding: 34px 40px; display: flex; flex-direction: column; gap: 12px; }
+      .vr1 .k { font-family: "JetBrains Mono", monospace; font-size: 28px; letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
+      .vr1 .v { font-family: "JetBrains Mono", monospace; font-size: 100px; font-weight: 800; letter-spacing: -0.02em; }
+
+      /* ---------- S4 · cuatro familias ---------- */
+      #fam { display: flex; gap: 24px; margin-top: 30px; }
+      .fm { flex: 1; min-height: 590px; background: var(--surface); border: 3px solid rgba(79,179,234,.25); border-radius: 28px; padding: 30px 28px 28px; display: flex; flex-direction: column; gap: 16px; }
+      .fm .ac { font-family: "JetBrains Mono", monospace; font-weight: 800; font-size: 104px; color: var(--accent); letter-spacing: -0.02em; line-height: 1; }
+      .fm .nm { font-family: "JetBrains Mono", monospace; font-size: 26px; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; line-height: 1.3; }
+      .fm .pu { font-size: 48px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
+      .fm .cm { display: flex; flex-wrap: wrap; gap: 10px; }
+      .fm .cm .chip { font-size: 30px; padding: 8px 20px; }
+      .fm .ex { font-size: 36px; font-weight: 300; color: var(--muted); line-height: 1.25; margin-top: auto; }
+      .fm .bar { height: 8px; border-radius: 4px; background: var(--accent); transform-origin: left center; }
+
+      /* ---------- S5 · estructura del curso ---------- */
+      #s5-stage { position: relative; flex: 1; margin-top: 20px; }
+      #cur { display: flex; flex-direction: column; gap: 12px; }
+      .cr { display: grid; grid-template-columns: 340px 200px 1fr; align-items: center; gap: 26px; background: rgba(18,58,92,.85); border: 3px solid rgba(79,179,234,.3); border-radius: 24px; padding: 0 36px; height: 82px; }
+      .cr .un { font-size: 50px; font-weight: 800; letter-spacing: -0.02em; }
+      .cr .chip { font-size: 36px; justify-self: start; }
+      .cr .tx { font-size: 40px; font-weight: 300; color: var(--muted); }
+      #note { position: absolute; left: 0; right: 0; bottom: 100px; background: rgba(18,58,92,.9); border: 3px solid var(--accent); border-radius: 26px; padding: 26px 40px; font-size: 42px; line-height: 1.25; opacity: 0; }
+      #exam { position: absolute; left: 0; bottom: 6px; opacity: 0; }
+      #exam .chip { font-size: 36px; }
+
+      /* ---------- S6 · puente ---------- */
+      #s6 .pad { justify-content: center; gap: 30px; }
+
+      /* ---------- INTRO y CIERRE (pantallas de marca sobre fondo claro) ---------- */
+      .brandscreen { position: absolute; inset: 0; z-index: 200; background: #fbfdff; overflow: hidden;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .brandscreen .lgrid { position: absolute; inset: 0;
+        background-image: linear-gradient(#e3edf5 2px, transparent 2px), linear-gradient(90deg, #e3edf5 2px, transparent 2px); background-size: 80px 80px; }
+      .bwrap { position: relative; display: flex; flex-direction: column; align-items: center; }
+      .bbar { width: 280px; height: 8px; border-radius: 4px; background: #1a6fa3; transform-origin: left center; margin-top: 56px; }
+      #intro-logo { width: 1040px; height: auto; display: block; }
+      #outro { opacity: 0; visibility: hidden; clip-path: inset(0 100% 0 0); }
+      #outro-kicker { font-family: "JetBrains Mono", monospace; font-size: 34px; letter-spacing: .24em; text-transform: uppercase; color: #123a5c; margin-bottom: 48px; }
+      #outro-logo { width: 900px; height: auto; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="179.89" data-width="1920" data-height="1080">
+      <!-- La pista de audio real se mezcla al final con `kit.py render` (el mezclador de HyperFrames recorta el audio); esta etiqueta solo sirve para la vista previa -->
+      <audio id="narr" data-start="3.0" data-duration="171.39" data-track-index="2" src="narration.mp3" data-volume="1"></audio>
+
+      <div id="bg"><div id="grid"></div><div class="glow" id="glow1"></div><div class="glow" id="glow2"></div></div>
+
+      <!-- ================= ESCENAS DE CONTENIDO (reemplazar/extender por tema) ================= -->
+      <!-- ================= ESCENA 1 · Gancho ================= -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 1.0.5 · ANSI SQL y las familias de comandos</div>
+        <div class="h1" id="s1-h">Necesitas un <em>lenguaje</em></div>
+        <div id="s1-flow">
+          <div class="nb" id="b1"><div class="k">tú</div><div class="v serif">Usuario</div></div>
+          <div id="s1-mid">
+            <div id="qm" class="serif">?</div>
+            <div id="sqlm" style="opacity:0">SQL</div>
+          </div>
+          <div class="nb" id="b2"><div class="k">base de datos</div><div class="v serif">Relacional</div></div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 2 · Qué es SQL ================= -->
+      <section class="scene" id="s2"><div class="pad">
+        <div>
+          <div class="h1" id="s2-h">¿Qué es <em>SQL</em>?</div>
+          <div class="sub" id="s2-s" style="opacity:0">El lenguaje estándar de las bases de datos relacionales</div>
+        </div>
+        <div id="s2-stage">
+          <div class="stg" id="stA">
+            <div id="sq-en"><span id="en1">Structured</span><span id="en2">Query</span><span id="en3">Language</span></div>
+            <div id="sq-es" class="serif"><span id="es1">lenguaje</span><span id="es2">de consulta</span><span id="es3">estructurado</span></div>
+          </div>
+          <div class="stg" id="stB" style="opacity:0">
+            <div id="verbs"><div class="vb" id="vb1">Definir</div><div class="vb" id="vb2">Consultar</div><div class="vb" id="vb3">Modificar</div></div>
+            <span class="chip fill" id="vb-cap">bases de datos relacionales</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 3 · ANSI SQL ================= -->
+      <section class="scene" id="s3"><div class="pad">
+        <div>
+          <div class="swap">
+            <div class="h1" id="s3-h-a"><em>ANSI</em> SQL</div>
+            <div class="h1" id="s3-h-b" style="opacity:0">Variantes por <em>motor</em></div>
+          </div>
+          <div class="swap">
+            <div class="sub" id="s3-s-a" style="opacity:0">La versión estándar del lenguaje</div>
+            <div class="sub" id="s3-s-b" style="opacity:0">Cada motor añade sus propias diferencias</div>
+          </div>
+        </div>
+        <div id="s3-stage">
+          <div class="stg" id="sA">
+            <div id="ansi-big" class="serif"><em>ANSI</em> SQL</div>
+            <div id="ansi-tags">
+              <span class="chip" id="at1">estándar</span>
+              <span class="chip" id="at2">definido por el organismo ANSI</span>
+              <span class="chip fill" id="at3">el que usa el examen ITS</span>
+            </div>
+          </div>
+          <div class="stg" id="sB" style="opacity:0">
+            <span class="chip" id="mo0" style="font-size:36px">funciona de forma muy parecida en</span>
+            <div id="mot"><div class="mo" id="mo1">MySQL</div><div class="mo" id="mo2">SQL Server</div><div class="mo" id="mo3">Oracle</div></div>
+            <span class="chip fill" id="mo4" style="font-size:36px">lo que aprendas te servirá en cualquiera</span>
+          </div>
+          <div class="stg" id="sC" style="opacity:0">
+            <span class="chip" id="vc0" style="font-size:36px">para limitar filas</span>
+            <div id="vr">
+              <div class="vr1" id="vs"><div class="k">SQL Server</div><div class="v">TOP</div></div>
+              <div class="vr1" id="vm"><div class="k">MySQL</div><div class="v">LIMIT</div></div>
+            </div>
+            <span class="chip fill" id="vc1" style="font-size:36px">pero el núcleo del lenguaje es común</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 4 · Cuatro familias ================= -->
+      <section class="scene" id="s4"><div class="pad">
+        <div>
+          <div class="h1" id="s4-h">Cuatro <em>familias</em></div>
+          <div class="sub" id="s4-s" style="opacity:0">Según lo que hacen las instrucciones</div>
+        </div>
+        <div id="fam">
+          <div class="fm" id="f1">
+            <div class="ac" id="f1a">DDL</div><div class="nm" id="f1n">Data Definition Language</div>
+            <div class="pu" id="f1p">Definir la estructura</div>
+            <div class="cm" id="f1c"><span class="chip">CREATE</span><span class="chip">ALTER</span><span class="chip">DROP</span></div>
+            <div class="ex" id="f1e">Crear la tabla de clientes</div><div class="bar"></div>
+          </div>
+          <div class="fm" id="f2">
+            <div class="ac" id="f2a">DML</div><div class="nm" id="f2n">Data Manipulation Language</div>
+            <div class="pu" id="f2p">Modificar los datos</div>
+            <div class="cm" id="f2c"><span class="chip">INSERT</span><span class="chip">UPDATE</span><span class="chip">DELETE</span></div>
+            <div class="ex" id="f2e">Registrar una nueva venta</div><div class="bar"></div>
+          </div>
+          <div class="fm" id="f3">
+            <div class="ac" id="f3a">DQL</div><div class="nm" id="f3n">Data Query Language</div>
+            <div class="pu" id="f3p">Consultar los datos</div>
+            <div class="cm" id="f3c"><span class="chip">SELECT</span></div>
+            <div class="ex" id="f3e">Listar los vehículos disponibles</div><div class="bar"></div>
+          </div>
+          <div class="fm" id="f4">
+            <div class="ac" id="f4a">DCL</div><div class="nm" id="f4n">Data Control Language</div>
+            <div class="pu" id="f4p">Controlar permisos</div>
+            <div class="cm" id="f4c"><span class="chip">GRANT</span><span class="chip">REVOKE</span></div>
+            <div class="ex" id="f4e">Autorizar a un vendedor a ver las ventas</div><div class="bar"></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 5 · Estructura del curso ================= -->
+      <section class="scene" id="s5"><div class="pad">
+        <div>
+          <div class="h1" id="s5-h">La estructura del <em>curso</em></div>
+          <div class="sub" id="s5-s" style="opacity:0">Sigue estas familias</div>
+        </div>
+        <div id="s5-stage">
+          <div id="cur">
+            <div class="cr" id="cu2"><div class="un serif">Unidad 2</div><span class="chip fill">DDL</span><div class="tx">Crear objetos</div></div>
+            <div class="cr" id="cu3"><div class="un serif">Unidad 3</div><span class="chip fill">DQL</span><div class="tx">La consulta con SELECT</div></div>
+            <div class="cr" id="cu4"><div class="un serif">Unidad 4</div><span class="chip fill">DML</span><div class="tx">Insertar, actualizar y borrar</div></div>
+            <div class="cr" id="cu6"><div class="un serif">Lección 1.6</div><span class="chip fill">DCL</span><div class="tx">El control de acceso</div></div>
+          </div>
+          <div id="note" class="serif">A veces el DQL se considera parte del DML: ambos trabajan con datos, no con la estructura.</div>
+          <div id="exam"><span class="chip fill">para el examen: reconocer la familia por lo que hace</span></div>
+        </div>
+      </div></section>
+
+      <!-- ================= ESCENA 6 · Puente ================= -->
+      <section class="scene" id="s6"><div class="pad">
+        <div class="eyebrow" id="s6-eyebrow">Siguiente tema</div>
+        <div class="h1" id="s6-h" style="font-size:112px">Preparar el <em>entorno de práctica</em></div>
+        <div class="sub" id="s6-s" style="opacity:0">Donde practicarás todo esto</div>
+      </div></section>
+
+      <!-- ================= FIN ESCENAS DE CONTENIDO ================= -->
+
+      <div id="brand">AutoPrisma · Fundamentos de Bases de Datos</div>
+      <div id="progress"></div>
+
+      <!-- ================= INTRO (LogoCurso.png) ================= -->
+      <section class="brandscreen" id="intro">
+        <div class="lgrid"></div>
+        <div class="bwrap"><img id="intro-logo" src="assets/LogoCurso.png" alt="Databases Fundamentals" /><div class="bbar" id="intro-bar"></div></div>
+      </section>
+
+      <!-- ================= CIERRE (ETC Iberoamérica) ================= -->
+      <section class="brandscreen" id="outro">
+        <div class="lgrid"></div>
+        <div class="bwrap" id="outro-content">
+          <div id="outro-kicker">Un curso desarrollado por</div>
+          <img id="outro-logo" src="assets/etc_iberoamerica_logo.svg" alt="ETC Iberoamérica" />
+          <div class="bbar" id="outro-bar"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const ACC = "#4fb3ea", DIM = "rgba(79,179,234,0.25)";
+      const INTRO = 3.0;   // duración de la intro (≤ 3 s, incluye el barrido de salida)
+      const NARR  = 171.39;    // duración real de narration.mp3
+      const END   = 175.29;     // inicio del cierre = INTRO + NARR + pausa
+      const TOTAL = 179.89;   // duración total del video
+      const at = (t) => INTRO + t; // t = segundo dentro de la narración (cues.txt)
+
+      /* ---- helpers de contenido ---- */
+      // Barrido de escena: la nueva aparece de izquierda a derecha; la saliente se apaga al terminar (nunca antes).
+      function wipe(sel, t, prev) {
+        tl.set(sel, { opacity: 1, visibility: "visible" }, t);
+        tl.set(prev, { opacity: 0, visibility: "hidden", display: "none" }, t + 0.72);
+        tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.inOut" }, t);
+      }
+      // Cambio de encabezado/subtítulo dentro de una escena (elementos con opacity:0 inicial dentro de un .swap)
+      function swap(out, inn, t) {
+        tl.to(out, { opacity: 0, y: -28, duration: 0.35, ease: "power2.in" }, t);
+        tl.fromTo(inn, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, t + 0.25);
+      }
+
+      /* ---- ambiente del video (no tocar) ---- */
+      tl.to("#grid", { x: -80, y: -80, duration: TOTAL, ease: "none" }, 0);
+      tl.to("#glow1", { scale: 1.15, duration: TOTAL / 2, ease: "sine.inOut" }, 0);
+      tl.to("#glow1", { scale: 1.0, duration: TOTAL / 2, ease: "sine.inOut" }, TOTAL / 2);
+      tl.to("#glow2", { scale: 1.2, duration: TOTAL / 2, ease: "sine.inOut" }, 0);
+      tl.to("#glow2", { scale: 1.0, duration: TOTAL / 2, ease: "sine.inOut" }, TOTAL / 2);
+      tl.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: NARR, ease: "none" }, INTRO);
+
+      /* ---- INTRO: logo del curso; sale con barrido a INTRO (la narración arranca en INTRO) ---- */
+      tl.from("#intro-logo", { opacity: 0, scale: 0.94, y: 24, duration: 0.8, ease: "power3.out" }, 0.15);
+      tl.from("#intro-bar", { scaleX: 0, duration: 0.7, ease: "power2.inOut" }, 0.6);
+      tl.to("#intro", { clipPath: "inset(0 0 0 100%)", duration: 0.6, ease: "power3.inOut" }, INTRO - 0.6);
+      tl.set("#intro", { autoAlpha: 0 }, INTRO + 0.01);
+      // brand y progress solo existen mientras se ve el contenido (evita solaparse con las pantallas de marca claras)
+      tl.set("#brand, #progress", { visibility: "visible" }, INTRO);
+      tl.set("#s1", { visibility: "visible" }, 0.05);
+
+      /* ================= ANIMACIONES DE CONTENIDO (reemplazar/extender por tema) ================= */
+      /* =========== ESCENA 1 (0 – 11.1) =========== */
+      tl.from("#s1-eyebrow", { y: -24, opacity: 0, duration: 0.6, ease: "power2.out" }, at(0.3));
+      tl.from("#s1-h", { y: 60, opacity: 0, duration: 0.8, ease: "power3.out" }, at(0.6));
+      tl.from("#b1", { x: -60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(1.2));
+      tl.from("#b2", { x: 60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(1.7));
+      tl.from("#qm", { scale: 0, rotation: -30, opacity: 0, duration: 0.6, ease: "back.out(2.2)" }, at(4.4));
+      tl.to("#qm", { opacity: 0, scale: 0.7, duration: 0.3, ease: "power2.in" }, at(9.6));
+      tl.fromTo("#sqlm", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, at(9.95));
+
+      /* =========== ESCENA 2 (11.1 – 26.0) =========== */
+      wipe("#s2", at(11.1), "#s1");
+      tl.from("#s2-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(11.7));
+      tl.fromTo("#s2-s", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at(15.0));
+      tl.from("#en1", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, at(13.3));
+      tl.from("#en2", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, at(14.2));
+      tl.from("#en3", { y: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(14.8));
+      tl.from("#es1", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, at(17.1));
+      tl.from("#es2", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, at(17.7));
+      tl.from("#es3", { y: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(18.3));
+      tl.to("#stA", { opacity: 0, duration: 0.4, ease: "power2.in" }, at(19.9));
+      tl.to("#stB", { opacity: 1, duration: 0.3 }, at(20.3));
+      tl.from("#vb1", { y: 40, opacity: 0, scale: 0.94, duration: 0.5, ease: "power3.out" }, at(21.3));
+      tl.from("#vb2", { y: 40, opacity: 0, scale: 0.94, duration: 0.5, ease: "power3.out" }, at(22.2));
+      tl.from("#vb3", { y: 40, opacity: 0, scale: 0.94, duration: 0.5, ease: "power3.out" }, at(23.4));
+      tl.from("#vb-cap", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(24.1));
+
+      /* =========== ESCENA 3 (26.0 – 62.5) =========== */
+      wipe("#s3", at(26.0), "#s2");
+      tl.from("#s3-h-a", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(26.6));
+      tl.fromTo("#s3-s-a", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at(27.3));
+      tl.from("#ansi-big", { scale: 0.85, opacity: 0, duration: 0.7, ease: "back.out(1.5)" }, at(28.9));
+      tl.from("#at1", { y: 26, opacity: 0, duration: 0.45, ease: "back.out(1.6)" }, at(29.6));
+      tl.from("#at2", { y: 26, opacity: 0, duration: 0.45, ease: "power3.out" }, at(31.5));
+      tl.from("#at3", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(34.4));
+      // motores
+      tl.to("#sA", { opacity: 0, duration: 0.4, ease: "power2.in" }, at(36.4));
+      tl.to("#sB", { opacity: 1, duration: 0.3 }, at(36.8));
+      tl.from("#mo0", { y: 26, opacity: 0, duration: 0.45, ease: "power3.out" }, at(37.4));
+      tl.from("#mo1", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(40.9));
+      tl.from("#mo2", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, at(42.6));
+      tl.from("#mo3", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(44.3));
+      tl.from("#mo4", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(45.6));
+      // variantes
+      tl.to("#sB", { opacity: 0, duration: 0.4, ease: "power2.in" }, at(48.9));
+      swap("#s3-h-a", "#s3-h-b", at(48.9));
+      swap("#s3-s-a", "#s3-s-b", at(49.6));
+      tl.to("#sC", { opacity: 1, duration: 0.3 }, at(51.9));
+      tl.from("#vc0", { y: 26, opacity: 0, duration: 0.45, ease: "power3.out" }, at(53.3));
+      tl.from("#vs", { x: -50, opacity: 0, duration: 0.55, ease: "expo.out" }, at(54.8));
+      tl.from("#vm", { x: 50, opacity: 0, duration: 0.55, ease: "expo.out" }, at(57.2));
+      tl.from("#vc1", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(60.1));
+
+      /* =========== ESCENA 4 (62.4 – 123.8) =========== */
+      wipe("#s4", at(62.4), "#s3");
+      tl.from("#s4-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(62.9));
+      tl.fromTo("#s4-s", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at(66.8));
+      const FAM = [
+        ["#f1", 68.9, 72.0, 74.5, 76.3, 79.5],
+        ["#f2", 83.7, 87.0, 89.7, 91.7, 94.6],
+        ["#f3", 98.0, 101.1, 103.0, 104.8, 106.1],
+        ["#f4", 109.9, 113.4, 115.5, 117.4, 119.7]
+      ];
+      FAM.forEach(function (f, i) {
+        const id = f[0];
+        tl.from(id, { y: 80, opacity: 0, scale: 0.94, duration: 0.6, ease: i % 2 ? "power3.out" : "expo.out" }, at(f[1]));
+        tl.to(id, { borderColor: ACC, boxShadow: "0 0 50px rgba(79,179,234,0.25)", duration: 0.3, ease: "power2.out" }, at(f[1] + 0.1));
+        tl.from(id + "n", { opacity: 0, y: 14, duration: 0.4, ease: "power2.out" }, at(f[2]));
+        tl.from(id + "p", { opacity: 0, y: 20, duration: 0.45, ease: "power3.out" }, at(f[3]));
+        tl.from(id + "c .chip", { scale: 0.7, opacity: 0, duration: 0.4, ease: "back.out(1.8)", stagger: 0.35 }, at(f[4]));
+        tl.from(id + "e", { opacity: 0, y: 18, duration: 0.5, ease: "power2.out" }, at(f[5]));
+        tl.from(id + " .bar", { scaleX: 0, duration: 1.0, ease: "power2.out" }, at(f[1] + 0.5));
+      });
+      tl.to("#f1", { borderColor: DIM, boxShadow: "0 0 0px rgba(79,179,234,0)", duration: 0.5, ease: "power2.inOut" }, at(83.4));
+      tl.to("#f2", { borderColor: DIM, boxShadow: "0 0 0px rgba(79,179,234,0)", duration: 0.5, ease: "power2.inOut" }, at(97.7));
+      tl.to("#f3", { borderColor: DIM, boxShadow: "0 0 0px rgba(79,179,234,0)", duration: 0.5, ease: "power2.inOut" }, at(109.6));
+
+      /* =========== ESCENA 5 (123.7 – 166.4) =========== */
+      wipe("#s5", at(123.7), "#s4");
+      tl.from("#s5-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(124.2));
+      tl.fromTo("#s5-s", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at(127.0));
+      tl.from("#cu2", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(129.3));
+      tl.from("#cu3", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(134.1));
+      tl.from("#cu4", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(138.2));
+      tl.from("#cu6", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(145.8));
+      tl.to("#cur", { opacity: 0.3, duration: 0.5, ease: "power2.inOut" }, at(151.6));
+      tl.to("#note", { opacity: 1, duration: 0.5, ease: "power2.out" }, at(151.9));
+      tl.to("#exam", { opacity: 1, duration: 0.5, ease: "power2.out" }, at(160.3));
+
+      /* =========== ESCENA 6 (166.3 – 171.4) =========== */
+      wipe("#s6", at(166.3), "#s5");
+      tl.from("#s6-eyebrow", { y: -24, opacity: 0, duration: 0.6, ease: "power2.out" }, at(167.0));
+      tl.from("#s6-h", { y: 60, opacity: 0, duration: 0.8, ease: "power3.out" }, at(167.6));
+      tl.fromTo("#s6-s", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at(169.5));
+
+      /* ================= FIN ANIMACIONES DE CONTENIDO ================= */
+
+      /* ---- CIERRE: logo ETC Iberoamérica; único momento con salida (última escena) ---- */
+      tl.set("#brand, #progress", { visibility: "hidden" }, END);
+      tl.set("#outro", { autoAlpha: 1 }, END);
+      tl.fromTo("#outro", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.inOut" }, END);
+      tl.from("#outro-kicker", { y: -20, opacity: 0, duration: 0.6, ease: "power2.out" }, END + 0.8);
+      tl.from("#outro-logo", { opacity: 0, scale: 0.94, y: 24, duration: 0.8, ease: "power3.out" }, END + 1.0);
+      tl.from("#outro-bar", { scaleX: 0, duration: 0.7, ease: "power2.inOut" }, END + 1.5);
+      tl.to("#outro-content", { opacity: 0, duration: 0.6, ease: "power2.in" }, TOTAL - 0.7);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

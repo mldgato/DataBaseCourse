@@ -1,0 +1,36 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.16-   2.30  Tu tabla ya tiene un valor por celda.
+   2.74-   3.26  ¿Está lista?
+   4.22-   5.82  Todavía no necesariamente.
+   6.56-   8.72  Puede tener otro problema más sutil:
+   9.40-  12.50  una columna que depende solo de una parte de la clave.
+  13.40-  15.72  Bienvenido a la segunda forma normal.
+  16.56-  27.62  Una tabla está en segunda forma normal cuando ya cumple la primera y además, cada columna que no es clave depende de la clave primaria completa, no solo de una parte de ella.
+  28.52-  35.84  Y ojo, esta regla solo tiene sentido cuando la clave primaria es compuesta, es decir, formada por varias columnas.
+  36.70-  42.98  Si una columna depende solo de una parte de esa clave, hay una dependencia parcial y hay que eliminarla.
+  43.94-  45.50  Veamos un ejemplo en Autoprisma.
+  46.08-  52.40  Tenemos una tabla de detalle de venta con clave compuesta, el número de venta más el número de vehículo.
+  53.00-  53.84  Sus columnas son:
+  54.38-  56.44  modelo del vehículo y cantidad.
+  57.24-  61.64  En la venta uno, el vehículo uno es un Corolla, cantidad uno.
+  62.34-  66.90  En la misma venta, el vehículo siete es un Sentra, cantidad dos.
+  67.68-  73.52  Y en la venta dos vuelve a aparecer el vehículo uno, otra vez un Corolla, cantidad uno.
+  74.38-  78.00  Fíjate en la columna modelo, ¿de qué depende realmente?
+  79.02-  81.12  Solo del vehículo, no de la venta.
+  81.94-  87.16  El modelo del vehículo uno siempre es Corolla, sin importar en qué venta aparezca.
+  87.78-  92.20  Es una dependencia parcial, depende de solo una parte de la clave.
+  92.84-  95.98  Por eso el dato se repite y puede volverse inconsistente.
+  96.82- 102.08  Si un día corriges el nombre del modelo en una fila y olvidas la otra, la tabla se contradice.
+ 103.00- 106.00  La solución es mover esa columna a su propia tabla.
+ 106.70- 112.34  El modelo pertenece a la tabla de vehículos, donde el número de vehículo sí es la clave primaria completa.
+ 113.20- 124.74  Se elimina de la tabla de detalle, que queda solo con lo que depende de toda la clave, como la cantidad, porque la cantidad sí depende de las dos cosas, de qué venta se trata y de qué vehículo.
+ 125.60- 127.32  Una regla práctica para recordar:
+ 128.08- 136.74  si la clave es compuesta y una columna se puede determinar conociendo solo una parte de la clave, esa columna está en el lugar equivocado.
+ 137.62- 141.36  Muévela a la tabla donde esa parte sea la clave primaria completa.
+ 142.22- 145.68  Esto es igual en MySQL, SQL Server y Oracle.
+ 146.68- 151.90  En el siguiente tema veremos la tercera forma normal, que elimina otro tipo de dependencia
+
+## Palabras (inicio:palabra)
+0.2:Tu 0.3:tabla 0.7:ya 0.9:tiene 1.1:un 1.2:valor 1.6:por 1.8:celda. 2.7:¿Está 3.0:lista? 4.2:Todavía 4.9:no 5.1:necesariamente. 6.6:Puede 6.8:tener 7.4:otro 7.7:problema 8.2:más 8.4:sutil: 9.4:una 9.6:columna 10.1:que 10.2:depende 10.8:solo 11.2:de 11.3:una 11.6:parte 11.9:de 12.0:la 12.1:clave. 13.4:Bienvenido 14.2:a 14.3:la 14.5:segunda 15.0:forma 15.3:normal. 16.6:Una 16.8:tabla 17.0:está 17.2:en 17.4:segunda 17.8:forma 18.1:normal 18.6:cuando 19.0:ya 19.2:cumple 19.7:la 19.8:primera 20.4:y 20.5:además, 21.4:cada 21.7:columna 22.1:que 22.4:no 22.6:es 22.7:clave 23.4:depende 23.9:de 24.0:la 24.1:clave 24.4:primaria 24.9:completa, 25.9:no 26.1:solo 26.5:de 26.7:una 26.9:parte 27.3:de 27.4:ella. 28.5:Y 28.7:ojo, 29.4:esta 29.7:regla 30.0:solo 30.3:tiene 30.6:sentido 31.0:cuando 31.3:la 31.5:clave 31.8:primaria 32.4:es 32.5:compuesta, 33.5:es 33.6:decir, 34.4:formada 34.9:por 35.0:varias 35.3:columnas. 36.7:Si 36.8:una 37.0:columna 37.6:depende 38.1:solo 38.4:de 38.5:una 38.7:parte 39.0:de 39.1:esa 39.3:clave, 40.1:hay 40.3:una 40.4:dependencia 41.3:parcial 42.1:y 42.2:hay 42.3:que 42.4:eliminarla. 43.9:Veamos 44.2:un 44.3:ejemplo 44.7:en 44.8:Autoprisma. 46.1:Tenemos 46.4:una 46.6:tabla 46.9:de 47.0:detalle 47.4:de 47.6:venta 48.1:con 48.4:clave 48.7:compuesta, 49.8:el 49.9:número 50.1:de 50.3:venta 50.9:más 51.3:el 51.5:número 51.7:de 51.8:vehículo. 53.0:Sus 53.2:columnas 53.6:son: 54.4:modelo 54.7:del 54.9:vehículo 55.7:y 55.8:cantidad. 57.2:En 57.4:la 57.5:venta 57.9:uno, 58.4:el 58.5:vehículo 59.2:uno 59.5:es 59.7:un 59.8:Corolla, 60.6:cantidad 61.3:uno. 62.3:En 62.4:la 62.6:misma 62.9:venta, 63.6:el 63.7:vehículo 64.2:siete 64.7:es 64.9:un 65.0:Sentra, 65.8:cantidad 66.5:dos. 67.7:Y 67.8:en 67.9:la 68.0:venta 68.3:dos 68.9:vuelve 69.2:a 69.3:aparecer 69.8:el 69.9:vehículo 70.5:uno, 71.3:otra 71.5:vez 71.7:un 71.8:Corolla, 72.5:cantidad 73.2:uno. 74.4:Fíjate 74.7:en 74.8:la 74.9:columna 75.4:modelo, 76.0:¿de 76.8:qué 76.9:depende 77.5:realmente? 79.0:Solo 79.3:del 79.4:vehículo, 80.4:no 80.5:de 80.6:la 80.7:venta. 81.9:El 82.1:modelo 82.4:del 82.6:vehículo 83.2:uno 83.7:siempre 84.0:es 84.2:Corolla, 84.9:sin 85.1:importar 85.8:en 86.0:qué 86.2:venta 86.5:aparezca. 87.8:Es 87.9:una 88.0:dependencia 88.8:parcial, 89.8:depende 90.2:de 90.4:solo 90.9:una 91.2:parte 91.6:de 91.7:la 91.8:clave. 92.8:Por 93.0:eso 93.2:el 93.3:dato 93.5:se 93.6:repite 94.3:y 94.5:puede 94.7:volverse 95.2:inconsistente. 96.8:Si 96.9:un 97.0:día 97.3:corriges 97.7:el 97.9:nombre 98.2:del 98.4:modelo 98.8:en 98.9:una 99.1:fila 99.5:y 99.6:olvidas 100.0:la 100.1:otra, 100.8:la 101.0:tabla 101.3:se 101.4:contradice. 103.0:La 103.1:solución 103.8:es 103.9:mover 104.2:esa 104.4:columna 105.0:a 105.1:su 105.2:propia 105.6:tabla. 106.7:El 106.8:modelo 107.2:pertenece 107.8:a 107.9:la 108.0:tabla 108.2:de 108.4:vehículos, 109.2:donde 109.5:el 109.6:número 109.8:de 109.9:vehículo 110.7:sí 110.9:es 111.1:la 111.2:clave 111.5:primaria 111.9:completa. 113.2:Se 113.3:elimina 113.8:de 113.9:la 114.0:tabla 114.3:de 114.4:detalle, 115.0:que 115.1:queda 115.5:solo 115.9:con 116.0:lo 116.1:que 116.2:depende 116.7:de 117.0:toda 117.2:la 117.3:clave, 117.9:como 118.0:la 118.2:cantidad, 119.4:porque 119.6:la 119.8:cantidad 120.5:sí 120.6:depende 121.1:de 121.2:las 121.3:dos 121.5:cosas, 122.4:de 122.5:qué 122.7:venta 123.0:se 123.1:trata 123.8:y 123.9:de 124.0:qué 124.2:vehículo. 125.6:Una 125.8:regla 126.2:práctica 126.7:para 126.9:recordar: 128.1:si 128.2:la 128.4:clave 128.7:es 128.8:compuesta 129.7:y 129.8:una 130.0:columna 130.5:se 130.7:puede 131.0:determinar 131.6:conociendo 132.3:solo 132.6:una 132.9:parte 133.2:de 133.3:la 133.5:clave, 134.5:esa 134.7:columna 135.3:está 135.6:en 135.7:el 135.8:lugar 136.1:equivocado. 137.6:Muévela 138.1:a 138.1:la 138.3:tabla 138.6:donde 138.9:esa 139.3:parte 139.7:sea 139.9:la 140.1:clave 140.4:primaria 140.8:completa. 142.2:Esto 142.4:es 142.5:igual 142.9:en 143.0:MySQL, 144.1:SQL 144.6:Server 145.1:y 145.3:Oracle. 146.7:En 146.8:el 146.9:siguiente 147.3:tema 147.6:veremos 148.1:la 148.3:tercera 148.8:forma 149.1:normal, 149.9:que 150.0:elimina 150.6:otro 151.0:tipo 151.2:de 151.4:dependencia
