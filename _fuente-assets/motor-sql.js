@@ -47,6 +47,25 @@
         while (j < n && isId(sql[j])) s += sql[j++];
         toks.push({ t: "id", v: s, start }); i = j; continue;
       }
+      if (c === "[") {
+        // Identificador entre corchetes, estilo T-SQL: [Machine], [Machine].[Name].
+        // Es un identificador normal (mismo token "id" de siempre); solo cambia
+        // cómo se delimita el nombre. No se admite mezclar corchete con un
+        // segmento sin corchetes (p. ej. t.[Name]) — el curso solo enseña la
+        // forma totalmente entre corchetes o la forma totalmente sin ellos.
+        let j = i + 1, s1 = "";
+        while (j < n && sql[j] !== "]") s1 += sql[j++];
+        if (j >= n) throw err("Falta el corchete de cierre ']' en un identificador entre corchetes, por ejemplo [Machine].");
+        j++;
+        let value = s1;
+        if (sql[j] === "." && sql[j + 1] === "[") {
+          let k = j + 2, s2 = "";
+          while (k < n && sql[k] !== "]") s2 += sql[k++];
+          if (k >= n) throw err("Falta el corchete de cierre ']' en un identificador entre corchetes, por ejemplo [Machine].");
+          value += "." + s2; j = k + 1;
+        }
+        toks.push({ t: "id", v: value, start }); i = j; continue;
+      }
       // operators
       const two = sql.substr(i, 2);
       if (two === "<=" || two === ">=" || two === "<>" || two === "!=") { toks.push({ t: "op", v: two === "!=" ? "<>" : two, start }); i += 2; continue; }
@@ -497,10 +516,21 @@
       if (args.length !== 2) throw err("NULLIF necesita exactamente 2 argumentos: NULLIF(valor1, valor2).");
       return args[0] === args[1] ? null : args[0];
     }
+    if (upper === "ISNULL") {
+      // Sintaxis T-SQL: ISNULL(expr, valor_si_null). Distinta de IS NULL
+      // (el operador de comparación) y de COALESCE (que acepta N argumentos).
+      if (args.length !== 2) throw err("ISNULL necesita exactamente 2 argumentos: ISNULL(expresión, valor_si_es_null).");
+      return (args[0] === null || args[0] === undefined) ? args[1] : args[0];
+    }
+    if (upper === "GETDATE") {
+      if (args.length !== 0) throw err("GETDATE() no recibe argumentos.");
+      const d = new Date();
+      return d.toISOString().slice(0, 19).replace("T", " ");
+    }
     const fn = db.functions && db.functions[name];
     if (!fn) {
       const userFns = db.functions ? Object.keys(db.functions) : [];
-      throw err("No encuentro la función '" + name + "'. Disponibles: CONCAT, NULLIF" + (userFns.length ? ", " + userFns.join(", ") : "") + ".");
+      throw err("No encuentro la función '" + name + "'. Disponibles: CONCAT, NULLIF, ISNULL, GETDATE" + (userFns.length ? ", " + userFns.join(", ") : "") + ".");
     }
     if (args.length !== fn.params.length) throw err("La función '" + name + "' espera " + fn.params.length + " argumento(s), se recibieron " + args.length + ".");
     const scope = {};

@@ -217,7 +217,7 @@ ORDER BY precio DESC;</code></pre>
     <section class="step"><div class="step-body">
       <span class="kicker">Compruébalo tú</span>
       <h2>Las 2 ventas más recientes</h2>
-      <p>Escribe un SELECT de <code>id_venta</code>, <code>fecha</code> y <code>precio_venta</code> con las 2 ventas más recientes, usando <code>LIMIT</code>.</p>
+      <p>Escribe un SELECT de <code>id_venta</code>, <code>fecha</code> y <code>precio_venta</code> con las 2 ventas más recientes, usando <code>TOP</code>.</p>
       <div id="ex1"></div>
     </div></section>
     <section class="step"><div class="step-body">
@@ -2875,9 +2875,9 @@ ORDER BY precio DESC;</code></pre>
 window.Xp.init({id:"its-bd-3.2.7", title:"TOP / LIMIT"});
 makePlayground("#pg", "SELECT TOP 3 marca, modelo, precio\nFROM vehiculos\nORDER BY precio DESC;");
 makeExercise("#ex1", {
-  starter: "-- escribe aquí tu SELECT con LIMIT",
-  solution: "SELECT id_venta, fecha, precio_venta FROM ventas ORDER BY fecha DESC LIMIT 2;",
-  hint: "ORDER BY fecha DESC LIMIT 2", orderSensitive: true
+  starter: "-- escribe aquí tu SELECT con TOP",
+  solution: "SELECT TOP 2 id_venta, fecha, precio_venta FROM ventas ORDER BY fecha DESC;",
+  hint: "SELECT TOP 2 ... ORDER BY fecha DESC", orderSensitive: true
 });
   /* PREGUNTAS-LECCION:INVOCATIONS:BEGIN */
   QuizChoice("#preg1", { options: [{label:"... LIMIT 5 al final de la consulta", ok:true, fb:"¡Correcto! Es la respuesta correcta."}, {label:"SELECT TOP 5 ... al inicio de la consulta", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}, {label:"... FETCH FIRST 5 ROWS ONLY", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}, {label:"... WHERE ROWNUM = 5", ok:false, fb:"No es correcto. Revisa el tema e inténtalo de nuevo."}] });

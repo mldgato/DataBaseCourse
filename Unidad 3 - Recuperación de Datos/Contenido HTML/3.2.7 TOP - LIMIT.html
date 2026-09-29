@@ -23,9 +23,11 @@
             el resultado completo, sino solo las primeras N filas — el vehículo más caro, los 3 clientes más recientes.
             <strong style="color:#123a5c;font-weight:700;">TOP</strong> (sintaxis de SQL Server) y <strong
                 style="color:#123a5c;font-weight:700;">LIMIT</strong> (sintaxis de MySQL) hacen exactamente lo mismo:
-            cortar el resultado a un número fijo de filas. Son dos formas ANSI-equivalentes de la misma idea, y este
-            curso enseña ambas porque el examen ITS es neutral entre motores.</p>
-        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">TOP (estilo SQL Server)</h3>
+            cortar el resultado a un número fijo de filas. El examen de certificación evalúa T-SQL (SQL Server), así
+            que <strong style="color:#123a5c;font-weight:700;">TOP es la sintaxis que se practica y se evalúa en este
+            curso</strong>; LIMIT se explica para que la reconozcas si en el futuro trabajas con MySQL u otro motor,
+            pero no es la forma que debes escribir en un examen o en un entorno SQL Server real.</p>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">TOP (SQL Server — la que usarás en este curso y en el examen)</h3>
         <pre
             style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Los 2 vehículos más caros
 SELECT TOP 2 marca, modelo, precio
@@ -36,7 +38,7 @@ ORDER BY precio DESC;</code></pre>
             se acepta con paréntesis: <code
                 style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">SELECT TOP (2) ...</code>.
         </p>
-        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">LIMIT (estilo MySQL)</h3>
+        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">LIMIT (estilo MySQL — para reconocerla, no es la que se evalúa aquí)</h3>
         <pre
             style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Los 2 vehículos más caros (mismo resultado, otra sintaxis)
 SELECT marca, modelo, precio
@@ -44,7 +46,8 @@ FROM vehiculos
 ORDER BY precio DESC
 LIMIT 2;</code></pre>
         <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">LIMIT va al final de
-            la consulta, después de ORDER BY (si lo hay).</p>
+            la consulta, después de ORDER BY (si lo hay). Verás esta forma en MySQL o PostgreSQL, pero en SQL Server
+            (y en el examen) se escribe con TOP.</p>
         <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">TOP / LIMIT combinado con WHERE</h3>
         <pre
             style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- El vehículo disponible más barato
@@ -194,9 +197,10 @@ ORDER BY precio ASC;</code></pre>
             <p
                 style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
                 Listo para la certificación</p>
-            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo ITS 3.2 los presenta como
-                'TOP (LIMIT)', es decir, como sinónimos. Es útil poder traducir mentalmente de una sintaxis a la otra:
-                TOP n al inicio del SELECT equivale a LIMIT n al final de la consulta.</p>
+            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo oficial ITS 3.2 lista
+                textualmente 'TOP (LIMIT)': TOP es la palabra clave principal (la que usa T-SQL/SQL Server, el motor
+                del examen) y LIMIT aparece entre paréntesis como la variante de otros motores. Practica escribiendo
+                TOP; si ves LIMIT en una pregunta, es para que reconozcas que es la misma idea en MySQL.</p>
         </div>
     </div>
 </div><script>

@@ -124,9 +124,9 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="153.17" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="157.19" data-width="1920" data-height="1080">
       <!-- La pista de audio real se mezcla al final con `kit.py render` (el mezclador de HyperFrames recorta el audio); esta etiqueta solo sirve para la vista previa -->
-      <audio id="narr" data-start="3.0" data-duration="144.67" data-track-index="2" src="narration.mp3" data-volume="1"></audio>
+      <audio id="narr" data-start="3.0" data-duration="148.69" data-track-index="2" src="narration.mp3" data-volume="1"></audio>
 
       <div id="bg"><div id="grid"></div><div class="glow" id="glow1"></div><div class="glow" id="glow2"></div></div>
 
@@ -161,7 +161,7 @@
         </div>
         <div id="s2-stage">
           <div id="sim">
-            <div id="sim-bar"><span>SIMULADOR SQL</span><span>ANSI SQL</span></div>
+            <div id="sim-bar"><span>SIMULADOR SQL</span><span>SQL SERVER</span></div>
             <div id="sim-ed"><div id="sim-code" style="opacity:0"><b>SELECT</b> * <b>FROM</b> vehiculos;</div><div id="sim-run">Ejecutar</div></div>
             <div id="sim-res">
               <div class="sr h" id="sh"><div>id_vehiculo</div><div>marca</div><div>modelo</div><div>precio</div></div>
@@ -174,8 +174,8 @@
             <span class="chip" id="w1">en el navegador</span>
             <span class="chip" id="w2">sobre los datos de AutoPrisma</span>
             <span class="chip" id="w3">errores claros</span>
-            <span class="chip fill" id="w4">ANSI SQL</span>
-            <span class="chip fill" id="w5">el estándar del examen</span>
+            <span class="chip fill" id="w4">SQL Server (T-SQL)</span>
+            <span class="chip fill" id="w5">la sintaxis del examen</span>
           </div>
         </div>
       </div></section>
@@ -267,9 +267,9 @@
       const tl = gsap.timeline({ paused: true });
       const ACC = "#4fb3ea", DIM = "rgba(79,179,234,0.25)";
       const INTRO = 3.0;   // duración de la intro (≤ 3 s, incluye el barrido de salida)
-      const NARR  = 144.67;    // duración real de narration.mp3
-      const END   = 148.57;     // inicio del cierre = INTRO + NARR + pausa
-      const TOTAL = 153.17;   // duración total del video
+      const NARR  = 148.69;    // duración real de narration.mp3
+      const END   = 152.59;     // inicio del cierre = INTRO + NARR + pausa
+      const TOTAL = 157.19;   // duración total del video
       const at = (t) => INTRO + t; // t = segundo dentro de la narración (cues.txt)
 
       /* ---- helpers de contenido ---- */
@@ -331,57 +331,57 @@
       tl.from("#sr1", { y: 20, opacity: 0, duration: 0.4, ease: "power3.out" }, at(29.4));
       tl.from("#sr2", { y: 20, opacity: 0, duration: 0.4, ease: "power3.out" }, at(29.7));
       tl.from("#sr3", { y: 20, opacity: 0, duration: 0.4, ease: "power3.out" }, at(30.0));
-      tl.from("#w3", { x: 40, opacity: 0, duration: 0.45, ease: "expo.out" }, at(31.7));
-      tl.from("#w4", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.8)" }, at(37.8));
-      tl.from("#w5", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(40.0));
+      tl.from("#w3", { x: 40, opacity: 0, duration: 0.45, ease: "expo.out" }, at(32.5));
+      tl.from("#w4", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.8)" }, at(40.1));
+      tl.from("#w5", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(41.8));
 
       /* =========== ESCENA 3 (41.9 – 101.5) =========== */
-      wipe("#s3", at(41.9), "#s2");
-      tl.from("#s3-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(42.4));
-      tl.fromTo("#s3-s", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at(48.6));
+      wipe("#s3", at(43.3), "#s2");
+      tl.from("#s3-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(43.8));
+      tl.fromTo("#s3-s", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at(50.0));
       const TB = [["#t1", 53.8], ["#t2", 57.3], ["#t3", 62.2], ["#t4", 65.3], ["#t5", 71.9]];
       TB.forEach(function (c, i) {
         tl.from(c[0], { y: 60, opacity: 0, scale: 0.94, duration: 0.55, ease: i % 2 ? "power3.out" : "expo.out" }, at(c[1]));
       });
-      tl.to("#ar0", { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, at(60.0));
-      tl.from("#k1, #k2, #k3, #k4, #k5", { opacity: 0, y: 12, duration: 0.4, ease: "power2.out", stagger: 0.25 }, at(79.3));
-      tl.from("#tc1", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(79.0));
-      tl.to("#ar0", { opacity: 0.55, duration: 0.3 }, at(82.8));
-      tl.to("#ar1", { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, at(87.6));
-      tl.to("#ar2", { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, at(88.9));
-      tl.to("#ar3", { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, at(90.0));
-      tl.from("#tc2", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(92.4));
-      tl.from("#tc3", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(98.8));
+      tl.to("#ar0", { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, at(61.4));
+      tl.from("#k1, #k2, #k3, #k4, #k5", { opacity: 0, y: 12, duration: 0.4, ease: "power2.out", stagger: 0.25 }, at(80.7));
+      tl.from("#tc1", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(80.4));
+      tl.to("#ar0", { opacity: 0.55, duration: 0.3 }, at(84.2));
+      tl.to("#ar1", { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, at(89.0));
+      tl.to("#ar2", { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, at(90.3));
+      tl.to("#ar3", { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, at(91.4));
+      tl.from("#tc2", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(93.8));
+      tl.from("#tc3", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(100.2));
 
       /* =========== ESCENA 4 (101.4 – 135.0) =========== */
-      wipe("#s4", at(101.4), "#s3");
-      tl.from("#s4-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(101.9));
-      tl.from("#allc", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(106.2));
-      tl.from("#astar", { scale: 0, rotation: -40, opacity: 0, duration: 0.6, ease: "back.out(2.2)" }, at(108.1));
-      tl.to("#astk", { opacity: 0, duration: 0.3, ease: "power2.in" }, at(110.6));
-      tl.to("#codeq", { opacity: 1, duration: 0.3 }, at(111.2));
-      tl.from("#cq1", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, at(114.1));
-      tl.from("#cq2", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, at(114.8));
-      tl.from("#cq3", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, at(115.8));
-      tl.from("#cq4", { y: 30, opacity: 0, duration: 0.4, ease: "expo.out" }, at(116.7));
-      tl.fromTo("#trans", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at(121.0));
-      tl.from("#qres", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, at(125.0));
-      tl.from("#qr1", { y: 16, opacity: 0, duration: 0.35, ease: "power3.out" }, at(126.2));
-      tl.from("#qr2", { y: 16, opacity: 0, duration: 0.35, ease: "power3.out" }, at(127.0));
-      tl.from("#qr3", { y: 16, opacity: 0, duration: 0.35, ease: "power3.out" }, at(127.8));
-      tl.from("#n1", { y: 22, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(131.9));
-      tl.from("#n2", { y: 22, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(132.3));
-      tl.from("#n3", { y: 22, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(132.7));
-      tl.from("#n4", { y: 22, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(133.1));
-      tl.from("#n5", { y: 22, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(133.5));
+      wipe("#s4", at(102.8), "#s3");
+      tl.from("#s4-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(103.3));
+      tl.from("#allc", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(107.6));
+      tl.from("#astar", { scale: 0, rotation: -40, opacity: 0, duration: 0.6, ease: "back.out(2.2)" }, at(109.5));
+      tl.to("#astk", { opacity: 0, duration: 0.3, ease: "power2.in" }, at(112.0));
+      tl.to("#codeq", { opacity: 1, duration: 0.3 }, at(112.6));
+      tl.from("#cq1", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, at(115.5));
+      tl.from("#cq2", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, at(116.2));
+      tl.from("#cq3", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, at(117.2));
+      tl.from("#cq4", { y: 30, opacity: 0, duration: 0.4, ease: "expo.out" }, at(118.1));
+      tl.fromTo("#trans", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at(122.4));
+      tl.from("#qres", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, at(126.4));
+      tl.from("#qr1", { y: 16, opacity: 0, duration: 0.35, ease: "power3.out" }, at(127.6));
+      tl.from("#qr2", { y: 16, opacity: 0, duration: 0.35, ease: "power3.out" }, at(128.4));
+      tl.from("#qr3", { y: 16, opacity: 0, duration: 0.35, ease: "power3.out" }, at(129.2));
+      tl.from("#n1", { y: 22, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(133.3));
+      tl.from("#n2", { y: 22, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(133.7));
+      tl.from("#n3", { y: 22, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(134.1));
+      tl.from("#n4", { y: 22, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(134.5));
+      tl.from("#n5", { y: 22, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(134.9));
 
       /* =========== ESCENA 5 (134.9 – 144.7) =========== */
-      wipe("#s5", at(134.9), "#s4");
-      tl.from("#s5-eyebrow", { y: -24, opacity: 0, duration: 0.6, ease: "power2.out" }, at(135.3));
-      tl.from("#s5-h", { y: 60, opacity: 0, duration: 0.8, ease: "power3.out" }, at(135.8));
-      tl.from("#s5-next", { y: 50, opacity: 0, duration: 0.7, ease: "power3.out" }, at(137.6));
-      tl.to("#nxt", { textShadow: "0 0 30px rgba(79,179,234,0.9)", duration: 0.5, ease: "power2.out" }, at(139.6));
-      tl.fromTo("#s5-s", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at(141.3));
+      wipe("#s5", at(136.3), "#s4");
+      tl.from("#s5-eyebrow", { y: -24, opacity: 0, duration: 0.6, ease: "power2.out" }, at(136.7));
+      tl.from("#s5-h", { y: 60, opacity: 0, duration: 0.8, ease: "power3.out" }, at(137.2));
+      tl.from("#s5-next", { y: 50, opacity: 0, duration: 0.7, ease: "power3.out" }, at(139.0));
+      tl.to("#nxt", { textShadow: "0 0 30px rgba(79,179,234,0.9)", duration: 0.5, ease: "power2.out" }, at(141.0));
+      tl.fromTo("#s5-s", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at(142.7));
 
       /* ================= FIN ANIMACIONES DE CONTENIDO ================= */
 

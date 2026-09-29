@@ -372,8 +372,8 @@ b.push(el.callout("Listo para la certificación", "IN y NOT IN aparecen explíci
 
 /* ===== 3.2.7 ===== */
 b.push(el.h1("3.2.7  TOP / LIMIT"));
-b.push(el.p("A veces no se quiere el resultado completo, sino solo las primeras N filas — el vehículo más caro, los 3 clientes más recientes. **TOP** (sintaxis de SQL Server) y **LIMIT** (sintaxis de MySQL) hacen exactamente lo mismo: cortar el resultado a un número fijo de filas. Son dos formas ANSI-equivalentes de la misma idea, y este curso enseña ambas porque el examen ITS es neutral entre motores."));
-b.push(el.h2("TOP (estilo SQL Server)"));
+b.push(el.p("A veces no se quiere el resultado completo, sino solo las primeras N filas — el vehículo más caro, los 3 clientes más recientes. **TOP** (sintaxis de SQL Server) y **LIMIT** (sintaxis de MySQL) hacen exactamente lo mismo: cortar el resultado a un número fijo de filas. El examen de certificación evalúa T-SQL (SQL Server), así que **TOP es la sintaxis que se practica y se evalúa en este curso**; LIMIT se explica para que la reconozcas si en el futuro trabajas con MySQL u otro motor, pero no es la forma que debes escribir en un examen o en un entorno SQL Server real."));
+b.push(el.h2("TOP (SQL Server — la que usarás en este curso y en el examen)"));
 b.push(el.code([
   "-- Los 2 vehículos más caros",
   "SELECT TOP 2 marca, modelo, precio",
@@ -381,7 +381,7 @@ b.push(el.code([
   "ORDER BY precio DESC;",
 ]));
 b.push(el.p("TOP va inmediatamente después de SELECT (y después de DISTINCT, si lo hay), antes de la lista de columnas. También se acepta con paréntesis: `SELECT TOP (2) ...`."));
-b.push(el.h2("LIMIT (estilo MySQL)"));
+b.push(el.h2("LIMIT (estilo MySQL — para reconocerla, no es la que se evalúa aquí)"));
 b.push(el.code([
   "-- Los 2 vehículos más caros (mismo resultado, otra sintaxis)",
   "SELECT marca, modelo, precio",
@@ -389,7 +389,7 @@ b.push(el.code([
   "ORDER BY precio DESC",
   "LIMIT 2;",
 ]));
-b.push(el.p("LIMIT va al final de la consulta, después de ORDER BY (si lo hay)."));
+b.push(el.p("LIMIT va al final de la consulta, después de ORDER BY (si lo hay). Verás esta forma en MySQL o PostgreSQL, pero en SQL Server (y en el examen) se escribe con TOP."));
 b.push(el.h2("TOP / LIMIT combinado con WHERE"));
 b.push(el.code([
   "-- El vehículo disponible más barato",
@@ -421,7 +421,7 @@ b.push(el.table(
 ));
 b.push(el.callout("Ejemplo cotidiano", "Es como pedir 'el top 3 de la tabla de posiciones': primero hace falta un criterio de orden (más puntos primero), y después sí tiene sentido hablar de 'los primeros 3'. Sin el orden, 'los primeros 3' sería arbitrario."));
 b.push(el.callout("Error común", "Mezclar TOP y LIMIT en la misma consulta. Son dos formas de escribir lo mismo — se usa una o la otra, nunca las dos juntas en la misma sentencia."));
-b.push(el.callout("Listo para la certificación", "El objetivo ITS 3.2 los presenta como 'TOP (LIMIT)', es decir, como sinónimos. Es útil poder traducir mentalmente de una sintaxis a la otra: TOP n al inicio del SELECT equivale a LIMIT n al final de la consulta."));
+b.push(el.callout("Listo para la certificación", "El objetivo oficial ITS 3.2 lista textualmente 'TOP (LIMIT)': TOP es la palabra clave principal (la que usa T-SQL/SQL Server, el motor del examen) y LIMIT aparece entre paréntesis como la variante de otros motores. Practica escribiendo TOP; si ves LIMIT en una pregunta, es para que reconozcas que es la misma idea en MySQL."));
 
 /* ===== 3.2.8 ===== */
 b.push(el.h1("3.2.8  NULL / NOT NULL en filtros (IS NULL)"));

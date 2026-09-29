@@ -4,7 +4,7 @@
 
 Una clave sustituta, en inglés surrogate, es un valor inventado por el sistema cuyo único propósito es identificar. Lo más habitual es un número entero autoincremental: la base de datos asigna uno al primer registro, dos al segundo, y así sucesivamente, sin que nadie lo escriba. En AutoPrisma, el identificador de cliente, el de vehículo y el de venta son claves sustitutas. No tienen significado de negocio; el número cinco no dice nada sobre el cliente. Pero a cambio son siempre únicas, estables y compactas, y nunca quedan vacías. Por eso son la opción por defecto en la mayoría de las bases de datos reales.
 
-[warmly] Un detalle técnico: cada motor genera el autoincremento con una palabra distinta. En MySQL se llama auto increment; en SQL Server, identity; y en Oracle, sequence. El examen usa ANSI SQL, así que se centra en el concepto, no en la sintaxis de cada motor.
+[warmly] Un detalle técnico: cada motor genera el autoincremento con una palabra distinta. En MySQL se llama auto increment; en SQL Server, identity; y en Oracle, sequence. El examen de certificación evalúa la sintaxis de SQL Server, así que la palabra que te conviene practicar es identity.
 
 Comparémoslas. En el origen: la natural es un dato real, y la sustituta la genera el sistema. En el significado: la natural se entiende al verla; la sustituta es solo un número. En la estabilidad: la natural puede cambiar por reglas externas; la sustituta nunca cambia. Y en el tamaño: la natural puede ser larga, un texto; la sustituta es compacta, un entero.
 

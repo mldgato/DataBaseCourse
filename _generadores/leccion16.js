@@ -61,11 +61,16 @@ b.push(el.h2("¿Qué es un rol?"));
 b.push(el.p("Un **rol** es un **conjunto de permisos con un nombre**. En lugar de otorgar cada permiso a cada usuario, se otorgan los permisos **al rol** una sola vez y luego se **asigna el rol** a los usuarios que lo necesiten."));
 b.push(el.callout("Ejemplo cotidiano", "Un rol es como un **puesto de trabajo**. En vez de decidir permiso por permiso para cada persona, defines el puesto \"vendedor\" con ciertos accesos y se los das a todos los vendedores de golpe. Si cambian los accesos del puesto, los cambias una vez."));
 b.push(el.code([
-  "-- Crear el rol y darle permisos una sola vez",
+  "-- 1. Crear el rol",
+  "CREATE ROLE rol_vendedor;",
+  "-- 2. Darle permisos una sola vez",
   "GRANT SELECT, INSERT ON ventas TO rol_vendedor;",
-  "-- Asignar el rol a los usuarios",
-  "GRANT rol_vendedor TO ana, bruno, elsa;",
+  "-- 3. Asignar el rol a cada usuario (una sentencia por usuario)",
+  "ALTER ROLE rol_vendedor ADD MEMBER ana;",
+  "ALTER ROLE rol_vendedor ADD MEMBER bruno;",
+  "ALTER ROLE rol_vendedor ADD MEMBER elsa;",
 ]));
+b.push(el.callout("Error común", "En SQL Server, un rol no existe hasta que lo creas con `CREATE ROLE`, y asignarlo a un usuario se hace con `ALTER ROLE ... ADD MEMBER usuario` — **una sentencia por usuario, sin lista separada por comas**. La forma `GRANT rol TO usuario1, usuario2;` es sintaxis de MySQL, no de T-SQL: escribirla en SQL Server produce un error de sintaxis."));
 b.push(el.h2("Ventajas de usar roles"));
 b.push(el.li("**Consistencia:** todos los del mismo puesto tienen exactamente los mismos permisos."));
 b.push(el.li("**Mantenimiento fácil:** cambiar los permisos del rol los cambia para todos a la vez."));

@@ -22,14 +22,14 @@ Leyenda: `[x]` hecho (con intro y cierre) · `[~]` hecho SIN intro/cierre (pendi
 | [x] | 1.0.2 De la hoja de cálculo a la base de datos | 3:08 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
 | [x] | 1.0.3 Tipos de bases de datos | 2:47 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
 | [x] | 1.0.4 El DBMS y el modelo cliente-servidor | 2:48 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
-| [x] | 1.0.5 Familias de comandos SQL | 2:59 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
-| [x] | 1.0.6 Preparar el entorno de práctica | 2:33 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
+| [x] | 1.0.5 Familias de comandos SQL | 3:03 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-29 | Re-narrado 2026-09-29: corregida afirmación falsa 'el examen usa ANSI SQL/neutral entre motores' -> ahora dice que el examen evalúa SQL Server, TOP se practica siempre. Resincronizadas escenas 3-6 a mano (39 timestamps) |
+| [x] | 1.0.6 Preparar el entorno de práctica | 2:37 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-29 | Re-narrado 2026-09-29: corregida afirmación falsa 'ANSI SQL, el mismo estándar del examen' -> ahora dice sintaxis de SQL Server (T-SQL). Resincronizadas 41 marcas de tiempo desde la frase editada (delta constante +1.4s, texto posterior sin cambios) |
 | [x] | 1.1.1 Entidades | 3:05 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
 | [x] | 1.1.2 Registros y filas | 2:22 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
 | [x] | 1.1.3 Campos y columnas | 2:40 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
 | [x] | 1.1.4 Taller de diseño | 3:12 | Daniel (onwK4e9ZLuTAKqWW03F9) | 2026-09-19 |  |
 | [x] | 1.2.1 Clave primaria | 2:31 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-19 |  |
-| [x] | 1.2.2 Claves naturales y sustitutas | 2:36 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-19 |  |
+| [x] | 1.2.2 Claves naturales y sustitutas | 2:32 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-29 | Re-narrado 2026-09-29: corregida afirmación falsa 'el examen usa ANSI SQL' -> ahora dice que el examen evalúa T-SQL/SQL Server (guion + chip en pantalla) |
 | [x] | 1.2.3 Claves compuestas | 2:17 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-19 |  |
 | [x] | 1.2.4 Elegir la clave primaria | 2:16 | Liz (F3pPb09f6SpwgQJHax6h) | 2026-09-19 |  |
 | [x] | 1.3.1 Qué son los tipos de datos | 2:16 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-19 |  |

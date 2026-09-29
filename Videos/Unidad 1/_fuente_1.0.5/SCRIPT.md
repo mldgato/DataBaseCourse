@@ -1,6 +1,6 @@
 [curious] Para comunicarte con una base de datos relacional necesitas un lenguaje. ¿Cuál? Uno universal en el mundo de las bases de datos: SQL.
 
-[warmly] SQL significa Structured Query Language, en español, lenguaje de consulta estructurado. Es el lenguaje estándar para definir, consultar y modificar bases de datos relacionales. Existe una versión estándar, llamada ANSI SQL, definida por el organismo ANSI, y es la que usa el examen ITS. Su gran ventaja es que funciona de forma muy parecida en MySQL, SQL Server y Oracle, así que lo que aprendas te servirá en cualquiera de ellos. Cada motor añade pequeñas variantes; por ejemplo, para limitar filas, SQL Server usa TOP y MySQL usa LIMIT. Pero el núcleo del lenguaje es común.
+[warmly] SQL significa Structured Query Language, en español, lenguaje de consulta estructurado. Es el lenguaje estándar para definir, consultar y modificar bases de datos relacionales. Existe una versión estándar, llamada ANSI SQL, definida por el organismo ANSI. El examen de certificación evalúa la sintaxis de SQL Server, así que este curso siempre practica esa sintaxis, aunque la mayor parte es prácticamente idéntica en MySQL, SQL Server y Oracle. Por ejemplo, para limitar filas, SQL Server usa TOP y MySQL usa LIMIT; aquí practicarás siempre TOP, porque es la que evalúa el examen.
 
 Las instrucciones de SQL se agrupan en cuatro familias, según lo que hacen. La primera es D D L, Data Definition Language: sirve para definir la estructura, con CREATE, ALTER y DROP. En AutoPrisma, la usas para crear la tabla de clientes.
 
