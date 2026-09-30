@@ -58,11 +58,12 @@
               <span class="ln2"><b>ON</b> ventas</span>
               <span class="ln2"><b>TO</b> rol_vendedor;</span>
             </div>
-            <span class="chip" id="w2" style="font-size:38px">2 · asignas el rol a las personas</span>
+            <span class="chip" id="w2" style="font-size:38px">2 · asignas el rol a cada persona</span>
             <div class="code" id="w3">
-              <span class="ln2"><b>GRANT</b> rol_vendedor</span>
-              <span class="ln2"><b>TO</b> ana, bruno, elsa;</span>
+              <span class="ln2"><b>ALTER ROLE</b> rol_vendedor</span>
+              <span class="ln2"><b>ADD MEMBER</b> ana;</span>
             </div>
+            <span class="chip" id="w4" style="font-size:30px">repites la línea por cada persona: bruno, elsa…</span>
           </div>
         </div>
       </div></section>
@@ -92,8 +93,8 @@
           <div class="stg">
             <div class="tags" style="min-height:0"><span class="chip" id="x1">le quitas un rol</span><span class="chip fill" id="x2">y le asignas otro</span></div>
             <div class="code" id="x3">
-              <span class="ln2" id="x3a"><b>REVOKE</b> rol_vendedor <b>FROM</b> bruno;</span>
-              <span class="ln2" id="x3b"><b>GRANT</b> rol_contador <b>TO</b> bruno;</span>
+              <span class="ln2" id="x3a"><b>ALTER ROLE</b> rol_vendedor <b>DROP MEMBER</b> bruno;</span>
+              <span class="ln2" id="x3b"><b>ALTER ROLE</b> rol_contador <b>ADD MEMBER</b> bruno;</span>
             </div>
           </div>
         </div>
@@ -108,8 +109,8 @@
           <div class="stg">
             <span class="chip fill" id="m0" style="font-size:44px">CREATE ROLE</span>
             <div class="row3">
-              <div class="card" id="m1"><div class="v">MySQL</div><div class="de" id="m1d">se activan para cada usuario con una instrucción adicional</div></div>
-              <div class="card" id="m2"><div class="v">SQL Server</div><div class="de" id="m2d">ALTER ROLE agrega o quita miembros</div></div>
+              <div class="card" id="m1"><div class="v">MySQL</div><div class="de" id="m1d">GRANT rol TO usuario1, usuario2 — varios de una vez</div></div>
+              <div class="card" id="m2"><div class="v">SQL Server</div><div class="de" id="m2d">ALTER ROLE ADD/DROP MEMBER — una persona a la vez</div></div>
               <div class="card" id="m3"><div class="v">Oracle</div><div class="de">CREATE ROLE y GRANT</div></div>
             </div>
             <div class="tags"><span class="chip" id="m4">los detalles cambian, la idea es la misma</span></div>

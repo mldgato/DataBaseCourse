@@ -4,7 +4,7 @@ Para comunicarte con una base de datos relacional necesitas un lenguaje. Ese len
 
 ## ¿Qué es SQL y qué es ANSI SQL?
 
-SQL (Structured Query Language, lenguaje de consulta estructurado) es el lenguaje estándar para definir, consultar y modificar bases de datos relacionales. ANSI SQL es la versión estándar del lenguaje, definida por el organismo ANSI, y es la que usa el examen ITS. Su gran ventaja es que funciona de forma muy parecida en MySQL, SQL Server y Oracle, de modo que lo que aprendas te servirá en cualquiera de ellos.
+SQL (Structured Query Language, lenguaje de consulta estructurado) es el lenguaje estándar para definir, consultar y modificar bases de datos relacionales. Existe una versión estándar, llamada ANSI SQL, definida por el organismo ANSI. El examen de certificación evalúa la sintaxis de SQL Server, así que este curso siempre practica esa sintaxis, aunque la mayor parte es prácticamente idéntica en MySQL, SQL Server y Oracle.
 
 Cada motor añade además pequeñas variantes propias (por ejemplo, TOP en SQL Server frente a LIMIT en MySQL), pero el núcleo del lenguaje es común.
 

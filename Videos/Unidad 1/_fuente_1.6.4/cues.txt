@@ -1,39 +1,42 @@
 # cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
 
 ## Oraciones (inicio-fin)
-   0.14-   2.98  Supón que Autoprisma contrata a treinta vendedores.
-   3.32-   7.56  ¿Vas a ejecutar grant uno por uno para cada permiso de cada persona?
-   7.92-  13.52  Serían decenas de instrucciones y un solo descuido dejaría a alguien con más acceso del debido.
-  13.78-  16.68  Los roles resuelven justamente ese problema.
-  17.08-  19.68  Un rol es un conjunto de permisos con un nombre.
-  19.96-  28.84  En lugar de otorgar cada permiso a cada usuario, otorgas los permisos al rol una sola vez y luego asignas ese rol a los usuarios que lo necesiten.
-  29.24-  30.78  Piensa en un puesto de trabajo.
-  31.10-  39.82  En vez de decidir permiso por permiso para cada persona, defines el puesto de vendedor con ciertos accesos y se los das a todos los vendedores de golpe.
-  40.14-  45.66  Si un día cambias los accesos del puesto, los cambias una sola vez y todos quedan actualizados.
-  46.04-  48.12  Veamos cómo se hace en dos pasos.
-  48.40-  51.92  Primero, creas el rol y le das sus permisos una sola vez.
-  52.16-  56.66  Por ejemplo, grant select insert on ventas to rol vendedor.
-  57.00-  60.66  El rol vendedor ahora puede consultar e insertar en la tabla ventas.
-  61.02-  64.78  Segundo, asignas el rol a las personas con el mismo grant.
-  65.02-  68.66  Grant rol vendedor to Ana, Bruno, Elsa.
-  68.94-  74.04  Con esta única línea, las tres personas reciben de golpe todo lo que el rol puede hacer.
-  74.40-  76.08  Ahora, ¿qué ventajas tiene esto?
-  76.50-  76.92  Primera:
-  77.14-  78.10  consistencia.
-  78.40-  83.72  Todos los que tienen el mismo puesto tienen exactamente los mismos permisos, ni más ni menos.
-  84.08-  84.52  Segunda:
-  84.74-  85.88  mantenimiento fácil.
-  86.22-  89.38  Si cambias los permisos del rol, cambian para todos a la vez.
-  89.72-  90.30  Y tercera:
-  90.64-  91.46  menos errores.
-  91.76-  94.74  No tienes que recordar la lista de permisos de cada persona.
-  95.08- 101.38  Y si Bruno cambia de puesto, no revisas permiso por permiso, simplemente le quitas un rol y le asignas otro.
- 101.68- 104.00  Se aplica con revoke tal como aprendimos.
- 104.38- 111.36  Los roles existen en MySQL, SQL Server y Oracle con la instrucción create role para crearlos.
- 111.70- 122.04  En MySQL, además, se activan para cada usuario con una instrucción adicional y en SQL Server se usan con la instrucción alter role para agregar o quitar miembros.
- 122.42- 125.74  Los detalles cambian un poco, pero la idea es la misma en los tres.
- 126.00- 131.28  En el siguiente tema veremos cómo proteger los propios datos aunque alguien logre acceder a ellos:
- 131.66- 134.34  el cifrado, el hash y el enmascaramiento.
+   0.06-   3.64  Kuros, supón que Autoprisma contrata a treinta vendedores.
+   3.88-   7.94  ¿Vas a ejecutar grant uno por uno para cada permiso de cada persona?
+   8.24-  13.48  Serían decenas de instrucciones y un solo descuido dejaría a alguien con más acceso del debido.
+  13.76-  16.46  Los roles resuelven justamente ese problema.
+  16.90-  19.48  Un rol es un conjunto de permisos con un nombre.
+  19.72-  28.24  En lugar de otorgar cada permiso a cada usuario, otorgas los permisos al rol una sola vez y luego asignas ese rol a los usuarios que lo necesiten.
+  28.58-  30.20  Piensa en un puesto de trabajo.
+  30.44-  39.20  En vez de decidir permiso por permiso para cada persona, defines el puesto de vendedor con ciertos accesos y se los das a todos los vendedores de golpe.
+  39.52-  44.88  Si un día cambian los accesos del puesto, los cambias una sola vez y todos quedan actualizados.
+  45.20-  47.26  Veamos cómo se hace en dos pasos.
+  47.44-  51.02  Primero, creas el rol y le das sus permisos una sola vez.
+  51.22-  55.48  Por ejemplo, grant select, insert on ventas to rol vendedor.
+  55.80-  59.54  El rol vendedor ahora puede consultar e insertar en la tabla ventas.
+  59.80-  66.88  Segundo, asignas el rol a cada persona con alter role, alter role rol vendedor, add member Ana.
+  67.18-  70.54  Repites esa misma línea por cada persona que necesite el rol:
+  70.80-  73.20  Bruno, Elsa y así con cualquier otra.
+  73.56-  75.16  Ahora, ¿qué ventajas tiene esto?
+  75.44-  75.82  Primera:
+  76.02-  76.76  consistencia.
+  77.02-  82.38  Todos los que tienen el mismo puesto tienen exactamente los mismos permisos, ni más ni menos.
+  82.64-  83.08  Segunda:
+  83.30-  84.42  mantenimiento fácil.
+  84.70-  87.74  Si cambias los permisos del rol, cambian para todos a la vez.
+  87.98-  88.52  Y tercera:
+  88.80-  89.58  menos errores.
+  89.82-  92.64  No tienes que recordar la lista de permisos de cada persona.
+  93.00-  99.18  Y si Bruno cambia de puesto, no revisas permiso por permiso, simplemente le quitas un rol y le asignas otro.
+  99.44- 103.50  Para eso, alter role también tiene su forma opuesta a add member:
+ 103.82- 104.50  drop member.
+ 104.90- 111.78  Los roles existen en MySQL, SQL Server y Oracle con la instrucción create role para crearlos en los tres.
+ 112.04- 118.98  Eso sí, en MySQL puedes asignar un rol a varias personas de una sola vez con grant y una lista separada por comas.
+ 119.20- 123.88  En SQL Server, en cambio, alter role solo acepta una persona a la vez.
+ 124.08- 127.30  Por eso necesitas una línea por cada una, como acabamos de ver.
+ 127.56- 131.86  Los detalles cambian un poco, pero la idea de fondo es la misma en los tres motores.
+ 132.18- 137.12  En el siguiente tema veremos cómo proteger los propios datos aunque alguien logre acceder a ellos:
+ 137.32- 139.88  el cifrado, el hash y el enmascaramiento.
 
 ## Palabras (inicio:palabra)
-0.1:Supón 0.5:que 0.6:Autoprisma 1.2:contrata 1.8:a 1.9:treinta 2.4:vendedores. 3.3:¿Vas 3.6:a 3.6:ejecutar 4.2:grant 4.9:uno 5.1:por 5.3:uno 5.5:para 5.8:cada 6.1:permiso 6.6:de 6.8:cada 7.1:persona? 7.9:Serían 8.4:decenas 8.9:de 9.0:instrucciones 10.0:y 10.1:un 10.3:solo 10.5:descuido 11.1:dejaría 11.6:a 11.7:alguien 12.0:con 12.3:más 12.6:acceso 13.0:del 13.1:debido. 13.8:Los 14.1:roles 14.6:resuelven 15.2:justamente 16.0:ese 16.2:problema. 17.1:Un 17.3:rol 17.6:es 17.8:un 17.9:conjunto 18.3:de 18.5:permisos 19.0:con 19.2:un 19.3:nombre. 20.0:En 20.1:lugar 20.3:de 20.4:otorgar 20.9:cada 21.1:permiso 21.6:a 21.7:cada 21.9:usuario, 22.8:otorgas 23.1:los 23.3:permisos 23.8:al 24.0:rol 24.4:una 24.7:sola 24.9:vez 25.5:y 25.6:luego 26.2:asignas 26.7:ese 27.0:rol 27.3:a 27.3:los 27.5:usuarios 28.0:que 28.1:lo 28.2:necesiten. 29.2:Piensa 29.6:en 29.8:un 29.9:puesto 30.2:de 30.3:trabajo. 31.1:En 31.2:vez 31.4:de 31.5:decidir 32.0:permiso 32.5:por 32.7:permiso 33.1:para 33.3:cada 33.6:persona, 34.4:defines 34.9:el 35.0:puesto 35.3:de 35.4:vendedor 36.1:con 36.3:ciertos 36.8:accesos 37.6:y 37.7:se 37.8:los 38.0:das 38.2:a 38.4:todos 38.7:los 38.8:vendedores 39.3:de 39.5:golpe. 40.1:Si 40.3:un 40.4:día 40.6:cambias 40.9:los 41.1:accesos 41.5:del 41.7:puesto, 42.2:los 42.4:cambias 43.0:una 43.2:sola 43.5:vez 44.1:y 44.3:todos 44.6:quedan 44.9:actualizados. 46.0:Veamos 46.4:cómo 46.7:se 46.9:hace 47.3:en 47.5:dos 47.7:pasos. 48.4:Primero, 49.0:creas 49.4:el 49.5:rol 49.9:y 50.0:le 50.1:das 50.3:sus 50.4:permisos 51.2:una 51.4:sola 51.7:vez. 52.2:Por 52.3:ejemplo, 53.0:grant 53.3:select 54.0:insert 54.5:on 54.6:ventas 55.3:to 55.9:rol 56.1:vendedor. 57.0:El 57.2:rol 57.3:vendedor 58.0:ahora 58.2:puede 58.5:consultar 59.0:e 59.1:insertar 59.6:en 59.7:la 59.9:tabla 60.2:ventas. 61.0:Segundo, 61.8:asignas 62.3:el 62.5:rol 62.7:a 62.7:las 62.9:personas 63.7:con 63.9:el 64.1:mismo 64.4:grant. 65.0:Grant 65.7:rol 65.9:vendedor 66.6:to 67.1:Ana, 67.6:Bruno, 68.3:Elsa. 68.9:Con 69.1:esta 69.4:única 69.7:línea, 70.0:las 70.3:tres 70.5:personas 71.1:reciben 71.7:de 71.8:golpe 72.5:todo 72.8:lo 72.9:que 73.0:el 73.1:rol 73.4:puede 73.6:hacer. 74.4:Ahora, 74.8:¿qué 75.0:ventajas 75.5:tiene 75.8:esto? 76.5:Primera: 77.1:consistencia. 78.4:Todos 78.7:los 78.8:que 79.0:tienen 79.3:el 79.4:mismo 79.8:puesto 80.2:tienen 80.5:exactamente 81.3:los 81.5:mismos 81.9:permisos, 82.7:ni 82.9:más 83.2:ni 83.3:menos. 84.1:Segunda: 84.7:mantenimiento 85.5:fácil. 86.2:Si 86.4:cambias 86.7:los 86.9:permisos 87.3:del 87.5:rol, 87.9:cambian 88.3:para 88.6:todos 88.9:a 89.0:la 89.1:vez. 89.7:Y 89.9:tercera: 90.6:menos 91.0:errores. 91.8:No 91.9:tienes 92.2:que 92.3:recordar 92.8:la 92.9:lista 93.2:de 93.3:permisos 93.8:de 94.0:cada 94.3:persona. 95.1:Y 95.2:si 95.3:Bruno 95.7:cambia 95.9:de 96.1:puesto, 96.7:no 96.8:revisas 97.3:permiso 97.8:por 98.0:permiso, 98.8:simplemente 99.4:le 99.5:quitas 99.9:un 100.0:rol 100.4:y 100.5:le 100.6:asignas 101.1:otro. 101.7:Se 101.8:aplica 102.2:con 102.4:revoke 103.0:tal 103.2:como 103.4:aprendimos. 104.4:Los 104.6:roles 105.0:existen 105.4:en 105.6:MySQL, 106.8:SQL 107.3:Server 107.9:y 108.0:Oracle 108.7:con 108.9:la 109.0:instrucción 109.7:create 110.3:role 110.6:para 110.8:crearlos. 111.7:En 111.8:MySQL, 112.7:además, 113.3:se 113.4:activan 113.8:para 114.1:cada 114.3:usuario 114.8:con 115.0:una 115.1:instrucción 115.6:adicional 116.6:y 116.7:en 116.9:SQL 117.4:Server 118.0:se 118.1:usan 118.4:con 118.5:la 118.6:instrucción 119.4:alter 119.8:role 120.3:para 120.5:agregar 121.1:o 121.2:quitar 121.6:miembros. 122.4:Los 122.6:detalles 123.0:cambian 123.4:un 123.5:poco, 123.9:pero 124.1:la 124.2:idea 124.5:es 124.7:la 124.9:misma 125.1:en 125.2:los 125.4:tres. 126.0:En 126.1:el 126.2:siguiente 126.7:tema 127.0:veremos 127.4:cómo 127.6:proteger 128.1:los 128.4:propios 128.8:datos 129.5:aunque 129.8:alguien 130.1:logre 130.4:acceder 130.8:a 131.0:ellos: 131.7:el 131.8:cifrado, 132.6:el 132.9:hash 133.3:y 133.4:el 133.5:enmascaramiento.
+0.1:Kuros, 0.8:supón 1.1:que 1.2:Autoprisma 2.0:contrata 2.5:a 2.7:treinta 3.0:vendedores. 3.9:¿Vas 4.1:a 4.1:ejecutar 4.7:grant 5.4:uno 5.6:por 5.9:uno 6.1:para 6.4:cada 6.7:permiso 7.1:de 7.3:cada 7.5:persona? 8.2:Serían 8.6:decenas 9.0:de 9.1:instrucciones 10.1:y 10.2:un 10.3:solo 10.6:descuido 11.1:dejaría 11.6:a 11.7:alguien 12.0:con 12.3:más 12.5:acceso 12.9:del 13.1:debido. 13.8:Los 14.0:roles 14.5:resuelven 15.0:justamente 15.8:ese 16.0:problema. 16.9:Un 17.1:rol 17.4:es 17.6:un 17.7:conjunto 18.2:de 18.3:permisos 18.9:con 19.0:un 19.2:nombre. 19.7:En 19.8:lugar 20.1:de 20.2:otorgar 20.6:cada 20.9:permiso 21.3:a 21.4:cada 21.7:usuario, 22.4:otorgas 22.8:los 22.9:permisos 23.4:al 23.6:rol 24.0:una 24.3:sola 24.5:vez 25.0:y 25.1:luego 25.6:asignas 26.1:ese 26.3:rol 26.7:a 26.7:los 26.9:usuarios 27.4:que 27.5:lo 27.6:necesiten. 28.6:Piensa 29.0:en 29.2:un 29.3:puesto 29.6:de 29.8:trabajo. 30.4:En 30.6:vez 30.7:de 30.9:decidir 31.3:permiso 31.8:por 32.0:permiso 32.5:para 32.7:cada 33.0:persona, 33.7:defines 34.1:el 34.3:puesto 34.6:de 34.7:vendedor 35.4:con 35.6:ciertos 36.0:accesos 36.7:y 36.8:se 37.0:los 37.1:das 37.5:a 37.7:todos 38.0:los 38.1:vendedores 38.7:de 38.8:golpe. 39.5:Si 39.6:un 39.8:día 40.0:cambian 40.3:los 40.5:accesos 40.9:del 41.1:puesto, 41.7:los 41.9:cambias 42.4:una 42.7:sola 42.9:vez 43.4:y 43.5:todos 43.9:quedan 44.1:actualizados. 45.2:Veamos 45.6:cómo 45.8:se 46.0:hace 46.5:en 46.6:dos 46.9:pasos. 47.4:Primero, 48.0:creas 48.3:el 48.5:rol 49.0:y 49.0:le 49.2:das 49.3:sus 49.5:permisos 50.3:una 50.5:sola 50.8:vez. 51.2:Por 51.4:ejemplo, 52.1:grant 52.5:select, 53.1:insert 53.7:on 53.9:ventas 54.6:to 54.8:rol 55.0:vendedor. 55.8:El 56.0:rol 56.2:vendedor 56.8:ahora 57.1:puede 57.3:consultar 58.0:e 58.0:insertar 58.5:en 58.6:la 58.8:tabla 59.1:ventas. 59.8:Segundo, 60.5:asignas 61.0:el 61.2:rol 61.5:a 61.6:cada 61.9:persona 62.5:con 62.9:alter 63.2:role, 63.8:alter 64.2:role 64.8:rol 65.0:vendedor, 65.7:add 66.0:member 66.6:Ana. 67.2:Repites 67.7:esa 67.9:misma 68.2:línea 68.6:por 68.8:cada 69.0:persona 69.5:que 69.6:necesite 70.1:el 70.3:rol: 70.8:Bruno, 71.5:Elsa 72.0:y 72.1:así 72.4:con 72.5:cualquier 72.9:otra. 73.6:Ahora, 74.0:¿qué 74.1:ventajas 74.6:tiene 74.9:esto? 75.4:Primera: 76.0:consistencia. 77.0:Todos 77.3:los 77.4:que 77.6:tienen 77.9:el 78.0:mismo 78.3:puesto 78.9:tienen 79.2:exactamente 80.0:los 80.1:mismos 80.5:permisos, 81.2:ni 81.4:más 81.9:ni 82.0:menos. 82.6:Segunda: 83.3:mantenimiento 84.0:fácil. 84.7:Si 84.9:cambias 85.2:los 85.4:permisos 85.8:del 86.0:rol, 86.4:cambian 86.8:para 87.0:todos 87.3:a 87.4:la 87.5:vez. 88.0:Y 88.1:tercera: 88.8:menos 89.1:errores. 89.8:No 90.0:tienes 90.2:que 90.3:recordar 90.8:la 90.9:lista 91.2:de 91.4:permisos 91.8:de 92.0:cada 92.2:persona. 93.0:Y 93.1:si 93.3:Bruno 93.6:cambia 93.9:de 94.1:puesto, 94.6:no 94.8:revisas 95.2:permiso 95.6:por 95.8:permiso, 96.5:simplemente 97.2:le 97.3:quitas 97.6:un 97.8:rol 98.2:y 98.3:le 98.4:asignas 98.9:otro. 99.4:Para 99.7:eso, 100.3:alter 100.6:role 101.0:también 101.4:tiene 101.6:su 101.8:forma 102.0:opuesta 102.6:a 102.9:add 103.2:member: 103.8:drop 104.2:member. 104.9:Los 105.1:roles 105.4:existen 105.9:en 106.0:MySQL, 107.0:SQL 107.4:Server 108.0:y 108.2:Oracle 108.7:con 108.9:la 109.0:instrucción 109.7:create 110.2:role 110.6:para 110.8:crearlos 111.2:en 111.3:los 111.5:tres. 112.0:Eso 112.3:sí, 112.7:en 112.9:MySQL 113.7:puedes 114.0:asignar 114.4:un 114.6:rol 114.9:a 115.0:varias 115.3:personas 115.8:de 115.9:una 116.0:sola 116.3:vez 116.7:con 116.9:grant 117.4:y 117.5:una 117.7:lista 118.0:separada 118.4:por 118.6:comas. 119.2:En 119.5:SQL 119.9:Server, 120.4:en 120.6:cambio, 121.2:alter 121.6:role 122.0:solo 122.2:acepta 122.8:una 123.1:persona 123.5:a 123.5:la 123.7:vez. 124.1:Por 124.2:eso 124.4:necesitas 125.0:una 125.2:línea 125.5:por 125.7:cada 126.0:una, 126.3:como 126.5:acabamos 127.0:de 127.1:ver. 127.6:Los 127.7:detalles 128.2:cambian 128.5:un 128.7:poco, 129.2:pero 129.3:la 129.4:idea 129.7:de 129.9:fondo 130.3:es 130.5:la 130.6:misma 130.9:en 131.0:los 131.2:tres 131.4:motores. 132.2:En 132.3:el 132.4:siguiente 132.8:tema 133.2:veremos 133.6:cómo 133.8:proteger 134.3:los 134.5:propios 134.8:datos 135.4:aunque 135.6:alguien 136.0:logre 136.3:acceder 136.7:a 136.8:ellos: 137.3:el 137.5:cifrado, 138.2:el 138.4:hash 138.8:y 138.9:el 139.0:enmascaramiento.

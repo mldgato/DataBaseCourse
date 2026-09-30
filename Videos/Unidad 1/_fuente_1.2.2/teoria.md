@@ -16,7 +16,7 @@ No tiene significado de negocio (el número 5 no dice nada sobre el cliente), pe
 
 Nota técnica
 
-Cada motor genera el autoincremento con una palabra distinta, aunque la idea es la misma: AUTO_INCREMENT en MySQL, IDENTITY en SQL Server y SEQUENCE en Oracle. El examen ITS usa ANSI SQL, así que se centra en el concepto de clave sustituta, no en la sintaxis particular de cada motor.
+Cada motor genera el autoincremento con una palabra distinta, aunque la idea es la misma: AUTO_INCREMENT en MySQL, IDENTITY en SQL Server y SEQUENCE en Oracle. El examen de certificación evalúa la sintaxis de SQL Server, así que la palabra que conviene practicar es IDENTITY.
 
 ## Comparación
 

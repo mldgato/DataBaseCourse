@@ -50,7 +50,7 @@ Leyenda: `[x]` hecho (con intro y cierre) · `[~]` hecho SIN intro/cierre (pendi
 | [x] | 1.6.1 Respaldos y restauración | 2:31 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-20 |  |
 | [x] | 1.6.2 Principio de mínimo privilegio | 2:20 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-20 |  |
 | [x] | 1.6.3 GRANT, WITH GRANT OPTION y REVOKE | 2:35 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-20 |  |
-| [x] | 1.6.4 Roles | 2:22 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-20 |  |
+| [x] | 1.6.4 Roles | 2:28 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-29 | Re-narrado 2026-09-29: corregida GRANT rol_vendedor TO ana,bruno,elsa (sintaxis MySQL-8, invalida en T-SQL) -> ALTER ROLE rol_vendedor ADD MEMBER ana (una sentencia por persona); tambien REVOKE...FROM -> ALTER ROLE...DROP MEMBER para quitar un rol. Guion, codigo en pantalla y comparativa de motores actualizados. Resincronizado con _partes/ desde cues.txt nuevo. |
 | [x] | 1.6.5 Cifrado, hashing y enmascaramiento | 2:28 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-20 |  |
 | [x] | 1.6.6 Auditoría | 2:26 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-09-20 |  |
 

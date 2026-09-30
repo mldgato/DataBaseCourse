@@ -4,7 +4,7 @@ Aprender SQL exige practicar escribiendo consultas y viendo sus resultados. La b
 
 ## El simulador SQL del curso
 
-Cada actividad práctica incluye un simulador SQL integrado que ejecuta tus consultas sobre los datos de la concesionaria AutoPrisma, directamente en el navegador. Escribes una instrucción, pulsas *Ejecutar* y ves el resultado al instante, con mensajes de error claros que te ayudan a corregir. Todo el SQL que escribirás está en ANSI SQL, el mismo estándar del examen.
+Cada actividad práctica incluye un simulador SQL integrado que ejecuta tus consultas sobre los datos de la concesionaria AutoPrisma, directamente en el navegador. Escribes una instrucción, pulsas *Ejecutar* y ves el resultado al instante, con mensajes de error claros que te ayudan a corregir. Todo el SQL que escribirás usa la sintaxis de SQL Server, la misma que evalúa el examen.
 
 ## La base de datos de práctica: AutoPrisma
 
