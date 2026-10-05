@@ -1,0 +1,48 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.14-   4.28  Un error en tiempo de ejecución es distinto de uno de sintaxis.
+   4.62-  13.90  La sentencia está bien escrita y el motor la entiende perfectamente, pero no puede completarse por una razón relacionada con el estado actual de la base de datos.
+  14.18-  20.04  Un objeto que ya existe, un objeto que no existe u otro objeto que todavía depende de él.
+  20.36-  28.08  A diferencia de un error de sintaxis, aquí el motor sí revisa primero el estado real de la base de datos y solo entonces falla.
+  28.54-  29.16  Caso uno:
+  29.50-  31.10  el objeto ya existe.
+  31.38-  35.70  Intentamos un create table vehículos con su identificador y su marca.
+  36.02-  40.98  La sentencia es perfecta, pero la tabla "vehículos" ya existe en Autoprisma.
+  41.24-  44.58  El motor no puede crear una segunda tabla con el mismo nombre.
+  44.88-  49.20  Lo mismo vale para vistas, procedimientos, funciones e índices.
+  49.44-  52.94  Cada objeto necesita un nombre único dentro de su tipo.
+  53.26-  55.68  La solución casi siempre es una de tres:
+  55.98-  67.16  usar otro nombre, eliminar primero el objeto existente con drop, si de verdad ya no se necesita, o usar alter table, si lo que querías era modificar la tabla y no crear otra.
+  67.56-  68.18  Caso dos:
+  68.46-  70.04  el objeto no existe.
+  70.36-  76.32  Escribimos alter table vehículo, sin la s final, para agregar la columna garantía en meses.
+  76.56-  79.54  El motor no puede adivinar que querías decir "vehículos".
+  79.82-  82.98  En SQL Server, el mensaje es el doscientos ocho:
+  83.20-  84.70  "Invalid object name".
+  84.98-  91.44  El error más frecuente aquí es un nombre mal escrito, un plural olvidado, una letra de más o de menos.
+  91.86-  93.76  Caso tres, el más importante:
+  94.12-  95.12  las dependencias.
+  95.44- 101.20  No puedes eliminar una tabla mientras otra tenga una clave foránea que la referencie, haya filas o no.
+ 101.48- 104.48  Es una regla sobre la estructura, no sobre los datos.
+ 104.80- 105.88  Piensa en Autoprisma.
+ 106.20- 108.22  "Sucursales" es la tabla abuela.
+ 108.46- 113.68  "Empleados" y "vehículos" la referencian y "ventas" referencia a "vehículos" y a "empleados".
+ 114.02- 121.32  Un drop table ventas sí funciona, porque nadie la referencia, pero drop table vehículos falla mientras "ventas" exista.
+ 121.64- 128.12  Drop table empleados también y drop table sucursales falla mientras empleados y vehículos la referencien.
+ 128.50- 129.20  La solución:
+ 129.46- 131.84  eliminar siempre de nieta a abuela.
+ 132.08- 136.88  Primero "ventas", después "vehículos" y "empleados", y al final "sucursales".
+ 137.12- 139.26  Es como tirar los cimientos de un edificio.
+ 139.48- 143.20  Primero retiras los pisos de arriba y solo al final tocas la base.
+ 143.54- 144.38  Un error común:
+ 144.66- 151.86  creer que un drop table bloqueado es un error de sintaxis y revisar comas y paréntesis cuando la sentencia está perfecta.
+ 152.14- 154.58  El problema es de estado, no de forma.
+ 154.94- 156.06  Y una buena práctica:
+ 156.40- 161.64  antes de eliminar una tabla, pregúntate qué otras tablas tienen una clave foránea que apunte a ella.
+ 162.06- 167.58  En resumen, si el motor entendió la sentencia pero no pudo aplicarla, es un error de ejecución.
+ 167.84- 171.56  El objeto ya existe, no existe o tiene dependencias.
+ 171.96- 176.08  En la siguiente lección veremos los errores en las consultas de recuperación de datos
+
+## Palabras (inicio:palabra)
+0.1:Un 0.3:error 0.7:en 0.8:tiempo 1.2:de 1.3:ejecución 2.1:es 2.2:distinto 3.0:de 3.2:uno 3.4:de 3.6:sintaxis. 4.6:La 4.8:sentencia 5.4:está 5.7:bien 5.9:escrita 6.5:y 6.6:el 6.7:motor 7.3:la 7.4:entiende 7.8:perfectamente, 9.0:pero 9.3:no 9.4:puede 9.7:completarse 10.5:por 10.6:una 10.9:razón 11.2:relacionada 11.9:con 12.0:el 12.2:estado 12.5:actual 12.9:de 13.0:la 13.1:base 13.4:de 13.5:datos. 14.2:Un 14.3:objeto 14.8:que 14.9:ya 15.0:existe, 15.8:un 15.9:objeto 16.4:que 16.6:no 16.8:existe 17.6:u 17.8:otro 18.0:objeto 18.5:que 18.7:todavía 19.2:depende 19.7:de 19.8:él. 20.4:A 20.4:diferencia 21.0:de 21.1:un 21.2:error 21.5:de 21.6:sintaxis, 22.5:aquí 22.8:el 22.9:motor 23.5:sí 23.7:revisa 24.2:primero 24.6:el 24.8:estado 25.2:real 25.5:de 25.6:la 25.7:base 26.0:de 26.1:datos 26.7:y 26.9:solo 27.2:entonces 27.7:falla. 28.5:Caso 29.0:uno: 29.5:el 29.7:objeto 30.4:ya 30.6:existe. 31.4:Intentamos 32.1:un 32.2:create 32.6:table 33.1:vehículos 33.8:con 34.0:su 34.1:identificador 35.1:y 35.2:su 35.4:marca. 36.0:La 36.2:sentencia 36.9:es 37.0:perfecta, 37.8:pero 38.0:la 38.2:tabla 38.5:"vehículos" 39.3:ya 39.5:existe 40.2:en 40.3:Autoprisma. 41.2:El 41.4:motor 41.9:no 42.1:puede 42.4:crear 42.6:una 42.9:segunda 43.3:tabla 43.7:con 43.8:el 43.9:mismo 44.2:nombre. 44.9:Lo 45.0:mismo 45.4:vale 45.7:para 45.9:vistas, 46.6:procedimientos, 47.7:funciones 48.5:e 48.7:índices. 49.4:Cada 49.8:objeto 50.2:necesita 50.7:un 50.9:nombre 51.4:único 52.0:dentro 52.3:de 52.4:su 52.6:tipo. 53.3:La 53.4:solución 54.0:casi 54.3:siempre 54.9:es 55.1:una 55.3:de 55.4:tres: 56.0:usar 56.3:otro 56.5:nombre, 57.1:eliminar 57.7:primero 58.1:el 58.2:objeto 58.6:existente 59.3:con 59.5:drop, 60.0:si 60.1:de 60.2:verdad 60.8:ya 61.0:no 61.1:se 61.2:necesita, 62.0:o 62.2:usar 62.8:alter 63.1:table, 63.7:si 63.8:lo 63.9:que 64.1:querías 64.7:era 64.9:modificar 65.4:la 65.6:tabla 66.1:y 66.3:no 66.5:crear 66.9:otra. 67.6:Caso 67.9:dos: 68.5:el 68.6:objeto 69.3:no 69.5:existe. 70.4:Escribimos 71.2:alter 71.6:table 72.0:vehículo, 72.7:sin 72.9:la 73.2:s 73.4:final, 73.9:para 74.0:agregar 74.5:la 74.6:columna 75.0:garantía 75.8:en 75.9:meses. 76.6:El 76.7:motor 77.3:no 77.5:puede 77.7:adivinar 78.2:que 78.3:querías 78.7:decir 78.9:"vehículos". 79.8:En 80.1:SQL 80.5:Server, 81.1:el 81.2:mensaje 81.7:es 81.9:el 82.1:doscientos 82.7:ocho: 83.2:"Invalid 84.0:object 84.4:name". 85.0:El 85.1:error 85.4:más 85.6:frecuente 86.1:aquí 86.5:es 86.6:un 86.8:nombre 87.2:mal 87.4:escrito, 88.2:un 88.4:plural 88.8:olvidado, 89.6:una 89.8:letra 90.2:de 90.4:más 90.8:o 90.9:de 91.0:menos. 91.9:Caso 92.2:tres, 92.7:el 92.9:más 93.1:importante: 94.1:las 94.3:dependencias. 95.4:No 95.6:puedes 95.9:eliminar 96.4:una 96.6:tabla 97.0:mientras 97.5:otra 97.8:tenga 98.1:una 98.3:clave 98.6:foránea 99.0:que 99.1:la 99.3:referencie, 100.0:haya 100.5:filas 100.9:o 101.1:no. 101.5:Es 101.6:una 101.9:regla 102.2:sobre 102.4:la 102.5:estructura, 103.4:no 103.7:sobre 103.9:los 104.1:datos. 104.8:Piensa 105.1:en 105.3:Autoprisma. 106.2:"Sucursales" 107.1:es 107.3:la 107.5:tabla 107.8:abuela. 108.5:"Empleados" 109.1:y 109.2:"vehículos" 109.7:la 109.9:referencian 110.7:y 110.8:"ventas" 111.4:referencia 112.1:a 112.2:"vehículos" 112.9:y 113.0:a 113.1:"empleados". 114.0:Un 114.2:drop 114.4:table 114.8:ventas 115.4:sí 115.6:funciona, 116.4:porque 116.8:nadie 117.1:la 117.2:referencia, 118.1:pero 118.4:drop 118.7:table 119.1:vehículos 119.8:falla 120.1:mientras 120.5:"ventas" 120.9:exista. 121.6:Drop 121.9:table 122.3:empleados 122.9:también 123.5:y 123.7:drop 124.0:table 124.3:sucursales 125.2:falla 125.5:mientras 125.9:empleados 126.6:y 126.7:vehículos 127.3:la 127.5:referencien. 128.5:La 128.7:solución: 129.5:eliminar 130.1:siempre 130.6:de 130.8:nieta 131.3:a 131.5:abuela. 132.1:Primero 132.5:"ventas", 133.2:después 133.8:"vehículos" 134.5:y 134.6:"empleados", 135.4:y 135.5:al 135.7:final 136.2:"sucursales". 137.1:Es 137.3:como 137.5:tirar 137.8:los 138.0:cimientos 138.5:de 138.6:un 138.7:edificio. 139.5:Primero 139.9:retiras 140.4:los 140.5:pisos 140.8:de 140.9:arriba 141.5:y 141.6:solo 141.8:al 142.0:final 142.4:tocas 142.8:la 142.9:base. 143.5:Un 143.7:error 144.0:común: 144.7:creer 145.0:que 145.2:un 145.3:drop 145.6:table 145.9:bloqueado 146.6:es 146.8:un 146.9:error 147.2:de 147.3:sintaxis 148.1:y 148.3:revisar 148.8:comas 149.1:y 149.2:paréntesis 150.0:cuando 150.2:la 150.3:sentencia 151.1:está 151.4:perfecta. 152.1:El 152.3:problema 152.9:es 153.1:de 153.2:estado, 153.9:no 154.1:de 154.3:forma. 154.9:Y 155.1:una 155.3:buena 155.6:práctica: 156.4:antes 156.7:de 156.8:eliminar 157.2:una 157.4:tabla, 157.9:pregúntate 158.6:qué 158.8:otras 159.1:tablas 159.5:tienen 159.8:una 160.0:clave 160.3:foránea 160.8:que 160.9:apunte 161.3:a 161.4:ella. 162.1:En 162.2:resumen, 163.0:si 163.1:el 163.2:motor 163.5:entendió 163.9:la 164.1:sentencia 164.7:pero 165.0:no 165.2:pudo 165.4:aplicarla, 166.2:es 166.4:un 166.5:error 166.8:de 166.9:ejecución. 167.8:El 167.9:objeto 168.5:ya 168.6:existe, 169.4:no 169.5:existe 170.2:o 170.4:tiene 170.7:dependencias. 172.0:En 172.1:la 172.2:siguiente 172.6:lección 173.1:veremos 173.5:los 173.7:errores 174.1:en 174.2:las 174.3:consultas 174.8:de 175.0:recuperación 175.6:de 175.7:datos

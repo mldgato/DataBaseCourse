@@ -6,7 +6,7 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <!--
       PLANTILLA DE VIDEO POR TEMA · Tema 2.3.2 · Parámetros de entrada y de salida
-      ESTRUCTURA FIJA (no cambiar): [INTRO 3.0s con LogoCurso.png] → [CONTENIDO = narración 0s] → [pausa] → [CIERRE con logo ETC Iberoamérica].
+      ESTRUCTURA FIJA (no cambiar): [INTRO 3.0s con LogoCurso_Databases.png] → [CONTENIDO = narración 0s] → [pausa] → [CIERRE con logo ETC Iberoamérica].
       Lo que SÍ se escribe por tema: las escenas de contenido (bloque "ESCENAS DE CONTENIDO") y sus animaciones (bloque "ANIMACIONES DE CONTENIDO").
       Todas las marcas de tiempo de contenido se escriben como at(t), donde t = segundo dentro de la NARRACIÓN (ver cues.txt); at() suma la intro.
       Patrones de escena ya resueltos (fichas, tabla, tarjetas, barrido, cambio de encabezado): Videos/Unidad 1/_fuente_1.0.1/index.html
@@ -82,27 +82,25 @@
       /* ---------- INTRO y CIERRE (pantallas de marca sobre fondo claro) ---------- */
       .brandscreen { position: absolute; inset: 0; z-index: 200; background: #fbfdff; overflow: hidden;
         display: flex; flex-direction: column; align-items: center; justify-content: center; }
-      .brandscreen .lgrid { position: absolute; inset: 0;
-        background-image: linear-gradient(#e3edf5 2px, transparent 2px), linear-gradient(90deg, #e3edf5 2px, transparent 2px); background-size: 80px 80px; }
       .bwrap { position: relative; display: flex; flex-direction: column; align-items: center; }
       .bbar { width: 280px; height: 8px; border-radius: 4px; background: #1a6fa3; transform-origin: left center; margin-top: 56px; }
-      #intro-logo { width: 1040px; height: auto; display: block; }
+      #intro-logo { width: 1000px; height: auto; display: block; }
       #outro { opacity: 0; visibility: hidden; clip-path: inset(0 100% 0 0); }
       #outro-kicker { font-family: "JetBrains Mono", monospace; font-size: 34px; letter-spacing: .24em; text-transform: uppercase; color: #123a5c; margin-bottom: 48px; }
       #outro-logo { width: 900px; height: auto; display: block; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="180.46" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="177.25" data-width="1920" data-height="1080">
       <!-- La pista de audio real se mezcla al final con `kit.py render` (el mezclador de HyperFrames recorta el audio); esta etiqueta solo sirve para la vista previa -->
-      <audio id="narr" data-start="3.0" data-duration="171.96" data-track-index="2" src="narration.mp3" data-volume="1"></audio>
+      <audio id="narr" data-start="3.0" data-duration="168.75" data-track-index="2" src="narration.mp3" data-volume="1"></audio>
 
       <div id="bg"><div id="grid"></div><div class="glow" id="glow1"></div><div class="glow" id="glow2"></div></div>
 
       <!-- ================= ESCENAS DE CONTENIDO (reemplazar/extender por tema) ================= -->
       <!-- ESCENA 1 · Gancho -->
       <section class="scene" id="s1"><div class="pad">
-        <div class="eyebrow" id="s1-eyebrow">Tema 2.3.2 · Parámetros IN, OUT e INOUT</div>
+        <div class="eyebrow" id="s1-eyebrow">Tema 2.3.2 · Parámetros de entrada y OUTPUT</div>
         <div class="h1" id="s1-h" style="font-size:112px">Cada llamada, <em>distinta</em></div>
         <div class="stage">
           <div class="stg">
@@ -110,65 +108,65 @@
               <div class="nb" id="a1" style="width:560px;height:180px"><div class="k">recibe</div><div class="v serif" style="font-size:42px">información distinta</div></div>
               <div class="nb" id="a2" style="width:560px;height:180px"><div class="k">devuelve</div><div class="v serif" style="font-size:42px">un resultado adicional</div></div>
             </div>
-            <span class="chip" id="a3" style="font-size:36px">parámetros: se declaran entre paréntesis</span>
-            <div class="tags" style="min-height:0"><span class="chip fill" id="a4">entrada</span><span class="chip fill" id="a5">salida</span><span class="chip fill" id="a6">ambas</span></div>
+            <span class="chip" id="a3" style="font-size:36px">todo parámetro empieza con @</span>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="a4">entrada (lo normal)</span><span class="chip fill" id="a5">salida: OUTPUT</span></div>
           </div>
         </div>
       </div></section>
 
       <!-- ESCENA 2 · IN -->
       <section class="scene" id="s2"><div class="pad">
-        <div><div class="h1" id="s2-h"><em>IN</em>: entrada</div></div>
+        <div><div class="h1" id="s2-h">Parámetro de <em>entrada</em></div></div>
         <div class="stage">
           <div class="stg">
-            <div class="card" id="b1" style="width:1400px"><div class="k">IN</div><div class="ti serif" style="font-size:46px">Un valor que entra al procedimiento</div></div>
+            <div class="card" id="b1" style="width:1400px"><div class="k">entrada</div><div class="ti serif" style="font-size:46px">Un valor que entra al procedimiento</div></div>
             <span class="chip" id="b2" style="font-size:38px">se usa dentro del cuerpo, en un WHERE</span>
-            <span class="chip fill" id="b3" style="font-size:38px">si no escribes nada, se asume IN</span>
+            <span class="chip fill" id="b3" style="font-size:38px">sin palabra clave después del tipo, es de entrada</span>
           </div>
         </div>
       </div></section>
 
       <!-- ESCENA 3 · Ejemplo IN -->
       <section class="scene" id="s3"><div class="pad">
-        <div><div class="h1" id="s3-h">Ejemplo con <em>IN</em></div></div>
+        <div><div class="h1" id="s3-h">Ejemplo de <em>entrada</em></div></div>
         <div class="stage">
           <div class="stg">
             <div class="code" id="code3" style="width:1660px;font-size:29px">
               <span class="ln2" id="c1"><b>CREATE PROCEDURE</b> sp_vehiculos_disponibles_por_sucursal</span>
-              <span class="ln2" id="c2">  (<b>IN</b> p_id_sucursal <b>INT</b>)</span>
-              <span class="ln2" id="c3"><b>BEGIN</b></span>
+              <span class="ln2" id="c2">  @id_sucursal <b>INT</b></span>
+              <span class="ln2" id="c3"><b>AS BEGIN</b></span>
               <span class="ln2" id="c4">  <b>SELECT</b> id_vehiculo, marca, modelo, precio</span>
               <span class="ln2" id="c5">  <b>FROM</b> vehiculos</span>
-              <span class="ln2" id="c6">  <b>WHERE</b> id_sucursal = p_id_sucursal <b>AND</b> disponible = 1;</span>
+              <span class="ln2" id="c6">  <b>WHERE</b> id_sucursal = @id_sucursal <b>AND</b> disponible = 1;</span>
               <span class="ln2" id="c7"><b>END</b>;</span>
             </div>
-            <div class="code" id="code3b" style="width:1660px;font-size:32px"><span class="ln2" id="c8"><b>CALL</b> sp_vehiculos_disponibles_por_sucursal(1);</span></div>
+            <div class="code" id="code3b" style="width:1660px;font-size:32px"><span class="ln2" id="c8"><b>EXEC</b> sp_vehiculos_disponibles_por_sucursal 1;</span></div>
             <span class="chip fill" id="c9" style="font-size:34px">el motor lo lee como: WHERE id_sucursal = 1</span>
           </div>
         </div>
       </div></section>
 
-      <!-- ESCENA 4 · Prefijo p_ -->
+      <!-- ESCENA 4 · La palabra AS -->
       <section class="scene" id="s4"><div class="pad">
-        <div><div class="h1" id="s4-h">Prefijo <em>p_</em></div></div>
+        <div><div class="h1" id="s4-h">La palabra <em>AS</em></div></div>
         <div class="stage">
           <div class="stg">
             <div class="row" style="gap:50px">
-              <div class="nb" id="d1" style="width:620px;height:200px"><div class="k">parámetro</div><div class="v serif" style="font-size:40px">p_id_sucursal</div></div>
-              <div class="nb" id="d2" style="width:620px;height:200px"><div class="k">columna de la tabla</div><div class="v serif" style="font-size:40px">id_sucursal</div></div>
+              <div class="nb" id="d1" style="width:620px;height:200px"><div class="k">antes de AS</div><div class="v serif" style="font-size:40px">los parámetros</div></div>
+              <div class="nb" id="d2" style="width:620px;height:200px"><div class="k">después de AS</div><div class="v serif" style="font-size:40px">el cuerpo</div></div>
             </div>
-            <span class="chip fill" id="d3" style="font-size:38px">así no se confunden</span>
+            <span class="chip fill" id="d3" style="font-size:38px">en SQL Server, AS separa ambos</span>
           </div>
         </div>
       </div></section>
 
       <!-- ESCENA 5 · OUT -->
       <section class="scene" id="s5"><div class="pad">
-        <div><div class="h1" id="s5-h"><em>OUT</em>: salida</div></div>
+        <div><div class="h1" id="s5-h"><em>OUTPUT</em>: salida</div></div>
         <div class="stage">
           <div class="stg">
             <div class="card" id="e1" style="width:1400px"><div class="k">funciona al revés</div><div class="ti serif" style="font-size:46px">El procedimiento asigna el valor</div></div>
-            <div class="tags" style="min-height:0"><span class="chip" id="e2">con SET, dentro del cuerpo</span><span class="chip" id="e3">disponible al terminar el CALL</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="e2">con SET, dentro del cuerpo</span><span class="chip" id="e3">disponible al terminar el EXEC</span></div>
             <span class="chip fill" id="e4" style="font-size:36px">un dato adicional, distinto de un conjunto de filas</span>
           </div>
         </div>
@@ -176,48 +174,48 @@
 
       <!-- ESCENA 6 · Ejemplo OUT -->
       <section class="scene" id="s6"><div class="pad">
-        <div><div class="h1" id="s6-h">Ejemplo con <em>OUT</em></div></div>
+        <div><div class="h1" id="s6-h">Ejemplo con <em>OUTPUT</em></div></div>
         <div class="stage">
           <div class="stg">
             <div class="code" id="code6" style="width:1660px;font-size:29px">
               <span class="ln2" id="f1"><b>CREATE PROCEDURE</b> sp_precio_vehiculo</span>
-              <span class="ln2" id="f2">  (<b>IN</b> p_id_vehiculo <b>INT</b>, <b>OUT</b> p_precio <b>DECIMAL</b>(10,2))</span>
-              <span class="ln2" id="f3"><b>BEGIN</b></span>
-              <span class="ln2" id="f4">  <b>SET</b> p_precio = (<b>SELECT</b> precio <b>FROM</b> vehiculos</span>
-              <span class="ln2" id="f5">                  <b>WHERE</b> id_vehiculo = p_id_vehiculo);</span>
+              <span class="ln2" id="f2">  @id_vehiculo <b>INT</b>,</span>
+              <span class="ln2" id="f3">  @precio <b>DECIMAL</b>(10,2) <b>OUTPUT</b></span>
+              <span class="ln2" id="f4"><b>AS BEGIN</b></span>
+              <span class="ln2" id="f5">  <b>SET</b> @precio = (<b>SELECT</b> precio <b>FROM</b> vehiculos <b>WHERE</b> id_vehiculo = @id_vehiculo);</span>
               <span class="ln2" id="f6"><b>END</b>;</span>
             </div>
             <div class="code" id="code6b" style="width:1660px;font-size:32px">
-              <span class="ln2" id="f7"><b>CALL</b> sp_precio_vehiculo(3, @precio);</span>
-              <span class="ln2" id="f8"><i>-- @precio recibe el precio del vehículo 3</i></span>
+              <span class="ln2" id="f7"><b>DECLARE</b> @resultado <b>DECIMAL</b>(10,2);</span>
+              <span class="ln2" id="f8"><b>EXEC</b> sp_precio_vehiculo 3, @resultado <b>OUTPUT</b>;</span>
+              <span class="ln2" id="f10"><b>SELECT</b> @resultado <b>AS</b> precio;</span>
             </div>
-            <span class="chip fill" id="f9" style="font-size:34px">en la posición OUT va una variable de sesión (@)</span>
+            <span class="chip fill" id="f9" style="font-size:34px">primero DECLARE, y OUTPUT también en la llamada</span>
           </div>
         </div>
       </div></section>
 
       <!-- ESCENA 7 · INOUT -->
       <section class="scene" id="s7"><div class="pad">
-        <div><div class="h1" id="s7-h"><em>INOUT</em>: ida y vuelta</div></div>
+        <div><div class="h1" id="s7-h">Ida y <em>vuelta</em></div></div>
         <div class="stage">
           <div class="stg">
-            <div class="card" id="g1" style="width:1400px"><div class="k">entrada y salida a la vez</div><div class="ti serif" style="font-size:46px">Entra, se modifica y regresa</div></div>
-            <span class="chip" id="g2" style="font-size:38px">menos frecuente</span>
-            <span class="chip fill" id="g3" style="font-size:36px">ej.: un contador que el procedimiento incrementa</span>
+            <div class="card" id="g1" style="width:1400px"><div class="k">no hay palabra aparte</div><div class="ti serif" style="font-size:46px">OUTPUT también puede traer un valor inicial</div></div>
+            <span class="chip" id="g2" style="font-size:38px">el valor inicial es el de la variable</span>
+            <span class="chip fill" id="g3" style="font-size:36px">el procedimiento puede modificarlo</span>
           </div>
         </div>
       </div></section>
 
       <!-- ESCENA 8 · Tabla resumen -->
       <section class="scene" id="s8"><div class="pad">
-        <div><div class="h1" id="s8-h">Tres <em>direcciones</em></div></div>
+        <div><div class="h1" id="s8-h">Dos <em>direcciones</em></div></div>
         <div class="stage">
           <div class="stg">
             <div class="tb" style="width:1560px">
               <div class="tr th" style="grid-template-columns:240px 660px 660px"><span>dirección</span><span>el valor viene de</span><span>el valor va a</span></div>
-              <div class="tr" id="h1" style="grid-template-columns:240px 660px 660px;font-size:30px"><span>IN</span><span>quien llama</span><span>solo dentro del procedimiento</span></div>
-              <div class="tr" id="h2" style="grid-template-columns:240px 660px 660px;font-size:30px"><span>OUT</span><span>el procedimiento lo calcula</span><span>queda para quien llamó</span></div>
-              <div class="tr" id="h3" style="grid-template-columns:240px 660px 660px;font-size:30px"><span>INOUT</span><span>quien llama</span><span>regresa modificado</span></div>
+              <div class="tr" id="h1" style="grid-template-columns:240px 660px 660px;font-size:30px"><span>entrada</span><span>quien llama</span><span>solo dentro del procedimiento</span></div>
+              <div class="tr" id="h2" style="grid-template-columns:240px 660px 660px;font-size:30px"><span>OUTPUT</span><span>el procedimiento lo calcula</span><span>queda para quien llamó</span></div>
             </div>
           </div>
         </div>
@@ -228,8 +226,8 @@
         <div><div class="h1" id="s9-h" style="font-size:104px">Cuidado con la <em>dirección</em></div></div>
         <div class="stage">
           <div class="stg">
-            <div class="card" id="i1" style="width:1400px"><div class="k">error común</div><div class="ti serif" style="font-size:46px">Olvidar escribir OUT</div><div class="de" id="i1d">sin dirección, el motor asume IN</div></div>
-            <span class="chip fill" id="i2" style="font-size:38px">cualquier SET sobre ese nombre falla</span>
+            <div class="card" id="i1" style="width:1400px"><div class="k">error común</div><div class="ti serif" style="font-size:46px">Olvidar la palabra OUTPUT</div><div class="de" id="i1d">sin ella, el parámetro es de entrada</div></div>
+            <span class="chip fill" id="i2" style="font-size:38px">OUTPUT va al crear y en la llamada</span>
           </div>
         </div>
       </div></section>
@@ -239,7 +237,7 @@
         <div><div class="h1" id="s10-h">En <em>resumen</em></div></div>
         <div class="stage">
           <div class="stg">
-            <div class="tags" style="min-height:0"><span class="chip" id="j1" style="font-size:40px">IN entra</span><span class="chip" id="j2" style="font-size:40px">OUT sale</span><span class="chip" id="j3" style="font-size:40px">INOUT: las dos</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="j1" style="font-size:40px">la entrada entra</span><span class="chip" id="j2" style="font-size:40px">OUTPUT sale</span></div>
             <span class="chip fill" id="j4" style="font-size:38px">siguiente: valores de retorno</span>
           </div>
         </div>
@@ -252,13 +250,11 @@
 
       <!-- ================= INTRO (LogoCurso.png) ================= -->
       <section class="brandscreen" id="intro">
-        <div class="lgrid"></div>
-        <div class="bwrap"><img id="intro-logo" src="assets/LogoCurso.png" alt="Databases Fundamentals" /><div class="bbar" id="intro-bar"></div></div>
+        <div class="bwrap"><img id="intro-logo" src="assets/LogoCurso_Databases.png" alt="Databases" /><div class="bbar" id="intro-bar"></div></div>
       </section>
 
       <!-- ================= CIERRE (ETC Iberoamérica) ================= -->
       <section class="brandscreen" id="outro">
-        <div class="lgrid"></div>
         <div class="bwrap" id="outro-content">
           <div id="outro-kicker">Un curso desarrollado por</div>
           <img id="outro-logo" src="assets/etc_iberoamerica_logo.svg" alt="ETC Iberoamérica" />
@@ -272,9 +268,9 @@
       const tl = gsap.timeline({ paused: true });
       const ACC = "#4fb3ea", DIM = "rgba(79,179,234,0.25)";
       const INTRO = 3.0;   // duración de la intro (≤ 3 s, incluye el barrido de salida)
-      const NARR  = 171.96;    // duración real de narration.mp3
-      const END   = 175.86;     // inicio del cierre = INTRO + NARR + pausa
-      const TOTAL = 180.46;   // duración total del video
+      const NARR  = 168.75;    // duración real de narration.mp3
+      const END   = 172.65;     // inicio del cierre = INTRO + NARR + pausa
+      const TOTAL = 177.25;   // duración total del video
       const at = (t) => INTRO + t; // t = segundo dentro de la narración (cues.txt)
 
       /* ---- helpers de contenido ---- */
@@ -308,97 +304,95 @@
       tl.set("#s1", { visibility: "visible" }, 0.05);
 
       /* ================= ANIMACIONES DE CONTENIDO (reemplazar/extender por tema) ================= */
-      /* =========== ESCENA 1 (0 – 21.4) =========== */
+      /* =========== ESCENA 1 (0.0 – 27.1) =========== */
       tl.from("#s1-eyebrow", { y: -24, opacity: 0, duration: 0.6, ease: "power2.out" }, at(0.3));
       tl.from("#s1-h", { y: 60, opacity: 0, duration: 0.8, ease: "power3.out" }, at(0.5));
-      tl.from("#a1", { x: -60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(3.4));
-      tl.from("#a2", { x: 60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(7.6));
-      tl.from("#a3", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(12.0));
-      tl.from("#a4", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(18.4));
-      tl.from("#a5", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(19.4));
-      tl.from("#a6", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(20.2));
+      tl.from("#a1", { x: -60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(4.3));
+      tl.from("#a2", { x: 60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(8.3));
+      tl.from("#a3", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(19.2));
+      tl.from("#a4", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(22.0));
+      tl.from("#a5", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(24.5));
 
-      /* =========== ESCENA 2 (21.3 – 38.3) =========== */
-      wipe("#s2", at(21.3), "#s1");
-      tl.from("#s2-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(21.6));
-      tl.from("#b1", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(24.8));
-      tl.from("#b2", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(29.0));
-      tl.from("#b3", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(34.0));
+      /* =========== ESCENA 2 (26.9 – 42.5) =========== */
+      wipe("#s2", at(26.9), "#s1");
+      tl.from("#s2-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(27.2));
+      tl.from("#b1", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(29.8));
+      tl.from("#b2", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(33.4));
+      tl.from("#b3", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(38.6));
 
-      /* =========== ESCENA 3 (38.2 – 60.8) =========== */
-      wipe("#s3", at(38.2), "#s2");
-      tl.from("#s3-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(38.5));
-      tl.from("#code3", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, at(39.6));
-      tl.from("#c1", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(40.0));
-      tl.from("#c2", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(41.4));
-      tl.from("#c3", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(42.4));
-      tl.from("#c4", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(43.2));
-      tl.from("#c5", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(44.2));
-      tl.from("#c6", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(45.2));
-      tl.from("#c7", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(46.2));
-      tl.from("#code3b", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, at(51.8));
-      tl.from("#c8", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(52.0));
-      tl.from("#c9", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(56.8));
+      /* =========== ESCENA 3 (42.4 – 63.2) =========== */
+      wipe("#s3", at(42.4), "#s2");
+      tl.from("#s3-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(42.7));
+      tl.from("#code3", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, at(43.6));
+      tl.from("#c1", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(44.2));
+      tl.from("#c2", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(45.4));
+      tl.from("#c3", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(47.2));
+      tl.from("#c4", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(48.0));
+      tl.from("#c5", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(48.8));
+      tl.from("#c6", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(49.4));
+      tl.from("#c7", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(50.0));
+      tl.from("#code3b", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, at(55.2));
+      tl.from("#c8", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(55.4));
+      tl.from("#c9", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(59.6));
 
-      /* =========== ESCENA 4 (60.7 – 74.0) =========== */
-      wipe("#s4", at(60.7), "#s3");
-      tl.from("#s4-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(61.0));
-      tl.from("#d1", { x: -60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(63.6));
-      tl.from("#d2", { x: 60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(65.4));
-      tl.from("#d3", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(69.7));
+      /* =========== ESCENA 4 (63.1 – 70.3) =========== */
+      wipe("#s4", at(63.1), "#s3");
+      tl.from("#s4-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(63.4));
+      tl.from("#d3", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(64.9));
+      tl.from("#d1", { x: -60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(66.6));
+      tl.from("#d2", { x: 60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(68.0));
 
-      /* =========== ESCENA 5 (73.9 – 93.0) =========== */
-      wipe("#s5", at(73.9), "#s4");
-      tl.from("#s5-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(74.2));
-      tl.from("#e1", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(77.7));
-      tl.from("#e2", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(81.0));
-      tl.from("#e3", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(85.0));
-      tl.from("#e4", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(88.4));
+      /* =========== ESCENA 5 (70.3 – 89.9) =========== */
+      wipe("#s5", at(70.3), "#s4");
+      tl.from("#s5-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(70.6));
+      tl.from("#e1", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(75.5));
+      tl.from("#e2", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(79.8));
+      tl.from("#e3", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(83.0));
+      tl.from("#e4", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(86.6));
 
-      /* =========== ESCENA 6 (92.9 – 117.5) =========== */
-      wipe("#s6", at(92.9), "#s5");
-      tl.from("#s6-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(93.2));
-      tl.from("#code6", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, at(93.4));
-      tl.from("#f1", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(93.6));
-      tl.from("#f2", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(96.0));
-      tl.from("#f3", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(100.8));
-      tl.from("#f4", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(101.6));
-      tl.from("#f5", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(103.4));
-      tl.from("#f6", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(105.0));
-      tl.from("#code6b", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, at(106.4));
-      tl.from("#f7", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(106.8));
-      tl.from("#f8", { x: -40, opacity: 0, duration: 0.5, ease: "power2.out" }, at(110.0));
-      tl.from("#f9", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(114.6));
+      /* =========== ESCENA 6 (89.8 – 116.9) =========== */
+      wipe("#s6", at(89.8), "#s5");
+      tl.from("#s6-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(90.3));
+      tl.from("#code6", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, at(90.9));
+      tl.from("#f1", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(91.6));
+      tl.from("#f2", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(93.2));
+      tl.from("#f3", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(96.0));
+      tl.from("#f4", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(97.8));
+      tl.from("#f5", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(98.6));
+      tl.from("#f6", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(101.6));
+      tl.from("#code6b", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, at(103.1));
+      tl.from("#f7", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(104.6));
+      tl.from("#f8", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(108.2));
+      tl.from("#f9", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(111.0));
+      tl.from("#f10", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(115.0));
 
-      /* =========== ESCENA 7 (117.4 – 134.4) =========== */
-      wipe("#s7", at(117.4), "#s6");
+      /* =========== ESCENA 7 (116.8 – 130.7) =========== */
+      wipe("#s7", at(116.8), "#s6");
       tl.from("#s7-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(117.7));
-      tl.from("#g1", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(121.0));
-      tl.from("#g2", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(126.4));
-      tl.from("#g3", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(129.4));
+      tl.from("#g1", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(119.0));
+      tl.from("#g2", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(124.0));
+      tl.from("#g3", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(127.2));
 
-      /* =========== ESCENA 8 (134.3 – 148.8) =========== */
-      wipe("#s8", at(134.3), "#s7");
-      tl.from("#s8-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(134.6));
-      tl.from(".tr.th", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, at(135.0));
-      tl.from("#h1", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(135.6));
-      tl.from("#h2", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(139.9));
-      tl.from("#h3", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(144.8));
+      /* =========== ESCENA 8 (130.6 – 141.8) =========== */
+      wipe("#s8", at(130.6), "#s7");
+      tl.from("#s8-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(131.0));
+      tl.from(".tr.th", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, at(131.8));
+      tl.from("#h1", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(132.5));
+      tl.from("#h2", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(137.0));
 
-      /* =========== ESCENA 9 (148.7 – 160.5) =========== */
-      wipe("#s9", at(148.7), "#s8");
-      tl.from("#s9-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(149.0));
-      tl.from("#i1", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(150.2));
-      tl.from("#i1d", { opacity: 0, y: 14, duration: 0.5, ease: "power2.out" }, at(154.3));
-      tl.from("#i2", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(156.6));
+      /* =========== ESCENA 9 (141.7 – 158.7) =========== */
+      wipe("#s9", at(141.7), "#s8");
+      tl.from("#s9-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(142.1));
+      tl.from("#i1", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(143.0));
+      tl.from("#i1d", { opacity: 0, y: 14, duration: 0.5, ease: "power2.out" }, at(146.0));
+      tl.from("#i2", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(155.6));
 
-      /* =========== ESCENA 10 (160.4 – 172.0) =========== */
-      wipe("#s10", at(160.4), "#s9");
-      tl.from("#s10-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(160.7));
-      tl.from("#j1", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(166.4));
-      tl.from("#j2", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(167.6));
-      tl.from("#j3", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(168.7));
-      tl.from("#j4", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(170.6));
+      /* =========== ESCENA 10 (158.6 – 168.9) =========== */
+      wipe("#s10", at(158.6), "#s9");
+      tl.from("#s10-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(159.0));
+      tl.from("#j1", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(160.5));
+      tl.from("#j2", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(162.0));
+      tl.from("#j4", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(164.2));
 
       /* ================= FIN ANIMACIONES DE CONTENIDO ================= */
 

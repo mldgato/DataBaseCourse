@@ -12,8 +12,8 @@ b.push(new Paragraph({ spacing: { after: 100 }, border: { bottom: { style: Borde
 // 1. Presentación
 b.push(el.h1("1. Presentación del proyecto"));
 b.push(el.p("La **Clínica Vitalis** es un consultorio médico que hasta hoy lleva sus citas en una hoja de cálculo, con datos repetidos y errores frecuentes. Te contratan para **diseñar e implementar su base de datos** en **SQL Server**, aplicando todo lo aprendido en la Unidad 1: entidades y atributos, claves, tipos de datos, relaciones, normalización y protección de datos."));
-b.push(el.p("Es el mismo escenario y los mismos objetivos del proyecto integrador de la Unidad 1 — lo único que cambia es el **motor de base de datos**: en vez de MySQL, esta vez lo construyes en **SQL Server Express** (la edición gratuita de SQL Server), usando T-SQL en lugar de la sintaxis específica de MySQL. Escribirás tu propio script `.sql` de principio a fin (a diferencia del proyecto en MySQL, aquí no partes de un archivo con bloques `TODO` ya armados) — puedes pedir ayuda en cualquier paso."));
-b.push(el.callout("Antes de empezar", "Lee el **Apéndice A** de este documento: explica cómo instalar y usar SQL Server Express y SQL Server Management Studio (SSMS), y las diferencias de sintaxis frente a MySQL/ANSI SQL que vas a necesitar. El escenario sigue siendo **nuevo** (una clínica), distinto de la concesionaria AutoPrisma de las clases: aquí aplicas lo aprendido, no lo copias."));
+b.push(el.p("En este proyecto construyes la base de datos de una clínica en **SQL Server Express** (la edición gratuita de SQL Server), usando T-SQL. Escribirás tu propio script `.sql` de principio a fin — no partes de un archivo con bloques `TODO` ya armados — y puedes pedir ayuda en cualquier paso."));
+b.push(el.callout("Antes de empezar", "Lee el **Apéndice A** de este documento: explica cómo instalar y usar SQL Server Express y SQL Server Management Studio (SSMS), y las notas de sintaxis de T-SQL que vas a necesitar. El escenario sigue siendo **nuevo** (una clínica), distinto de la concesionaria AutoPrisma de las clases: aquí aplicas lo aprendido, no lo copias."));
 
 // 2. Objetivos
 b.push(el.h1("2. Objetivos del proyecto"));
@@ -83,7 +83,7 @@ b.push(el.h2("A.3 Ejecutar el script"));
 b.push(el.li("File ▸ Open ▸ File... y selecciona tu `.sql`."));
 b.push(el.li("Pulsa **Execute** (▶) o la tecla **F5** para correr todo el script, o selecciona un bloque de sentencias y pulsa Execute para correr solo esa parte mientras depuras."));
 b.push(el.h2("A.4 Crear roles, logins y usuarios (T-SQL)"));
-b.push(el.p("A diferencia de MySQL (donde `CREATE USER` crea directamente un usuario con contraseña), en SQL Server hay **dos niveles**: el **login** (a nivel de servidor, quién se puede conectar) y el **usuario** (a nivel de base de datos, qué puede hacer dentro de ella). Un rol agrupa permisos y se le asignan usuarios como miembros:"));
+b.push(el.p("En SQL Server hay **dos niveles**: el **login** (a nivel de servidor, quién se puede conectar) y el **usuario** (a nivel de base de datos, qué puede hacer dentro de ella). Un rol agrupa permisos y se le asignan usuarios como miembros:"));
 b.push(el.code([
   "-- 1) Login a nivel de servidor (requiere modo de autenticación mixto)",
   "CREATE LOGIN recepcion1 WITH PASSWORD = 'CambiaEstaClave!';",
@@ -100,7 +100,7 @@ b.push(el.code([
   "ALTER ROLE rol_recepcion ADD MEMBER recepcion1;",
 ]));
 b.push(el.h2("A.5 Respaldar y restaurar"));
-b.push(el.p("A diferencia de `mysqldump` (un comando de terminal aparte), en SQL Server el respaldo es una sentencia T-SQL más, que se ejecuta dentro de SSMS:"));
+b.push(el.p("En SQL Server el respaldo es una sentencia T-SQL más, que se ejecuta dentro de SSMS:"));
 b.push(el.code([
   "-- Respaldo:",
   "BACKUP DATABASE clinica_vitalis",
@@ -110,22 +110,20 @@ b.push(el.code([
   "RESTORE DATABASE clinica_vitalis",
   "FROM DISK = 'C:\\respaldo_clinica.bak';",
 ]));
-b.push(el.h2("A.6 Diferencias de SQL Server frente a ANSI SQL / frente a MySQL"));
-b.push(el.p("Si ya viste el proyecto de la Unidad 1 hecho en MySQL, esta tabla resume lo que cambia:"));
+b.push(el.h2("A.6 Notas de sintaxis de T-SQL usadas en este proyecto"));
 b.push(el.table(
-  ["En MySQL", "En SQL Server", "Para qué"],
+  ["Qué quieres hacer", "Sintaxis en SQL Server", "Detalle"],
   [
-    ["`AUTO_INCREMENT`", "`IDENTITY(1,1)`", "Clave primaria sustituta autogenerada (1, 2, 3…)."],
-    ["`ENGINE=InnoDB`", "(no existe / no hace falta)", "En SQL Server las claves foráneas siempre se hacen cumplir; no se elige motor de almacenamiento por tabla."],
-    ["`BOOLEAN` / `TINYINT(1)`", "`BIT`", "Valor 0/1 (falso/verdadero)."],
-    ["`VARCHAR(n)` con `utf8mb4`", "`NVARCHAR(n)`, literales con prefijo `N'...'`", "Texto Unicode (acentos, ñ) garantizado."],
-    ["`DATETIME`", "`DATETIME2`", "Fecha y hora; `DATETIME2` es el tipo recomendado en SQL Server moderno, más preciso que el `DATETIME` clásico."],
-    ["`NOW()`", "`GETDATE()`", "Fecha y hora actuales."],
-    ["`mysqldump` (terminal)", "`BACKUP DATABASE` (sentencia T-SQL)", "Generar un respaldo."],
+    ["Clave primaria autogenerada", "`IDENTITY(1,1)`", "Genera 1, 2, 3… automáticamente al insertar."],
+    ["Guardar un valor verdadero/falso", "`BIT`", "Valores 1 (verdadero) y 0 (falso); T-SQL no tiene palabras clave TRUE/FALSE."],
+    ["Guardar texto con acentos y ñ", "`NVARCHAR(n)` y literales `N'...'`", "Texto Unicode garantizado."],
+    ["Guardar fecha y hora", "`DATETIME2`", "Tipo recomendado en SQL Server moderno."],
+    ["Obtener la fecha y hora actuales", "`GETDATE()`", "Se puede usar como valor por defecto o en un SELECT."],
+    ["Generar un respaldo", "`BACKUP DATABASE`", "Sentencia T-SQL; se restaura con `RESTORE DATABASE`."],
   ],
   { widths: [3200, 3200, 2960] }
 ));
-b.push(el.p("El resto — `SELECT`, `JOIN`, `WHERE`, `GROUP BY`, `ORDER BY`, `INSERT`, `UPDATE`, `DELETE`, `CREATE`/`ALTER`/`DROP TABLE`, `CREATE VIEW`, `TOP` — es prácticamente idéntico a lo que ya conoces del curso; de hecho `TOP` es sintaxis nativa de SQL Server, no una adaptación."));
+b.push(el.p("El resto — `SELECT`, `JOIN`, `WHERE`, `GROUP BY`, `ORDER BY`, `INSERT`, `UPDATE`, `DELETE`, `CREATE`/`ALTER`/`DROP TABLE`, `CREATE VIEW`, `TOP` — es lo que ya practicaste en el curso."));
 
 // Apéndice B
 b.push(el.h1("Apéndice B — Tabla desnormalizada para la Tarea 5"));

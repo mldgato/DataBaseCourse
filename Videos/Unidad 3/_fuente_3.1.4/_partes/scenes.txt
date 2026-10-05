@@ -1,0 +1,91 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.1.4 · DISTINCT</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Sin <em>repetidos</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="a1" style="width:560px;height:180px"><div class="k">varias filas</div><div class="v serif" style="font-size:42px">misma marca</div></div><div class="nb" id="a2" style="width:560px;height:180px;border-color:#4fb3ea"><div class="k">DISTINCT</div><div class="v serif" style="font-size:42px">quita repeticiones</div></div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">La <em>sintaxis</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code2" style="width:1400px;font-size:36px">
+              <span class="ln2" id="b1"><b>SELECT DISTINCT</b> marca</span>
+              <span class="ln2" id="b2"><b>FROM</b> vehiculos;</span>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="b3" style="font-size:34px">sin DISTINCT: 8 filas</span><span class="chip fill" id="b4" style="font-size:34px">con DISTINCT: una por marca</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Todas las columnas, <em>juntas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="c1" style="font-size:36px">se evalúa la combinación completa</span>
+            <div class="code" id="code3" style="width:1500px;font-size:34px">
+              <span class="ln2" id="c2"><b>SELECT DISTINCT</b> marca, id_sucursal</span>
+              <span class="ln2" id="c3"><b>FROM</b> vehiculos;</span>
+            </div>
+            <span class="chip fill" id="c4" style="font-size:34px">Toyota en 2 sucursales: se conservan ambas</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Tres <em>consultas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1566px">
+              <div class="tr th" style="grid-template-columns:760px 800px"><span>consulta</span><span>qué elimina</span></div>
+              <div class="tr" id="d1" style="grid-template-columns:760px 800px;font-size:30px"><span>SELECT DISTINCT marca</span><span>marcas repetidas</span></div>
+              <div class="tr" id="d2" style="grid-template-columns:760px 800px;font-size:30px"><span>SELECT DISTINCT marca, id_sucursal</span><span>combinaciones repetidas</span></div>
+              <div class="tr" id="d3" style="grid-template-columns:760px 800px;font-size:30px"><span>SELECT marca</span><span class="no">nada: una fila por vehículo</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Ciudades, no <em>clientes</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="e1" style="width:560px;height:180px"><div class="k">sin DISTINCT</div><div class="v serif" style="font-size:42px">la ciudad, 10 veces</div></div><div class="nb" id="e2" style="width:560px;height:180px;border-color:#4fb3ea"><div class="k">con DISTINCT</div><div class="v serif" style="font-size:42px">la ciudad, 1 vez</div></div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Un caso de <em>AutoPrisma</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="f1" style="width:620px;height:190px"><div class="k">el gerente</div><div class="v serif" style="font-size:42px">¿qué marcas manejamos?</div></div><div class="nb" id="f2" style="width:620px;height:190px;border-color:#4fb3ea"><div class="k">la respuesta</div><div class="v serif" style="font-size:42px">SELECT DISTINCT marca</div></div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Error <em>común</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code7" style="width:1700px;font-size:30px">
+              <span class="ln2 hl" id="g1"><b>SELECT DISTINCT</b> marca, <b>DISTINCT</b> modelo   <i>-- incorrecto</i></span>
+              <span class="ln2" id="g2"><b>SELECT DISTINCT</b> marca, modelo              <i>-- correcto</i></span>
+            </div>
+            <span class="chip fill" id="g3" style="font-size:36px">una sola vez, justo después de SELECT</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="h1" style="font-size:34px">quita filas repetidas</span><span class="chip" id="h2" style="font-size:34px">mira todas las columnas juntas</span><span class="chip" id="h3" style="font-size:34px">se escribe una vez</span></div>
+            <span class="chip fill" id="h4" style="font-size:38px">siguiente: NULLIF</span>
+          </div>
+        </div>
+      </div></section>

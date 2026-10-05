@@ -2,13 +2,13 @@
 
 [warmly] Es como remodelar una casa habitada: puedes agregar un cuarto o tapiar una puerta, sin demoler el edificio ni desalojar a quienes viven adentro. Aquí, los que viven adentro son los datos.
 
-Primera operación: agregar una columna con ADD COLUMN. Escribimos ALTER TABLE vehiculos, y en la siguiente línea, ADD COLUMN color VARCHAR de treinta caracteres. Las filas que ya existían reciben automáticamente NULL en la columna nueva, porque el motor no puede adivinar el color de vehículos ya registrados, a menos que especifiques un valor con la palabra DEFAULT.
+Primera operación: agregar una columna con ADD. Escribimos ALTER TABLE vehiculos, y en la siguiente línea, ADD color VARCHAR de treinta caracteres. Fíjate que en SQL Server no se escribe la palabra COLUMN después de ADD. Las filas que ya existían reciben automáticamente NULL en la columna nueva, porque el motor no puede adivinar el color de vehículos ya registrados, a menos que especifiques un valor con la palabra DEFAULT.
 
 Segunda operación: eliminar una columna con DROP COLUMN. ALTER TABLE vehiculos, DROP COLUMN color. Esto borra la columna y todos sus valores, de forma permanente. Las demás columnas y filas no se ven afectadas.
 
-[warmly] Tercera operación: modificar una columna existente, por ejemplo, para cambiar su tipo de dato. Aquí la sintaxis cambia según el motor. En ANSI SQL y en SQL Server se usa ALTER COLUMN. MySQL y Oracle usan la cláusula modifai, escrita M, O, D, I, F, Y; en MySQL va seguida de COLUMN, y en Oracle no. Por ejemplo, si el modelo de un vehículo necesita más espacio, en SQL Server escribimos ALTER TABLE vehiculos, ALTER COLUMN modelo VARCHAR de sesenta.
+[warmly] Tercera operación: modificar una columna existente, por ejemplo, para cambiar su tipo de dato. En SQL Server se usa ALTER COLUMN, y aquí la palabra COLUMN sí es obligatoria. Por ejemplo, si el modelo de un vehículo necesita más espacio, escribimos ALTER TABLE vehiculos, ALTER COLUMN modelo VARCHAR de sesenta.
 
-Y una cuarta operación: quitar una restricción que ya existe, como una clave foránea. La instrucción sigue siendo ALTER TABLE, seguida de DROP, la palabra constreint, que en inglés significa restricción, y el nombre de la restricción. En MySQL, para una clave foránea, existe además DROP FOREIGN KEY. Pero DELETE FOREIGN KEY o ALTER FOREIGN KEY no existen en ningún motor.
+Y una cuarta operación: quitar una restricción que ya existe, como una clave foránea. La instrucción sigue siendo ALTER TABLE, seguida de DROP, la palabra constreint, que en inglés significa restricción, y el nombre de la restricción. Pero DELETE FOREIGN KEY o ALTER FOREIGN KEY no existen en SQL Server.
 
 Para quitar una restricción necesitas su nombre. Por eso conviene nombrarlas al crearlas, con la palabra constreint, en lugar de dejar que el motor les asigne uno difícil de adivinar.
 

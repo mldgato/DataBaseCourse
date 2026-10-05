@@ -5,7 +5,7 @@
         <div class="stage">
           <div class="stg">
             <div class="row" style="gap:50px">
-              <div class="nb" id="a1" style="width:520px;height:180px"><div class="k">ya conoces</div><div class="v serif" style="font-size:42px">parámetro OUT</div></div>
+              <div class="nb" id="a1" style="width:520px;height:180px"><div class="k">ya conoces</div><div class="v serif" style="font-size:42px">parámetro OUTPUT</div></div>
               <div class="nb" id="a2" style="width:520px;height:180px;border-color:#4fb3ea"><div class="k">nueva</div><div class="v serif" style="font-size:42px">RETURN</div></div>
             </div>
             <span class="chip" id="a3" style="font-size:36px">exclusiva de las funciones</span>
@@ -21,7 +21,8 @@
           <div class="stg">
             <div class="card" id="b1" style="width:1400px"><div class="k">una función</div><div class="ti serif" style="font-size:46px">Entrega exactamente un valor</div></div>
             <div class="tags" style="min-height:0"><span class="chip" id="b2" style="font-size:34px">RETURN: entrega y termina</span><span class="chip" id="b3" style="font-size:34px">RETURNS: declara el tipo</span></div>
-            <span class="chip" id="b4" style="font-size:34px">no admite parámetros OUT</span>
+            <span class="chip" id="b4" style="font-size:34px">no admite parámetros OUTPUT</span>
+            <span class="chip fill" id="b6" style="font-size:34px">el nombre lleva esquema: dbo.</span>
             <span class="chip fill" id="b5" style="font-size:36px">toda su salida es un único valor</span>
           </div>
         </div>
@@ -33,11 +34,11 @@
         <div class="stage">
           <div class="stg">
             <div class="code" id="code3" style="width:1660px;font-size:30px">
-              <span class="ln2" id="c1"><b>CREATE FUNCTION</b> fn_precio_con_descuento</span>
-              <span class="ln2" id="c2">  (p_precio <b>DECIMAL</b>(10,2), p_pct <b>DECIMAL</b>(5,2))</span>
-              <span class="ln2" id="c3"><b>RETURNS DECIMAL</b>(10,2)</span>
+              <span class="ln2" id="c1"><b>CREATE FUNCTION</b> dbo.fn_precio_con_descuento</span>
+              <span class="ln2" id="c2">  (@precio <b>DECIMAL</b>(10,2), @pct <b>DECIMAL</b>(5,2))</span>
+              <span class="ln2" id="c3"><b>RETURNS DECIMAL</b>(10,2) <b>AS</b></span>
               <span class="ln2" id="c4"><b>BEGIN</b></span>
-              <span class="ln2" id="c5">  <b>RETURN</b> p_precio - (p_precio * p_pct / 100);</span>
+              <span class="ln2" id="c5">  <b>RETURN</b> @precio - (@precio * @pct / 100);</span>
               <span class="ln2" id="c6"><b>END</b>;</span>
             </div>
           </div>
@@ -50,11 +51,11 @@
         <div class="stage">
           <div class="stg">
             <div class="row" style="gap:40px">
-              <div class="nb" id="d1" style="width:620px;height:170px"><div class="k">procedimiento</div><div class="v serif" style="font-size:40px">se invoca con CALL</div></div>
+              <div class="nb" id="d1" style="width:620px;height:170px"><div class="k">procedimiento</div><div class="v serif" style="font-size:40px">se invoca con EXEC</div></div>
               <div class="nb" id="d2" style="width:620px;height:170px;border-color:#4fb3ea"><div class="k">función</div><div class="v serif" style="font-size:40px">va donde iría un valor</div></div>
             </div>
             <div class="code" id="code4" style="width:1660px;font-size:32px">
-              <span class="ln2" id="d3"><b>SELECT</b> fn_precio_con_descuento(200000, 10) <b>AS</b> precio_final;</span>
+              <span class="ln2" id="d3"><b>SELECT</b> dbo.fn_precio_con_descuento(200000, 10) <b>AS</b> precio_final;</span>
               <span class="ln2" id="d4"><i>-- precio_final: 180000</i></span>
             </div>
           </div>
@@ -68,7 +69,7 @@
           <div class="stg">
             <div class="code" id="code5" style="width:1660px;font-size:32px">
               <span class="ln2" id="e1"><b>SELECT</b> marca, modelo, precio,</span>
-              <span class="ln2" id="e2">       fn_precio_con_descuento(precio, 15) <b>AS</b> precio_oferta</span>
+              <span class="ln2" id="e2">       dbo.fn_precio_con_descuento(precio, 15) <b>AS</b> precio_oferta</span>
               <span class="ln2" id="e3"><b>FROM</b> vehiculos</span>
               <span class="ln2" id="e4"><b>WHERE</b> disponible = 1;</span>
             </div>
@@ -84,10 +85,10 @@
         <div class="stage">
           <div class="stg">
             <div class="code" id="code6" style="width:1660px;font-size:30px">
-              <span class="ln2" id="f1"><b>CREATE FUNCTION</b> fn_nombre_sucursal (p_id_sucursal <b>INT</b>)</span>
-              <span class="ln2" id="f2"><b>RETURNS VARCHAR</b>(60)</span>
+              <span class="ln2" id="f1"><b>CREATE FUNCTION</b> dbo.fn_nombre_sucursal (@id_sucursal <b>INT</b>)</span>
+              <span class="ln2" id="f2"><b>RETURNS VARCHAR</b>(60) <b>AS</b></span>
               <span class="ln2" id="f3"><b>BEGIN</b></span>
-              <span class="ln2" id="f4">  <b>RETURN</b> (<b>SELECT</b> nombre <b>FROM</b> sucursales <b>WHERE</b> id_sucursal = p_id_sucursal);</span>
+              <span class="ln2" id="f4">  <b>RETURN</b> (<b>SELECT</b> nombre <b>FROM</b> sucursales <b>WHERE</b> id_sucursal = @id_sucursal);</span>
               <span class="ln2" id="f5"><b>END</b>;</span>
             </div>
             <span class="chip fill" id="f6" style="font-size:36px">el nombre de la sucursal, en lugar del número</span>
@@ -97,13 +98,13 @@
 
       <!-- ESCENA 7 · RETURN frente a OUT -->
       <section class="scene" id="s7"><div class="pad">
-        <div><div class="h1" id="s7-h">RETURN frente a <em>OUT</em></div></div>
+        <div><div class="h1" id="s7-h">RETURN frente a <em>OUTPUT</em></div></div>
         <div class="stage">
           <div class="stg">
             <div class="tb" style="width:1620px">
-              <div class="tr th" style="grid-template-columns:400px 610px 610px"><span>compara</span><span>RETURN (función)</span><span>OUT (procedimiento)</span></div>
-              <div class="tr" id="g1" style="grid-template-columns:400px 610px 610px;font-size:28px"><span>valores</span><span class="yes">exactamente uno</span><span>uno por cada OUT</span></div>
-              <div class="tr" id="g2" style="grid-template-columns:400px 610px 610px;font-size:28px"><span>cómo se usa</span><span class="yes">dentro de una consulta</span><span>aparte, tras el CALL</span></div>
+              <div class="tr th" style="grid-template-columns:400px 610px 610px"><span>compara</span><span>RETURN (función)</span><span>OUTPUT (procedimiento)</span></div>
+              <div class="tr" id="g1" style="grid-template-columns:400px 610px 610px;font-size:28px"><span>valores</span><span class="yes">exactamente uno</span><span>uno por cada OUTPUT</span></div>
+              <div class="tr" id="g2" style="grid-template-columns:400px 610px 610px;font-size:28px"><span>cómo se usa</span><span class="yes">dentro de una consulta</span><span>aparte, tras el EXEC</span></div>
               <div class="tr" id="g3" style="grid-template-columns:400px 610px 610px;font-size:28px"><span>detiene la ejecución</span><span class="yes">sí, de inmediato</span><span>no, SET solo asigna</span></div>
             </div>
           </div>
@@ -115,10 +116,10 @@
         <div><div class="h1" id="s8-h">No los <em>mezcles</em></div></div>
         <div class="stage">
           <div class="stg">
-            <div class="card" id="h1" style="width:1500px"><div class="k">error común</div><div class="ti serif" style="font-size:44px">RETURN en un procedimiento, u OUT en una función</div></div>
+            <div class="card" id="h1" style="width:1500px"><div class="k">error común</div><div class="ti serif" style="font-size:44px">OUTPUT en una función, o RETURNS en un procedimiento</div></div>
             <div class="row" style="gap:40px">
               <div class="nb" id="h2" style="width:640px;height:170px"><div class="k">RETURN · RETURNS</div><div class="v serif" style="font-size:40px">funciones</div></div>
-              <div class="nb" id="h3" style="width:640px;height:170px"><div class="k">OUT · INOUT</div><div class="v serif" style="font-size:40px">procedimientos</div></div>
+              <div class="nb" id="h3" style="width:640px;height:170px"><div class="k">OUTPUT</div><div class="v serif" style="font-size:40px">procedimientos</div></div>
             </div>
             <span class="chip fill" id="h4" style="font-size:36px">combinarlos es un error de sintaxis</span>
           </div>
@@ -131,7 +132,7 @@
         <div class="stage">
           <div class="stg">
             <span class="chip" id="i1" style="font-size:38px">identifica primero el objeto</span>
-            <div class="stp" id="i2"><b>1</b><span>Procedimiento: SET sobre un parámetro OUT</span></div>
+            <div class="stp" id="i2"><b>1</b><span>Procedimiento: SET sobre un parámetro OUTPUT</span></div>
             <div class="stp" id="i3"><b>2</b><span>Función: RETURN</span></div>
             <span class="chip fill" id="i4" style="font-size:36px">siguiente: procedimiento frente a función</span>
           </div>

@@ -1,0 +1,94 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.1.2 · Alias y columnas calculadas</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Más allá de las <em>columnas</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="a1" style="width:560px;height:180px"><div class="k">alias</div><div class="v serif" style="font-size:42px">renombrar</div></div><div class="nb" id="a2" style="width:560px;height:180px;border-color:#4fb3ea"><div class="k">calculadas</div><div class="v serif" style="font-size:42px">valores nuevos</div></div></div>
+            <span class="chip fill" id="a3" style="font-size:38px">la tabla original no cambia</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Alias con <em>AS</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code2" style="width:1500px;font-size:36px">
+              <span class="ln2" id="b1"><b>SELECT</b> nombre <b>AS</b> cliente,</span>
+              <span class="ln2" id="b2">       ciudad <b>AS</b> ciudad_cliente</span>
+              <span class="ln2" id="b3"><b>FROM</b> clientes;</span>
+            </div>
+            <span class="chip fill" id="b4" style="font-size:36px">solo cambia el nombre en el resultado</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Columnas <em>calculadas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="c1" style="font-size:44px">+</span><span class="chip" id="c2" style="font-size:44px">-</span><span class="chip" id="c3" style="font-size:44px">*</span><span class="chip" id="c4" style="font-size:44px">/</span></div>
+            <div class="code" id="code3" style="width:1500px;font-size:34px">
+              <span class="ln2" id="c5"><b>SELECT</b> marca, modelo, precio,</span>
+              <span class="ln2" id="c6">       precio * 1.16 <b>AS</b> precio_con_iva</span>
+              <span class="ln2" id="c7"><b>FROM</b> vehiculos;</span>
+            </div>
+            <span class="chip fill" id="c8" style="font-size:34px">no existe en la tabla: se calcula al vuelo</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Como una <em>cuenta</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="d1" style="width:620px;height:190px"><div class="k">platillos</div><div class="v serif" style="font-size:42px">precios que sí existen</div></div><div class="nb" id="d2" style="width:620px;height:190px;border-color:#4fb3ea"><div class="k">total con propina</div><div class="v serif" style="font-size:42px">se calcula al momento</div></div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Otras <em>expresiones</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1566px">
+              <div class="tr th" style="grid-template-columns:620px 940px"><span>expresión</span><span>significado</span></div>
+              <div class="tr" id="e1" style="grid-template-columns:620px 940px;font-size:30px"><span>precio * 1.16</span><span>con 16 % agregado</span></div>
+              <div class="tr" id="e2" style="grid-template-columns:620px 940px;font-size:30px"><span>precio - (precio * 0.10)</span><span>con 10 % de descuento</span></div>
+              <div class="tr" id="e3" style="grid-template-columns:620px 940px;font-size:30px"><span>precio_venta - precio</span><span>ganancia o pérdida</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Siempre usa <em>AS</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code6" style="width:1750px;font-size:30px">
+              <span class="ln2" id="f1"><b>SELECT</b> precio * 1.16 <b>FROM</b> vehiculos;      <i>-- nombre genérico</i></span>
+              <span class="ln2 hl" id="f2"><b>SELECT</b> precio * 1.16 <b>AS</b> precio_con_iva <b>FROM</b> vehiculos;</span>
+            </div>
+            <span class="chip fill" id="f3" style="font-size:36px">con alias: legible y reutilizable</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Error <em>común</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1500px"><div class="k">error común</div><div class="ti serif" style="font-size:46px">Creer que modifica la tabla</div><div class="de" id="g1d">precio * 1.16 AS precio_con_iva no cambia precio</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="h1" style="font-size:36px">AS renombra</span><span class="chip" id="h2" style="font-size:36px">las expresiones calculan</span><span class="chip" id="h3" style="font-size:36px">la tabla no se toca</span></div>
+            <span class="chip fill" id="h4" style="font-size:38px">siguiente: concatenación</span>
+          </div>
+        </div>
+      </div></section>

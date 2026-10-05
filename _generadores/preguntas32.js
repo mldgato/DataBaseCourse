@@ -185,29 +185,29 @@ const topics = [
     code: "3.2.7", title: "TOP / LIMIT",
     questions: [
       {
-        type: "mc", stem: "¿Cuál sintaxis limita el resultado a 5 filas en el estilo de MySQL?",
+        type: "mc", stem: "¿Cuál sintaxis limita el resultado a 5 filas en SQL Server?",
         options: [
-          { t: "`... LIMIT 5` al final de la consulta", ok: true },
-          { t: "`SELECT TOP 5 ...` al inicio de la consulta" },
-          { t: "`... FETCH FIRST 5 ROWS ONLY`" },
+          { t: "`SELECT TOP 5 ...` al inicio de la consulta", ok: true },
+          { t: "`... LIMIT 5` al final de la consulta" },
           { t: "`... WHERE ROWNUM = 5`" },
+          { t: "`SELECT 5 ...` al inicio de la consulta" },
         ],
       },
       {
-        type: "match", stem: "Empareja cada motor con su sintaxis típica para limitar filas.",
+        type: "match", stem: "Empareja cada consulta de SQL Server con lo que devuelve.",
         pairs: [
-          { l: "SQL Server", r: "SELECT TOP n ..." },
-          { l: "MySQL / PostgreSQL", r: "... LIMIT n" },
-          { l: "Oracle (moderno)", r: "... FETCH FIRST n ROWS ONLY" },
+          { l: "SELECT TOP 3 ... ORDER BY precio DESC", r: "Los 3 vehículos más caros" },
+          { l: "SELECT TOP 1 ... ORDER BY precio ASC", r: "El vehículo más barato" },
+          { l: "SELECT TOP 5 ... ORDER BY fecha ASC", r: "Las 5 ventas más antiguas" },
         ],
       },
       {
-        type: "mc", stem: "¿Por qué TOP/LIMIT casi siempre se usan junto con ORDER BY?",
+        type: "mc", stem: "¿Por qué TOP casi siempre se usa junto con ORDER BY?",
         options: [
           { t: "Porque sin un orden definido, 'las primeras N filas' no tiene un significado confiable", ok: true },
-          { t: "Porque TOP/LIMIT no funcionan sin ORDER BY (dan error de sintaxis)" },
+          { t: "Porque TOP no funciona sin ORDER BY (da error de sintaxis)" },
           { t: "Porque ORDER BY es obligatorio en cualquier SELECT" },
-          { t: "No es cierto: TOP/LIMIT casi nunca se combinan con ORDER BY" },
+          { t: "No es cierto: TOP casi nunca se combina con ORDER BY" },
         ],
       },
     ],

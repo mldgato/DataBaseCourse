@@ -1,0 +1,98 @@
+      <!-- ESCENA 1 · Gancho -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 5.1.2 · Errores en tiempo de ejecución</div>
+        <div class="h1" id="s1-h" style="font-size:104px">Bien escrita, pero <em>falla</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px">
+              <div class="nb" id="a1" style="width:560px;height:180px"><div class="k">la sentencia</div><div class="v serif" style="font-size:42px">está bien escrita</div></div>
+              <div class="nb" id="a2" style="width:560px;height:180px;border-color:#4fb3ea"><div class="k">el motor</div><div class="v serif" style="font-size:42px">revisa el estado</div></div>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="a3">ya existe</span><span class="chip fill" id="a4">no existe</span><span class="chip fill" id="a5">tiene dependencias</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 2 · Ya existe -->
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">El objeto <em>ya existe</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code2" style="width:1500px;font-size:34px">
+              <span class="ln2 hl" id="c1"><b>CREATE TABLE</b> vehiculos (   <i>-- ya existe en AutoPrisma</i></span>
+              <span class="ln2" id="c2">  id_vehiculo <b>INT PRIMARY KEY</b>,</span>
+              <span class="ln2" id="c3">  marca <b>VARCHAR</b>(40)</span>
+              <span class="ln2" id="c4">);</span>
+            </div>
+            <span class="chip" id="c5" style="font-size:34px">cada objeto necesita un nombre único dentro de su tipo</span>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="c6" style="font-size:32px">usar otro nombre</span><span class="chip fill" id="c7" style="font-size:32px">DROP, si ya no se necesita</span><span class="chip fill" id="c8" style="font-size:32px">ALTER TABLE, para modificar</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 3 · No existe -->
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">El objeto <em>no existe</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code3" style="width:1500px;font-size:34px">
+              <span class="ln2 hl" id="d1"><b>ALTER TABLE</b> vehiculo <b>ADD</b> garantia_meses <b>INT</b>;</span>
+              <span class="ln2" id="d2"><i>-- falta la s final: vehiculos</i></span>
+            </div>
+            <span class="chip fill" id="d3" style="font-size:38px">Msg 208: Invalid object name</span>
+            <div class="tags" style="min-height:0"><span class="chip" id="d4" style="font-size:34px">un plural olvidado</span><span class="chip" id="d5" style="font-size:34px">una letra de más o de menos</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 4 · Dependencias -->
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Las <em>dependencias</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="e1" style="width:1400px"><div class="k">regla sobre la estructura</div><div class="ti serif" style="font-size:44px">No se elimina una tabla que otra referencia</div><div class="de" id="e1d">haya filas o no</div></div>
+            <div class="tb" style="width:1560px">
+              <div class="tr th" style="grid-template-columns:1160px 400px"><span>intento</span><span>¿se puede?</span></div>
+              <div class="tr" id="e2" style="grid-template-columns:1160px 400px;font-size:30px"><span>DROP TABLE ventas</span><span class="yes">sí</span></div>
+              <div class="tr" id="e3" style="grid-template-columns:1160px 400px;font-size:30px"><span>DROP TABLE vehiculos (con ventas)</span><span class="no">no</span></div>
+              <div class="tr" id="e4" style="grid-template-columns:1160px 400px;font-size:30px"><span>DROP TABLE empleados (con ventas)</span><span class="no">no</span></div>
+              <div class="tr" id="e5" style="grid-template-columns:1160px 400px;font-size:30px"><span>DROP TABLE sucursales (con empleados y vehiculos)</span><span class="no">no</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 5 · Orden -->
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">De <em>nieta</em> a abuela</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="f1"><b>1</b><span>ventas: nadie depende de ella</span></div>
+            <div class="stp" id="f2"><b>2</b><span>vehiculos y empleados</span></div>
+            <div class="stp" id="f3"><b>3</b><span>sucursales, la abuela, al final</span></div>
+            <span class="chip fill" id="f4" style="font-size:36px">primero los pisos de arriba, al final la base</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 6 · Error común y buena práctica -->
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h" style="font-size:104px">No es de <em>sintaxis</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1400px"><div class="k">error común</div><div class="ti serif" style="font-size:44px">Revisar comas cuando el problema es de estado</div><div class="de" id="g1d">la sentencia está perfecta: otra tabla depende de esta</div></div>
+            <span class="chip fill" id="g2" style="font-size:36px">antes de un DROP: ¿qué claves foráneas apuntan a esta tabla?</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 7 · Resumen -->
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="h1" style="font-size:40px">ya existe</span><span class="chip" id="h2" style="font-size:40px">no existe</span><span class="chip" id="h3" style="font-size:40px">dependencias</span></div>
+            <span class="chip fill" id="h4" style="font-size:38px">siguiente: errores en consultas de datos</span>
+          </div>
+        </div>
+      </div></section>

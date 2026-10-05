@@ -187,8 +187,8 @@
         "d": "Tipos para fecha, hora, o fecha y hora juntas, respectivamente."
       },
       {
-        "t": "BOOLEAN",
-        "d": "Tipo de dos estados: verdadero o falso; suele representarse como 1/0."
+        "t": "BIT",
+        "d": "Tipo de SQL Server para valores de dos estados (verdadero/falso), representado con 1 y 0 — en T-SQL no existen las palabras clave TRUE/FALSE."
       },
       {
         "t": "Integridad de datos",
@@ -419,8 +419,8 @@
         "d": "Sentencia que modifica la estructura de una tabla existente sin perder sus datos."
       },
       {
-        "t": "ADD COLUMN / DROP COLUMN",
-        "d": "Cláusulas de ALTER TABLE para agregar o eliminar una columna de una tabla existente."
+        "t": "ADD / DROP COLUMN",
+        "d": "Cláusulas de ALTER TABLE para agregar (ADD, sin la palabra COLUMN) o eliminar (DROP COLUMN) una columna de una tabla existente."
       },
       {
         "t": "DROP TABLE",
@@ -484,37 +484,37 @@
     "unit_roman": "II",
     "unit_title": "Gestión de Objetos con DDL",
     "unit_folder": "Unidad 2 - Gestión de Objetos con DDL",
-    "intro": "Cuando una operación SQL se repite con frecuencia, o cuando distintas partes de un sistema necesitan la misma lógica pero con datos distintos cada vez, la solución es guardarla como un objeto invocable: un procedimiento almacenado o una función. Esta lección explica qué son y para qué sirven, cómo declarar parámetros de entrada (IN) y de salida (OUT/INOUT), cómo una función entrega un valor con RETURN, y cómo decidir entre crear un procedimiento o una función según la necesidad. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva donde los procedimientos y funciones se escriben y se ejecutan de verdad, con resultados reales.",
+    "intro": "Cuando una operación SQL se repite con frecuencia, o cuando distintas partes de un sistema necesitan la misma lógica pero con datos distintos cada vez, la solución es guardarla como un objeto invocable: un procedimiento almacenado o una función. Esta lección explica qué son y para qué sirven, cómo declarar parámetros de entrada y de salida (OUTPUT), cómo una función entrega un valor con RETURN, y cómo decidir entre crear un procedimiento o una función según la necesidad. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva donde los procedimientos y funciones se escriben y se ejecutan de verdad, con resultados reales.",
     "objectives": [
       "Explicar qué son los procedimientos almacenados y las funciones, y por qué se usan.",
-      "Declarar y usar parámetros de entrada (IN) y de salida (OUT/INOUT) en un procedimiento.",
+      "Declarar y usar parámetros de entrada y de salida (OUTPUT) en un procedimiento.",
       "Usar RETURN para que una función entregue un valor de retorno, y usar ese valor dentro de una consulta.",
       "Decidir cuándo conviene crear un procedimiento almacenado y cuándo conviene crear una función."
     ],
     "keywords": [
       {
         "t": "Procedimiento almacenado (stored procedure)",
-        "d": "Bloque de sentencias SQL guardado con un nombre en la base de datos, que se ejecuta con CALL."
+        "d": "Bloque de sentencias SQL guardado con un nombre en la base de datos, que se ejecuta con EXEC."
       },
       {
         "t": "Función (stored function)",
         "d": "Objeto almacenado que siempre calcula y entrega exactamente un valor mediante RETURN, usable dentro de una consulta."
       },
       {
-        "t": "CALL",
-        "d": "Sentencia que invoca (ejecuta) un procedimiento almacenado."
+        "t": "EXEC",
+        "d": "Sentencia que invoca (ejecuta) un procedimiento almacenado; también se escribe EXECUTE."
       },
       {
-        "t": "Parámetro IN",
-        "d": "Parámetro de entrada: su valor lo da quien llama al procedimiento/función; es la dirección por defecto."
+        "t": "Parámetro de entrada",
+        "d": "Parámetro (empieza con @) cuyo valor lo da quien llama al procedimiento/función; es la dirección por defecto."
       },
       {
-        "t": "Parámetro OUT",
-        "d": "Parámetro de salida: el procedimiento le asigna un valor con SET, disponible para quien llamó al terminar."
+        "t": "Parámetro OUTPUT",
+        "d": "Parámetro de salida: el procedimiento le asigna un valor con SET, disponible para quien llamó al terminar en una variable pasada con OUTPUT."
       },
       {
-        "t": "Parámetro INOUT",
-        "d": "Parámetro que entra con un valor y el procedimiento puede modificarlo antes de terminar."
+        "t": "Variable (DECLARE @x)",
+        "d": "Espacio con nombre (empieza con @) que se declara con DECLARE para guardar un valor, por ejemplo el que devuelve un parámetro OUTPUT."
       },
       {
         "t": "RETURN",
@@ -639,14 +639,14 @@
     "unit_roman": "III",
     "unit_title": "Recuperación de Datos",
     "unit_folder": "Unidad 3 - Recuperación de Datos",
-    "intro": "Esta lección se enfoca en quedarse solo con los datos que interesan y presentarlos en el orden deseado: WHERE y sus operadores de comparación, la lógica AND/OR/NOT, ORDER BY, y las herramientas de filtrado más expresivas de SQL — LIKE, BETWEEN, IN, TOP/LIMIT, IS NULL y ANY/ALL. Todos los ejemplos usan la concesionaria AutoPrisma, y cada uno de los nueve temas cuenta con una actividad interactiva donde las consultas se escriben y se ejecutan de verdad, con resultados reales.",
+    "intro": "Esta lección se enfoca en quedarse solo con los datos que interesan y presentarlos en el orden deseado: WHERE y sus operadores de comparación, la lógica AND/OR/NOT, ORDER BY, y las herramientas de filtrado más expresivas de SQL — LIKE, BETWEEN, IN, TOP, IS NULL y ANY/ALL. Todos los ejemplos usan la concesionaria AutoPrisma, y cada uno de los nueve temas cuenta con una actividad interactiva donde las consultas se escriben y se ejecutan de verdad, con resultados reales.",
     "objectives": [
       "Filtrar filas con WHERE y los operadores de comparación (=, <>, <, >, <=, >=).",
       "Combinar condiciones con AND, OR y NOT, usando paréntesis para evitar ambigüedad.",
       "Ordenar resultados con ORDER BY, en una o varias columnas, ascendente o descendente.",
       "Buscar patrones de texto con LIKE y los comodines % y _.",
       "Filtrar por rangos con BETWEEN y por listas de valores con IN / NOT IN, incluyendo subconsultas.",
-      "Limitar el número de filas del resultado con TOP / LIMIT, típicamente junto con ORDER BY.",
+      "Limitar el número de filas del resultado con TOP, típicamente junto con ORDER BY.",
       "Filtrar por presencia o ausencia de valor con IS NULL / IS NOT NULL, y comparar contra subconsultas con ANY / ALL."
     ],
     "keywords": [
@@ -675,8 +675,8 @@
         "d": "Operador que compara una columna contra una lista de valores o una subconsulta."
       },
       {
-        "t": "TOP / LIMIT",
-        "d": "Cláusulas equivalentes (SQL Server / MySQL) que limitan el número de filas del resultado."
+        "t": "TOP",
+        "d": "Cláusula de SQL Server, escrita justo después de SELECT, que limita el número de filas del resultado."
       },
       {
         "t": "IS NULL / IS NOT NULL",
@@ -863,8 +863,8 @@
         "d": "Relación (normalmente por clave foránea) que impide eliminar un objeto mientras otro lo necesite."
       },
       {
-        "t": "Msg / ERROR NNNN",
-        "d": "Código numérico con el que un motor real (SQL Server: Msg; MySQL: ERROR) identifica cada tipo de error."
+        "t": "Msg NNNN",
+        "d": "Código numérico con el que SQL Server identifica cada tipo de error, junto con su nivel (Level) y estado (State)."
       }
     ]
   },

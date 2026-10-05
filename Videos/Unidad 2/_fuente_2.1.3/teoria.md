@@ -2,13 +2,13 @@
 
 Ninguna base de datos queda congelada el día que se crea. AutoPrisma puede necesitar, meses después, registrar el color del vehículo, ampliar el tamaño de un campo de texto o eliminar una columna que ya no se usa. Para modificar la estructura de una tabla que ya existe (sin perder los datos que contiene) se usa ALTER TABLE.
 
-## Agregar una columna: ADD COLUMN
+## Agregar una columna: ADD
 
 Para añadir una columna nueva a una tabla existente:
 
-ALTER TABLE vehiculosADD COLUMN color VARCHAR(30);
+ALTER TABLE vehiculosADD color VARCHAR(30);
 
-Las filas que ya existían en vehiculos reciben automáticamente NULL en la columna nueva (a menos que se especifique un valor por DEFAULT), porque el motor no puede adivinar el color de vehículos que ya estaban registrados.
+Observa que en SQL Server no se escribe la palabra COLUMN después de ADD (a diferencia de DROP COLUMN y ALTER COLUMN, donde sí es obligatoria). Las filas que ya existían en vehiculos reciben automáticamente NULL en la columna nueva (a menos que se especifique un valor por DEFAULT), porque el motor no puede adivinar el color de vehículos que ya estaban registrados.
 
 ## Eliminar una columna: DROP COLUMN
 
@@ -20,23 +20,9 @@ Esta operación borra la columna y todos sus valores de forma permanente en cada
 
 ## Modificar una columna existente
 
-Para cambiar el tipo de dato o las restricciones de una columna que ya existe, ANSI SQL usa ALTER COLUMN, aunque en la práctica cada motor tiene su propia variante de sintaxis:
+Para cambiar el tipo de dato o las restricciones de una columna que ya existe, SQL Server usa ALTER COLUMN (la palabra COLUMN es obligatoria):
 
-Motor
-
-Sintaxis típica para modificar una columna
-
-ANSI SQL / SQL Server
-
-`ALTER TABLE t ALTER COLUMN col nuevo_tipo;`
-
-MySQL
-
-`ALTER TABLE t MODIFY COLUMN col nuevo_tipo;`
-
-Oracle
-
-`ALTER TABLE t MODIFY col nuevo_tipo;`
+ALTER TABLE tablaALTER COLUMN columna NUEVO_TIPO;
 
 Por ejemplo, si vehiculos.modelo se definió como VARCHAR(30) y algunos modelos necesitan más espacio:
 
@@ -44,15 +30,11 @@ ALTER TABLE vehiculosALTER COLUMN modelo VARCHAR(60);
 
 ## Eliminar una restricción o clave externa ya existente
 
-ALTER TABLE no solo agrega, modifica o elimina columnas: también es la instrucción que se usa para quitar una restricción que ya está definida en la tabla — por ejemplo, una clave foránea (Lección 1.4/2.1.5) que ya no debe seguir aplicando. La sintaxis ANSI general es:
+ALTER TABLE no solo agrega, modifica o elimina columnas: también es la instrucción que se usa para quitar una restricción que ya está definida en la tabla — por ejemplo, una clave foránea (Lección 1.4/2.1.5) que ya no debe seguir aplicando. La sintaxis en SQL Server es:
 
 ALTER TABLE tablaDROP CONSTRAINT nombre_restriccion;
 
-Y en motores como MySQL, para el caso específico de una clave foránea, existe además la variante DROP FOREIGN KEY:
-
-ALTER TABLE vehiculosDROP FOREIGN KEY fk_vehiculos_sucursal;
-
-Para poder escribir cualquiera de las dos, la restricción necesita un nombre — de ahí la importancia de nombrar las restricciones explícitamente con la palabra clave CONSTRAINT al crearlas (tema 2.1.5), en vez de dejar que el motor les asigne un nombre automático difícil de adivinar después.
+Para poder escribirla, la restricción necesita un nombre — de ahí la importancia de nombrar las restricciones explícitamente con la palabra clave CONSTRAINT al crearlas (tema 2.1.5), en vez de dejar que el motor les asigne un nombre automático difícil de adivinar después.
 
 Ejemplo cotidiano
 
@@ -68,4 +50,4 @@ Haz un respaldo (Lección 1.6) antes de una modificación estructural importante
 
 Listo para la certificación
 
-Si el examen pide 'quitar una clave externa' o 'eliminar una restricción', la instrucción base sigue siendo ALTER TABLE — la variación es la cláusula que sigue (DROP CONSTRAINT / DROP FOREIGN KEY), no la instrucción con la que empieza. Palabras como DELETE FOREIGN KEY o ALTER FOREIGN KEY no son sintaxis válida en ningún motor.
+Si el examen pide 'quitar una clave externa' o 'eliminar una restricción', la instrucción base sigue siendo ALTER TABLE — la cláusula que sigue es DROP CONSTRAINT nombre, y la instrucción con la que empieza es siempre ALTER TABLE. Palabras como DELETE FOREIGN KEY o ALTER FOREIGN KEY no son sintaxis válida en SQL Server.

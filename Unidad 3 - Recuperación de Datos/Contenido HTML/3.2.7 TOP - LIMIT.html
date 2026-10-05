@@ -1,224 +1,27 @@
-<style>
-#p327 .p327-cards{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap;}
-#p327 .p327-card{flex:1 1 220px;min-width:200px;height:190px;perspective:1200px;cursor:pointer;}
-#p327 .p327-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;box-shadow:0 2px 8px rgba(18,58,92,0.15);border-radius:12px;}
-#p327 .p327-card.is-flipped .p327-card-inner{transform:rotateY(180deg);}
-#p327 .p327-card-front,#p327 .p327-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
-#p327 .p327-card-front{background:linear-gradient(160deg,#123a5c,#1a6fa3);color:#ffffff;}
-#p327 .p327-card-back{background:#eaf4fb;color:#1e2f3f;transform:rotateY(180deg);text-align:left;justify-content:flex-start;overflow:auto;}
-#p327 .p327-card:hover .p327-card-inner{box-shadow:0 6px 16px rgba(18,58,92,0.28);transform:translateY(-2px);}
-#p327 .p327-card.is-flipped:hover .p327-card-inner{transform:rotateY(180deg) translateY(-2px);}
-#p327 .p327-card-title{font-weight:700;font-size:16.5px;line-height:1.3;}
-#p327 .p327-card-hint{font-size:12px;margin-top:10px;opacity:0.85;}
-#p327 .p327-card-back p{margin:0 0 6px;font-size:13.5px;line-height:1.5;}
-#p327 .p327-card-back p:last-child{margin-bottom:0;}
-#p327 .p327-card-back strong{color:#123a5c;}
-</style>
-<div id="p327" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
-    <div
-        style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
-        <h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">3.2.7 TOP / LIMIT
-        </h2>
-        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">A veces no se quiere
-            el resultado completo, sino solo las primeras N filas — el vehículo más caro, los 3 clientes más recientes.
-            <strong style="color:#123a5c;font-weight:700;">TOP</strong> (sintaxis de SQL Server) y <strong
-                style="color:#123a5c;font-weight:700;">LIMIT</strong> (sintaxis de MySQL) hacen exactamente lo mismo:
-            cortar el resultado a un número fijo de filas. El examen de certificación evalúa T-SQL (SQL Server), así
-            que <strong style="color:#123a5c;font-weight:700;">TOP es la sintaxis que se practica y se evalúa en este
-            curso</strong>; LIMIT se explica para que la reconozcas si en el futuro trabajas con MySQL u otro motor,
-            pero no es la forma que debes escribir en un examen o en un entorno SQL Server real.</p>
-        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">TOP (SQL Server — la que usarás en este curso y en el examen)</h3>
-        <pre
-            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Los 2 vehículos más caros
+<div style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
+<div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
+<h2 style="margin:26px 0 10px;color:#123a5c;font-size:22px;font-weight:700;line-height:1.25;">3.2.7  TOP / LIMIT</h2>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">A veces no se quiere el resultado completo, sino solo las primeras N filas — el vehículo más caro, los 3 clientes más recientes. En SQL Server esto se hace con la cláusula <strong style="color:#123a5c;font-weight:700;">TOP</strong>, que corta el resultado a un número fijo de filas. El examen de certificación evalúa T-SQL (SQL Server), así que <strong style="color:#123a5c;font-weight:700;">TOP es la única sintaxis que se practica y se evalúa en este curso</strong>.</p>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">TOP: limitar el número de filas</h3>
+<pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Los 2 vehículos más caros
 SELECT TOP 2 marca, modelo, precio
 FROM vehiculos
 ORDER BY precio DESC;</code></pre>
-        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">TOP va
-            inmediatamente después de SELECT (y después de DISTINCT, si lo hay), antes de la lista de columnas. También
-            se acepta con paréntesis: <code
-                style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">SELECT TOP (2) ...</code>.
-        </p>
-        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">LIMIT (estilo MySQL — para reconocerla, no es la que se evalúa aquí)</h3>
-        <pre
-            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- Los 2 vehículos más caros (mismo resultado, otra sintaxis)
-SELECT marca, modelo, precio
-FROM vehiculos
-ORDER BY precio DESC
-LIMIT 2;</code></pre>
-        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">LIMIT va al final de
-            la consulta, después de ORDER BY (si lo hay). Verás esta forma en MySQL o PostgreSQL, pero en SQL Server
-            (y en el examen) se escribe con TOP.</p>
-        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">TOP / LIMIT combinado con WHERE</h3>
-        <pre
-            style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- El vehículo disponible más barato
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">TOP va inmediatamente después de SELECT (y después de DISTINCT, si lo hay), antes de la lista de columnas. También se acepta con paréntesis: <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">SELECT TOP (2) ...</code>.</p>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">TOP combinado con WHERE y ORDER BY</h3>
+<pre style="margin:12px 0;background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-family:Consolas,'Courier New',monospace;font-size:13.5px;line-height:1.55;"><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">-- El vehículo disponible más barato
 SELECT TOP 1 marca, modelo, precio
 FROM vehiculos
 WHERE disponible = 1
 ORDER BY precio ASC;</code></pre>
-        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">El orden de las
-            cláusulas siempre es el mismo: primero WHERE filtra, luego ORDER BY ordena lo que sobrevivió al filtro, y
-            TOP/LIMIT corta ese resultado ya filtrado y ordenado.</p>
-        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">El orden con ORDER BY es lo que le
-            da sentido</h3>
-        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Sin ORDER BY, 'las
-            primeras N filas' no tiene un significado confiable (como se vio en el tema 3.2.3, el orden sin ORDER BY no
-            está garantizado). Por eso TOP/LIMIT casi siempre se combinan con ORDER BY: primero se define el criterio de
-            orden, y luego se corta a las N filas que quedaron primero según ese criterio.</p>
-        <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;">
-            <tr>
-                <th
-                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
-                    <strong>Se quiere...</strong></th>
-                <th
-                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
-                    <strong>ORDER BY necesario</strong></th>
-            </tr>
-            <tr>
-                <td
-                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>Los 3 vehículos más caros</strong></td>
-                <td
-                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>ORDER BY precio DESC + TOP/LIMIT 3</strong></td>
-            </tr>
-            <tr>
-                <td
-                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>Las 5 ventas más antiguas</strong></td>
-                <td
-                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>ORDER BY fecha ASC + TOP/LIMIT 5</strong></td>
-            </tr>
-            <tr>
-                <td
-                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>El cliente cuyo nombre es primero alfabéticamente</strong></td>
-                <td
-                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>ORDER BY nombre ASC + TOP/LIMIT 1</strong></td>
-            </tr>
-        </table>
-        <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Un vistazo a otros motores</h3>
-        <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">El estándar ANSI SQL
-            no define una única sintaxis para esto, y cada motor eligió la suya. Aunque este curso trabaja con TOP y
-            LIMIT (las dos más comunes), vale la pena reconocer que existen otras variantes:</p>
-        <table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;">
-            <tr>
-                <th
-                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
-                    <strong>Motor</strong></th>
-                <th
-                    style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;">
-                    <strong>Sintaxis típica</strong></th>
-            </tr>
-            <tr>
-                <td
-                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>SQL Server</strong></td>
-                <td
-                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>SELECT TOP 5 ... FROM ...</strong></td>
-            </tr>
-            <tr>
-                <td
-                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>MySQL / PostgreSQL</strong></td>
-                <td
-                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>SELECT ... FROM ... LIMIT 5</strong></td>
-            </tr>
-            <tr>
-                <td
-                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>Oracle (moderno)</strong></td>
-                <td
-                    style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;">
-                    <strong>SELECT ... FROM ... FETCH FIRST 5 ROWS ONLY</strong></td>
-            </tr>
-        </table>
-<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: toca cada tarjeta</h3>
-<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
-<div class="p327-cards">
-<div class="p327-card" tabindex="0" role="button" aria-pressed="false">
-<div class="p327-card-inner">
-<div class="p327-card-front">
-<div class="p327-card-title">SQL Server</div>
-<div class="p327-card-hint">Toca para ver el detalle</div>
-</div>
-<div class="p327-card-back">
-<p><strong>Sintaxis típica:</strong> <code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">SELECT TOP 5 ... FROM ...</code></p>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">El orden de las cláusulas siempre es el mismo: primero WHERE filtra, luego ORDER BY ordena lo que sobrevivió al filtro, y TOP corta ese resultado ya filtrado y ordenado.</p>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">El orden con ORDER BY es lo que le da sentido</h3>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Sin ORDER BY, 'las primeras N filas' no tiene un significado confiable (como se vio en el tema 3.2.3, el orden sin ORDER BY no está garantizado). Por eso TOP casi siempre se combina con ORDER BY: primero se define el criterio de orden, y luego se corta a las N filas que quedaron primero según ese criterio.</p>
+<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Se quiere...</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>ORDER BY necesario</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Los 3 vehículos más caros</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">SELECT TOP 3 ...</code> + <code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">ORDER BY precio DESC</code></strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Las 5 ventas más antiguas</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">SELECT TOP 5 ...</code> + <code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">ORDER BY fecha ASC</code></strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>El cliente cuyo nombre es primero alfabéticamente</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong><code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">SELECT TOP 1 ...</code> + <code style="font-family:inherit;background:none;border:none;padding:0;color:inherit;">ORDER BY nombre ASC</code></strong></td></tr></table>
+<h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Una nota sobre otros motores</h3>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">El estándar ANSI SQL no define una única sintaxis para limitar filas, y cada motor eligió la suya. Este curso practica únicamente T-SQL, por eso solo se escribe <strong style="color:#123a5c;font-weight:700;">TOP</strong>. Si en algún otro material ves la palabra LIMIT al final de una consulta, es la misma idea en otro motor: en SQL Server esa forma no es válida.</p>
+<div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Ejemplo cotidiano</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Es como pedir 'el top 3 de la tabla de posiciones': primero hace falta un criterio de orden (más puntos primero), y después sí tiene sentido hablar de 'los primeros 3'. Sin el orden, 'los primeros 3' sería arbitrario.</p></div>
+<div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Error común</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Escribir la limitación al final de la consulta (como LIMIT 5) en lugar de al inicio. En SQL Server TOP va inmediatamente después de SELECT: <code style="font-family:Consolas,'Courier New',monospace;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;color:#1a6fa3;font-size:0.92em;">SELECT TOP 5 marca FROM vehiculos ORDER BY precio DESC;</code>. Otra forma de equivocarse es olvidar ORDER BY: sin él, 'las primeras N filas' no tiene un significado confiable.</p></div>
+<div style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;"><p style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">Listo para la certificación</p><p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo oficial ITS 3.2 lista textualmente 'TOP (LIMIT)': TOP es la palabra clave que usa T-SQL/SQL Server, el motor del examen, y LIMIT aparece entre paréntesis como la variante de otros motores. Practica escribiendo TOP; si ves LIMIT en una pregunta, es la misma idea en otro motor y no es la sintaxis correcta en SQL Server.</p></div>
 </div>
 </div>
-</div>
-<div class="p327-card" tabindex="0" role="button" aria-pressed="false">
-<div class="p327-card-inner">
-<div class="p327-card-front">
-<div class="p327-card-title">MySQL / PostgreSQL</div>
-<div class="p327-card-hint">Toca para ver el detalle</div>
-</div>
-<div class="p327-card-back">
-<p><strong>Sintaxis típica:</strong> <code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">SELECT ... FROM ... LIMIT 5</code></p>
-</div>
-</div>
-</div>
-<div class="p327-card" tabindex="0" role="button" aria-pressed="false">
-<div class="p327-card-inner">
-<div class="p327-card-front">
-<div class="p327-card-title">Oracle (moderno)</div>
-<div class="p327-card-hint">Toca para ver el detalle</div>
-</div>
-<div class="p327-card-back">
-<p><strong>Sintaxis típica:</strong> <code style="font-family:Consolas,'Courier New',monospace;background:#dcecf6;border:1px solid #bfe0f0;border-radius:4px;padding:1px 4px;color:#123a5c;font-size:0.92em;">SELECT ... FROM ... FETCH FIRST 5 ROWS ONLY</code></p>
-</div>
-</div>
-</div>
-</div>
-
-        <div
-            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
-            <p
-                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
-                Ejemplo cotidiano</p>
-            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Es como pedir 'el top 3 de la tabla de
-                posiciones': primero hace falta un criterio de orden (más puntos primero), y después sí tiene sentido
-                hablar de 'los primeros 3'. Sin el orden, 'los primeros 3' sería arbitrario.</p>
-        </div>
-        <div
-            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
-            <p
-                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
-                Error común</p>
-            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Mezclar TOP y LIMIT en la misma
-                consulta. Son dos formas de escribir lo mismo — se usa una o la otra, nunca las dos juntas en la misma
-                sentencia.</p>
-        </div>
-        <div
-            style="margin:14px 0;border-left:4px solid #1a6fa3;background:#eaf4fb;border-radius:8px;padding:12px 16px;">
-            <p
-                style="margin:0 0 4px;color:#1a6fa3;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:0.4px;">
-                Listo para la certificación</p>
-            <p style="margin:0;color:#1e2f3f;font-size:14.5px;line-height:1.6;">El objetivo oficial ITS 3.2 lista
-                textualmente 'TOP (LIMIT)': TOP es la palabra clave principal (la que usa T-SQL/SQL Server, el motor
-                del examen) y LIMIT aparece entre paréntesis como la variante de otros motores. Practica escribiendo
-                TOP; si ves LIMIT en una pregunta, es para que reconozcas que es la misma idea en MySQL.</p>
-        </div>
-    </div>
-</div><script>
-(function(){
-  var root = document.getElementById('p327');
-  if(!root) return;
-  var cards = root.querySelectorAll('.p327-card');
-  for (var i=0;i<cards.length;i++){
-    (function(card){
-      function toggle(){
-        var flipped = card.classList.toggle('is-flipped');
-        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
-      }
-      card.addEventListener('click', toggle);
-      card.addEventListener('keydown', function(e){
-        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
-      });
-    })(cards[i]);
-  }
-})();
-</script>

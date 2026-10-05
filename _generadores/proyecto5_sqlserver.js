@@ -88,26 +88,25 @@ b.push(el.table(
 ));
 b.push(el.p("El patrón es el mismo que se practicó en la Unidad 5: identificar primero si el motor logró entender la sentencia (sintaxis, `Level 15`) o la entendió pero no pudo aplicarla (runtime, `Level 16`), y después qué tabla/columna/restricción señala el mensaje."));
 b.push(el.h2("A.4 Respaldar"));
-b.push(el.p("A diferencia de `mysqldump` (un comando de terminal aparte), en SQL Server el respaldo es una sentencia T-SQL más, que se ejecuta dentro de SSMS:"));
+b.push(el.p("En SQL Server el respaldo es una sentencia T-SQL más, que se ejecuta dentro de SSMS:"));
 b.push(el.code([
   "BACKUP DATABASE biblioteca_horizonte",
   "TO DISK = 'C:\\respaldo_horizonte.bak';",
 ]));
-b.push(el.h2("A.5 Diferencias de SQL Server frente a MySQL usadas en este proyecto"));
+b.push(el.h2("A.5 Notas de sintaxis de T-SQL usadas en este proyecto"));
 b.push(el.table(
-  ["En MySQL", "En SQL Server", "Para qué"],
+  ["Qué quieres hacer", "Sintaxis en SQL Server", "Detalle"],
   [
-    ["`AUTO_INCREMENT`", "`IDENTITY(1,1)`", "Clave primaria sustituta autogenerada (1, 2, 3…)."],
-    ["`ENGINE=InnoDB`", "(no existe / no hace falta)", "En SQL Server las claves foráneas siempre se hacen cumplir; no se elige motor de almacenamiento por tabla."],
-    ["`BOOLEAN`", "`BIT`", "Valor 0/1 (falso/verdadero); T-SQL no tiene palabras clave TRUE/FALSE."],
-    ["`VARCHAR(n)`", "`NVARCHAR(n)`, literales con prefijo `N'...'`", "Texto Unicode (acentos, ñ) garantizado."],
-    ["`CREATE DATABASE IF NOT EXISTS`", "`IF NOT EXISTS (SELECT * FROM sys.databases WHERE name = '...') CREATE DATABASE ...`", "Crear la base solo si no existe ya."],
-    ["`ALTER TABLE ... ADD COLUMN`", "`ALTER TABLE ... ADD`", "T-SQL no usa la palabra COLUMN en ADD."],
-    ["`mysqldump` (terminal)", "`BACKUP DATABASE` (sentencia T-SQL)", "Generar un respaldo."],
+    ["Clave primaria autogenerada", "`IDENTITY(1,1)`", "Genera 1, 2, 3… automáticamente al insertar."],
+    ["Guardar un valor verdadero/falso", "`BIT`", "Valores 1 y 0; T-SQL no tiene palabras clave TRUE/FALSE."],
+    ["Guardar texto con acentos y ñ", "`NVARCHAR(n)` y literales `N'...'`", "Texto Unicode garantizado."],
+    ["Crear la base solo si no existe", "`IF NOT EXISTS (SELECT * FROM sys.databases WHERE name = 'nombre') CREATE DATABASE nombre;`", "Evita el error de que la base ya exista."],
+    ["Agregar una columna a una tabla", "`ALTER TABLE ... ADD`", "T-SQL no usa la palabra COLUMN en ADD."],
+    ["Generar un respaldo", "`BACKUP DATABASE`", "Sentencia T-SQL; se restaura con `RESTORE DATABASE`."],
   ],
   { widths: [3200, 3200, 2960] }
 ));
-b.push(el.p("El resto — `SELECT`, `JOIN`, `WHERE`, `GROUP BY`, `ORDER BY`, `INSERT`, `UPDATE`, `DELETE`, `CREATE`/`ALTER`/`DROP TABLE` — es prácticamente idéntico a lo que ya conoces del curso."));
+b.push(el.p("El resto — `SELECT`, `JOIN`, `WHERE`, `GROUP BY`, `ORDER BY`, `INSERT`, `UPDATE`, `DELETE`, `CREATE`/`ALTER`/`DROP TABLE` — es lo que ya practicaste en el curso."));
 
 pack({
   title: "Proyecto Unidad 5 — Biblioteca Municipal Horizonte (SQL Server Express)",

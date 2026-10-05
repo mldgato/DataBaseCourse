@@ -1,0 +1,136 @@
+      <!-- ESCENA 1 · Gancho -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 5.1.1 · Errores de sintaxis en DDL</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Leer el <em>error</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px">
+              <div class="nb" id="a1" style="width:560px;height:180px"><div class="k">una sentencia</div><div class="v serif" style="font-size:42px">que falla</div></div>
+              <div class="nb" id="a2" style="width:560px;height:180px;border-color:#4fb3ea"><div class="k">el mensaje</div><div class="v serif" style="font-size:42px">que produce</div></div>
+            </div>
+            <span class="chip fill" id="a3" style="font-size:38px">decidir qué está mal y cómo corregirlo</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 2 · Qué es -->
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Error de <em>sintaxis</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="b1" style="width:1400px"><div class="k">ocurre antes de ejecutar</div><div class="ti serif" style="font-size:46px">El motor no entiende el texto</div></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="b2" style="font-size:34px">falta una palabra clave</span><span class="chip" id="b3" style="font-size:34px">sobra o falta un símbolo</span><span class="chip" id="b4" style="font-size:34px">orden equivocado</span></div>
+            <span class="chip fill" id="b5" style="font-size:38px">no toca ni una sola fila</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 3 · Coma faltante -->
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Falta una <em>coma</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code3" style="width:1500px;font-size:34px">
+              <span class="ln2" id="c1"><b>CREATE TABLE</b> promociones (</span>
+              <span class="ln2 hl" id="c2">  id_promocion <b>INT PRIMARY KEY</b>   <i>-- aquí falta la coma</i></span>
+              <span class="ln2" id="c3">  descripcion <b>VARCHAR</b>(80) <b>NOT NULL</b>,</span>
+              <span class="ln2" id="c4">  descuento_pct <b>DECIMAL</b>(5,2)</span>
+              <span class="ln2" id="c5">);</span>
+            </div>
+            <span class="chip fill" id="c6" style="font-size:36px">el error de sintaxis más frecuente en CREATE TABLE</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 4 · Palabra clave -->
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Palabra <em>clave</em> mal escrita</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code4" style="width:1500px;font-size:34px">
+              <span class="ln2 hl" id="d1"><b>ALTER</b> TABLA vehiculos <b>ADD</b> garantia_meses <b>INT</b>;</span>
+              <span class="ln2" id="d2"><b>ALTER TABLE</b> vehiculos <b>ADD</b> garantia_meses <b>INT</b>;</span>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="d3" style="font-size:36px">TABLA no es TABLE</span><span class="chip fill" id="d4" style="font-size:36px">el orden también es fijo</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 5 · Paréntesis -->
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Paréntesis sin <em>cerrar</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code5" style="width:1500px;font-size:34px">
+              <span class="ln2" id="e1"><b>CREATE TABLE</b> promociones (</span>
+              <span class="ln2" id="e2">  id_promocion <b>INT PRIMARY KEY</b>,</span>
+              <span class="ln2 hl" id="e3">  descripcion <b>VARCHAR</b>(80) <b>NOT NULL</b>;   <i>-- falta )</i></span>
+            </div>
+            <span class="chip fill" id="e4" style="font-size:36px">el ; llega antes del paréntesis de cierre</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 6 · Tipo mal formado -->
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Tipo de dato <em>mal formado</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code6" style="width:1500px;font-size:36px">
+              <span class="ln2 hl" id="f1">descuento_pct <b>DECIMAL</b>(5,);</span>
+              <span class="ln2" id="f2">descuento_pct <b>DECIMAL</b>(5,2);</span>
+            </div>
+            <span class="chip fill" id="f3" style="font-size:36px">los tipos con parámetros exigen números válidos</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 7 · En SQL Server -->
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Así se ve en <em>SQL Server</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1560px">
+              <div class="tr th" style="grid-template-columns:860px 700px"><span>situación</span><span>mensaje</span></div>
+              <div class="tr" id="g1" style="grid-template-columns:860px 700px;font-size:30px"><span>coma faltante o símbolo fuera de lugar</span><span class="yes">Msg 102</span></div>
+              <div class="tr" id="g2" style="grid-template-columns:860px 700px;font-size:30px"><span>palabra clave no reconocida</span><span class="yes">Msg 156</span></div>
+              <div class="tr" id="g3" style="grid-template-columns:860px 700px;font-size:30px"><span>paréntesis sin cerrar</span><span class="yes">Msg 102</span></div>
+            </div>
+            <span class="chip fill" id="g4" style="font-size:36px">reconoce el patrón, no memorices el texto</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 8 · Error común -->
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h" style="font-size:104px">Cuidado con <em>dónde</em> mirar</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="h1" style="width:1400px"><div class="k">error común</div><div class="ti serif" style="font-size:46px">Buscar solo donde señala el mensaje</div><div class="de" id="h1d">el motor dice dónde se dio cuenta, no dónde está el error</div></div>
+            <span class="chip fill" id="h2" style="font-size:38px">suele estar un poco antes</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 9 · Tres preguntas -->
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">Tres <em>preguntas</em>, en orden</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="i1"><b>1</b><span>¿Faltan comas?</span></div>
+            <div class="stp" id="i2"><b>2</b><span>¿Están bien escritas las palabras clave?</span></div>
+            <div class="stp" id="i3"><b>3</b><span>¿Cada paréntesis abierto tiene su cierre?</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 10 · Resumen -->
+      <section class="scene" id="s10"><div class="pad">
+        <div><div class="h1" id="s10-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="j1" style="font-size:40px">el error de sintaxis impide que se ejecute</span>
+            <span class="chip fill" id="j2" style="font-size:38px">siguiente: errores en tiempo de ejecución</span>
+          </div>
+        </div>
+      </div></section>

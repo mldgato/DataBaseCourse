@@ -63,7 +63,7 @@ b.push(el.code([
   "WHERE fecha >= '2025-03-01';",
 ]));
 b.push(el.h2("<> frente a !="));
-b.push(el.p("Algunos motores (entre ellos SQL Server y MySQL) también aceptan `!=` como sinónimo de `<>` para 'distinto de'. **`<>` es la forma del estándar ANSI SQL** y funciona en todos los motores, así que este curso la usa de manera consistente; `!=` es una extensión conveniente pero no universal."));
+b.push(el.p("SQL Server también acepta `!=` como sinónimo de `<>` para 'distinto de'. **`<>` es la forma del estándar ANSI SQL** y funciona en todos los motores, así que este curso la usa de manera consistente; `!=` es una extensión conveniente pero no universal."));
 b.push(el.callout("Error común", "Usar `=` para comparar con NULL, por ejemplo `WHERE email = NULL`. Esa condición nunca es verdadera para ninguna fila, aunque la columna sí tenga valores NULL — el motivo se explica a fondo en el tema 3.2.8 (IS NULL)."));
 b.push(el.callout("Buena práctica", "Cuando el valor de comparación es texto, va siempre entre comillas simples (`'Toyota'`); los números van sin comillas (`150000`). Mezclar esto es una de las causas más comunes de errores de sintaxis en WHERE."));
 b.push(el.p("Toda la Lección 3.2 gira, en el fondo, alrededor de una misma idea: WHERE recibe una condición y decide, fila por fila, si se queda o se va. Lo que cambia de un tema a otro es qué tan expresiva es esa condición — desde una comparación simple hasta un patrón de texto, un rango, una lista o una subconsulta completa."));
@@ -205,7 +205,7 @@ b.push(el.code([
   "SELECT marca, modelo FROM vehiculos",
   "ORDER BY anio DESC;",
 ]));
-b.push(el.callout("Listo para la certificación", "ORDER BY se combina naturalmente con TOP/LIMIT (tema 3.2.7): para pedir 'los 3 vehículos más caros', primero se ordena por precio DESC y luego se limita a las primeras 3 filas."));
+b.push(el.callout("Listo para la certificación", "ORDER BY se combina naturalmente con TOP (tema 3.2.7): para pedir 'los 3 vehículos más caros', primero se ordena por precio DESC y luego se limita a las primeras 3 filas."));
 b.push(el.h2("Ordenar por una columna calculada o un alias"));
 b.push(el.p("ORDER BY también puede referirse al **alias** de una columna calculada (Lección 3.1), en vez de repetir toda la expresión:"));
 b.push(el.code([
@@ -372,8 +372,8 @@ b.push(el.callout("Listo para la certificación", "IN y NOT IN aparecen explíci
 
 /* ===== 3.2.7 ===== */
 b.push(el.h1("3.2.7  TOP / LIMIT"));
-b.push(el.p("A veces no se quiere el resultado completo, sino solo las primeras N filas — el vehículo más caro, los 3 clientes más recientes. **TOP** (sintaxis de SQL Server) y **LIMIT** (sintaxis de MySQL) hacen exactamente lo mismo: cortar el resultado a un número fijo de filas. El examen de certificación evalúa T-SQL (SQL Server), así que **TOP es la sintaxis que se practica y se evalúa en este curso**; LIMIT se explica para que la reconozcas si en el futuro trabajas con MySQL u otro motor, pero no es la forma que debes escribir en un examen o en un entorno SQL Server real."));
-b.push(el.h2("TOP (SQL Server — la que usarás en este curso y en el examen)"));
+b.push(el.p("A veces no se quiere el resultado completo, sino solo las primeras N filas — el vehículo más caro, los 3 clientes más recientes. En SQL Server esto se hace con la cláusula **TOP**, que corta el resultado a un número fijo de filas. El examen de certificación evalúa T-SQL (SQL Server), así que **TOP es la única sintaxis que se practica y se evalúa en este curso**."));
+b.push(el.h2("TOP: limitar el número de filas"));
 b.push(el.code([
   "-- Los 2 vehículos más caros",
   "SELECT TOP 2 marca, modelo, precio",
@@ -381,16 +381,7 @@ b.push(el.code([
   "ORDER BY precio DESC;",
 ]));
 b.push(el.p("TOP va inmediatamente después de SELECT (y después de DISTINCT, si lo hay), antes de la lista de columnas. También se acepta con paréntesis: `SELECT TOP (2) ...`."));
-b.push(el.h2("LIMIT (estilo MySQL — para reconocerla, no es la que se evalúa aquí)"));
-b.push(el.code([
-  "-- Los 2 vehículos más caros (mismo resultado, otra sintaxis)",
-  "SELECT marca, modelo, precio",
-  "FROM vehiculos",
-  "ORDER BY precio DESC",
-  "LIMIT 2;",
-]));
-b.push(el.p("LIMIT va al final de la consulta, después de ORDER BY (si lo hay). Verás esta forma en MySQL o PostgreSQL, pero en SQL Server (y en el examen) se escribe con TOP."));
-b.push(el.h2("TOP / LIMIT combinado con WHERE"));
+b.push(el.h2("TOP combinado con WHERE y ORDER BY"));
 b.push(el.code([
   "-- El vehículo disponible más barato",
   "SELECT TOP 1 marca, modelo, precio",
@@ -398,30 +389,22 @@ b.push(el.code([
   "WHERE disponible = 1",
   "ORDER BY precio ASC;",
 ]));
-b.push(el.p("El orden de las cláusulas siempre es el mismo: primero WHERE filtra, luego ORDER BY ordena lo que sobrevivió al filtro, y TOP/LIMIT corta ese resultado ya filtrado y ordenado."));
+b.push(el.p("El orden de las cláusulas siempre es el mismo: primero WHERE filtra, luego ORDER BY ordena lo que sobrevivió al filtro, y TOP corta ese resultado ya filtrado y ordenado."));
 b.push(el.h2("El orden con ORDER BY es lo que le da sentido"));
-b.push(el.p("Sin ORDER BY, 'las primeras N filas' no tiene un significado confiable (como se vio en el tema 3.2.3, el orden sin ORDER BY no está garantizado). Por eso TOP/LIMIT casi siempre se combinan con ORDER BY: primero se define el criterio de orden, y luego se corta a las N filas que quedaron primero según ese criterio."));
+b.push(el.p("Sin ORDER BY, 'las primeras N filas' no tiene un significado confiable (como se vio en el tema 3.2.3, el orden sin ORDER BY no está garantizado). Por eso TOP casi siempre se combina con ORDER BY: primero se define el criterio de orden, y luego se corta a las N filas que quedaron primero según ese criterio."));
 b.push(el.table(
   ["Se quiere...", "ORDER BY necesario"],
   [
-    ["Los 3 vehículos más caros", "`ORDER BY precio DESC` + TOP/LIMIT 3"],
-    ["Las 5 ventas más antiguas", "`ORDER BY fecha ASC` + TOP/LIMIT 5"],
-    ["El cliente cuyo nombre es primero alfabéticamente", "`ORDER BY nombre ASC` + TOP/LIMIT 1"],
+    ["Los 3 vehículos más caros", "`SELECT TOP 3 ...` + `ORDER BY precio DESC`"],
+    ["Las 5 ventas más antiguas", "`SELECT TOP 5 ...` + `ORDER BY fecha ASC`"],
+    ["El cliente cuyo nombre es primero alfabéticamente", "`SELECT TOP 1 ...` + `ORDER BY nombre ASC`"],
   ]
 ));
-b.push(el.h2("Un vistazo a otros motores"));
-b.push(el.p("El estándar ANSI SQL no define una única sintaxis para esto, y cada motor eligió la suya. Aunque este curso trabaja con TOP y LIMIT (las dos más comunes), vale la pena reconocer que existen otras variantes:"));
-b.push(el.table(
-  ["Motor", "Sintaxis típica"],
-  [
-    ["SQL Server", "`SELECT TOP 5 ... FROM ...`"],
-    ["MySQL / PostgreSQL", "`SELECT ... FROM ... LIMIT 5`"],
-    ["Oracle (moderno)", "`SELECT ... FROM ... FETCH FIRST 5 ROWS ONLY`"],
-  ]
-));
+b.push(el.h2("Una nota sobre otros motores"));
+b.push(el.p("El estándar ANSI SQL no define una única sintaxis para limitar filas, y cada motor eligió la suya. Este curso practica únicamente T-SQL, por eso solo se escribe **TOP**. Si en algún otro material ves la palabra LIMIT al final de una consulta, es la misma idea en otro motor: en SQL Server esa forma no es válida."));
 b.push(el.callout("Ejemplo cotidiano", "Es como pedir 'el top 3 de la tabla de posiciones': primero hace falta un criterio de orden (más puntos primero), y después sí tiene sentido hablar de 'los primeros 3'. Sin el orden, 'los primeros 3' sería arbitrario."));
-b.push(el.callout("Error común", "Mezclar TOP y LIMIT en la misma consulta. Son dos formas de escribir lo mismo — se usa una o la otra, nunca las dos juntas en la misma sentencia."));
-b.push(el.callout("Listo para la certificación", "El objetivo oficial ITS 3.2 lista textualmente 'TOP (LIMIT)': TOP es la palabra clave principal (la que usa T-SQL/SQL Server, el motor del examen) y LIMIT aparece entre paréntesis como la variante de otros motores. Practica escribiendo TOP; si ves LIMIT en una pregunta, es para que reconozcas que es la misma idea en MySQL."));
+b.push(el.callout("Error común", "Escribir la limitación al final de la consulta (como LIMIT 5) en lugar de al inicio. En SQL Server TOP va inmediatamente después de SELECT: `SELECT TOP 5 marca FROM vehiculos ORDER BY precio DESC;`. Otra forma de equivocarse es olvidar ORDER BY: sin él, 'las primeras N filas' no tiene un significado confiable."));
+b.push(el.callout("Listo para la certificación", "El objetivo oficial ITS 3.2 lista textualmente 'TOP (LIMIT)': TOP es la palabra clave que usa T-SQL/SQL Server, el motor del examen, y LIMIT aparece entre paréntesis como la variante de otros motores. Practica escribiendo TOP; si ves LIMIT en una pregunta, es la misma idea en otro motor y no es la sintaxis correcta en SQL Server."));
 
 /* ===== 3.2.8 ===== */
 b.push(el.h1("3.2.8  NULL / NOT NULL en filtros (IS NULL)"));
@@ -536,7 +519,7 @@ b.push(el.li("ORDER BY define el orden del resultado (ASC por defecto, DESC expl
 b.push(el.li("LIKE busca patrones de texto con los comodines % (cualquier cantidad de caracteres) y _ (exactamente uno)."));
 b.push(el.li("BETWEEN filtra por un rango, incluyendo ambos límites; equivale a dos comparaciones unidas por AND."));
 b.push(el.li("IN compara contra una lista de valores (literal o de una subconsulta); NOT IN invierte la comparación."));
-b.push(el.li("TOP (SQL Server) y LIMIT (MySQL) cortan el resultado a un número fijo de filas; casi siempre se usan junto con ORDER BY."));
+b.push(el.li("TOP (SQL Server) corta el resultado a un número fijo de filas; va justo después de SELECT y casi siempre se usa junto con ORDER BY."));
 b.push(el.li("IS NULL / IS NOT NULL son la única forma correcta de filtrar por ausencia o presencia de valor — `= NULL` nunca funciona."));
 b.push(el.li("ANY exige cumplir la comparación contra al menos un valor de la subconsulta (el caso más fácil); ALL exige cumplirla contra todos (el caso más exigente)."));
 
@@ -545,14 +528,14 @@ build({
   title: "Lección 3.2 — Ordenar y filtrar datos",
   objective: "Objetivo ITS 3.2 · Construir y analizar consultas que ordenan y filtran datos",
   runningHead: "Unidad 3 · Lección 3.2 — Ordenar y filtrar datos",
-  intro: "Esta lección se enfoca en quedarse solo con los datos que interesan y presentarlos en el orden deseado: WHERE y sus operadores de comparación, la lógica AND/OR/NOT, ORDER BY, y las herramientas de filtrado más expresivas de SQL — LIKE, BETWEEN, IN, TOP/LIMIT, IS NULL y ANY/ALL. Todos los ejemplos usan la concesionaria AutoPrisma, y cada uno de los nueve temas cuenta con una actividad interactiva donde las consultas se escriben y se ejecutan de verdad, con resultados reales.",
+  intro: "Esta lección se enfoca en quedarse solo con los datos que interesan y presentarlos en el orden deseado: WHERE y sus operadores de comparación, la lógica AND/OR/NOT, ORDER BY, y las herramientas de filtrado más expresivas de SQL — LIKE, BETWEEN, IN, TOP, IS NULL y ANY/ALL. Todos los ejemplos usan la concesionaria AutoPrisma, y cada uno de los nueve temas cuenta con una actividad interactiva donde las consultas se escriben y se ejecutan de verdad, con resultados reales.",
   objectives: [
     "Filtrar filas con WHERE y los operadores de comparación (=, <>, <, >, <=, >=).",
     "Combinar condiciones con AND, OR y NOT, usando paréntesis para evitar ambigüedad.",
     "Ordenar resultados con ORDER BY, en una o varias columnas, ascendente o descendente.",
     "Buscar patrones de texto con LIKE y los comodines % y _.",
     "Filtrar por rangos con BETWEEN y por listas de valores con IN / NOT IN, incluyendo subconsultas.",
-    "Limitar el número de filas del resultado con TOP / LIMIT, típicamente junto con ORDER BY.",
+    "Limitar el número de filas del resultado con TOP, típicamente junto con ORDER BY.",
     "Filtrar por presencia o ausencia de valor con IS NULL / IS NOT NULL, y comparar contra subconsultas con ANY / ALL.",
   ],
   keywords: [
@@ -562,7 +545,7 @@ build({
     { t: "LIKE", d: "Operador de comparación por patrón de texto, con los comodines % y _." },
     { t: "BETWEEN", d: "Operador que filtra por un rango de valores, incluyendo ambos límites." },
     { t: "IN / NOT IN", d: "Operador que compara una columna contra una lista de valores o una subconsulta." },
-    { t: "TOP / LIMIT", d: "Cláusulas equivalentes (SQL Server / MySQL) que limitan el número de filas del resultado." },
+    { t: "TOP", d: "Cláusula de SQL Server, escrita justo después de SELECT, que limita el número de filas del resultado." },
     { t: "IS NULL / IS NOT NULL", d: "Única forma correcta de filtrar por ausencia o presencia de valor NULL." },
     { t: "ANY / ALL", d: "Comparan una expresión contra los valores de una subconsulta: con al menos uno (ANY) o con todos (ALL)." },
   ],

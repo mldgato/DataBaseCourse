@@ -1,0 +1,94 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.1.3 · Concatenación</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Unir <em>textos</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="a1" style="width:560px;height:180px"><div class="k">operador</div><div class="v serif" style="font-size:42px">+</div></div><div class="nb" id="a2" style="width:560px;height:180px;border-color:#4fb3ea"><div class="k">función</div><div class="v serif" style="font-size:42px">CONCAT()</div></div></div>
+            <span class="chip fill" id="a3" style="font-size:38px">la diferencia clave está en NULL</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Con el operador <em>+</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code2" style="width:1500px;font-size:34px">
+              <span class="ln2" id="b1"><b>SELECT</b> nombre + ' - ' + ciudad</span>
+              <span class="ln2" id="b2">       <b>AS</b> cliente_y_ciudad</span>
+              <span class="ln2" id="b3"><b>FROM</b> clientes;</span>
+            </div>
+            <span class="chip" id="b4" style="font-size:34px">'Luis Toc' + ' - ' + 'Guatemala'</span>
+            <span class="chip fill" id="b5" style="font-size:40px">Luis Toc - Guatemala</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Con <em>CONCAT()</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="c1" style="font-size:34px">dos o más argumentos, sin escribir +</span>
+            <div class="code" id="code3" style="width:1500px;font-size:34px">
+              <span class="ln2" id="c2"><b>SELECT CONCAT</b>(nombre, ' - ', ciudad)</span>
+              <span class="ln2" id="c3">       <b>AS</b> cliente_y_ciudad</span>
+              <span class="ln2" id="c4"><b>FROM</b> clientes;</span>
+            </div>
+            <span class="chip fill" id="c5" style="font-size:38px">el mismo resultado</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">La clave: <em>NULL</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code4" style="width:1750px;font-size:30px">
+              <span class="ln2" id="d1"><b>SELECT</b> nombre + ' &lt;' + email + '&gt;' <b>AS</b> contacto</span>
+              <span class="ln2" id="d2"><b>SELECT CONCAT</b>(nombre, ' &lt;', email, '&gt;') <b>AS</b> contacto</span>
+            </div>
+            <div class="row" style="gap:50px"><div class="nb" id="d3" style="width:620px;height:190px"><div class="k">con +</div><div class="v serif" style="font-size:42px">NULL contagia todo</div></div><div class="nb" id="d4" style="width:620px;height:190px;border-color:#4fb3ea"><div class="k">con CONCAT</div><div class="v serif" style="font-size:42px">NULL es cadena vacía</div></div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Las <em>diferencias</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1732px">
+              <div class="tr th" style="grid-template-columns:440px 640px 640px"><span></span><span>operador +</span><span>CONCAT()</span></div>
+              <div class="tr" id="e1" style="grid-template-columns:440px 640px 640px;font-size:30px"><span>valores</span><span>dos a la vez (se encadena)</span><span>dos o más en una llamada</span></div>
+              <div class="tr" id="e2" style="grid-template-columns:440px 640px 640px;font-size:30px"><span>si hay NULL</span><span class="no">todo el resultado: NULL</span><span class="yes">ese valor: cadena vacía</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Un caso de <em>AutoPrisma</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="f1" style="width:660px;height:200px"><div class="k">con +</div><div class="v serif" style="font-size:42px">el cliente sin correo desaparece</div></div><div class="nb" id="f2" style="width:660px;height:200px;border-color:#4fb3ea"><div class="k">con CONCAT</div><div class="v serif" style="font-size:42px">nadie se pierde</div></div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Buena <em>práctica</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1500px"><div class="k">buena práctica</div><div class="ti serif" style="font-size:44px">Con columnas que admiten NULL, usa CONCAT</div><div class="de" id="g1d">no arrastra el NULL a todo el resultado</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="h1" style="font-size:38px">+ contagia el NULL</span><span class="chip" id="h2" style="font-size:38px">CONCAT: NULL es vacío</span></div>
+            <span class="chip fill" id="h3" style="font-size:38px">siguiente: DISTINCT</span>
+          </div>
+        </div>
+      </div></section>

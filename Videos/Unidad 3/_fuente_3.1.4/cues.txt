@@ -1,0 +1,35 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.12-   8.06  Cuando seleccionas solo algunas columnas de una tabla con muchas filas, es común que varias filas terminen con el mismo valor en esas columnas.
+   8.24-  10.90  Por ejemplo, varios vehículos de la misma marca.
+  11.22-  14.28  DISTINCT elimina esas repeticiones del resultado.
+  14.76-  15.92  La sintaxis es:
+  16.26-  19.74  SELECT DISTINCT marca FROM vehículos.
+  20.04-  26.24  Sin DISTINCT, esta consulta devolvería una fila por cada vehículo, ocho filas con marcas repetidas.
+  26.44-  31.20  Con DISTINCT devuelve una sola fila por cada marca diferente que exista en la tabla.
+  31.66-  33.00  Ahora, un punto clave:
+  33.34-  36.76  DISTINCT considera todas las columnas seleccionadas juntas.
+  36.94-  44.46  Cuando seleccionas varias columnas, no elimina duplicados columna por columna, elimina las filas donde la combinación completa se repite.
+  44.66-  50.14  Por ejemplo, SELECT DISTINCT marca, id de sucursal FROM vehículos.
+  50.44-  53.92  Deja una fila por cada combinación distinta de marca y sucursal.
+  54.22-  61.84  Si Toyota aparece en dos sucursales distintas, esas dos combinaciones se conservan, porque como combinación no son iguales entre sí.
+  62.26-  64.00  Resumamos con tres consultas.
+  64.36-  69.56  SELECT DISTINCT marca elimina las marcas repetidas, una fila por marca.
+  69.84-  76.20  SELECT DISTINCT marca, sucursal elimina combinaciones repetidas, no marcas por separado.
+  76.44-  80.00  Y SELECT marca sin DISTINCT no elimina nada.
+  80.32-  83.30  Una fila por cada vehículo, aunque la marca se repita.
+  83.58-  88.36  Es como pedir la lista de ciudades donde tenemos clientes en lugar de la lista de clientes.
+  88.64-  93.72  Si diez clientes viven en la misma ciudad, sin DISTINCT, esa ciudad aparece diez veces.
+  93.94-  95.84  Con DISTINCT, aparece una sola.
+  96.24-  97.44  Un caso de Autoprisma.
+  97.66- 102.54  El gerente quiere saber en qué marcas trabaja la concesionaria sin ver el inventario completo.
+ 102.84- 106.54  Un SELECT DISTINCT marca le da exactamente eso.
+ 106.96- 107.78  Un error común:
+ 108.08- 114.48  escribir DISTINCT antes de cada columna, como SELECT DISTINCT marca DISTINCT modelo.
+ 114.76- 120.82  DISTINCT se escribe una sola vez, justo después de SELECT y aplica a toda la lista de columnas junta.
+ 121.14- 129.20  En resumen, DISTINCT elimina filas repetidas, mirando todas las columnas seleccionadas juntas y se escribe una sola vez después de SELECT.
+ 129.42- 131.38  En el siguiente tema veremos NULLIF.
+
+## Palabras (inicio:palabra)
+0.1:Cuando 0.4:seleccionas 1.1:solo 1.3:algunas 1.8:columnas 2.2:de 2.3:una 2.6:tabla 2.9:con 3.1:muchas 3.5:filas, 4.1:es 4.3:común 4.6:que 4.7:varias 5.1:filas 5.4:terminen 5.9:con 6.1:el 6.2:mismo 6.5:valor 7.0:en 7.2:esas 7.5:columnas. 8.2:Por 8.4:ejemplo, 9.0:varios 9.4:vehículos 10.0:de 10.1:la 10.2:misma 10.5:marca. 11.2:DISTINCT 11.9:elimina 12.5:esas 12.7:repeticiones 13.5:del 13.7:resultado. 14.8:La 14.9:sintaxis 15.7:es: 16.3:SELECT 17.0:DISTINCT 17.8:marca 18.5:FROM 19.1:vehículos. 20.0:Sin 20.3:DISTINCT, 21.0:esta 21.3:consulta 21.7:devolvería 22.4:una 22.6:fila 22.9:por 23.1:cada 23.4:vehículo, 24.1:ocho 24.4:filas 24.9:con 25.2:marcas 25.6:repetidas. 26.4:Con 26.7:DISTINCT 27.4:devuelve 27.8:una 28.1:sola 28.3:fila 28.7:por 28.9:cada 29.1:marca 29.4:diferente 30.0:que 30.1:exista 30.6:en 30.7:la 30.9:tabla. 31.7:Ahora, 32.2:un 32.3:punto 32.7:clave: 33.3:DISTINCT 34.0:considera 34.6:todas 34.9:las 35.1:columnas 35.5:seleccionadas 36.3:juntas. 36.9:Cuando 37.2:seleccionas 37.8:varias 38.1:columnas, 38.9:no 39.0:elimina 39.5:duplicados 40.1:columna 40.6:por 40.8:columna, 41.5:elimina 41.9:las 42.1:filas 42.4:donde 42.7:la 42.8:combinación 43.4:completa 43.9:se 44.0:repite. 44.7:Por 44.8:ejemplo, 45.5:SELECT 46.2:DISTINCT 47.0:marca, 47.7:id 48.0:de 48.1:sucursal 49.0:FROM 49.5:vehículos. 50.4:Deja 50.8:una 51.0:fila 51.3:por 51.4:cada 51.7:combinación 52.3:distinta 52.8:de 53.0:marca 53.3:y 53.4:sucursal. 54.2:Si 54.4:Toyota 54.9:aparece 55.3:en 55.5:dos 55.7:sucursales 56.3:distintas, 57.1:esas 57.4:dos 57.6:combinaciones 58.3:se 58.4:conservan, 59.1:porque 59.4:como 59.6:combinación 60.5:no 60.7:son 60.9:iguales 61.3:entre 61.7:sí. 62.3:Resumamos 62.9:con 63.1:tres 63.3:consultas. 64.4:SELECT 65.1:DISTINCT 65.9:marca 66.5:elimina 67.0:las 67.2:marcas 67.6:repetidas, 68.5:una 68.7:fila 69.0:por 69.2:marca. 69.8:SELECT 70.6:DISTINCT 71.3:marca, 72.0:sucursal 72.9:elimina 73.3:combinaciones 74.0:repetidas, 75.0:no 75.1:marcas 75.5:por 75.7:separado. 76.4:Y 76.6:SELECT 77.3:marca 78.0:sin 78.2:DISTINCT 79.0:no 79.2:elimina 79.7:nada. 80.3:Una 80.6:fila 80.8:por 81.0:cada 81.3:vehículo, 82.0:aunque 82.2:la 82.4:marca 82.7:se 82.8:repita. 83.6:Es 83.7:como 84.0:pedir 84.3:la 84.4:lista 84.7:de 84.9:ciudades 85.3:donde 85.6:tenemos 86.0:clientes 86.7:en 86.8:lugar 87.1:de 87.3:la 87.4:lista 87.7:de 87.8:clientes. 88.6:Si 88.8:diez 89.1:clientes 89.5:viven 89.8:en 89.9:la 90.0:misma 90.4:ciudad, 91.0:sin 91.2:DISTINCT, 91.9:esa 92.2:ciudad 92.5:aparece 93.0:diez 93.3:veces. 93.9:Con 94.1:DISTINCT, 94.9:aparece 95.3:una 95.6:sola. 96.2:Un 96.4:caso 96.7:de 96.8:Autoprisma. 97.7:El 97.8:gerente 98.2:quiere 98.5:saber 98.8:en 98.9:qué 99.1:marcas 99.5:trabaja 99.9:la 100.0:concesionaria 101.0:sin 101.2:ver 101.3:el 101.5:inventario 102.0:completo. 102.8:Un 103.0:SELECT 103.7:DISTINCT 104.5:marca 105.1:le 105.2:da 105.4:exactamente 106.3:eso. 107.0:Un 107.1:error 107.4:común: 108.1:escribir 108.6:DISTINCT 109.3:antes 109.6:de 109.8:cada 110.0:columna, 110.7:como 111.2:SELECT 111.9:DISTINCT 112.7:marca 113.4:DISTINCT 114.1:modelo. 114.8:DISTINCT 115.5:se 115.6:escribe 116.0:una 116.2:sola 116.5:vez, 117.0:justo 117.3:después 117.7:de 117.9:SELECT 118.5:y 118.6:aplica 119.0:a 119.1:toda 119.4:la 119.5:lista 119.8:de 119.9:columnas 120.4:junta. 121.1:En 121.3:resumen, 122.0:DISTINCT 122.5:elimina 123.0:filas 123.3:repetidas, 124.1:mirando 124.6:todas 124.9:las 125.1:columnas 125.5:seleccionadas 126.2:juntas 126.8:y 126.9:se 127.0:escribe 127.5:una 127.7:sola 127.9:vez 128.2:después 128.6:de 128.7:SELECT. 129.4:En 129.5:el 129.7:siguiente 130.1:tema 130.4:veremos 130.9:NULLIF.

@@ -1,0 +1,93 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.1.6 · INNER JOIN</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Combinar <em>tablas</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="a1" style="width:640px;height:190px"><div class="k">vehículo</div><div class="v serif" style="font-size:42px">pertenece a una sucursal</div></div><div class="nb" id="a2" style="width:640px;height:190px;border-color:#4fb3ea"><div class="k">venta</div><div class="v serif" style="font-size:42px">vehículo + cliente + empleado</div></div></div>
+            <span class="chip fill" id="a3" style="font-size:36px">JOIN une filas de tablas relacionadas</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Solo las <em>coincidencias</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="b1" style="width:560px;height:180px"><div class="k">tabla A</div><div class="v serif" style="font-size:42px">fila con pareja</div></div><div class="nb" id="b2" style="width:560px;height:180px;border-color:#4fb3ea"><div class="k">tabla B</div><div class="v serif" style="font-size:42px">fila con pareja</div></div></div>
+            <span class="chip fill" id="b3" style="font-size:38px">sin pareja: no aparece</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Un <em>ejemplo</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code3" style="width:1600px;font-size:32px">
+              <span class="ln2" id="c1"><b>SELECT</b> v.marca, v.modelo, s.nombre <b>AS</b> sucursal</span>
+              <span class="ln2" id="c2"><b>FROM</b> vehiculos v</span>
+              <span class="ln2" id="c3"><b>INNER JOIN</b> sucursales s</span>
+              <span class="ln2" id="c4">  <b>ON</b> v.id_sucursal = s.id_sucursal;</span>
+            </div>
+            <span class="chip fill" id="c5" style="font-size:34px">cada vehículo, con el nombre de su sucursal</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Dos <em>listas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="d1" style="width:560px;height:180px"><div class="k">lista 1</div><div class="v serif" style="font-size:42px">nombres</div></div><div class="nb" id="d2" style="width:560px;height:180px;border-color:#4fb3ea"><div class="k">lista 2</div><div class="v serif" style="font-size:42px">mesas</div></div></div>
+            <span class="chip fill" id="d3" style="font-size:36px">solo quienes salen en ambas</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Anatomía del <em>JOIN</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1566px">
+              <div class="tr th" style="grid-template-columns:700px 860px"><span>parte</span><span>función</span></div>
+              <div class="tr" id="e1" style="grid-template-columns:700px 860px;font-size:30px"><span>FROM vehiculos v</span><span>tabla izquierda, alias v</span></div>
+              <div class="tr" id="e2" style="grid-template-columns:700px 860px;font-size:30px"><span>INNER JOIN sucursales s</span><span>tabla derecha, alias s</span></div>
+              <div class="tr" id="e3" style="grid-template-columns:700px 860px;font-size:30px"><span>ON v.id_sucursal = s.id_sucursal</span><span>FK contra PK</span></div>
+            </div>
+            <span class="chip fill" id="e4" style="font-size:34px">alias: v.marca en vez de vehiculos.marca</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Tres <em>tablas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code6" style="width:1750px;font-size:30px">
+              <span class="ln2" id="f1"><b>FROM</b> ventas ve</span>
+              <span class="ln2" id="f2"><b>INNER JOIN</b> clientes c  <b>ON</b> ve.id_cliente = c.id_cliente</span>
+              <span class="ln2" id="f3"><b>INNER JOIN</b> vehiculos v <b>ON</b> ve.id_vehiculo = v.id_vehiculo;</span>
+            </div>
+            <span class="chip fill" id="f4" style="font-size:34px">fecha, cliente, marca, modelo y precio</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Error <em>común</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1500px"><div class="k">error común</div><div class="ti serif" style="font-size:46px">Olvidar la cláusula ON</div><div class="de" id="g1d">la consulta falla, o produce un producto cartesiano</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="h1" style="font-size:36px">solo coincidencias</span><span class="chip" id="h2" style="font-size:36px">ON relaciona</span><span class="chip" id="h3" style="font-size:36px">se encadenan</span></div>
+            <span class="chip fill" id="h4" style="font-size:36px">siguiente: LEFT y RIGHT JOIN</span>
+          </div>
+        </div>
+      </div></section>

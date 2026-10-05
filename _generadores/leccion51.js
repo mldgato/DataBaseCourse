@@ -4,7 +4,7 @@ const b = [];
 
 /* ===== 5.1.1 ===== */
 b.push(el.h1("5.1.1  Errores de sintaxis comunes en DDL"));
-b.push(el.p("Las Unidades 1 a 4 enseñaron a **escribir** sentencias SQL correctas: CREATE TABLE, ALTER TABLE, DROP TABLE, vistas, procedimientos, funciones, índices. Esta última unidad enseña la habilidad complementaria, y la que el objetivo ITS 5 llama explícitamente: **solucionar problemas (troubleshooting)** — leer una sentencia que falla, o el mensaje de error que produce, y decidir qué está mal y cómo corregirlo. El motor SQL de este curso reporta errores en español y de forma amistosa; un motor real (SQL Server, MySQL) los reporta con un código numérico y un texto en inglés. Ambos formatos describen el mismo problema, así que esta lección enseña a reconocer el patrón detrás de cada uno, no solo el texto exacto de un motor en particular."));
+b.push(el.p("Las Unidades 1 a 4 enseñaron a **escribir** sentencias SQL correctas: CREATE TABLE, ALTER TABLE, DROP TABLE, vistas, procedimientos, funciones, índices. Esta última unidad enseña la habilidad complementaria, y la que el objetivo ITS 5 llama explícitamente: **solucionar problemas (troubleshooting)** — leer una sentencia que falla, o el mensaje de error que produce, y decidir qué está mal y cómo corregirlo. El motor SQL de este curso reporta errores en español y de forma amistosa; SQL Server los reporta con un código numérico y un texto en inglés. Ambos formatos describen el mismo problema, así que esta lección enseña a reconocer el patrón detrás de cada uno, no solo el texto exacto de un motor en particular."));
 b.push(el.h2("Qué es un error de sintaxis"));
 b.push(el.p("Un **error de sintaxis** ocurre antes de que la sentencia llegue a ejecutarse: el motor no logra entender la estructura del texto que escribiste — falta una palabra clave, sobra o falta un símbolo, las palabras están en el orden equivocado. El motor nunca revisa si la tabla existe, si los datos son válidos, o si hay una fila que cumple la condición: simplemente no puede terminar de \"leer\" la sentencia. Por eso los errores de sintaxis se detectan de inmediato, sin tocar ni una fila de la base de datos."));
 b.push(el.h2("Los cuatro errores de sintaxis DDL más comunes"));
@@ -21,7 +21,7 @@ b.push(el.code([
 b.push(el.p("Sin la coma, el motor intenta interpretar `descripcion` como si fuera parte de la definición de `id_promocion` (un segundo nombre, un segundo tipo...) y falla al no reconocer ese patrón. Es, con diferencia, el error de sintaxis más frecuente en CREATE TABLE."));
 b.push(el.h3("2. Palabra clave mal escrita o en el orden equivocado"));
 b.push(el.code([
-  "ALTER TABLA vehiculos ADD COLUMN garantia_meses INTEGER;",
+  "ALTER TABLA vehiculos ADD garantia_meses INTEGER;",
   "-- 'TABLA' no es una palabra reconocida; la correcta es TABLE.",
 ]));
 b.push(el.p("`ALTER TABLA` (en vez de `ALTER TABLE`), `CREAT TABLE`, `DROP TALBE`... cualquier palabra clave del vocabulario fijo de SQL (CREATE, TABLE, ALTER, DROP, ADD, COLUMN, PRIMARY, KEY, FOREIGN, REFERENCES...) mal escrita hace que el motor no reconozca la sentencia. El orden también es fijo: `TABLE ALTER vehiculos` es tan inválido como `ALTER TABLA`, aunque las palabras sean correctas."));
@@ -62,7 +62,7 @@ b.push(el.table(
     ["Paréntesis sin cerrar", "\"Falta el paréntesis de cierre ')'.\"", "Msg 102, Level 15: Incorrect syntax near ';'."],
   ]
 ));
-b.push(el.p("El patrón se repite: el motor da un número de mensaje (**Msg** en SQL Server, **ERROR NNNN** en MySQL), un nivel de severidad, y un texto que casi siempre incluye la palabra o el símbolo exacto donde \"se dio cuenta\" de que algo no encajaba — que no siempre es el mismo lugar donde está el error real (como el paréntesis sin cerrar del ejemplo anterior, detectado hasta el `;` final)."));
+b.push(el.p("El patrón se repite: el motor da un número de mensaje (**Msg** en SQL Server), un nivel de severidad, y un texto que casi siempre incluye la palabra o el símbolo exacto donde \"se dio cuenta\" de que algo no encajaba — que no siempre es el mismo lugar donde está el error real (como el paréntesis sin cerrar del ejemplo anterior, detectado hasta el `;` final)."));
 b.push(el.callout("Error común", "Buscar el problema exactamente en la posición que señala el mensaje, y solo ahí. El motor reporta dónde se DIO CUENTA del problema, que suele estar después del error real — especialmente con paréntesis sin cerrar o comas faltantes, donde el motor sigue leyendo token por token hasta que ya no puede continuar."));
 b.push(el.callout("Buena práctica", "Ante un error de sintaxis, revisar primero los tres sospechosos más comunes en orden: (1) ¿faltan comas entre elementos de una lista? (2) ¿están bien escritas las palabras clave? (3) ¿todos los paréntesis abiertos tienen su cierre? Estas tres preguntas resuelven la gran mayoría de los errores de sintaxis en DDL."));
 b.push(el.callout("Listo para la certificación", "El objetivo ITS 5.1 pide reconocer errores de sintaxis en sentencias que crean, modifican o eliminan objetos (CREATE, ALTER, DROP). Practica leyendo una sentencia DDL rota y, sin ejecutarla, identifica qué palabra, coma o paréntesis falta antes de corregirla."));
@@ -82,7 +82,7 @@ b.push(el.p("`vehiculos` ya existe en el esquema de AutoPrisma (Unidad 1). La se
 b.push(el.p("La solución casi siempre es una de tres: usar un nombre distinto, eliminar primero el objeto existente con DROP (si en verdad ya no se necesita), o — para tablas — usar ALTER TABLE si lo que se buscaba era modificar la existente, no crear una nueva."));
 b.push(el.h2("Caso 2: el objeto no existe"));
 b.push(el.code([
-  "ALTER TABLE vehiculo ADD COLUMN garantia_meses INTEGER;",
+  "ALTER TABLE vehiculo ADD garantia_meses INTEGER;",
   "-- Error: no encuentro la tabla 'vehiculo' (sin 's' al final).",
   "-- Tablas disponibles: sucursales, empleados, clientes, vehiculos, ventas.",
 ]));
@@ -126,7 +126,7 @@ b.push(el.li("Un error de SINTAXIS ocurre antes de tocar la base de datos: el mo
 b.push(el.li("Un error de RUNTIME ocurre con una sentencia bien escrita que el motor no puede aplicar por el estado actual de la base de datos: el objeto ya existe, el objeto no existe, u otro objeto todavía depende de él."));
 b.push(el.li("No se puede eliminar una tabla mientras otra tabla tenga una clave foránea que la referencie, sin importar si hay filas o no — es una regla estructural."));
 b.push(el.li("El orden correcto para eliminar tablas relacionadas va de 'nieta' a 'abuela': primero las tablas que dependen de otras, al final las que son referenciadas."));
-b.push(el.li("Un motor real reporta cada error con un código (Msg en SQL Server, ERROR NNNN en MySQL) y un texto en inglés; el patrón detrás del mensaje es lo que hay que reconocer, no el texto exacto de un motor en particular."));
+b.push(el.li("Un motor real reporta cada error con un código (en SQL Server, Msg NNNN) y un texto en inglés; el patrón detrás del mensaje es lo que hay que reconocer, no el texto exacto de un motor en particular."));
 
 build({
   unit: "Unidad 5 · Solución de Problemas",
@@ -146,6 +146,6 @@ build({
     { t: "Error en tiempo de ejecución (runtime)", d: "Falla detectada al intentar aplicar una sentencia bien escrita, por el estado actual de la base de datos." },
     { t: "Objeto ya existe", d: "Intento de CREATE sobre un nombre que ya está en uso por otro objeto del mismo tipo." },
     { t: "Dependencia", d: "Relación (normalmente por clave foránea) que impide eliminar un objeto mientras otro lo necesite." },
-    { t: "Msg / ERROR NNNN", d: "Código numérico con el que un motor real (SQL Server: Msg; MySQL: ERROR) identifica cada tipo de error." },
+    { t: "Msg NNNN", d: "Código numérico con el que SQL Server identifica cada tipo de error, junto con su nivel (Level) y estado (State)." },
   ],
 }, b, out);

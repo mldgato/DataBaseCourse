@@ -1,0 +1,48 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.22-   5.10  En el tema anterior insertaste filas con valores escritos a mano una por una.
+   5.38-  12.42  Pero ¿qué pasa si los valores que quieres insertar ya existen en otra tabla o como resultado de una consulta?
+  12.70-  15.08  Para eso existe la segunda forma de INSERT:
+  15.40-  16.30  INSERT INTO...
+  16.38-  16.82  SELECT.
+  17.12-  21.92  Copia el resultado de un SELECT directamente a una tabla sin escribir VALUES.
+  22.32-  23.30  La sintaxis es:
+  23.60-  30.76  INSERT INTO, la tabla destino y entre paréntesis las columnas, y en lugar de VALUES, una sentencia SELECT.
+  31.06-  31.88  La regla clave:
+  32.18-  37.38  el SELECT debe devolver exactamente el mismo número de columnas que la lista del INSERT.
+  37.64-  42.96  No necesitan llamarse igual, pero sí coincidir en cantidad, en orden y en el tipo de dato.
+  43.34-  44.28  Veamos un ejemplo.
+  44.58-  51.44  Autoprisma quiere una tabla aparte solo con los vehículos disponibles para la venta, para compartirla con el equipo de marketing.
+  51.70-  57.68  Primero creamos la tabla "vehículos disponibles" con identificador, marca, modelo y precio.
+  57.98-  65.78  Después, un INSERT INTO esa tabla con un SELECT de esas cuatro columnas, FROM vehículos WHERE disponible igual a uno.
+  66.14-  68.20  El WHERE filtra qué filas se copian.
+  68.48-  73.04  De los ocho vehículos de Autoprisma, solo los cuatro disponibles llegan a la nueva tabla.
+  73.36-  75.34  La tabla original no se toca.
+  75.66-  76.46  INSERT INTO...
+  76.56-  79.30  SELECT lee de una tabla y escribe en otra.
+  79.64-  82.64  También puedes guardar el resultado de una consulta agregada.
+  82.90-  91.62  Por ejemplo, un SELECT de la marca y un COUNT de vehículos, agrupado con GROUP BY marca, guardado en una tabla llamada "reportemarca".
+  91.96-  96.34  Así congelas un reporte en un momento dado, en lugar de recalcularlo cada vez.
+  96.64- 101.32  Fíjate que el SELECT tiene dos columnas y la tabla destino también tiene dos.
+ 101.70- 103.98  Los nombres no coinciden y no hace falta.
+ 104.24- 106.70  Lo que importa es la posición y la cantidad.
+ 107.10- 107.96  Un error común:
+ 108.26- 111.62  que el SELECT devuelva un número de columnas distinto al esperado.
+ 111.82- 113.76  Por ejemplo, olvidar una columna.
+ 114.06- 119.40  El motor rechaza la sentencia completa con un error explícito y no inserta nada a medias.
+ 119.80- 120.84  Y una buena práctica:
+ 121.16- 123.08  antes de ejecutar un INSERT INTO...
+ 123.16- 128.26  SELECT sobre una tabla real, corre primero el SELECT solo y revisa el resultado.
+ 128.56- 131.70  Es la forma más simple de confirmar qué filas se van a copiar.
+ 132.04- 133.96  Entonces, ¿cuándo usar cada forma?
+ 134.32- 139.86  Si los datos no existen todavía en ninguna tabla o son pocas filas conocidas, usa VALUES.
+ 140.26- 148.64  Si los datos ya existen en otra tabla o son el resultado de filtrar, combinar o agregar, y sobre todo, si son muchas filas, usa SELECT.
+ 148.96- 150.64  Y ojo, son excluyentes.
+ 150.94- 154.72  Un INSERT usa VALUES o usa SELECT, nunca ambos a la vez.
+ 155.10- 156.68  En resumen, INSERT INTO...
+ 156.76- 161.62  SELECT copia filas desde una consulta y exige que las columnas coincidan en cantidad.
+ 161.96- 167.28  En el siguiente tema veremos qué pasa cuando los datos que insertas chocan con las restricciones de la tabla.
+
+## Palabras (inicio:palabra)
+0.2:En 0.4:el 0.5:tema 0.8:anterior 1.5:insertaste 2.3:filas 2.6:con 2.8:valores 3.2:escritos 3.7:a 3.8:mano 4.4:una 4.7:por 4.9:una. 5.4:Pero 5.9:¿qué 6.1:pasa 6.4:si 6.6:los 6.7:valores 7.2:que 7.3:quieres 7.7:insertar 8.5:ya 8.7:existen 9.5:en 9.7:otra 9.9:tabla 10.5:o 10.7:como 10.9:resultado 11.5:de 11.7:una 11.9:consulta? 12.7:Para 13.0:eso 13.1:existe 13.6:la 13.7:segunda 14.2:forma 14.5:de 14.6:INSERT: 15.4:INSERT 16.1:INTO... 16.4:SELECT. 17.1:Copia 17.4:el 17.5:resultado 18.1:de 18.3:un 18.4:SELECT 19.0:directamente 19.8:a 19.9:una 20.1:tabla 20.6:sin 20.8:escribir 21.4:VALUES. 22.3:La 22.5:sintaxis 23.1:es: 23.6:INSERT 24.2:INTO, 24.8:la 25.0:tabla 25.2:destino 26.0:y 26.1:entre 26.4:paréntesis 27.2:las 27.4:columnas, 28.2:y 28.3:en 28.4:lugar 28.7:de 28.8:VALUES, 29.5:una 29.7:sentencia 30.3:SELECT. 31.1:La 31.2:regla 31.6:clave: 32.2:el 32.3:SELECT 32.9:debe 33.1:devolver 33.7:exactamente 34.6:el 34.8:mismo 35.1:número 35.4:de 35.6:columnas 36.1:que 36.2:la 36.4:lista 36.7:del 36.9:INSERT. 37.6:No 37.8:necesitan 38.3:llamarse 38.8:igual, 39.4:pero 39.6:sí 39.8:coincidir 40.3:en 40.4:cantidad, 41.2:en 41.4:orden 41.8:y 41.9:en 42.0:el 42.2:tipo 42.5:de 42.6:dato. 43.3:Veamos 43.7:un 43.8:ejemplo. 44.6:Autoprisma 45.4:quiere 45.6:una 45.8:tabla 46.1:aparte 46.7:solo 47.0:con 47.2:los 47.3:vehículos 47.8:disponibles 48.4:para 48.6:la 48.7:venta, 49.3:para 49.5:compartirla 50.1:con 50.3:el 50.4:equipo 50.7:de 50.9:marketing. 51.7:Primero 52.1:creamos 52.5:la 52.7:tabla 53.1:"vehículos 53.8:disponibles" 54.7:con 54.9:identificador, 56.0:marca, 56.5:modelo 57.2:y 57.3:precio. 58.0:Después, 58.7:un 58.8:INSERT 59.3:INTO 59.6:esa 59.9:tabla 60.4:con 60.6:un 60.7:SELECT 61.2:de 61.4:esas 61.7:cuatro 62.0:columnas, 62.8:FROM 63.0:vehículos 64.0:WHERE 64.2:disponible 65.1:igual 65.4:a 65.6:uno. 66.1:El 66.3:WHERE 66.7:filtra 67.1:qué 67.3:filas 67.6:se 67.8:copian. 68.5:De 68.6:los 68.8:ocho 69.0:vehículos 69.5:de 69.6:Autoprisma, 70.5:solo 70.7:los 70.9:cuatro 71.2:disponibles 71.8:llegan 72.2:a 72.2:la 72.4:nueva 72.7:tabla. 73.4:La 73.5:tabla 73.8:original 74.6:no 74.8:se 75.0:toca. 75.7:INSERT 76.3:INTO... 76.6:SELECT 77.3:lee 77.5:de 77.6:una 77.9:tabla 78.4:y 78.5:escribe 78.9:en 79.0:otra. 79.6:También 80.0:puedes 80.3:guardar 80.7:el 80.8:resultado 81.4:de 81.5:una 81.7:consulta 82.2:agregada. 82.9:Por 83.0:ejemplo, 83.8:un 83.9:SELECT 84.5:de 84.6:la 84.8:marca 85.3:y 85.5:un 85.7:COUNT 86.1:de 86.2:vehículos, 87.1:agrupado 87.6:con 87.8:GROUP 88.2:BY 88.4:marca, 89.0:guardado 89.5:en 89.6:una 89.8:tabla 90.1:llamada 90.7:"reportemarca". 92.0:Así 92.3:congelas 92.8:un 92.9:reporte 93.4:en 93.5:un 93.6:momento 94.0:dado, 94.5:en 94.6:lugar 94.9:de 95.1:recalcularlo 95.8:cada 96.1:vez. 96.6:Fíjate 97.0:que 97.1:el 97.3:SELECT 97.9:tiene 98.2:dos 98.4:columnas 99.2:y 99.3:la 99.4:tabla 99.7:destino 100.2:también 100.8:tiene 101.0:dos. 101.7:Los 101.9:nombres 102.2:no 102.4:coinciden 103.1:y 103.3:no 103.4:hace 103.6:falta. 104.2:Lo 104.4:que 104.5:importa 104.9:es 105.1:la 105.2:posición 105.9:y 106.0:la 106.1:cantidad. 107.1:Un 107.2:error 107.6:común: 108.3:que 108.4:el 108.5:SELECT 109.1:devuelva 109.5:un 109.7:número 110.0:de 110.1:columnas 110.6:distinto 111.1:al 111.1:esperado. 111.8:Por 112.0:ejemplo, 112.7:olvidar 113.1:una 113.3:columna. 114.1:El 114.2:motor 114.5:rechaza 115.0:la 115.1:sentencia 115.6:completa 116.2:con 116.3:un 116.5:error 116.7:explícito 117.7:y 117.8:no 117.9:inserta 118.5:nada 118.8:a 119.0:medias. 119.8:Y 119.9:una 120.1:buena 120.4:práctica: 121.2:antes 121.4:de 121.5:ejecutar 122.1:un 122.2:INSERT 122.9:INTO... 123.2:SELECT 123.8:sobre 124.1:una 124.3:tabla 124.6:real, 125.2:corre 125.5:primero 125.9:el 126.0:SELECT 126.5:solo 127.1:y 127.2:revisa 127.6:el 127.7:resultado. 128.6:Es 128.7:la 128.8:forma 129.1:más 129.3:simple 129.6:de 129.7:confirmar 130.3:qué 130.6:filas 130.9:se 131.0:van 131.2:a 131.3:copiar. 132.0:Entonces, 132.8:¿cuándo 133.1:usar 133.4:cada 133.7:forma? 134.3:Si 134.4:los 134.6:datos 134.9:no 135.0:existen 135.4:todavía 135.9:en 136.0:ninguna 136.4:tabla 137.0:o 137.1:son 137.3:pocas 137.7:filas 137.9:conocidas, 138.8:usa 139.4:VALUES. 140.3:Si 140.4:los 140.5:datos 140.9:ya 141.0:existen 141.5:en 141.6:otra 141.9:tabla 142.4:o 142.6:son 142.7:el 142.9:resultado 143.4:de 143.6:filtrar, 144.2:combinar 144.8:o 145.0:agregar, 145.7:y 145.8:sobre 146.1:todo, 146.4:si 146.5:son 146.7:muchas 147.0:filas, 147.7:usa 148.2:SELECT. 149.0:Y 149.1:ojo, 149.6:son 149.8:excluyentes. 150.9:Un 151.1:INSERT 151.6:usa 151.9:VALUES 152.4:o 152.6:usa 152.8:SELECT, 153.5:nunca 154.0:ambos 154.3:a 154.4:la 154.5:vez. 155.1:En 155.2:resumen, 156.0:INSERT 156.5:INTO... 156.8:SELECT 157.3:copia 157.7:filas 158.0:desde 158.2:una 158.4:consulta 159.2:y 159.2:exige 159.7:que 159.8:las 159.9:columnas 160.4:coincidan 160.9:en 161.1:cantidad. 162.0:En 162.1:el 162.2:siguiente 162.6:tema 162.9:veremos 163.4:qué 163.6:pasa 163.9:cuando 164.1:los 164.3:datos 164.6:que 164.7:insertas 165.4:chocan 165.8:con 165.9:las 166.1:restricciones 166.7:de 166.8:la 167.0:tabla.

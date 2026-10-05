@@ -28,13 +28,14 @@
 
       <!-- ESCENA 3 · ADD COLUMN -->
       <section class="scene" id="s3"><div class="pad">
-        <div><div class="h1" id="s3-h">Agregar: <em>ADD COLUMN</em></div></div>
+        <div><div class="h1" id="s3-h">Agregar: <em>ADD</em></div></div>
         <div class="stage">
           <div class="stg">
             <div class="code" id="code3" style="width:1300px">
               <span class="ln2" id="c1"><b>ALTER TABLE</b> vehiculos</span>
-              <span class="ln2" id="c2"><b>ADD COLUMN</b> color VARCHAR(30);</span>
+              <span class="ln2" id="c2"><b>ADD</b> color VARCHAR(30);</span>
             </div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="c5">en SQL Server no se escribe COLUMN</span></div>
             <div class="tags" style="min-height:0"><span class="chip" id="c3">filas existentes: NULL en la columna nueva</span></div>
             <div class="tags" style="min-height:0"><span class="chip fill" id="c4">o un valor con DEFAULT</span></div>
           </div>
@@ -61,12 +62,7 @@
         <div><div class="h1" id="s5-h">Modificar una <em>columna</em></div></div>
         <div class="stage">
           <div class="stg">
-            <div class="tb" style="width:1300px">
-              <div class="tr th" style="grid-template-columns:520px 780px"><span>motor</span><span>sintaxis</span></div>
-              <div class="tr" id="m1" style="grid-template-columns:520px 780px"><span>ANSI / SQL Server</span><span>ALTER COLUMN col tipo;</span></div>
-              <div class="tr" id="m2" style="grid-template-columns:520px 780px"><span>MySQL</span><span>MODIFY COLUMN col tipo;</span></div>
-              <div class="tr" id="m3" style="grid-template-columns:520px 780px"><span>Oracle</span><span>MODIFY col tipo;</span></div>
-            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="m1" style="font-size:40px">ALTER COLUMN</span><span class="chip fill" id="m2" style="font-size:40px">aquí COLUMN sí es obligatoria</span></div>
             <div class="code" id="code5" style="width:1300px;font-size:34px">
               <span class="ln2" id="m4"><b>ALTER TABLE</b> vehiculos</span>
               <span class="ln2" id="m5"><b>ALTER COLUMN</b> modelo VARCHAR(60);</span>
@@ -81,14 +77,10 @@
         <div class="stage">
           <div class="stg">
             <div class="code" id="code6a" style="width:1400px;font-size:36px">
-              <span class="ln2" id="r1"><i>-- ANSI SQL</i></span>
+              <span class="ln2" id="r1"><i>-- SQL Server</i></span>
               <span class="ln2" id="r2"><b>ALTER TABLE</b> vehiculos <b>DROP CONSTRAINT</b> nombre_restriccion;</span>
             </div>
-            <div class="code" id="code6b" style="width:1400px;font-size:36px">
-              <span class="ln2" id="r3"><i>-- MySQL, clave foránea</i></span>
-              <span class="ln2" id="r4"><b>ALTER TABLE</b> vehiculos <b>DROP FOREIGN KEY</b> fk_vehiculos_sucursal;</span>
-            </div>
-            <div class="tags" style="min-height:0"><span class="chip" id="r5" style="text-decoration:line-through">DELETE FOREIGN KEY</span><span class="chip" id="r6" style="text-decoration:line-through">ALTER FOREIGN KEY</span><span class="chip fill" id="r7">no existen en ningún motor</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="r5" style="text-decoration:line-through">DELETE FOREIGN KEY</span><span class="chip" id="r6" style="text-decoration:line-through">ALTER FOREIGN KEY</span><span class="chip fill" id="r7">no existen en SQL Server</span></div>
           </div>
         </div>
       </div></section>
@@ -124,7 +116,7 @@
           <div class="stg">
             <div class="card" id="f1" style="width:1300px"><div class="k">buena práctica</div><div class="ti serif" style="font-size:46px">Respaldo antes de cambiar la estructura</div></div>
             <div class="tags" style="min-height:0"><span class="chip" id="f2" style="font-size:34px">prueba primero en una copia</span><span class="chip" id="f3" style="font-size:34px">no hay un simple deshacer</span></div>
-            <div class="tags" style="min-height:0"><span class="chip" id="f4" style="font-size:32px">ADD</span><span class="chip" id="f5" style="font-size:32px">DROP</span><span class="chip" id="f6" style="font-size:32px">MODIFY</span><span class="chip" id="f7" style="font-size:32px">DROP CONSTRAINT</span></div>
+            <div class="tags" style="min-height:0"><span class="chip" id="f4" style="font-size:32px">ADD</span><span class="chip" id="f5" style="font-size:32px">DROP</span><span class="chip" id="f6" style="font-size:32px">ALTER COLUMN</span><span class="chip" id="f7" style="font-size:32px">DROP CONSTRAINT</span></div>
             <span class="chip fill" id="f8" style="font-size:38px">siguiente: DROP, TRUNCATE y DELETE</span>
           </div>
         </div>

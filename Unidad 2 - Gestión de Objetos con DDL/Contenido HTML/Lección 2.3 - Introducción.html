@@ -17,14 +17,14 @@
 <div id="pk23" style="width:100%;box-sizing:border-box;background-color:#fbfdff;background-image:linear-gradient(#e3edf5 1px, transparent 1px),linear-gradient(90deg, #e3edf5 1px, transparent 1px);background-size:26px 26px;padding:28px 0 32px;">
 <div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;font-family:helvetica,arial,sans-serif;">
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Descripción de la lección</h3>
-<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Cuando una operación SQL se repite con frecuencia, o cuando distintas partes de un sistema necesitan la misma lógica pero con datos distintos cada vez, la solución es guardarla como un objeto invocable: un procedimiento almacenado o una función. Esta lección explica qué son y para qué sirven, cómo declarar parámetros de entrada (IN) y de salida (OUT/INOUT), cómo una función entrega un valor con RETURN, y cómo decidir entre crear un procedimiento o una función según la necesidad. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva donde los procedimientos y funciones se escriben y se ejecutan de verdad, con resultados reales.</p>
+<p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Cuando una operación SQL se repite con frecuencia, o cuando distintas partes de un sistema necesitan la misma lógica pero con datos distintos cada vez, la solución es guardarla como un objeto invocable: un procedimiento almacenado o una función. Esta lección explica qué son y para qué sirven, cómo declarar parámetros de entrada y de salida (OUTPUT), cómo una función entrega un valor con RETURN, y cómo decidir entre crear un procedimiento o una función según la necesidad. Todos los ejemplos usan la concesionaria AutoPrisma, y cada tema cuenta con una actividad interactiva donde los procedimientos y funciones se escriben y se ejecutan de verdad, con resultados reales.</p>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Objetivos generales</h3>
 <p style="margin:0 0 12px;color:#1e2f3f;font-size:15px;line-height:1.6;text-align:justify;">Al finalizar esta lección, el participante será capaz de:</p>
-<ul style="margin:0 0 12px;padding-left:22px;"><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Explicar qué son los procedimientos almacenados y las funciones, y por qué se usan.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Declarar y usar parámetros de entrada (IN) y de salida (OUT/INOUT) en un procedimiento.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Usar RETURN para que una función entregue un valor de retorno, y usar ese valor dentro de una consulta.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Decidir cuándo conviene crear un procedimiento almacenado y cuándo conviene crear una función.</li></ul>
+<ul style="margin:0 0 12px;padding-left:22px;"><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Explicar qué son los procedimientos almacenados y las funciones, y por qué se usan.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Declarar y usar parámetros de entrada y de salida (OUTPUT) en un procedimiento.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Usar RETURN para que una función entregue un valor de retorno, y usar ese valor dentro de una consulta.</li><li style="margin:5px 0;color:#1e2f3f;font-size:15px;line-height:1.6;">Decidir cuándo conviene crear un procedimiento almacenado y cuándo conviene crear una función.</li></ul>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Palabras clave</h3>
-<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Palabra clave</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Significado</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Procedimiento almacenado (stored procedure)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Bloque de sentencias SQL guardado con un nombre en la base de datos, que se ejecuta con CALL.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Función (stored function)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Objeto almacenado que siempre calcula y entrega exactamente un valor mediante RETURN, usable dentro de una consulta.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>CALL</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sentencia que invoca (ejecuta) un procedimiento almacenado.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Parámetro IN</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Parámetro de entrada: su valor lo da quien llama al procedimiento/función; es la dirección por defecto.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Parámetro OUT</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Parámetro de salida: el procedimiento le asigna un valor con SET, disponible para quien llamó al terminar.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Parámetro INOUT</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Parámetro que entra con un valor y el procedimiento puede modificarlo antes de terminar.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>RETURN</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sentencia exclusiva de las funciones que entrega el valor final y termina su ejecución de inmediato.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>RETURNS &lt;tipo&gt;</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Cláusula de CREATE FUNCTION que declara el tipo de dato del valor que la función va a devolver.</strong></td></tr></table>
+<table style="border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;"><tr><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Palabra clave</strong></th><th style="background:#123a5c;color:#ffffff;text-align:left;padding:8px 12px;border:1px solid #123a5c;font-weight:700;"><strong>Significado</strong></th></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Procedimiento almacenado (stored procedure)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Bloque de sentencias SQL guardado con un nombre en la base de datos, que se ejecuta con EXEC.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Función (stored function)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Objeto almacenado que siempre calcula y entrega exactamente un valor mediante RETURN, usable dentro de una consulta.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>EXEC</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sentencia que invoca (ejecuta) un procedimiento almacenado; también se escribe EXECUTE.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Parámetro de entrada</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Parámetro (empieza con @) cuyo valor lo da quien llama al procedimiento/función; es la dirección por defecto.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Parámetro OUTPUT</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Parámetro de salida: el procedimiento le asigna un valor con SET, disponible para quien llamó al terminar en una variable pasada con OUTPUT.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Variable (DECLARE @x)</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Espacio con nombre (empieza con @) que se declara con DECLARE para guardar un valor, por ejemplo el que devuelve un parámetro OUTPUT.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>RETURN</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Sentencia exclusiva de las funciones que entrega el valor final y termina su ejecución de inmediato.</strong></td></tr><tr><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>RETURNS &lt;tipo&gt;</strong></td><td style="padding:7px 12px;border:1px solid #e2e8f0;background:#ffffff;color:#1e2f3f;vertical-align:top;"><strong>Cláusula de CREATE FUNCTION que declara el tipo de dato del valor que la función va a devolver.</strong></td></tr></table>
 <h3 style="margin:22px 0 8px;color:#1a6fa3;font-size:18px;font-weight:700;">Repaso interactivo: palabras clave</h3>
-<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas su significado.</p>
+<p style="margin:0 0 10px;color:#1e2f3f;font-size:14.5px;line-height:1.6;">Toca (o pulsa Enter) sobre cada tarjeta para voltearla y comprobar si recuerdas cada concepto.</p>
 <div class="pk23-cards">
 <div class="pk23-card" tabindex="0" role="button" aria-pressed="false">
 <div class="pk23-card-inner">
@@ -33,7 +33,7 @@
 <div class="pk23-card-hint">Toca para ver el detalle</div>
 </div>
 <div class="pk23-card-back">
-<p>Bloque de sentencias SQL guardado con un nombre en la base de datos, que se ejecuta con CALL.</p>
+<p>Bloque de sentencias SQL guardado con un nombre en la base de datos, que se ejecuta con EXEC.</p>
 </div>
 </div>
 </div>
@@ -51,44 +51,44 @@
 <div class="pk23-card" tabindex="0" role="button" aria-pressed="false">
 <div class="pk23-card-inner">
 <div class="pk23-card-front">
-<div class="pk23-card-title">CALL</div>
+<div class="pk23-card-title">EXEC</div>
 <div class="pk23-card-hint">Toca para ver el detalle</div>
 </div>
 <div class="pk23-card-back">
-<p>Sentencia que invoca (ejecuta) un procedimiento almacenado.</p>
+<p>Sentencia que invoca (ejecuta) un procedimiento almacenado; también se escribe EXECUTE.</p>
 </div>
 </div>
 </div>
 <div class="pk23-card" tabindex="0" role="button" aria-pressed="false">
 <div class="pk23-card-inner">
 <div class="pk23-card-front">
-<div class="pk23-card-title">Parámetro IN</div>
+<div class="pk23-card-title">Parámetro de entrada</div>
 <div class="pk23-card-hint">Toca para ver el detalle</div>
 </div>
 <div class="pk23-card-back">
-<p>Parámetro de entrada: su valor lo da quien llama al procedimiento/función; es la dirección por defecto.</p>
+<p>Parámetro (empieza con @) cuyo valor lo da quien llama al procedimiento/función; es la dirección por defecto.</p>
 </div>
 </div>
 </div>
 <div class="pk23-card" tabindex="0" role="button" aria-pressed="false">
 <div class="pk23-card-inner">
 <div class="pk23-card-front">
-<div class="pk23-card-title">Parámetro OUT</div>
+<div class="pk23-card-title">Parámetro OUTPUT</div>
 <div class="pk23-card-hint">Toca para ver el detalle</div>
 </div>
 <div class="pk23-card-back">
-<p>Parámetro de salida: el procedimiento le asigna un valor con SET, disponible para quien llamó al terminar.</p>
+<p>Parámetro de salida: el procedimiento le asigna un valor con SET, disponible para quien llamó al terminar en una variable pasada con OUTPUT.</p>
 </div>
 </div>
 </div>
 <div class="pk23-card" tabindex="0" role="button" aria-pressed="false">
 <div class="pk23-card-inner">
 <div class="pk23-card-front">
-<div class="pk23-card-title">Parámetro INOUT</div>
+<div class="pk23-card-title">Variable (DECLARE @x)</div>
 <div class="pk23-card-hint">Toca para ver el detalle</div>
 </div>
 <div class="pk23-card-back">
-<p>Parámetro que entra con un valor y el procedimiento puede modificarlo antes de terminar.</p>
+<p>Espacio con nombre (empieza con @) que se declara con DECLARE para guardar un valor, por ejemplo el que devuelve un parámetro OUTPUT.</p>
 </div>
 </div>
 </div>

@@ -1,0 +1,73 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.1.5 · NULLIF()</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Iguales, entonces <em>NULL</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="a1" style="width:560px;height:180px"><div class="k">NULLIF(a, b)</div><div class="v serif" style="font-size:42px">compara dos valores</div></div><div class="nb" id="a2" style="width:560px;height:180px;border-color:#4fb3ea"><div class="k">si son iguales</div><div class="v serif" style="font-size:42px">devuelve NULL</div></div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Cómo <em>funciona</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1366px">
+              <div class="tr th" style="grid-template-columns:560px 800px"><span>¿a = b?</span><span>resultado</span></div>
+              <div class="tr" id="b1" style="grid-template-columns:560px 800px;font-size:34px"><span>sí</span><span>NULL</span></div>
+              <div class="tr" id="b2" style="grid-template-columns:560px 800px;font-size:34px"><span>no</span><span>a, sin cambios</span></div>
+            </div>
+            <span class="chip" id="b3" style="font-size:34px">NULLIF(5, 5)  →  NULL</span>
+            <span class="chip fill" id="b4" style="font-size:34px">NULLIF(5, 3)  →  5</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Evitar la división entre <em>cero</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="c1" style="font-size:34px">dividir entre NULL da NULL, no un error</span>
+            <div class="code" id="code3" style="width:1500px;font-size:34px">
+              <span class="ln2" id="c2"><b>SELECT</b> precio / <b>NULLIF</b>(anio - 2020, 0)</span>
+              <span class="ln2" id="c3">       <b>AS</b> precio_por_anio</span>
+              <span class="ln2" id="c4"><b>FROM</b> vehiculos;</span>
+            </div>
+            <span class="chip fill" id="c5" style="font-size:34px">año 2020: divisor 0 → NULL, sin error</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Valor <em>centinela</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="d1" style="font-size:34px">un valor especial que significa «sin dato»</span>
+            <div class="code" id="code4" style="width:1500px;font-size:32px">
+              <span class="ln2" id="d2"><b>SELECT</b> nombre,</span>
+              <span class="ln2" id="d3">       <b>NULLIF</b>(comision_pct, 0) <b>AS</b> comision_real</span>
+              <span class="ln2" id="d4"><b>FROM</b> empleados;</span>
+            </div>
+            <span class="chip fill" id="d5" style="font-size:34px">comisión 0 se muestra como NULL</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Error <em>común</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="e1" style="width:1500px"><div class="k">error común</div><div class="ti serif" style="font-size:44px">Confundir el orden de los argumentos</div><div class="de" id="e1d">NULLIF(a, b) regresa a; b solo se compara</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="f1" style="font-size:36px">iguales: NULL</span><span class="chip" id="f2" style="font-size:36px">distintos: el primero</span><span class="chip" id="f3" style="font-size:36px">evita dividir entre cero</span></div>
+            <span class="chip fill" id="f4" style="font-size:38px">siguiente: JOIN</span>
+          </div>
+        </div>
+      </div></section>

@@ -1,0 +1,89 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.1.9 · CROSS JOIN</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Todas con <em>todas</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="a1" style="width:620px;height:190px"><div class="k">INNER, LEFT…</div><div class="v serif" style="font-size:42px">usan una condición ON</div></div><div class="nb" id="a2" style="width:620px;height:190px;border-color:#4fb3ea"><div class="k">CROSS JOIN</div><div class="v serif" style="font-size:42px">sin condición</div></div></div>
+            <span class="chip fill" id="a3" style="font-size:38px">producto cartesiano</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">La <em>sintaxis</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code2" style="width:1600px;font-size:32px">
+              <span class="ln2" id="b1"><b>SELECT</b> e.nombre <b>AS</b> empleado, s.nombre <b>AS</b> sucursal</span>
+              <span class="ln2" id="b2"><b>FROM</b> empleados e</span>
+              <span class="ln2" id="b3"><b>CROSS JOIN</b> sucursales s;</span>
+            </div>
+            <span class="chip fill" id="b4" style="font-size:34px">no lleva ON: no hay condición</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Cuántas <em>filas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="c1" style="width:560px;height:180px"><div class="k">empleados</div><div class="v serif" style="font-size:42px">6 filas</div></div><div class="nb" id="c2" style="width:560px;height:180px;border-color:#4fb3ea"><div class="k">sucursales</div><div class="v serif" style="font-size:42px">3 filas</div></div></div>
+            <span class="chip fill" id="c3" style="font-size:40px">6 × 3 = 18 combinaciones</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Como un <em>menú</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="d1" style="width:560px;height:180px"><div class="k">entradas</div><div class="v serif" style="font-size:42px">4</div></div><div class="nb" id="d2" style="width:560px;height:180px;border-color:#4fb3ea"><div class="k">platos fuertes</div><div class="v serif" style="font-size:42px">5</div></div></div>
+            <span class="chip fill" id="d3" style="font-size:38px">4 × 5 = 20 combinaciones</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">¿Para qué <em>sirve</em>?</div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="e1" style="font-size:34px">generar todas las combinaciones posibles</span>
+            <div class="tags" style="min-height:0"><span class="chip" id="e2" style="font-size:32px">empleado × sucursal</span><span class="chip" id="e3" style="font-size:32px">turnos</span><span class="chip" id="e4" style="font-size:32px">tallas</span><span class="chip" id="e5" style="font-size:32px">promociones</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">La forma <em>antigua</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="f1" style="font-size:34px">tablas separadas por coma en el FROM</span>
+            <div class="code" id="code6" style="width:1500px;font-size:34px">
+              <span class="ln2" id="f2"><b>SELECT</b> e.nombre, s.nombre</span>
+              <span class="ln2" id="f3"><b>FROM</b> empleados e, sucursales s;</span>
+            </div>
+            <span class="chip" id="f4" style="font-size:34px">sin WHERE: sigue siendo producto cartesiano</span>
+            <span class="chip fill" id="f5" style="font-size:36px">implícito: nada lo avisa</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Error <em>común</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1600px"><div class="k">error común</div><div class="ti serif" style="font-size:44px">INNER JOIN sin ON, o FROM t1, t2 sin WHERE</div><div class="de" id="g1d">muchas más filas de las esperadas</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="h1" style="font-size:40px">N filas × M filas = N × M</span>
+            <div class="tags" style="min-height:0"><span class="chip" id="h2" style="font-size:36px">todas con todas</span><span class="chip" id="h3" style="font-size:36px">sin condición</span></div>
+            <span class="chip fill" id="h4" style="font-size:38px">siguiente: self join</span>
+          </div>
+        </div>
+      </div></section>

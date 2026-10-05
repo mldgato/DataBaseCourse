@@ -1,0 +1,92 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.1.10 · Self join</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Una tabla, <em>dos</em> papeles</div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="a1" style="width:640px;height:190px"><div class="k">self join</div><div class="v serif" style="font-size:42px">la tabla con ella misma</div></div><div class="nb" id="a2" style="width:640px;height:190px;border-color:#4fb3ea"><div class="k">no es un JOIN nuevo</div><div class="v serif" style="font-size:42px">INNER, LEFT…</div></div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Dos <em>alias</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="b1" style="font-size:34px">obligatorio: un alias distinto por aparición</span>
+            <div class="tags" style="min-height:0"><span class="chip" id="b2" style="font-size:40px">vehiculos  a</span><span class="chip" id="b3" style="font-size:40px">vehiculos  b</span></div>
+            <span class="chip fill" id="b4" style="font-size:34px">si no, el motor no distingue las copias</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Empleado y <em>jefe</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="c1" style="width:620px;height:190px"><div class="k">empleado</div><div class="v serif" style="font-size:42px">una fila</div></div><div class="nb" id="c2" style="width:620px;height:190px;border-color:#4fb3ea"><div class="k">jefe</div><div class="v serif" style="font-size:42px">otra fila, misma tabla</div></div></div>
+            <span class="chip fill" id="c3" style="font-size:36px">dos roles, una sola tabla</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Pares de la misma <em>marca</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code4" style="width:1600px;font-size:30px">
+              <span class="ln2" id="d1"><b>SELECT</b> a.marca, a.modelo <b>AS</b> vehiculo_1,</span>
+              <span class="ln2" id="d2">       b.modelo <b>AS</b> vehiculo_2</span>
+              <span class="ln2" id="d3"><b>FROM</b> vehiculos a</span>
+              <span class="ln2" id="d4"><b>INNER JOIN</b> vehiculos b</span>
+              <span class="ln2" id="d5">  <b>ON</b> a.marca = b.marca</span>
+              <span class="ln2" id="d6">  <b>AND</b> a.id_vehiculo &lt;&gt; b.id_vehiculo;</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Las dos <em>condiciones</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1566px">
+              <div class="tr th" style="grid-template-columns:700px 860px"><span>condición</span><span>qué hace</span></div>
+              <div class="tr" id="e1" style="grid-template-columns:700px 860px;font-size:32px"><span>a.marca = b.marca</span><span>empareja la misma marca</span></div>
+              <div class="tr" id="e2" style="grid-template-columns:700px 860px;font-size:32px"><span>a.id <> b.id</span><span>evita emparejar con uno mismo</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Dos elementos <em>obligatorios</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1566px">
+              <div class="tr th" style="grid-template-columns:640px 920px"><span>elemento</span><span>sin él…</span></div>
+              <div class="tr" id="f1" style="grid-template-columns:640px 920px;font-size:32px"><span>dos alias distintos</span><span>no se distingue cada copia</span></div>
+              <div class="tr" id="f2" style="grid-template-columns:640px 920px;font-size:32px"><span>excluir la propia fila</span><span>cada fila se empareja consigo misma</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Error <em>común</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1500px"><div class="k">error común</div><div class="ti serif" style="font-size:46px">Olvidar excluir la propia fila</div><div class="de" id="g1d">no falla, pero incluye filas inútiles</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="h1" style="font-size:34px">la misma tabla, dos veces, con alias distintos</span>
+            <div class="tags" style="min-height:0"><span class="chip" id="h2" style="font-size:36px">dos alias</span><span class="chip" id="h3" style="font-size:36px">excluye la propia fila</span></div>
+            <span class="chip fill" id="h4" style="font-size:36px">siguiente: UNION e INTERSECT</span>
+          </div>
+        </div>
+      </div></section>

@@ -1,0 +1,101 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.1.11 · UNION e INTERSECT</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Combinar <em>resultados</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="a1" style="width:640px;height:190px"><div class="k">JOIN</div><div class="v serif" style="font-size:42px">combina columnas</div></div><div class="nb" id="a2" style="width:640px;height:190px;border-color:#4fb3ea"><div class="k">UNION / INTERSECT</div><div class="v serif" style="font-size:42px">combinan filas de dos SELECT</div></div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Los <em>requisitos</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="b1" style="font-size:36px">mismo número de columnas</span>
+            <span class="chip fill" id="b2" style="font-size:32px">orden compatible; nombres de la primera consulta</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h"><em>UNION</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code3" style="width:1700px;font-size:30px">
+              <span class="ln2" id="c1"><b>SELECT</b> marca <b>FROM</b> vehiculos <b>WHERE</b> id_sucursal = 1</span>
+              <span class="ln2" id="c2"><b>UNION</b></span>
+              <span class="ln2" id="c3"><b>SELECT</b> marca <b>FROM</b> vehiculos <b>WHERE</b> id_sucursal = 2;</span>
+            </div>
+            <span class="chip fill" id="c4" style="font-size:36px">cada marca aparece una sola vez</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h"><em>UNION ALL</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="d1" style="font-size:36px">conserva las filas repetidas</span>
+            <div class="code" id="code4" style="width:700px;font-size:40px">
+              <span class="ln2" id="d2"><b>UNION ALL</b></span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h"><em>INTERSECT</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code5" style="width:1700px;font-size:30px">
+              <span class="ln2" id="e1"><b>SELECT</b> marca <b>FROM</b> vehiculos <b>WHERE</b> id_sucursal = 1</span>
+              <span class="ln2" id="e2"><b>INTERSECT</b></span>
+              <span class="ln2" id="e3"><b>SELECT</b> marca <b>FROM</b> vehiculos <b>WHERE</b> disponible = 1;</span>
+            </div>
+            <span class="chip fill" id="e4" style="font-size:32px">solo marcas de la sucursal 1 con algún vehículo disponible</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Dos <em>eventos</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="f1" style="width:620px;height:190px"><div class="k">UNION</div><div class="v serif" style="font-size:42px">invitados a cualquiera</div></div><div class="nb" id="f2" style="width:620px;height:190px;border-color:#4fb3ea"><div class="k">INTERSECT</div><div class="v serif" style="font-size:42px">invitados a ambos</div></div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Los tres, <em>comparados</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1566px">
+              <div class="tr th" style="grid-template-columns:620px 940px"><span>operador</span><span>¿elimina duplicados?</span></div>
+              <div class="tr" id="g1" style="grid-template-columns:620px 940px;font-size:32px"><span>UNION</span><span>sí</span></div>
+              <div class="tr" id="g2" style="grid-template-columns:620px 940px;font-size:32px"><span>UNION ALL</span><span class="no">no</span></div>
+              <div class="tr" id="g3" style="grid-template-columns:620px 940px;font-size:32px"><span>INTERSECT</span><span>sí (resultado único)</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Error <em>común</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="h1" style="width:1500px"><div class="k">error común</div><div class="ti serif" style="font-size:42px">Distinto número de columnas en los dos SELECT</div><div class="de" id="h1d">el motor rechaza la sentencia</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="i1" style="font-size:32px">UNION: junta, sin duplicados</span><span class="chip" id="i2" style="font-size:32px">UNION ALL: conserva todo</span><span class="chip" id="i3" style="font-size:32px">INTERSECT: lo común</span></div>
+            <span class="chip fill" id="i4" style="font-size:36px">siguiente lección: filtrar y ordenar</span>
+          </div>
+        </div>
+      </div></section>

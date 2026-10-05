@@ -226,7 +226,7 @@
       if (res.resultSet) h += renderTable(res.resultSet);
       const outKeys = Object.keys(res.outParams || {});
       if (outKeys.length) {
-        h += '<div class="tablebox"><table class="data"><thead><tr><th>Parámetro OUT</th><th>Valor</th></tr></thead><tbody>';
+        h += '<div class="tablebox"><table class="data"><thead><tr><th>Parámetro OUTPUT</th><th>Valor</th></tr></thead><tbody>';
         outKeys.forEach(k => { const v = res.outParams[k]; h += "<tr><td>" + esc(k) + "</td><td>" + (v === null || v === undefined ? '<span class="null">NULL</span>' : esc(v)) + "</td></tr>"; });
         h += "</tbody></table></div>";
       }

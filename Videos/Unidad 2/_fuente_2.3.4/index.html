@@ -6,7 +6,7 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <!--
       PLANTILLA DE VIDEO POR TEMA · Tema 2.3.4 · Procedimiento vs. función- cuándo usar cada uno
-      ESTRUCTURA FIJA (no cambiar): [INTRO 3.0s con LogoCurso.png] → [CONTENIDO = narración 0s] → [pausa] → [CIERRE con logo ETC Iberoamérica].
+      ESTRUCTURA FIJA (no cambiar): [INTRO 3.0s con LogoCurso_Databases.png] → [CONTENIDO = narración 0s] → [pausa] → [CIERRE con logo ETC Iberoamérica].
       Lo que SÍ se escribe por tema: las escenas de contenido (bloque "ESCENAS DE CONTENIDO") y sus animaciones (bloque "ANIMACIONES DE CONTENIDO").
       Todas las marcas de tiempo de contenido se escriben como at(t), donde t = segundo dentro de la NARRACIÓN (ver cues.txt); at() suma la intro.
       Patrones de escena ya resueltos (fichas, tabla, tarjetas, barrido, cambio de encabezado): Videos/Unidad 1/_fuente_1.0.1/index.html
@@ -82,20 +82,18 @@
       /* ---------- INTRO y CIERRE (pantallas de marca sobre fondo claro) ---------- */
       .brandscreen { position: absolute; inset: 0; z-index: 200; background: #fbfdff; overflow: hidden;
         display: flex; flex-direction: column; align-items: center; justify-content: center; }
-      .brandscreen .lgrid { position: absolute; inset: 0;
-        background-image: linear-gradient(#e3edf5 2px, transparent 2px), linear-gradient(90deg, #e3edf5 2px, transparent 2px); background-size: 80px 80px; }
       .bwrap { position: relative; display: flex; flex-direction: column; align-items: center; }
       .bbar { width: 280px; height: 8px; border-radius: 4px; background: #1a6fa3; transform-origin: left center; margin-top: 56px; }
-      #intro-logo { width: 1040px; height: auto; display: block; }
+      #intro-logo { width: 1000px; height: auto; display: block; }
       #outro { opacity: 0; visibility: hidden; clip-path: inset(0 100% 0 0); }
       #outro-kicker { font-family: "JetBrains Mono", monospace; font-size: 34px; letter-spacing: .24em; text-transform: uppercase; color: #123a5c; margin-bottom: 48px; }
       #outro-logo { width: 900px; height: auto; display: block; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="198.78" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="206.3" data-width="1920" data-height="1080">
       <!-- La pista de audio real se mezcla al final con `kit.py render` (el mezclador de HyperFrames recorta el audio); esta etiqueta solo sirve para la vista previa -->
-      <audio id="narr" data-start="3.0" data-duration="190.28" data-track-index="2" src="narration.mp3" data-volume="1"></audio>
+      <audio id="narr" data-start="3.0" data-duration="197.8" data-track-index="2" src="narration.mp3" data-volume="1"></audio>
 
       <div id="bg"><div id="grid"></div><div class="glow" id="glow1"></div><div class="glow" id="glow2"></div></div>
 
@@ -107,7 +105,7 @@
         <div class="stage">
           <div class="stg">
             <div class="row" style="gap:50px">
-              <div class="nb" id="a1" style="width:520px;height:180px"><div class="k">se invoca con CALL</div><div class="v serif" style="font-size:42px">procedimiento</div></div>
+              <div class="nb" id="a1" style="width:520px;height:180px"><div class="k">se invoca con EXEC</div><div class="v serif" style="font-size:42px">procedimiento</div></div>
               <div class="nb" id="a2" style="width:520px;height:180px;border-color:#4fb3ea"><div class="k">devuelve con RETURN</div><div class="v serif" style="font-size:42px">función</div></div>
             </div>
             <span class="chip fill" id="a3" style="font-size:36px">reconocer cuál conviene, sin dudar</span>
@@ -121,7 +119,7 @@
         <div class="stage">
           <div class="stg">
             <div class="row" style="gap:40px">
-              <div class="card" id="b1" style="width:740px;min-height:330px"><div class="k">procedimiento</div><div class="ti serif" style="font-size:44px">Una acción independiente, con CALL</div><div class="de" id="b1d">puede entregar datos por parámetros OUT</div></div>
+              <div class="card" id="b1" style="width:740px;min-height:330px"><div class="k">procedimiento</div><div class="ti serif" style="font-size:44px">Una acción independiente, con EXEC</div><div class="de" id="b1d">puede entregar datos por parámetros OUTPUT</div></div>
               <div class="card" id="b2" style="width:740px;min-height:330px"><div class="k">función</div><div class="ti serif" style="font-size:44px">Se usa como un valor</div><div class="de" id="b2d">en un SELECT o un WHERE, con RETURN</div></div>
             </div>
           </div>
@@ -135,9 +133,9 @@
           <div class="stg">
             <div class="tb" style="width:1620px">
               <div class="tr th" style="grid-template-columns:400px 610px 610px"><span>compara</span><span>procedimiento</span><span>función</span></div>
-              <div class="tr" id="c1" style="grid-template-columns:400px 610px 610px;font-size:28px"><span>se ejecuta</span><span>con CALL, aparte</span><span class="yes">dentro de una consulta</span></div>
-              <div class="tr" id="c2" style="grid-template-columns:400px 610px 610px;font-size:28px"><span>devuelve</span><span>filas y/o parámetros OUT</span><span class="yes">exactamente un valor</span></div>
-              <div class="tr" id="c3" style="grid-template-columns:400px 610px 610px;font-size:28px"><span>parámetros OUT</span><span class="yes">sí</span><span class="no">no</span></div>
+              <div class="tr" id="c1" style="grid-template-columns:400px 610px 610px;font-size:28px"><span>se ejecuta</span><span>con EXEC, aparte</span><span class="yes">dentro de una consulta</span></div>
+              <div class="tr" id="c2" style="grid-template-columns:400px 610px 610px;font-size:28px"><span>devuelve</span><span>filas y/o parámetros OUTPUT</span><span class="yes">exactamente un valor</span></div>
+              <div class="tr" id="c3" style="grid-template-columns:400px 610px 610px;font-size:28px"><span>parámetros OUTPUT</span><span class="yes">sí</span><span class="no">no</span></div>
               <div class="tr" id="c4" style="grid-template-columns:400px 610px 610px;font-size:28px"><span>dentro de un SELECT</span><span class="no">no</span><span class="yes">sí, como una columna</span></div>
             </div>
           </div>
@@ -150,7 +148,7 @@
         <div class="stage">
           <div class="stg">
             <div class="row" style="gap:40px">
-              <div class="card" id="d1" style="width:740px;min-height:300px"><div class="k">necesidad 1</div><div class="ti serif" style="font-size:44px">Obtener filas: los vehículos de una sucursal</div><div class="de" id="d1d">procedimiento, con CALL</div></div>
+              <div class="card" id="d1" style="width:740px;min-height:300px"><div class="k">necesidad 1</div><div class="ti serif" style="font-size:44px">Obtener filas: los vehículos de una sucursal</div><div class="de" id="d1d">procedimiento, con EXEC</div></div>
               <div class="card" id="d2" style="width:740px;min-height:300px"><div class="k">necesidad 2</div><div class="ti serif" style="font-size:44px">Calcular un valor: el precio con descuento</div><div class="de" id="d2d">función, dentro de la consulta</div></div>
             </div>
           </div>
@@ -225,13 +223,11 @@
 
       <!-- ================= INTRO (LogoCurso.png) ================= -->
       <section class="brandscreen" id="intro">
-        <div class="lgrid"></div>
-        <div class="bwrap"><img id="intro-logo" src="assets/LogoCurso.png" alt="Databases Fundamentals" /><div class="bbar" id="intro-bar"></div></div>
+        <div class="bwrap"><img id="intro-logo" src="assets/LogoCurso_Databases.png" alt="Databases" /><div class="bbar" id="intro-bar"></div></div>
       </section>
 
       <!-- ================= CIERRE (ETC Iberoamérica) ================= -->
       <section class="brandscreen" id="outro">
-        <div class="lgrid"></div>
         <div class="bwrap" id="outro-content">
           <div id="outro-kicker">Un curso desarrollado por</div>
           <img id="outro-logo" src="assets/etc_iberoamerica_logo.svg" alt="ETC Iberoamérica" />
@@ -245,9 +241,9 @@
       const tl = gsap.timeline({ paused: true });
       const ACC = "#4fb3ea", DIM = "rgba(79,179,234,0.25)";
       const INTRO = 3.0;   // duración de la intro (≤ 3 s, incluye el barrido de salida)
-      const NARR  = 190.28;    // duración real de narration.mp3
-      const END   = 194.18;     // inicio del cierre = INTRO + NARR + pausa
-      const TOTAL = 198.78;   // duración total del video
+      const NARR  = 197.8;    // duración real de narration.mp3
+      const END   = 201.7;     // inicio del cierre = INTRO + NARR + pausa
+      const TOTAL = 206.3;   // duración total del video
       const at = (t) => INTRO + t; // t = segundo dentro de la narración (cues.txt)
 
       /* ---- helpers de contenido ---- */
@@ -281,75 +277,75 @@
       tl.set("#s1", { visibility: "visible" }, 0.05);
 
       /* ================= ANIMACIONES DE CONTENIDO (reemplazar/extender por tema) ================= */
-      /* =========== ESCENA 1 (0 – 13.6) =========== */
-      tl.from("#s1-eyebrow", { y: -24, opacity: 0, duration: 0.6, ease: "power2.out" }, at(0.3));
-      tl.from("#s1-h", { y: 60, opacity: 0, duration: 0.8, ease: "power3.out" }, at(0.5));
+      /* =========== ESCENA 1 (0.0 – 13.6) =========== */
+      tl.from("#s1-eyebrow", { y: -24, opacity: 0, duration: 0.6, ease: "power2.out" }, at(0.2));
+      tl.from("#s1-h", { y: 60, opacity: 0, duration: 0.8, ease: "power3.out" }, at(0.4));
       tl.from("#a1", { x: -60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(1.8));
-      tl.from("#a2", { x: 60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(3.4));
-      tl.from("#a3", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(8.0));
+      tl.from("#a2", { x: 60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(3.5));
+      tl.from("#a3", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(8.1));
 
-      /* =========== ESCENA 2 (13.5 – 34.8) =========== */
+      /* =========== ESCENA 2 (13.5 – 36.8) =========== */
       wipe("#s2", at(13.5), "#s1");
-      tl.from("#s2-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(13.8));
-      tl.from("#b1", { x: -60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(15.8));
-      tl.from("#b1d", { opacity: 0, y: 14, duration: 0.5, ease: "power2.out" }, at(20.0));
-      tl.from("#b2", { x: 60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(24.2));
-      tl.from("#b2d", { opacity: 0, y: 14, duration: 0.5, ease: "power2.out" }, at(29.0));
+      tl.from("#s2-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(13.9));
+      tl.from("#b1", { x: -60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(16.1));
+      tl.from("#b1d", { opacity: 0, y: 14, duration: 0.5, ease: "power2.out" }, at(20.9));
+      tl.from("#b2", { x: 60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(25.6));
+      tl.from("#b2d", { opacity: 0, y: 14, duration: 0.5, ease: "power2.out" }, at(30.7));
 
-      /* =========== ESCENA 3 (34.7 – 62.8) =========== */
-      wipe("#s3", at(34.7), "#s2");
-      tl.from("#s3-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(35.0));
-      tl.from(".tr.th", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, at(35.6));
-      tl.from("#c1", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(36.6));
-      tl.from("#c2", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(43.6));
-      tl.from("#c3", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(52.4));
-      tl.from("#c4", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(56.4));
+      /* =========== ESCENA 3 (36.7 – 67.0) =========== */
+      wipe("#s3", at(36.7), "#s2");
+      tl.from("#s3-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(37.0));
+      tl.from(".tr.th", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, at(37.6));
+      tl.from("#c1", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(38.7));
+      tl.from("#c2", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(46.4));
+      tl.from("#c3", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(55.4));
+      tl.from("#c4", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(60.5));
 
-      /* =========== ESCENA 4 (62.7 – 89.0) =========== */
-      wipe("#s4", at(62.7), "#s3");
-      tl.from("#s4-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(63.0));
-      tl.from("#d1", { x: -60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(66.8));
-      tl.from("#d1d", { opacity: 0, y: 14, duration: 0.5, ease: "power2.out" }, at(75.0));
-      tl.from("#d2", { x: 60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(78.5));
-      tl.from("#d2d", { opacity: 0, y: 14, duration: 0.5, ease: "power2.out" }, at(85.6));
+      /* =========== ESCENA 4 (66.9 – 93.9) =========== */
+      wipe("#s4", at(66.9), "#s3");
+      tl.from("#s4-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(67.2));
+      tl.from("#d1", { x: -60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(70.6));
+      tl.from("#d1d", { opacity: 0, y: 14, duration: 0.5, ease: "power2.out" }, at(78.8));
+      tl.from("#d2", { x: 60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(83.1));
+      tl.from("#d2d", { opacity: 0, y: 14, duration: 0.5, ease: "power2.out" }, at(90.5));
 
-      /* =========== ESCENA 5 (88.9 – 109.0) =========== */
-      wipe("#s5", at(88.9), "#s4");
-      tl.from("#s5-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(89.2));
-      tl.from("#code5", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, at(93.5));
-      tl.from("#e1", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(94.0));
-      tl.from("#e2", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(97.6));
-      tl.from("#e3", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(103.6));
+      /* =========== ESCENA 5 (93.8 – 114.7) =========== */
+      wipe("#s5", at(93.8), "#s4");
+      tl.from("#s5-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(94.1));
+      tl.from("#code5", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, at(98.4));
+      tl.from("#e1", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(98.9));
+      tl.from("#e2", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(102.6));
+      tl.from("#e3", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(108.7));
 
-      /* =========== ESCENA 6 (108.9 – 124.0) =========== */
-      wipe("#s6", at(108.9), "#s5");
-      tl.from("#s6-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(109.2));
-      tl.from("#f1", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(111.7));
-      tl.from("#f2", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(118.0));
+      /* =========== ESCENA 6 (114.6 – 129.4) =========== */
+      wipe("#s6", at(114.6), "#s5");
+      tl.from("#s6-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(114.9));
+      tl.from("#f1", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(116.7));
+      tl.from("#f2", { x: -60, opacity: 0, duration: 0.5, ease: "expo.out" }, at(123.2));
 
-      /* =========== ESCENA 7 (123.9 – 144.5) =========== */
-      wipe("#s7", at(123.9), "#s6");
-      tl.from("#s7-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(124.2));
-      tl.from("#g1", { x: -60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(125.8));
-      tl.from("#g2", { x: 60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(134.0));
-      tl.from("#g3", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(141.2));
+      /* =========== ESCENA 7 (129.3 – 150.8) =========== */
+      wipe("#s7", at(129.3), "#s6");
+      tl.from("#s7-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(129.7));
+      tl.from("#g1", { x: -60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(131.3));
+      tl.from("#g2", { x: 60, opacity: 0, duration: 0.6, ease: "expo.out" }, at(139.9));
+      tl.from("#g3", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(147.3));
 
-      /* =========== ESCENA 8 (144.4 – 174.0) =========== */
-      wipe("#s8", at(144.4), "#s7");
-      tl.from("#s8-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(144.7));
-      tl.from("#h1", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(150.0));
-      tl.from("#h2", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(158.4));
-      tl.from("#h3", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(160.0));
-      tl.from("#h4", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(161.4));
-      tl.from("#h5", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(165.0));
-      tl.from("#h6", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(169.6));
+      /* =========== ESCENA 8 (150.7 – 182.0) =========== */
+      wipe("#s8", at(150.7), "#s7");
+      tl.from("#s8-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(151.0));
+      tl.from("#h1", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(156.2));
+      tl.from("#h2", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(164.8));
+      tl.from("#h3", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(166.3));
+      tl.from("#h4", { y: 26, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, at(168.2));
+      tl.from("#h5", { x: -40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(172.7));
+      tl.from("#h6", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(177.6));
 
-      /* =========== ESCENA 9 (173.9 – 190.3) =========== */
-      wipe("#s9", at(173.9), "#s8");
-      tl.from("#s9-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(174.2));
-      tl.from("#i1", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(176.4));
-      tl.from("#i2", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(182.6));
-      tl.from("#i3", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(186.2));
+      /* =========== ESCENA 9 (181.9 – 197.9) =========== */
+      wipe("#s9", at(181.9), "#s8");
+      tl.from("#s9-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(182.2));
+      tl.from("#i1", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(184.9));
+      tl.from("#i2", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(190.3));
+      tl.from("#i3", { x: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, at(194.1));
 
       /* ================= FIN ANIMACIONES DE CONTENIDO ================= */
 

@@ -1,0 +1,92 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.1.7 · LEFT y RIGHT JOIN</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Conservar <em>todas</em> las filas</div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="a1" style="width:640px;height:190px"><div class="k">INNER JOIN</div><div class="v serif" style="font-size:42px">descarta lo sin pareja</div></div><div class="nb" id="a2" style="width:640px;height:190px;border-color:#4fb3ea"><div class="k">LEFT / RIGHT</div><div class="v serif" style="font-size:42px">conservan una tabla</div></div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h"><em>LEFT</em> JOIN</div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="b1" style="font-size:36px">todas las filas de la tabla izquierda</span>
+            <span class="chip fill" id="b2" style="font-size:36px">sin pareja: la derecha va en NULL</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Un <em>ejemplo</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code3" style="width:1700px;font-size:30px">
+              <span class="ln2" id="c1"><b>SELECT</b> v.marca, v.modelo, ve.fecha, ve.precio_venta</span>
+              <span class="ln2" id="c2"><b>FROM</b> vehiculos v</span>
+              <span class="ln2" id="c3"><b>LEFT JOIN</b> ventas ve</span>
+              <span class="ln2" id="c4">  <b>ON</b> v.id_vehiculo = ve.id_vehiculo;</span>
+            </div>
+            <span class="chip" id="c5" style="font-size:34px">todo el inventario, vendido o no</span>
+            <span class="chip fill" id="c6" style="font-size:34px">sin vender: fecha y precio en NULL</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h"><em>RIGHT</em> JOIN</div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="d1" style="font-size:36px">el espejo: conserva la tabla derecha</span>
+            <div class="code" id="code4" style="width:1500px;font-size:32px">
+              <span class="ln2" id="d2"><b>FROM</b> ventas ve</span>
+              <span class="ln2" id="d3"><b>RIGHT JOIN</b> vehiculos v</span>
+              <span class="ln2" id="d4">  <b>ON</b> ve.id_vehiculo = v.id_vehiculo;</span>
+            </div>
+            <span class="chip fill" id="d5" style="font-size:34px">el mismo resultado que el LEFT anterior</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Comparando <em>ambos</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1612px">
+              <div class="tr th" style="grid-template-columns:560px 520px 520px"><span></span><span>LEFT JOIN</span><span>RIGHT JOIN</span></div>
+              <div class="tr" id="e1" style="grid-template-columns:560px 520px 520px;font-size:32px"><span>conserva todas</span><span>la izquierda (FROM)</span><span>la derecha (JOIN)</span></div>
+              <div class="tr" id="e2" style="grid-template-columns:560px 520px 520px;font-size:32px"><span>los NULL van en</span><span>columnas de la derecha</span><span>columnas de la izquierda</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Buena <em>práctica</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="f1" style="width:1600px"><div class="k">buena práctica</div><div class="ti serif" style="font-size:38px">Escribe primero la tabla que quieres ver completa y usa LEFT JOIN</div><div class="de" id="f1d">se lee más natural, con el mismo resultado</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">La <em>pista</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="g1" style="font-size:34px">«todos los clientes, incluso los que no…»</span>
+            <span class="chip fill" id="g2" style="font-size:36px">señal de LEFT JOIN, no de INNER JOIN</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="h1" style="font-size:34px">LEFT: conserva la izquierda</span><span class="chip" id="h2" style="font-size:34px">RIGHT: conserva la derecha</span><span class="chip" id="h3" style="font-size:34px">sin pareja: NULL</span></div>
+            <span class="chip fill" id="h4" style="font-size:36px">siguiente: FULL OUTER JOIN</span>
+          </div>
+        </div>
+      </div></section>

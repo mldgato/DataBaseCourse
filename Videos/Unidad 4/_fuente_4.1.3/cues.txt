@@ -1,0 +1,45 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.16-   3.20  Un INSERT bien escrito todavía puede ser rechazado.
+   3.52-  13.20  Las restricciones de una tabla, la clave primaria NOT NULL y la clave foránea también protegen los datos que se insertan, no solo los que ya existían.
+  13.52-  15.88  Veamos qué pasa cuando un INSERT las viola.
+  16.30-  16.76  Primera:
+  17.22-  18.08  NOT NULL.
+  18.46-  24.24  Si omites una columna obligatoria que no tiene valor por defecto, el INSERT se rechaza por completo.
+  24.54-  30.76  Por ejemplo, insertar un empleado sin nombre ni puesto, que son NOT NULL en la tabla empleados.
+  31.08-  35.24  El motor responde con un error y no se inserta una fila a medias.
+  35.70-  36.14  Segunda:
+  36.50-  37.60  la clave primaria.
+  37.94-  39.38  No puedes repetir su valor.
+  39.72-  45.62  Si intentas insertar una sucursal con el identificador uno, que ya existe, el motor la rechaza.
+  46.00-  51.10  La clave primaria existe justamente para identificar cada fila de forma única.
+  51.52-  51.98  Tercera:
+  52.30-  53.36  la clave foránea.
+  53.72-  55.76  El valor referenciado debe existir.
+  56.18-  63.68  Si insertas un empleado de la sucursal noventa y nueve, que no existe, rompes la integridad referencial y el motor lo rechaza.
+  64.00-  70.96  La solución no es forzar el INSERT, es insertar primero la fila que falta en la tabla referenciada o corregir el valor.
+  71.26-  75.14  Primero la sucursal cuatro y después el empleado que la referencia.
+  75.48-  79.36  Es como inscribir a un estudiante en un curso que no existe en el catálogo.
+  79.76-  83.16  El sistema no lo permite hasta que el curso se dé de alta.
+  83.58-  84.48  El orden importa:
+  84.80-  86.82  primero el padre, después el hijo.
+  87.28-  88.70  Veamos un ejemplo integrador:
+  89.06-  90.16  registrar una venta.
+  90.52- 101.22  La tabla "ventas" tiene las más restricciones de todo el esquema, una clave primaria y tres claves foráneas, todas NOT NULL, hacia vehículos, clientes y empleados.
+ 101.60- 107.66  Un INSERT con el vehículo dos, el cliente tres y el empleado uno se acepta porque los tres existen.
+ 107.92- 113.56  Pero si el cliente es el cuarenta, que no existe, se rechaza, aunque todo lo demás sea válido.
+ 113.92- 120.32  Un INSERT que se ve bien, pero una sola clave foránea sin dónde apoyarse basta para que el motor lo rechace.
+ 120.80- 121.58  Un error común:
+ 121.94- 124.60  pensar que estas validaciones son un obstáculo.
+ 124.92- 131.20  En realidad, son la razón por la que, después de miles de INSERT, la base de datos sigue siendo consistente.
+ 131.56- 132.60  Y una buena práctica:
+ 133.00- 137.48  al cargar datos relacionados, inserta siempre en el orden de las dependencias.
+ 137.80- 141.76  Primero las tablas padre, después las tablas hijo que las referencian.
+ 142.22- 145.98  En resumen, antes de escribir un INSERT, revisa tres cosas:
+ 146.30- 150.32  los campos obligatorios, la clave primaria y las claves foráneas.
+ 150.68- 152.62  Con esto cierras la lección de INSERT.
+ 152.90- 156.40  En la siguiente lección aprenderás a modificar filas con UPDATE.
+
+## Palabras (inicio:palabra)
+0.2:Un 0.3:INSERT 0.8:bien 0.9:escrito 1.5:todavía 2.1:puede 2.4:ser 2.6:rechazado. 3.5:Las 3.6:restricciones 4.3:de 4.4:una 4.6:tabla, 5.2:la 5.4:clave 5.7:primaria 6.7:NOT 7.1:NULL 7.7:y 7.9:la 8.0:clave 8.3:foránea 9.1:también 9.5:protegen 10.0:los 10.2:datos 10.6:que 10.7:se 10.8:insertan, 11.7:no 11.9:solo 12.2:los 12.4:que 12.5:ya 12.6:existían. 13.5:Veamos 13.9:qué 14.1:pasa 14.4:cuando 14.8:un 14.9:INSERT 15.4:las 15.6:viola. 16.3:Primera: 17.2:NOT 17.7:NULL. 18.5:Si 18.6:omites 19.0:una 19.2:columna 19.6:obligatoria 20.4:que 20.6:no 20.8:tiene 21.0:valor 21.4:por 21.5:defecto, 22.4:el 22.5:INSERT 22.9:se 23.1:rechaza 23.6:por 23.8:completo. 24.5:Por 24.7:ejemplo, 25.5:insertar 25.9:un 26.0:empleado 26.6:sin 26.9:nombre 27.2:ni 27.3:puesto, 28.0:que 28.2:son 28.7:NOT 29.0:NULL 29.6:en 29.7:la 29.9:tabla 30.2:empleados. 31.1:El 31.2:motor 31.6:responde 32.1:con 32.3:un 32.4:error 33.1:y 33.2:no 33.4:se 33.6:inserta 34.1:una 34.4:fila 34.7:a 34.8:medias. 35.7:Segunda: 36.5:la 36.7:clave 37.1:primaria. 37.9:No 38.1:puedes 38.5:repetir 38.9:su 39.1:valor. 39.7:Si 39.8:intentas 40.3:insertar 40.8:una 41.0:sucursal 41.5:con 41.7:el 41.8:identificador 42.9:uno, 43.3:que 43.4:ya 43.6:existe, 44.4:el 44.6:motor 45.0:la 45.1:rechaza. 46.0:La 46.2:clave 46.5:primaria 47.2:existe 47.8:justamente 48.5:para 48.7:identificar 49.5:cada 49.8:fila 50.2:de 50.3:forma 50.7:única. 51.5:Tercera: 52.3:la 52.5:clave 52.9:foránea. 53.7:El 53.8:valor 54.1:referenciado 55.0:debe 55.3:existir. 56.2:Si 56.3:insertas 56.8:un 56.9:empleado 57.5:de 57.6:la 57.7:sucursal 58.2:noventa 58.5:y 58.6:nueve, 59.2:que 59.4:no 59.5:existe, 60.4:rompes 60.8:la 60.9:integridad 61.5:referencial 62.4:y 62.5:el 62.6:motor 63.0:lo 63.2:rechaza. 64.0:La 64.1:solución 64.7:no 64.8:es 65.0:forzar 65.3:el 65.5:INSERT, 66.2:es 66.4:insertar 66.9:primero 67.3:la 67.5:fila 67.9:que 68.0:falta 68.3:en 68.4:la 68.6:tabla 68.9:referenciada 69.9:o 70.0:corregir 70.5:el 70.6:valor. 71.3:Primero 71.6:la 71.8:sucursal 72.3:cuatro 73.0:y 73.1:después 73.6:el 73.7:empleado 74.3:que 74.4:la 74.5:referencia. 75.5:Es 75.6:como 75.8:inscribir 76.3:a 76.4:un 76.4:estudiante 77.1:en 77.2:un 77.3:curso 77.8:que 78.0:no 78.2:existe 78.6:en 78.7:el 78.8:catálogo. 79.8:El 79.9:sistema 80.4:no 80.6:lo 80.7:permite 81.4:hasta 81.7:que 81.8:el 82.0:curso 82.4:se 82.5:dé 82.7:de 82.8:alta. 83.6:El 83.8:orden 84.1:importa: 84.8:primero 85.2:el 85.3:padre, 86.0:después 86.4:el 86.6:hijo. 87.3:Veamos 87.7:un 87.8:ejemplo 88.1:integrador: 89.1:registrar 89.6:una 89.8:venta. 90.5:La 90.7:tabla 91.0:"ventas" 91.5:tiene 91.7:las 92.0:más 92.3:restricciones 93.0:de 93.2:todo 93.5:el 93.6:esquema, 94.4:una 94.6:clave 94.9:primaria 95.7:y 95.9:tres 96.2:claves 96.6:foráneas, 97.4:todas 97.9:NOT 98.1:NULL, 98.7:hacia 99.0:vehículos, 99.8:clientes 100.5:y 100.6:empleados. 101.6:Un 101.7:INSERT 102.2:con 102.3:el 102.4:vehículo 102.9:dos, 103.5:el 103.6:cliente 104.1:tres 104.6:y 104.7:el 104.8:empleado 105.3:uno 105.6:se 105.6:acepta 106.4:porque 106.6:los 106.8:tres 107.1:existen. 107.9:Pero 108.1:si 108.2:el 108.4:cliente 108.8:es 108.9:el 109.1:cuarenta, 109.8:que 109.9:no 110.0:existe, 110.8:se 111.0:rechaza, 111.8:aunque 112.3:todo 112.5:lo 112.6:demás 113.0:sea 113.2:válido. 113.9:Un 114.0:INSERT 114.5:que 114.6:se 114.8:ve 114.9:bien, 115.4:pero 115.6:una 115.8:sola 116.1:clave 116.5:foránea 117.0:sin 117.2:dónde 117.5:apoyarse 118.4:basta 118.8:para 119.0:que 119.1:el 119.3:motor 119.6:lo 119.8:rechace. 120.8:Un 120.9:error 121.2:común: 121.9:pensar 122.3:que 122.4:estas 122.7:validaciones 123.7:son 123.9:un 124.0:obstáculo. 124.9:En 125.1:realidad, 125.8:son 125.9:la 126.1:razón 126.4:por 126.6:la 126.7:que, 127.1:después 127.5:de 127.7:miles 128.0:de 128.1:INSERT, 128.9:la 129.0:base 129.3:de 129.4:datos 129.8:sigue 130.2:siendo 130.5:consistente. 131.6:Y 131.7:una 131.9:buena 132.1:práctica: 133.0:al 133.1:cargar 133.5:datos 133.9:relacionados, 135.0:inserta 135.5:siempre 135.9:en 136.0:el 136.2:orden 136.5:de 136.6:las 136.7:dependencias. 137.8:Primero 138.3:las 138.4:tablas 138.8:padre, 139.5:después 140.0:las 140.2:tablas 140.5:hijo 140.8:que 140.9:las 141.1:referencian. 142.2:En 142.4:resumen, 143.1:antes 143.4:de 143.5:escribir 143.9:un 144.0:INSERT, 144.7:revisa 145.3:tres 145.5:cosas: 146.3:los 146.5:campos 146.8:obligatorios, 147.8:la 148.0:clave 148.3:primaria 149.1:y 149.2:las 149.4:claves 149.7:foráneas. 150.7:Con 150.9:esto 151.2:cierras 151.6:la 151.7:lección 152.1:de 152.1:INSERT. 152.9:En 153.0:la 153.1:siguiente 153.5:lección 154.3:aprenderás 154.8:a 154.9:modificar 155.5:filas 155.8:con 156.0:UPDATE.

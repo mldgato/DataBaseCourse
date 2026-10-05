@@ -78,13 +78,13 @@ b.push(el.callout("Buena práctica", "Cuando dudes, empieza siendo estricto: dec
 /* ===== 2.1.3 ===== */
 b.push(el.h1("2.1.3  ALTER TABLE: agregar, modificar y eliminar columnas"));
 b.push(el.p("Ninguna base de datos queda congelada el día que se crea. AutoPrisma puede necesitar, meses después, registrar el color del vehículo, ampliar el tamaño de un campo de texto o eliminar una columna que ya no se usa. Para modificar la **estructura** de una tabla que ya existe (sin perder los datos que contiene) se usa **ALTER TABLE**."));
-b.push(el.h2("Agregar una columna: ADD COLUMN"));
+b.push(el.h2("Agregar una columna: ADD"));
 b.push(el.p("Para añadir una columna nueva a una tabla existente:"));
 b.push(el.code([
   "ALTER TABLE vehiculos",
-  "ADD COLUMN color VARCHAR(30);",
+  "ADD color VARCHAR(30);",
 ]));
-b.push(el.p("Las filas que ya existían en `vehiculos` reciben automáticamente `NULL` en la columna nueva (a menos que se especifique un valor por `DEFAULT`), porque el motor no puede adivinar el color de vehículos que ya estaban registrados."));
+b.push(el.p("Observa que en SQL Server **no se escribe la palabra COLUMN** después de ADD (a diferencia de DROP COLUMN y ALTER COLUMN, donde sí es obligatoria). Las filas que ya existían en `vehiculos` reciben automáticamente `NULL` en la columna nueva (a menos que se especifique un valor por `DEFAULT`), porque el motor no puede adivinar el color de vehículos que ya estaban registrados."));
 b.push(el.h2("Eliminar una columna: DROP COLUMN"));
 b.push(el.p("Para quitar una columna que ya no hace falta:"));
 b.push(el.code([
@@ -93,36 +93,27 @@ b.push(el.code([
 ]));
 b.push(el.p("Esta operación **borra la columna y todos sus valores de forma permanente** en cada fila de la tabla; el resto de columnas y filas no se ve afectado."));
 b.push(el.h2("Modificar una columna existente"));
-b.push(el.p("Para cambiar el tipo de dato o las restricciones de una columna que ya existe, ANSI SQL usa `ALTER COLUMN`, aunque en la práctica cada motor tiene su propia variante de sintaxis:"));
-b.push(el.table(
-  ["Motor", "Sintaxis típica para modificar una columna"],
-  [
-    ["ANSI SQL / SQL Server", "`ALTER TABLE t ALTER COLUMN col nuevo_tipo;`"],
-    ["MySQL", "`ALTER TABLE t MODIFY COLUMN col nuevo_tipo;`"],
-    ["Oracle", "`ALTER TABLE t MODIFY col nuevo_tipo;`"],
-  ]
-));
+b.push(el.p("Para cambiar el tipo de dato o las restricciones de una columna que ya existe, SQL Server usa **ALTER COLUMN** (la palabra COLUMN es obligatoria):"));
+b.push(el.code([
+  "ALTER TABLE tabla",
+  "ALTER COLUMN columna NUEVO_TIPO;",
+]));
 b.push(el.p("Por ejemplo, si `vehiculos.modelo` se definió como `VARCHAR(30)` y algunos modelos necesitan más espacio:"));
 b.push(el.code([
   "ALTER TABLE vehiculos",
   "ALTER COLUMN modelo VARCHAR(60);",
 ]));
 b.push(el.h2("Eliminar una restricción o clave externa ya existente"));
-b.push(el.p("`ALTER TABLE` no solo agrega, modifica o elimina columnas: también es la instrucción que se usa para **quitar una restricción** que ya está definida en la tabla — por ejemplo, una clave foránea (Lección 1.4/2.1.5) que ya no debe seguir aplicando. La sintaxis ANSI general es:"));
+b.push(el.p("`ALTER TABLE` no solo agrega, modifica o elimina columnas: también es la instrucción que se usa para **quitar una restricción** que ya está definida en la tabla — por ejemplo, una clave foránea (Lección 1.4/2.1.5) que ya no debe seguir aplicando. La sintaxis en SQL Server es:"));
 b.push(el.code([
   "ALTER TABLE tabla",
   "DROP CONSTRAINT nombre_restriccion;",
 ]));
-b.push(el.p("Y en motores como MySQL, para el caso específico de una clave foránea, existe además la variante `DROP FOREIGN KEY`:"));
-b.push(el.code([
-  "ALTER TABLE vehiculos",
-  "DROP FOREIGN KEY fk_vehiculos_sucursal;",
-]));
-b.push(el.p("Para poder escribir cualquiera de las dos, la restricción necesita un **nombre** — de ahí la importancia de nombrar las restricciones explícitamente con la palabra clave `CONSTRAINT` al crearlas (tema 2.1.5), en vez de dejar que el motor les asigne un nombre automático difícil de adivinar después."));
+b.push(el.p("Para poder escribirla, la restricción necesita un **nombre** — de ahí la importancia de nombrar las restricciones explícitamente con la palabra clave `CONSTRAINT` al crearlas (tema 2.1.5), en vez de dejar que el motor les asigne un nombre automático difícil de adivinar después."));
 b.push(el.callout("Ejemplo cotidiano", "ALTER TABLE es como remodelar una casa habitada: se puede agregar un cuarto, ampliar una ventana o tapiar una puerta sin tener que demoler el edificio completo ni desalojar lo que ya vive adentro (los datos). Quitar una restricción es como retirar una reja que ya no hace falta: se desmonta esa pieza puntual, sin tocar el resto de la estructura."));
 b.push(el.callout("Error común", "Intentar eliminar (`DROP COLUMN`) una columna que todavía es usada por una vista, un procedimiento almacenado o una clave foránea de otra tabla: el motor rechaza el cambio porque rompería esos objetos dependientes. Antes de un `DROP COLUMN`, hay que revisar qué depende de esa columna."));
 b.push(el.callout("Buena práctica", "Haz un respaldo (Lección 1.6) antes de una modificación estructural importante, y prueba primero el `ALTER TABLE` contra un entorno de pruebas o una copia de la base. Un cambio de estructura no se deshace con un simple 'deshacer'."));
-b.push(el.callout("Listo para la certificación", "Si el examen pide 'quitar una clave externa' o 'eliminar una restricción', la instrucción base sigue siendo `ALTER TABLE` — la variación es la cláusula que sigue (`DROP CONSTRAINT` / `DROP FOREIGN KEY`), no la instrucción con la que empieza. Palabras como `DELETE FOREIGN KEY` o `ALTER FOREIGN KEY` no son sintaxis válida en ningún motor."));
+b.push(el.callout("Listo para la certificación", "Si el examen pide 'quitar una clave externa' o 'eliminar una restricción', la instrucción base sigue siendo `ALTER TABLE` — la cláusula que sigue es `DROP CONSTRAINT nombre`, y la instrucción con la que empieza es siempre `ALTER TABLE`. Palabras como `DELETE FOREIGN KEY` o `ALTER FOREIGN KEY` no son sintaxis válida en SQL Server."));
 
 /* ===== 2.1.4 ===== */
 b.push(el.h1("2.1.4  DROP TABLE, y su diferencia con TRUNCATE y DELETE"));
@@ -234,7 +225,7 @@ b.push(el.callout("Listo para la certificación", "El examen puede pedir identif
 b.push(el.h1("Resumen de la lección"));
 b.push(el.li("**CREATE TABLE** crea una tabla nueva definiendo su nombre, columnas, tipos de dato y restricciones."));
 b.push(el.li("**NOT NULL** obliga a que una columna siempre tenga valor; sin esa restricción, la columna admite **NULL** (ausencia de dato)."));
-b.push(el.li("**ALTER TABLE** modifica la estructura de una tabla existente: `ADD COLUMN`, `DROP COLUMN` y `ALTER COLUMN`/`MODIFY COLUMN` (según el motor), sin perder los datos que ya tiene."));
+b.push(el.li("**ALTER TABLE** modifica la estructura de una tabla existente: `ADD`, `DROP COLUMN` y `ALTER COLUMN`, sin perder los datos que ya tiene."));
 b.push(el.li("**DROP TABLE** elimina la tabla completa (estructura y datos); **TRUNCATE TABLE** vacía las filas manteniendo la tabla; **DELETE** borra filas de forma selectiva con WHERE."));
 b.push(el.li("Al crear una tabla se pueden declarar **PRIMARY KEY**, **FOREIGN KEY** y **UNIQUE** para garantizar identidad, enlaces entre tablas y ausencia de valores repetidos."));
 
@@ -257,7 +248,7 @@ build({
     { t: "NULL", d: "Marca que representa la ausencia de valor en una columna; no equivale a cero ni a cadena vacía." },
     { t: "NOT NULL", d: "Restricción que obliga a que una columna siempre reciba un valor." },
     { t: "ALTER TABLE", d: "Sentencia que modifica la estructura de una tabla existente sin perder sus datos." },
-    { t: "ADD COLUMN / DROP COLUMN", d: "Cláusulas de ALTER TABLE para agregar o eliminar una columna de una tabla existente." },
+    { t: "ADD / DROP COLUMN", d: "Cláusulas de ALTER TABLE para agregar (ADD, sin la palabra COLUMN) o eliminar (DROP COLUMN) una columna de una tabla existente." },
     { t: "DROP TABLE", d: "Sentencia que elimina una tabla por completo: estructura y datos." },
     { t: "TRUNCATE TABLE", d: "Sentencia que vacía todas las filas de una tabla conservando su estructura." },
     { t: "UNIQUE", d: "Restricción que impide valores repetidos en una columna, sin convertirla en clave primaria." },

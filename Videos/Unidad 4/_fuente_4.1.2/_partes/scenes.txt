@@ -1,0 +1,99 @@
+      <!-- ESCENA 1 · Gancho -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 4.1.2 · INSERT INTO ... SELECT</div>
+        <div class="h1" id="s1-h" style="font-size:104px">Insertar desde una <em>consulta</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px">
+              <div class="nb" id="a1" style="width:560px;height:180px"><div class="k">los valores ya existen</div><div class="v serif" style="font-size:42px">en otra tabla</div></div>
+              <div class="nb" id="a2" style="width:560px;height:180px;border-color:#4fb3ea"><div class="k">o son el resultado</div><div class="v serif" style="font-size:42px">de un SELECT</div></div>
+            </div>
+            <span class="chip fill" id="a3" style="font-size:38px">sin escribir VALUES</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 2 · Sintaxis -->
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">La <em>sintaxis</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code2" style="width:1500px;font-size:36px">
+              <span class="ln2" id="b1"><b>INSERT INTO</b> tabla_destino (columnas)</span>
+              <span class="ln2" id="b2"><b>SELECT</b> ...;</span>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="b3" style="font-size:36px">mismo número de columnas</span><span class="chip" id="b4" style="font-size:36px">en orden y con tipo compatible</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 3 · Subconjunto -->
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Copiar un <em>subconjunto</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="d0" style="font-size:34px">tabla nueva: vehiculos_disponibles</span>
+            <div class="code" id="code3" style="width:1500px;font-size:34px">
+              <span class="ln2" id="d1"><b>INSERT INTO</b> vehiculos_disponibles</span>
+              <span class="ln2" id="d2"><b>SELECT</b> id_vehiculo, marca, modelo, precio</span>
+              <span class="ln2" id="d3"><b>FROM</b> vehiculos</span>
+              <span class="ln2" id="d4"><b>WHERE</b> disponible = 1;</span>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip fill" id="d5" style="font-size:36px">8 vehículos → 4 disponibles</span><span class="chip" id="d6" style="font-size:36px">la tabla original no se toca</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 4 · Resumen agregado -->
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Guardar un <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code4" style="width:1500px;font-size:34px">
+              <span class="ln2" id="e1"><b>INSERT INTO</b> reporte_marca</span>
+              <span class="ln2" id="e2"><b>SELECT</b> marca, <b>COUNT</b>(*)</span>
+              <span class="ln2" id="e3"><b>FROM</b> vehiculos</span>
+              <span class="ln2" id="e4"><b>GROUP BY</b> marca;</span>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="e5" style="font-size:34px">congelar un reporte</span><span class="chip" id="e6" style="font-size:34px">2 columnas, 2 columnas</span></div>
+            <span class="chip fill" id="e7" style="font-size:34px">importan la posición y la cantidad, no los nombres</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 5 · Error común -->
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Error <em>común</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="f1" style="width:1400px"><div class="k">error común</div><div class="ti serif" style="font-size:46px">Columnas que no coinciden</div><div class="de" id="f1d">el motor rechaza todo: no inserta nada a medias</div></div>
+            <span class="chip fill" id="f2" style="font-size:36px">buena práctica: corre el SELECT solo antes</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 6 · VALUES o SELECT -->
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">¿VALUES o <em>SELECT</em>?</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1560px">
+              <div class="tr th" style="grid-template-columns:1060px 500px"><span>situación</span><span>forma</span></div>
+              <div class="tr" id="g1" style="grid-template-columns:1060px 500px;font-size:30px"><span>datos nuevos, pocas filas conocidas</span><span class="yes">VALUES</span></div>
+              <div class="tr" id="g2" style="grid-template-columns:1060px 500px;font-size:30px"><span>datos que ya existen, muchas filas</span><span class="yes">SELECT</span></div>
+            </div>
+            <span class="chip fill" id="g3" style="font-size:36px">son excluyentes: nunca ambos a la vez</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ESCENA 7 · Resumen -->
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="h1" style="font-size:38px">copia filas desde una consulta</span><span class="chip" id="h2" style="font-size:38px">las columnas coinciden en cantidad</span></div>
+            <span class="chip fill" id="h3" style="font-size:38px">siguiente: las restricciones de la tabla</span>
+          </div>
+        </div>
+      </div></section>

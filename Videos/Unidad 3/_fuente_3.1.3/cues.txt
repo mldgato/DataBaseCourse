@@ -1,0 +1,36 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.14-   7.44  Además de sumar o restar números, el operador más también sirve para concatenar, es decir, unir cadenas de texto.
+   7.74-  13.80  Y SQL ofrece la función CONCAT, que hace lo mismo, pero con una diferencia importante frente a null.
+  14.10-  15.80  Empecemos con el operador más.
+  16.16-  23.04  Select nombre más un guion entre comillas, más ciudad, con el alias cliente y ciudad from clientes.
+  23.32-  27.18  Cuando ambos lados son texto, el resultado es la unión de las cadenas.
+  27.56-  33.18  Luis Stock más un guion más Guatemala produce Luis Stock guion Guatemala.
+  33.50-  41.56  Con CONCAT escribes dos o más valores como argumentos y los une en una sola cadena sin escribir el operador más entre cada uno.
+  41.96-  47.62  Select concat de nombre, el guion y ciudad con el mismo alias from clientes.
+  47.94-  49.32  El resultado es el mismo.
+  49.68-  51.02  Ahora la diferencia clave:
+  51.42-  51.78  null.
+  52.12-  56.46  Autoprisma tiene un cliente sin correo registrado, su email es null.
+  56.72-  61.68  Con el operador más, si cualquier parte es null, el resultado completo es null.
+  62.06-  70.12  Si armamos el nombre más un signo menor, más el email, más un signo mayor para el cliente sin correo, el contacto es null.
+  70.44-  75.64  En cambio, CONCAT trata el null como una cadena vacía y el resto sí se concatena.
+  75.90-  80.68  Para ese mismo cliente, el contacto queda con su nombre y los signos, pero sin correo.
+  81.08-  81.70  Resumamos.
+  81.98-  85.78  El operador más une dos valores a la vez, aunque se puede encadenar.
+  86.04-  89.12  CONCAT une dos o más en una sola llamada.
+  89.42-  93.60  Si un valor es null, con el operador más, todo el resultado se vuelve null.
+  93.86-  98.66  Con CONCAT, ese valor se trata como cadena vacía y el resto se concatena igual.
+  98.92- 100.74  Pensemos en un caso de Autoprisma.
+ 101.06- 105.10  El equipo de ventas arma etiquetas con nombre y correo para un envío masivo.
+ 105.40- 110.76  Con el operador más, el cliente sin correo desaparece de la lista porque su etiqueta sale null.
+ 111.08- 114.80  Con CONCAT, la etiqueta sale con el nombre y nadie se pierde.
+ 115.14- 116.12  Una buena práctica:
+ 116.38- 125.46  cuando una columna puede tener null, como el email en clientes, CONCAT suele ser más seguro que el operador más porque no arrastra el null a todo el resultado.
+ 125.86- 129.12  En resumen, el operador más une, pero contagia el null.
+ 129.42- 131.98  CONCAT une y trata el null como vacío.
+ 132.28- 135.76  En el siguiente tema veremos cómo eliminar duplicados con DISTINCT.
+
+## Palabras (inicio:palabra)
+0.1:Además 0.6:de 0.7:sumar 1.2:o 1.4:restar 1.7:números, 2.4:el 2.5:operador 3.0:más 3.3:también 3.7:sirve 4.0:para 4.3:concatenar, 5.3:es 5.4:decir, 6.0:unir 6.4:cadenas 6.9:de 7.1:texto. 7.7:Y 8.0:SQL 8.5:ofrece 8.9:la 9.0:función 9.5:CONCAT, 10.2:que 10.3:hace 10.5:lo 10.7:mismo, 11.1:pero 11.4:con 11.6:una 11.7:diferencia 12.3:importante 13.1:frente 13.4:a 13.5:null. 14.1:Empecemos 14.7:con 14.9:el 15.0:operador 15.5:más. 16.2:Select 16.6:nombre 17.2:más 17.5:un 17.6:guion 17.9:entre 18.2:comillas, 19.0:más 19.2:ciudad, 19.8:con 20.0:el 20.1:alias 20.5:cliente 21.1:y 21.2:ciudad 22.0:from 22.4:clientes. 23.3:Cuando 23.7:ambos 24.1:lados 24.4:son 24.6:texto, 25.1:el 25.2:resultado 25.8:es 25.9:la 26.1:unión 26.4:de 26.5:las 26.7:cadenas. 27.6:Luis 27.9:Stock 28.4:más 28.6:un 28.8:guion 29.4:más 29.5:Guatemala 30.4:produce 31.2:Luis 31.5:Stock 32.0:guion 32.5:Guatemala. 33.5:Con 33.7:CONCAT 34.4:escribes 34.9:dos 35.3:o 35.4:más 35.6:valores 36.0:como 36.2:argumentos 36.9:y 37.0:los 37.3:une 37.5:en 37.7:una 38.0:sola 38.2:cadena 38.8:sin 39.0:escribir 39.5:el 39.6:operador 40.2:más 40.6:entre 40.9:cada 41.3:uno. 42.0:Select 42.5:concat 43.1:de 43.3:nombre, 43.9:el 44.1:guion 44.5:y 44.7:ciudad 45.3:con 45.4:el 45.6:mismo 46.0:alias 46.6:from 47.0:clientes. 47.9:El 48.1:resultado 48.7:es 48.8:el 48.9:mismo. 49.7:Ahora 50.0:la 50.1:diferencia 50.7:clave: 51.4:null. 52.1:Autoprisma 52.8:tiene 53.0:un 53.2:cliente 53.6:sin 53.8:correo 54.2:registrado, 55.0:su 55.2:email 55.9:es 56.1:null. 56.7:Con 56.9:el 57.0:operador 57.5:más, 57.9:si 58.1:cualquier 58.5:parte 58.8:es 59.0:null, 59.5:el 59.6:resultado 60.2:completo 61.0:es 61.3:null. 62.1:Si 62.2:armamos 62.7:el 62.8:nombre 63.4:más 63.7:un 63.8:signo 64.1:menor, 64.7:más 64.9:el 65.1:email, 65.7:más 65.9:un 66.1:signo 66.3:mayor 67.0:para 67.1:el 67.3:cliente 67.7:sin 67.8:correo, 68.5:el 68.6:contacto 69.5:es 69.7:null. 70.4:En 70.6:cambio, 71.1:CONCAT 71.8:trata 72.1:el 72.2:null 72.5:como 72.7:una 72.9:cadena 73.3:vacía 73.9:y 74.0:el 74.2:resto 74.7:sí 74.9:se 75.0:concatena. 75.9:Para 76.2:ese 76.4:mismo 76.7:cliente, 77.3:el 77.4:contacto 77.9:queda 78.2:con 78.3:su 78.5:nombre 78.9:y 79.0:los 79.2:signos, 79.8:pero 80.0:sin 80.2:correo. 81.1:Resumamos. 82.0:El 82.1:operador 82.6:más 82.9:une 83.2:dos 83.4:valores 83.8:a 83.9:la 84.0:vez, 84.4:aunque 84.7:se 84.9:puede 85.2:encadenar. 86.0:CONCAT 86.6:une 86.9:dos 87.4:o 87.6:más 88.0:en 88.1:una 88.4:sola 88.7:llamada. 89.4:Si 89.6:un 89.7:valor 90.0:es 90.2:null, 90.6:con 90.8:el 90.9:operador 91.4:más, 91.8:todo 92.0:el 92.1:resultado 92.7:se 92.9:vuelve 93.3:null. 93.9:Con 94.1:CONCAT, 94.7:ese 94.9:valor 95.2:se 95.3:trata 95.7:como 95.9:cadena 96.2:vacía 96.9:y 97.0:el 97.1:resto 97.5:se 97.7:concatena 98.2:igual. 98.9:Pensemos 99.4:en 99.5:un 99.7:caso 100.0:de 100.1:Autoprisma. 101.1:El 101.2:equipo 101.5:de 101.6:ventas 102.0:arma 102.3:etiquetas 102.8:con 103.0:nombre 103.3:y 103.5:correo 103.9:para 104.2:un 104.3:envío 104.7:masivo. 105.4:Con 105.6:el 105.7:operador 106.2:más, 106.6:el 106.8:cliente 107.2:sin 107.4:correo 107.7:desaparece 108.3:de 108.4:la 108.5:lista 109.1:porque 109.3:su 109.4:etiqueta 110.1:sale 110.4:null. 111.1:Con 111.3:CONCAT, 111.9:la 112.1:etiqueta 112.6:sale 112.8:con 113.0:el 113.1:nombre 113.7:y 113.9:nadie 114.2:se 114.4:pierde. 115.1:Una 115.3:buena 115.6:práctica: 116.4:cuando 116.7:una 116.9:columna 117.3:puede 117.6:tener 117.9:null, 118.4:como 118.6:el 118.7:email 119.1:en 119.3:clientes, 120.0:CONCAT 120.4:suele 120.7:ser 120.9:más 121.1:seguro 121.5:que 121.6:el 121.7:operador 122.2:más 122.7:porque 123.1:no 123.3:arrastra 123.7:el 123.9:null 124.3:a 124.5:todo 124.7:el 124.9:resultado. 125.9:En 126.0:resumen, 126.6:el 126.7:operador 127.3:más 127.5:une, 127.9:pero 128.2:contagia 128.7:el 128.9:null. 129.4:CONCAT 130.0:une 130.4:y 130.5:trata 130.8:el 131.0:null 131.3:como 131.6:vacío. 132.3:En 132.4:el 132.5:siguiente 133.0:tema 133.2:veremos 133.7:cómo 133.9:eliminar 134.4:duplicados 135.1:con 135.3:DISTINCT.
