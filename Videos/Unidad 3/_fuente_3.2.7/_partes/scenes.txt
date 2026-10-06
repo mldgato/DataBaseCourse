@@ -1,0 +1,114 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.2.7 · TOP</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Solo las <em>primeras</em> filas</div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1" style="font-size:38px">el vehículo más caro</span><span class="chip" id="a2" style="font-size:38px">los tres clientes más recientes</span></div>
+            <span class="chip fill" id="a3" style="font-size:38px">TOP corta el resultado</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Dónde va <em>TOP</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code2" style="width:1600px;font-size:34px">
+              <span class="ln2 hl" id="b1"><b>SELECT TOP</b> 2 marca, modelo, precio</span>
+              <span class="ln2" id="b2"><b>FROM</b> vehiculos</span>
+              <span class="ln2" id="b3"><b>ORDER BY</b> precio <b>DESC</b>;</span>
+            </div>
+            <span class="chip" id="b4" style="font-size:34px">también: SELECT TOP (2) ...</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Siempre con <em>ORDER BY</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="c1" style="width:1600px"><div class="k">sin ORDER BY</div><div class="ti serif" style="font-size:42px">«las primeras filas» no es confiable</div><div class="de" id="c1d">el orden sin ORDER BY no está garantizado</div></div>
+            <span class="chip fill" id="c2" style="font-size:36px">primero el criterio, después el corte</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Con WHERE y <em>ORDER BY</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code4" style="width:1600px;font-size:34px">
+              <span class="ln2" id="d1"><b>SELECT TOP</b> 1 marca, modelo, precio</span>
+              <span class="ln2" id="d2"><b>FROM</b> vehiculos</span>
+              <span class="ln2" id="d3"><b>WHERE</b> disponible = 1</span>
+              <span class="ln2 hl" id="d4"><b>ORDER BY</b> precio <b>ASC</b>;</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">El orden de las <em>cláusulas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="e1"><b>1</b><span>WHERE filtra</span></div>
+            <div class="stp" id="e2"><b>2</b><span>ORDER BY ordena lo que quedó</span></div>
+            <div class="stp" id="e3"><b>3</b><span>TOP corta el resultado</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Qué se <em>pide</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1600px;gap:8px">
+              <div class="tr th" style="grid-template-columns:760px 840px"><span>se quiere</span><span>se escribe</span></div>
+              <div class="tr" id="f1" style="grid-template-columns:760px 840px;font-size:30px"><span>3 vehículos más caros</span><span>TOP 3 + ORDER BY precio DESC</span></div>
+              <div class="tr" id="f2" style="grid-template-columns:760px 840px;font-size:30px"><span>5 ventas más antiguas</span><span>TOP 5 + ORDER BY fecha ASC</span></div>
+              <div class="tr" id="f3" style="grid-template-columns:760px 840px;font-size:30px"><span>primer cliente alfabético</span><span>TOP 1 + ORDER BY nombre ASC</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">La tabla de <em>posiciones</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1500px"><div class="k">el top 3</div><div class="ti serif" style="font-size:44px">primero un criterio de orden</div><div class="de" id="g1d">más puntos primero; solo entonces hablamos de los primeros 3</div></div>
+            <span class="chip fill" id="g2" style="font-size:38px">sin orden, serían arbitrarios</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Otros <em>motores</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="h1" style="font-size:36px">el estándar no define una sola forma</span>
+            <div class="row" style="gap:50px"><div class="nb" id="h2" style="width:620px;height:190px;border-color:#4fb3ea"><div class="k">SQL Server</div><div class="v serif" style="font-size:44px">TOP</div></div><div class="nb" id="h4" style="width:620px;height:190px"><div class="k">otros motores</div><div class="v serif" style="font-size:44px">LIMIT</div></div></div>
+            <span class="chip fill" id="h3" style="font-size:34px">en SQL Server, LIMIT no es válido</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">Dos errores <em>comunes</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="i1" style="width:1600px"><div class="k">error común</div><div class="ti serif" style="font-size:40px">Limitar al final de la consulta</div><div class="de" id="i1d">en SQL Server, TOP va justo después de SELECT</div></div>
+            <div class="card" id="i2" style="width:1600px"><div class="k">error común</div><div class="ti serif" style="font-size:40px">Olvidar ORDER BY</div><div class="de" id="i2d">el resultado depende del azar</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s10"><div class="pad">
+        <div><div class="h1" id="s10-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="j1" style="font-size:38px">TOP corta el resultado</span><span class="chip" id="j2" style="font-size:38px">casi siempre con ORDER BY</span></div>
+            <span class="chip fill" id="j3" style="font-size:38px">siguiente: IS NULL</span>
+          </div>
+        </div>
+      </div></section>

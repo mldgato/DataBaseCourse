@@ -1,0 +1,111 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.2.1 · WHERE</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Solo las filas que <em>importan</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1" style="font-size:38px">una marca</span><span class="chip" id="a2" style="font-size:38px">una ciudad</span><span class="chip" id="a3" style="font-size:38px">un mes</span></div>
+            <span class="chip fill" id="a4" style="font-size:38px">WHERE filtra por condición</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Dónde <em>va</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="b1"><b>1</b><span>FROM (y los JOIN)</span></div>
+            <div class="stp" id="b2"><b>2</b><span>WHERE: ¿cumple la condición?</span></div>
+            <div class="stp" id="b3"><b>3</b><span>ORDER BY</span></div>
+            <div class="row" style="gap:40px"><span class="chip" id="b4" style="font-size:36px">verdadera: se conserva</span><span class="chip" id="b5" style="font-size:36px">falsa: se descarta</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Un <em>ejemplo</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code3" style="width:1600px;font-size:34px">
+              <span class="ln2" id="c1"><b>SELECT</b> marca, modelo, precio</span>
+              <span class="ln2" id="c2"><b>FROM</b> vehiculos</span>
+              <span class="ln2 hl" id="c3"><b>WHERE</b> marca = 'Toyota';</span>
+            </div>
+            <div class="tb" style="width:1100px">
+              <div class="tr" id="c4" style="grid-template-columns:300px 400px 400px;font-size:34px"><span>Toyota</span><span>Corolla</span><span>145000</span></div>
+              <div class="tr" id="c5" style="grid-template-columns:300px 400px 400px;font-size:34px"><span>Toyota</span><span>Hilux</span><span>280000</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">La tienda en <em>línea</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="d1" style="width:1500px"><div class="k">filtro</div><div class="ti serif" style="font-size:44px">precio menor a $150,000</div><div class="de" id="d1d">el catálogo no se borra: solo se oculta lo que no cumple</div></div>
+            <span class="chip fill" id="d2" style="font-size:38px">WHERE nunca modifica la tabla</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Seis <em>operadores</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1400px;gap:6px">
+              <div class="tr" id="e1" style="grid-template-columns:200px 1200px;font-size:34px"><span class="yes">=</span><span>igual a</span></div>
+              <div class="tr" id="e2" style="grid-template-columns:200px 1200px;font-size:34px"><span class="yes">&lt;&gt;</span><span>distinto de</span></div>
+              <div class="tr" id="e3" style="grid-template-columns:200px 1200px;font-size:34px"><span class="yes">&lt;</span><span>menor que</span></div>
+              <div class="tr" id="e4" style="grid-template-columns:200px 1200px;font-size:34px"><span class="yes">&gt;</span><span>mayor que</span></div>
+              <div class="tr" id="e5" style="grid-template-columns:200px 1200px;font-size:34px"><span class="yes">&lt;=</span><span>menor o igual que</span></div>
+              <div class="tr" id="e6" style="grid-template-columns:200px 1200px;font-size:34px"><span class="yes">&gt;=</span><span>mayor o igual que</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Columna contra <em>columna</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code6" style="width:1600px;font-size:32px">
+              <span class="ln2" id="f1"><b>SELECT</b> ve.id_venta, v.precio, ve.precio_venta</span>
+              <span class="ln2" id="f2"><b>FROM</b> ventas ve <b>INNER JOIN</b> vehiculos v</span>
+              <span class="ln2" id="f3">  <b>ON</b> ve.id_vehiculo = v.id_vehiculo</span>
+              <span class="ln2 hl" id="f4"><b>WHERE</b> ve.precio_venta &lt; v.precio;</span>
+            </div>
+            <span class="chip fill" id="f5" style="font-size:36px">primero el JOIN, después el WHERE</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Detalles de <em>escritura</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="g1" style="width:620px;height:190px"><div class="k">texto</div><div class="v serif" style="font-size:44px">'Toyota'</div></div><div class="nb" id="g2" style="width:620px;height:190px;border-color:#4fb3ea"><div class="k">número</div><div class="v serif" style="font-size:44px">150000</div></div></div>
+            <span class="chip" id="g3" style="font-size:34px">!= también existe en SQL Server</span>
+            <span class="chip fill" id="g4" style="font-size:36px">la forma estándar es &lt;&gt;</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Error <em>común</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code8" style="width:1300px;font-size:40px"><span class="ln2" id="h1"><b>WHERE</b> email = NULL</span></div>
+            <div class="card" id="h2" style="width:1500px"><div class="k">resultado</div><div class="ti serif" style="font-size:40px">nunca es verdadero</div><div class="de" id="h2d">para NULL se usa IS NULL, que veremos en este capítulo</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="i1" style="font-size:38px">condición fila por fila</span><span class="chip" id="i2" style="font-size:38px">se queda lo que cumple</span></div>
+            <span class="chip fill" id="i3" style="font-size:38px">siguiente: AND, OR y NOT</span>
+          </div>
+        </div>
+      </div></section>

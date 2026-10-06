@@ -1,0 +1,96 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 4.3.3 · Integridad referencial</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Filas que otras <em>referencian</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="a1" style="width:1600px"><div class="k">clave foránea</div><div class="ti serif" style="font-size:42px">siempre apunta a una fila que existe</div></div>
+            <span class="chip fill" id="a2" style="font-size:36px">DELETE respeta esa garantía</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">El caso <em>bloqueado</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code2" style="width:1700px;font-size:34px">
+              <span class="ln2 hl" id="b1"><b>DELETE FROM</b> sucursales <b>WHERE</b> id_sucursal = 1;</span>
+            </div>
+            <span class="chip" id="b2" style="font-size:34px">error: empleados todavía la referencian</span>
+            <span class="chip fill" id="b3" style="font-size:34px">evita claves foráneas huérfanas</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Dos <em>caminos</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="c1" style="width:1600px"><b>1</b><span>eliminar primero a los hijos</span></div>
+            <div class="stp" id="c2" style="width:1600px"><b>2</b><span>o reasignar su clave con un UPDATE</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Cascada <em>manual</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code4" style="width:1750px;font-size:30px">
+              <span class="ln2" id="d1"><b>DELETE FROM</b> ventas <b>WHERE</b> id_vehiculo <b>IN</b> (...sucursal 1);</span>
+              <span class="ln2" id="d2"><b>DELETE FROM</b> vehiculos <b>WHERE</b> id_sucursal = 1;</span>
+              <span class="ln2" id="d3"><b>DELETE FROM</b> empleados <b>WHERE</b> id_sucursal = 1;</span>
+              <span class="ln2 hl" id="d4"><b>DELETE FROM</b> sucursales <b>WHERE</b> id_sucursal = 1;</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">El orden <em>importa</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:40px"><div class="nb" id="e1" style="width:460px;height:190px"><div class="k">nieta</div><div class="v serif" style="font-size:38px">ventas</div></div><div class="nb" id="e2" style="width:460px;height:190px"><div class="k">hijas</div><div class="v serif" style="font-size:34px">vehículos y empleados</div></div><div class="nb" id="e3" style="width:460px;height:190px;border-color:#4fb3ea"><div class="k">abuela</div><div class="v serif" style="font-size:38px">sucursales</div></div></div>
+            <span class="chip fill" id="e4" style="font-size:34px">al revés del orden de inserción</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Cerrar una <em>sucursal</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="f1" style="width:1500px"><div class="k">en la vida real</div><div class="ti serif" style="font-size:44px">no desapareces el edificio con gente adentro</div><div class="de" id="f1d">primero reubicas o das de baja a los empleados</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">ON DELETE <em>CASCADE</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1600px"><div class="k">en SQL Server</div><div class="ti serif" style="font-size:40px">el motor elimina solo las filas hijas</div><div class="de" id="g1d">se declara al crear la tabla; el simulador no lo implementa</div></div>
+            <span class="chip" id="g2" style="font-size:34px">en un motor real: la cascada dentro de una transacción</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Error y buena <em>práctica</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="h1" style="width:1600px"><div class="k">error común</div><div class="ti serif" style="font-size:40px">Creer que se eliminó sin leer el error</div><div class="de" id="h1d">un DELETE bloqueado sí muestra un error</div></div>
+            <div class="card" id="h2" style="width:1600px"><div class="k">buena práctica</div><div class="ti serif" style="font-size:40px">SELECT COUNT(*) de las filas dependientes</div><div class="de" id="h2d">si es mayor que cero, resuélvelas primero</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="i1" style="font-size:38px">no elimines filas referenciadas</span><span class="chip" id="i2" style="font-size:38px">primero los hijos</span></div>
+            <span class="chip fill" id="i3" style="font-size:38px">siguiente: Unidad 5, errores</span>
+          </div>
+        </div>
+      </div></section>

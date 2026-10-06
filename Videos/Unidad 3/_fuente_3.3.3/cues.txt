@@ -1,0 +1,46 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.18-   3.56  WHERE filtra filas individuales antes de agrupar.
+   3.88-   7.50  Pero ¿cómo filtras por el resultado de una función de agregación?
+   7.78-  11.38  Por ejemplo, solo las marcas con dos o más vehículos.
+  11.60-  17.54  Para eso existe HAVING, que filtra grupos completos después de que GROUP BY ya los formó.
+  17.94-  18.86  La sintaxis:
+  19.18-  31.60  SELECT marca, COUNT con asterisco AS cuantos FROM vehículos GROUP BY marca HAVING COUNT con asterisco mayor o igual a dos ORDER BY marca.
+  31.96-  35.36  HAVING va después de GROUP BY y antes de ORDER BY.
+  35.66-  40.94  Su condición puede usar una función de agregación, algo que WHERE nunca puede hacer.
+  41.30-  49.88  De las cinco marcas de Autoprisma, HAVING descarta a Mazda y a Nissan, que tienen un solo vehículo, y conserva a Honda, Kia y Toyota.
+  50.18-  52.98  GROUP BY ya había calculado el conteo de las cinco.
+  53.28-  56.44  HAVING solo decide cuáles de esos grupos se muestran.
+  56.68-  58.40  ¿Por qué WHERE no puede hacerlo?
+  58.72-  62.66  Porque cuando WHERE se evalúa, todavía no existen los grupos.
+  62.94-  67.98  Escribir WHERE COUNT con asterisco mayor o igual a dos es un error de sintaxis.
+  68.22-  72.96  El orden lógico de una consulta con agregación siempre es FROM y JOIN.
+  73.20-  74.44  Después, WHERE.
+  74.74-  76.08  Luego, GROUP BY.
+  76.34-  79.52  Luego, HAVING y por último ORDER BY.
+  79.86-  86.70  Para resumirlo, WHERE actúa antes de agrupar fila por fila y no puede usar funciones de agregación.
+  87.00-  91.70  HAVING actúa después de agrupar grupo por grupo y sí puede usarlas.
+  91.96-  93.40  Es como organizar un torneo.
+  93.62-  97.96  Primero descalificas a los jugadores individuales que no cumplen un requisito.
+  98.26- 101.12  Eso es WHERE, antes de formar los equipos.
+ 101.40- 107.38  Después, ya con los equipos formados, descalificas a los equipos que no llegan a cierto puntaje total.
+ 107.66- 110.94  Eso es HAVING, y pueden trabajar juntos.
+ 111.22- 115.28  De los vehículos disponibles queremos solo las sucursales con dos o más.
+ 115.56- 120.06  WHERE disponible igual a uno elimina primero los vehículos no disponibles.
+ 120.34- 131.30  GROUP BY agrupa lo que queda por sucursal y HAVING se queda con las sucursales cuyo conteo ya filtrado es dos o más, en este caso, únicamente la sucursal dos.
+ 131.52- 134.52  Cada cláusula hace su parte en el orden correcto.
+ 134.90- 142.16  El error común es usar WHERE cuando la condición depende de una función de agregación, como WHERE SUM mayor que algo.
+ 142.44- 145.12  Ese tipo de condición siempre va en HAVING.
+ 145.54- 146.70  Y una buena práctica:
+ 147.02- 156.96  filtra con WHERE todo lo que puedas antes de agrupar, porque así hay menos filas que agrupar y deja en HAVING solo lo que realmente depende del resultado agrupado.
+ 157.28- 159.88  Es más eficiente y más claro de leer.
+ 160.16- 162.72  Para decidir cuál usar, hazte esta pregunta:
+ 162.94- 165.60  ¿la condición depende de una función de agregación?
+ 165.98- 167.58  Si es así, HAVING.
+ 167.90- 169.06  Si no, WHERE.
+ 169.56- 175.54  En resumen, WHERE filtra filas antes de agrupar y HAVING filtra grupos después de agrupar.
+ 175.82- 179.60  En el último tema de la lección construiremos reportes completos.
+
+## Palabras (inicio:palabra)
+0.2:WHERE 0.6:filtra 1.0:filas 1.4:individuales 2.5:antes 2.9:de 3.0:agrupar. 3.9:Pero 4.3:¿cómo 4.7:filtras 5.1:por 5.2:el 5.3:resultado 6.0:de 6.1:una 6.3:función 6.8:de 6.9:agregación? 7.8:Por 7.9:ejemplo, 8.8:solo 9.0:las 9.2:marcas 9.6:con 9.9:dos 10.3:o 10.5:más 10.7:vehículos. 11.6:Para 11.8:eso 12.1:existe 12.7:HAVING, 13.3:que 13.5:filtra 13.9:grupos 14.2:completos 15.1:después 15.6:de 15.7:que 15.9:GROUP 16.2:BY 16.8:ya 16.9:los 17.1:formó. 17.9:La 18.1:sintaxis: 19.2:SELECT 19.9:marca, 20.6:COUNT 21.2:con 21.3:asterisco 22.2:AS 22.6:cuantos 23.5:FROM 24.0:vehículos 25.0:GROUP 25.3:BY 25.8:marca 26.6:HAVING 27.2:COUNT 27.6:con 27.8:asterisco 28.6:mayor 29.0:o 29.1:igual 29.4:a 29.5:dos 30.1:ORDER 30.6:BY 31.1:marca. 32.0:HAVING 32.5:va 32.7:después 33.1:de 33.3:GROUP 33.6:BY 34.1:y 34.3:antes 34.6:de 34.7:ORDER 35.1:BY. 35.7:Su 35.8:condición 36.5:puede 36.7:usar 37.0:una 37.2:función 37.6:de 37.6:agregación, 38.6:algo 39.0:que 39.2:WHERE 39.9:nunca 40.3:puede 40.5:hacer. 41.3:De 41.4:las 41.6:cinco 41.9:marcas 42.3:de 42.4:Autoprisma, 43.3:HAVING 43.7:descarta 44.4:a 44.5:Mazda 44.9:y 45.0:a 45.1:Nissan, 45.7:que 45.9:tienen 46.3:un 46.5:solo 46.8:vehículo, 47.5:y 47.6:conserva 48.2:a 48.4:Honda, 49.0:Kia 49.3:y 49.4:Toyota. 50.2:GROUP 50.5:BY 50.9:ya 51.0:había 51.3:calculado 51.8:el 51.9:conteo 52.3:de 52.4:las 52.6:cinco. 53.3:HAVING 53.8:solo 54.0:decide 54.6:cuáles 55.0:de 55.1:esos 55.4:grupos 55.8:se 55.9:muestran. 56.7:¿Por 56.9:qué 57.2:WHERE 57.5:no 57.7:puede 57.9:hacerlo? 58.7:Porque 59.0:cuando 59.4:WHERE 59.7:se 59.9:evalúa, 60.6:todavía 61.3:no 61.5:existen 62.0:los 62.2:grupos. 62.9:Escribir 63.5:WHERE 63.9:COUNT 64.2:con 64.4:asterisco 65.0:mayor 65.4:o 65.5:igual 65.9:a 66.0:dos 66.4:es 66.6:un 66.8:error 67.1:de 67.2:sintaxis. 68.2:El 68.4:orden 68.7:lógico 69.1:de 69.2:una 69.4:consulta 69.9:con 70.1:agregación 70.9:siempre 71.4:es 71.9:FROM 72.4:y 72.5:JOIN. 73.2:Después, 74.1:WHERE. 74.7:Luego, 75.5:GROUP 75.7:BY. 76.3:Luego, 77.0:HAVING 77.7:y 77.9:por 78.0:último 78.8:ORDER 79.2:BY. 79.9:Para 80.1:resumirlo, 81.0:WHERE 81.5:actúa 82.1:antes 82.4:de 82.5:agrupar 83.3:fila 83.6:por 83.8:fila 84.3:y 84.5:no 84.7:puede 85.0:usar 85.4:funciones 85.9:de 86.0:agregación. 87.0:HAVING 87.5:actúa 87.9:después 88.3:de 88.3:agrupar 89.1:grupo 89.4:por 89.6:grupo 90.2:y 90.5:sí 90.8:puede 91.1:usarlas. 92.0:Es 92.1:como 92.3:organizar 92.9:un 93.0:torneo. 93.6:Primero 94.0:descalificas 94.8:a 94.9:los 95.0:jugadores 95.5:individuales 96.4:que 96.6:no 96.8:cumplen 97.2:un 97.3:requisito. 98.3:Eso 98.6:es 99.0:WHERE, 99.6:antes 100.0:de 100.1:formar 100.4:los 100.6:equipos. 101.4:Después, 102.1:ya 102.3:con 102.4:los 102.6:equipos 103.0:formados, 103.8:descalificas 104.5:a 104.6:los 104.7:equipos 105.2:que 105.4:no 105.6:llegan 105.9:a 106.0:cierto 106.5:puntaje 106.9:total. 107.7:Eso 108.1:es 108.5:HAVING, 109.4:y 109.6:pueden 110.0:trabajar 110.4:juntos. 111.2:De 111.3:los 111.5:vehículos 112.0:disponibles 112.8:queremos 113.2:solo 113.5:las 113.6:sucursales 114.3:con 114.6:dos 114.8:o 115.0:más. 115.6:WHERE 115.9:disponible 116.5:igual 116.9:a 117.0:uno 117.4:elimina 117.9:primero 118.3:los 118.4:vehículos 119.1:no 119.3:disponibles. 120.3:GROUP 120.6:BY 121.1:agrupa 121.5:lo 121.7:que 121.9:queda 122.2:por 122.3:sucursal 123.2:y 123.4:HAVING 124.0:se 124.2:queda 124.4:con 124.6:las 124.7:sucursales 125.4:cuyo 125.6:conteo 126.3:ya 126.5:filtrado 127.3:es 127.5:dos 127.8:o 128.0:más, 128.5:en 128.6:este 128.9:caso, 129.5:únicamente 130.2:la 130.3:sucursal 130.9:dos. 131.5:Cada 131.8:cláusula 132.3:hace 132.5:su 132.7:parte 133.4:en 133.5:el 133.7:orden 134.0:correcto. 134.9:El 135.0:error 135.3:común 135.7:es 135.8:usar 136.3:WHERE 136.8:cuando 137.0:la 137.2:condición 137.7:depende 138.2:de 138.3:una 138.5:función 138.9:de 139.0:agregación, 139.9:como 140.3:WHERE 140.7:SUM 141.2:mayor 141.7:que 141.9:algo. 142.4:Ese 142.7:tipo 142.9:de 143.0:condición 143.8:siempre 144.3:va 144.5:en 144.6:HAVING. 145.5:Y 145.7:una 145.9:buena 146.2:práctica: 147.0:filtra 147.4:con 147.7:WHERE 148.2:todo 148.5:lo 148.6:que 148.8:puedas 149.4:antes 149.7:de 149.8:agrupar, 150.4:porque 150.7:así 151.0:hay 151.3:menos 151.7:filas 152.0:que 152.1:agrupar 152.8:y 152.9:deja 153.2:en 153.4:HAVING 154.1:solo 154.3:lo 154.5:que 154.7:realmente 155.3:depende 155.8:del 155.9:resultado 156.5:agrupado. 157.3:Es 157.5:más 157.8:eficiente 158.6:y 158.8:más 159.1:claro 159.4:de 159.5:leer. 160.2:Para 160.3:decidir 160.9:cuál 161.1:usar, 161.6:hazte 162.0:esta 162.2:pregunta: 162.9:¿la 163.1:condición 163.7:depende 164.1:de 164.3:una 164.5:función 164.9:de 165.0:agregación? 166.0:Si 166.2:es 166.4:así, 167.1:HAVING. 167.9:Si 168.1:no, 168.7:WHERE. 169.6:En 169.7:resumen, 170.6:WHERE 170.9:filtra 171.3:filas 171.7:antes 172.0:de 172.1:agrupar 172.8:y 173.0:HAVING 173.6:filtra 174.1:grupos 174.5:después 175.0:de 175.0:agrupar. 175.8:En 175.9:el 176.1:último 176.5:tema 176.7:de 176.8:la 176.9:lección 177.6:construiremos 178.4:reportes 178.9:completos.

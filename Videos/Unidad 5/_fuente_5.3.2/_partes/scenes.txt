@@ -1,0 +1,103 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 5.3.2 · Errores en ejecución</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Restricciones <em>violadas</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1" style="font-size:36px">clave foránea inexistente</span><span class="chip" id="a2" style="font-size:36px">columna obligatoria sin valor</span><span class="chip" id="a3" style="font-size:36px">tipo de dato incompatible</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Clave foránea: dos <em>casos</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="b1" style="width:1650px"><div class="k">caso A · INSERT</div><div class="ti serif" style="font-size:38px">empleado en la sucursal 9</div><div class="de" id="b1d">AutoPrisma solo tiene las sucursales 1, 2 y 3</div></div>
+            <div class="card" id="b2" style="width:1650px"><div class="k">caso B · DELETE</div><div class="ti serif" style="font-size:38px">eliminar la sucursal 1, todavía referenciada</div><div class="de" id="b2d">hay empleados que dependen de ella</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">En SQL Server: <em>547</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip fill" id="c1" style="font-size:38px">Msg 547, nivel 16: el mismo número</span>
+            <div class="tb" style="width:1600px;gap:8px">
+              <div class="tr" id="c2" style="grid-template-columns:400px 1200px;font-size:30px"><span>INSERT</span><span>conflicto con la restricción FOREIGN KEY</span></div>
+              <div class="tr" id="c3" style="grid-template-columns:400px 1200px;font-size:30px"><span>DELETE</span><span>conflicto con la restricción REFERENCE</span></div>
+            </div>
+            <span class="chip" id="c4" style="font-size:34px">la misma regla, vista desde dos direcciones</span>
+            <span class="chip" id="c5" style="font-size:34px">distingue: el verbo y la tabla nombrada</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Violación de <em>NOT NULL</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code4" style="width:1700px;font-size:32px">
+              <span class="ln2"><b>INSERT INTO</b> sucursales (id_sucursal, nombre)</span>
+              <span class="ln2 hl"><b>VALUES</b> (4, 'AutoPrisma Este');  <i>-- falta ciudad</i></span>
+            </div>
+            <span class="chip" id="d1" style="font-size:34px">ciudad es obligatoria</span>
+            <span class="chip fill" id="d2" style="font-size:34px">Msg 515: no se puede insertar NULL en ciudad</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Tipo de <em>dato</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code5" style="width:1750px;font-size:30px"><span class="ln2 hl"><b>VALUES</b> (9, 'Toyota', 'Yaris', <b>'dos mil veinticuatro'</b>, 120000, 1, 1)</span></div>
+            <span class="chip" id="e1" style="font-size:34px">anio espera un número entero</span>
+            <span class="chip fill" id="e2" style="font-size:34px">Msg 245: falló la conversión del texto</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Cómo <em>reconocerlos</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1650px;gap:8px">
+              <div class="tr th" style="grid-template-columns:800px 850px"><span>el mensaje menciona</span><span>solución</span></div>
+              <div class="tr" id="f1" style="grid-template-columns:800px 850px;font-size:28px"><span>FOREIGN KEY o REFERENCE</span><span>insertar el padre o corregir</span></div>
+              <div class="tr" id="f2" style="grid-template-columns:800px 850px;font-size:28px"><span>NULL y una columna</span><span>incluir un valor válido</span></div>
+              <div class="tr" id="f3" style="grid-template-columns:800px 850px;font-size:28px"><span>un formato inesperado</span><span>ajustar al tipo declarado</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">El <em>formulario</em> en línea</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1600px"><div class="k">llenas todos los campos</div><div class="ti serif" style="font-size:42px">pero rechaza un correo sin arroba</div><div class="de" id="g1d">cada validación revisa el contenido, no la forma</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Error y buena <em>práctica</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="h1" style="width:1600px"><div class="k">error común</div><div class="ti serif" style="font-size:40px">Revisar solo el INSERT, no la tabla referenciada</div><div class="de" id="h1d">falta insertar la fila padre, o su identificador es otro</div></div>
+            <div class="card" id="h2" style="width:1600px"><div class="k">buena práctica</div><div class="ti serif" style="font-size:40px">Un SELECT antes: ¿existe el valor referenciado?</div><div class="de" id="h2d">identifica la restricción, la tabla y la columna</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">Curso <em>completo</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="j1" style="font-size:36px">clave foránea · NOT NULL · tipo de dato</span></div>
+            <span class="chip" id="j2" style="font-size:36px">cerramos la Unidad 5 y el curso</span>
+            <span class="chip fill" id="j3" style="font-size:36px">crear · consultar · modificar · diagnosticar</span>
+          </div>
+        </div>
+      </div></section>

@@ -1,0 +1,50 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.12-   5.78  Hasta ahora, cada fila del resultado de un select correspondía a una fila real de una tabla.
+   6.04-   8.72  Las funciones de agregación cambian esa lógica.
+   9.00-  13.04  En vez de mostrar cada fila, resumen muchas filas en un solo valor:
+  13.28-  15.70  un total, un promedio, un conteo.
+  16.02-  18.64  Son la herramienta detrás de casi cualquier reporte.
+  18.84-  19.94  ¿Cuántas ventas hubo?
+  20.16-  21.46  ¿Cuánto se vendió en total?
+  21.70-  23.02  ¿Cuál es el precio promedio?
+  23.38-  24.66  Son cinco funciones.
+  24.90-  26.24  Count cuenta filas.
+  26.60-  28.58  Sum suma los valores numéricos.
+  28.90-  30.62  Avg calcula el promedio.
+  30.94-  34.72  Min devuelve el valor más pequeño y max el más grande.
+  35.06-  42.76  Sin ninguna otra cláusula, una función de agregación colapsa toda la tabla en un solo valor, así que el resultado tiene una sola fila.
+  42.98-  50.22  Por ejemplo, select count, entre paréntesis, asterisco, as total vehículos from vehículos.
+  50.46-  52.92  O el precio promedio de todos los vehículos:
+  53.24-  56.64  select avg de precio as precio promedio.
+  56.90-  61.52  Hay una diferencia importante entre count con asterisco y count de una columna.
+  61.78-  66.00  Count con asterisco cuenta filas, sin importar si tienen valores nulos.
+  66.26-  70.74  Count de una columna cuenta solo las filas donde esa columna no es nula.
+  71.02-  71.62  Un ejemplo:
+  71.92-  76.36  Autoprisma tiene cinco clientes, pero Iván Roca no tiene correo registrado.
+  76.62-  78.62  Count asterisco devuelve cinco.
+  78.88-  81.00  Count de email devuelve cuatro.
+  81.28-  86.54  Es como contar cuántas personas hay en una sala frente a contar cuántas de ellas traen paraguas.
+  86.90-  89.42  Las funciones de agregación se combinan con where.
+  89.74-  94.66  Where filtra primero y la agregación se calcula solo sobre las filas que sobrevivieron.
+  94.88-  98.12  Por ejemplo, el precio máximo entre los vehículos disponibles.
+  98.44- 102.96  Y un mismo select puede tener varias funciones a la vez, cada una con su alias.
+ 103.22- 117.22  Con los ocho vehículos de Autoprisma obtienes ocho vehículos, una suma de un millón quinientos veintitrés mil dólares, un promedio de ciento noventa mil trescientos setenta y cinco, un mínimo de noventa y ocho mil y un máximo de doscientos ochenta mil.
+ 117.52- 118.02  Recuerda:
+ 118.38- 122.12  sum, avg, min y max ignoran los valores nulos.
+ 122.36- 125.80  No los tratan como cero, simplemente los excluyen del cálculo.
+ 126.06- 132.36  Y si la tabla o el filtro quedan vacíos, count con asterisco devuelve cero y las otras cuatro devuelven null.
+ 132.66- 135.90  Min y max, además, funcionan con texto y con fechas.
+ 136.12- 139.24  Por ejemplo, la fecha de la primera y de la última venta.
+ 139.56- 140.34  Un error común:
+ 140.60- 146.74  escribir count de una columna esperando el total de filas sin darte cuenta de que esa columna admite nulos.
+ 147.02- 151.04  Si quieres cuántas filas hay en total, usa siempre count con asterisco.
+ 151.32- 152.38  Y una buena práctica:
+ 152.68- 155.98  usa siempre un alias con as en las funciones de agregación.
+ 156.28- 160.06  Sin alias, el nombre de la columna rara vez es claro para un reporte.
+ 160.36- 167.46  En resumen, las funciones de agregación resumen muchas filas en un solo valor e ignoran los nulos, salvo count con asterisco.
+ 167.74- 172.26  En el siguiente tema veremos cómo calcular un resumen por cada grupo con group by.
+
+## Palabras (inicio:palabra)
+0.1:Hasta 0.4:ahora, 1.0:cada 1.3:fila 1.5:del 1.7:resultado 2.4:de 2.5:un 2.7:select 3.2:correspondía 4.1:a 4.2:una 4.4:fila 4.8:real 5.1:de 5.2:una 5.4:tabla. 6.0:Las 6.2:funciones 6.7:de 6.8:agregación 7.6:cambian 8.0:esa 8.3:lógica. 9.0:En 9.1:vez 9.3:de 9.4:mostrar 9.9:cada 10.2:fila, 10.7:resumen 11.2:muchas 11.7:filas 12.2:en 12.3:un 12.5:solo 12.7:valor: 13.3:un 13.4:total, 14.1:un 14.3:promedio, 15.0:un 15.2:conteo. 16.0:Son 16.2:la 16.2:herramienta 16.8:detrás 17.2:de 17.4:casi 17.7:cualquier 18.1:reporte. 18.8:¿Cuántas 19.3:ventas 19.7:hubo? 20.2:¿Cuánto 20.5:se 20.7:vendió 20.9:en 21.0:total? 21.7:¿Cuál 21.9:es 22.0:el 22.2:precio 22.5:promedio? 23.4:Son 23.6:cinco 24.0:funciones. 24.9:Count 25.4:cuenta 25.8:filas. 26.6:Sum 27.1:suma 27.4:los 27.5:valores 27.9:numéricos. 28.9:Avg 29.5:calcula 29.9:el 30.1:promedio. 30.9:Min 31.5:devuelve 31.8:el 32.0:valor 32.3:más 32.5:pequeño 33.3:y 33.4:max 33.9:el 34.1:más 34.3:grande. 35.1:Sin 35.2:ninguna 35.7:otra 35.9:cláusula, 36.6:una 36.8:función 37.2:de 37.3:agregación 38.1:colapsa 38.7:toda 38.9:la 39.1:tabla 39.4:en 39.5:un 39.6:solo 39.9:valor, 40.4:así 40.7:que 40.7:el 40.8:resultado 41.6:tiene 41.9:una 42.2:sola 42.4:fila. 43.0:Por 43.1:ejemplo, 44.0:select 44.7:count, 45.3:entre 45.6:paréntesis, 46.5:asterisco, 47.4:as 47.8:total 48.2:vehículos 49.1:from 49.6:vehículos. 50.5:O 50.6:el 50.7:precio 51.0:promedio 51.6:de 51.9:todos 52.2:los 52.3:vehículos: 53.2:select 53.9:avg 54.4:de 54.6:precio 55.3:as 55.7:precio 56.1:promedio. 56.9:Hay 57.0:una 57.2:diferencia 57.7:importante 58.4:entre 58.7:count 59.0:con 59.2:asterisco 60.0:y 60.2:count 60.7:de 60.8:una 61.0:columna. 61.8:Count 62.1:con 62.3:asterisco 63.1:cuenta 63.5:filas, 64.0:sin 64.2:importar 64.8:si 64.9:tienen 65.2:valores 65.6:nulos. 66.3:Count 66.7:de 66.9:una 67.1:columna 67.7:cuenta 68.1:solo 68.4:las 68.6:filas 68.9:donde 69.2:esa 69.4:columna 70.1:no 70.3:es 70.4:nula. 71.0:Un 71.2:ejemplo: 71.9:Autoprisma 72.6:tiene 73.0:cinco 73.3:clientes, 74.0:pero 74.2:Iván 74.5:Roca 74.9:no 75.1:tiene 75.4:correo 75.7:registrado. 76.6:Count 77.0:asterisco 77.8:devuelve 78.2:cinco. 78.9:Count 79.4:de 79.5:email 80.1:devuelve 80.6:cuatro. 81.3:Es 81.4:como 81.6:contar 82.1:cuántas 82.5:personas 82.9:hay 83.1:en 83.2:una 83.5:sala 84.0:frente 84.2:a 84.3:contar 84.8:cuántas 85.2:de 85.4:ellas 85.7:traen 86.0:paraguas. 86.9:Las 87.1:funciones 87.5:de 87.6:agregación 88.2:se 88.4:combinan 88.9:con 89.1:where. 89.7:Where 90.2:filtra 90.5:primero 91.2:y 91.3:la 91.3:agregación 91.9:se 92.0:calcula 92.7:solo 93.0:sobre 93.2:las 93.5:filas 93.8:que 93.9:sobrevivieron. 94.9:Por 95.0:ejemplo, 95.7:el 95.8:precio 96.2:máximo 96.6:entre 96.8:los 97.0:vehículos 97.5:disponibles. 98.4:Y 98.6:un 98.7:mismo 99.0:select 99.6:puede 99.9:tener 100.2:varias 100.6:funciones 101.0:a 101.1:la 101.3:vez, 101.7:cada 102.0:una 102.2:con 102.4:su 102.6:alias. 103.2:Con 103.4:los 103.6:ocho 103.8:vehículos 104.3:de 104.4:Autoprisma 105.0:obtienes 105.8:ocho 106.1:vehículos, 107.0:una 107.2:suma 107.5:de 107.7:un 107.8:millón 108.2:quinientos 108.7:veintitrés 109.2:mil 109.4:dólares, 110.1:un 110.2:promedio 110.7:de 110.8:ciento 111.2:noventa 111.6:mil 111.8:trescientos 112.4:setenta 112.8:y 112.9:cinco, 113.5:un 113.7:mínimo 114.0:de 114.1:noventa 114.5:y 114.6:ocho 114.8:mil 115.2:y 115.3:un 115.5:máximo 115.9:de 116.0:doscientos 116.6:ochenta 117.0:mil. 117.5:Recuerda: 118.4:sum, 119.0:avg, 119.7:min 120.1:y 120.2:max 120.7:ignoran 121.2:los 121.3:valores 121.8:nulos. 122.4:No 122.5:los 122.7:tratan 123.0:como 123.3:cero, 123.8:simplemente 124.4:los 124.6:excluyen 125.2:del 125.4:cálculo. 126.1:Y 126.2:si 126.3:la 126.4:tabla 126.7:o 126.8:el 127.0:filtro 127.4:quedan 127.6:vacíos, 128.3:count 128.7:con 128.9:asterisco 129.5:devuelve 130.0:cero 130.5:y 130.5:las 130.8:otras 131.1:cuatro 131.5:devuelven 132.1:null. 132.7:Min 133.0:y 133.1:max, 133.5:además, 134.1:funcionan 134.6:con 134.8:texto 135.2:y 135.3:con 135.5:fechas. 136.1:Por 136.2:ejemplo, 137.0:la 137.1:fecha 137.4:de 137.5:la 137.6:primera 138.1:y 138.3:de 138.4:la 138.5:última 138.9:venta. 139.6:Un 139.7:error 140.0:común: 140.6:escribir 141.1:count 141.6:de 141.7:una 141.9:columna 142.3:esperando 142.8:el 142.9:total 143.2:de 143.4:filas 143.9:sin 144.1:darte 144.4:cuenta 144.8:de 144.9:que 145.1:esa 145.3:columna 145.9:admite 146.3:nulos. 147.0:Si 147.2:quieres 147.5:cuántas 147.9:filas 148.2:hay 148.4:en 148.5:total, 149.1:usa 149.4:siempre 150.0:count 150.3:con 150.5:asterisco. 151.3:Y 151.4:una 151.6:buena 151.9:práctica: 152.7:usa 152.9:siempre 153.3:un 153.5:alias 153.8:con 154.2:as 154.5:en 154.6:las 154.8:funciones 155.3:de 155.3:agregación. 156.3:Sin 156.5:alias, 157.0:el 157.2:nombre 157.5:de 157.6:la 157.7:columna 158.3:rara 158.6:vez 158.8:es 158.9:claro 159.2:para 159.4:un 159.6:reporte. 160.4:En 160.5:resumen, 161.2:las 161.4:funciones 161.8:de 161.9:agregación 162.6:resumen 163.0:muchas 163.4:filas 163.7:en 163.9:un 164.0:solo 164.2:valor 164.7:e 164.8:ignoran 165.2:los 165.4:nulos, 165.9:salvo 166.3:count 166.7:con 166.8:asterisco. 167.7:En 167.9:el 168.0:siguiente 168.4:tema 168.9:veremos 169.3:cómo 169.5:calcular 170.0:un 170.1:resumen 170.6:por 170.8:cada 171.1:grupo 171.4:con 171.7:group 172.0:by.

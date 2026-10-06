@@ -1,0 +1,129 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.3.1 · Agregación</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Resumir muchas <em>filas</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1" style="font-size:38px">un total</span><span class="chip" id="a2" style="font-size:38px">un promedio</span><span class="chip" id="a3" style="font-size:38px">un conteo</span></div>
+            <span class="chip fill" id="a4" style="font-size:38px">funciones de agregación</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Cinco <em>funciones</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1500px;gap:8px">
+              <div class="tr" id="b1" style="grid-template-columns:420px 1080px;font-size:34px"><span class="yes">COUNT</span><span>cuenta filas</span></div>
+              <div class="tr" id="b2" style="grid-template-columns:420px 1080px;font-size:34px"><span class="yes">SUM</span><span>suma los valores numéricos</span></div>
+              <div class="tr" id="b3" style="grid-template-columns:420px 1080px;font-size:34px"><span class="yes">AVG</span><span>calcula el promedio</span></div>
+              <div class="tr" id="b4" style="grid-template-columns:420px 1080px;font-size:34px"><span class="yes">MIN</span><span>el valor más pequeño</span></div>
+              <div class="tr" id="b5" style="grid-template-columns:420px 1080px;font-size:34px"><span class="yes">MAX</span><span>el valor más grande</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Una sola <em>fila</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="c3" style="font-size:34px">la tabla entera colapsa en un valor</span>
+            <div class="code" id="code3" style="width:1600px;font-size:34px">
+              <span class="ln2" id="c1"><b>SELECT COUNT</b>(*) <b>AS</b> total_vehiculos <b>FROM</b> vehiculos;</span>
+              <span class="ln2" id="c2"><b>SELECT AVG</b>(precio) <b>AS</b> precio_promedio <b>FROM</b> vehiculos;</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Dos formas de <em>contar</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="d1" style="width:700px;height:200px"><div class="k">COUNT(*)</div><div class="v serif" style="font-size:38px">cuenta filas, con o sin NULL</div></div><div class="nb" id="d2" style="width:700px;height:200px;border-color:#4fb3ea"><div class="k">COUNT(columna)</div><div class="v serif" style="font-size:38px">solo valores no nulos</div></div></div>
+            <span class="chip" id="d3" style="font-size:34px">5 clientes, uno sin correo (Iván Roca)</span>
+            <div class="row" style="gap:40px"><span class="chip fill" id="d4" style="font-size:36px">COUNT(*) → 5</span><span class="chip fill" id="d5" style="font-size:36px">COUNT(email) → 4</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Personas y <em>paraguas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="e1" style="width:1500px"><div class="k">en una sala</div><div class="ti serif" style="font-size:44px">contar a todas las personas</div><div class="de" id="e1d">frente a contar solo a las que traen paraguas</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Con <em>WHERE</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="f1" style="font-size:36px">WHERE filtra primero, la agregación va después</span>
+            <div class="code" id="code6" style="width:1600px;font-size:34px">
+              <span class="ln2" id="f2"><b>SELECT MAX</b>(precio) <b>AS</b> precio_maximo_disponible</span>
+              <span class="ln2" id="f3"><b>FROM</b> vehiculos <b>WHERE</b> disponible = 1;</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Varias a la <em>vez</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="g2" style="font-size:34px">cada una con su alias</span>
+            <div class="tb" id="g1" style="width:1700px;gap:8px">
+              <div class="tr th" style="grid-template-columns:240px 400px 340px 340px 340px"><span>total</span><span>suma</span><span>promedio</span><span>minimo</span><span>maximo</span></div>
+              <div class="tr" style="grid-template-columns:240px 400px 340px 340px 340px;font-size:34px"><span>8</span><span>1523000</span><span>190375</span><span>98000</span><span>280000</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Los nulos se <em>ignoran</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip fill" id="h1" style="font-size:36px">SUM, AVG, MIN y MAX los excluyen</span>
+            <span class="chip" id="h2" style="font-size:34px">no los tratan como cero</span>
+            <div class="tb" id="h3" style="width:1500px;gap:8px">
+              <div class="tr th" style="grid-template-columns:500px 1000px"><span>tabla o filtro vacío</span><span>resultado</span></div>
+              <div class="tr" style="grid-template-columns:500px 1000px;font-size:32px"><span>COUNT(*)</span><span class="yes">0</span></div>
+              <div class="tr" style="grid-template-columns:500px 1000px;font-size:32px"><span>SUM, AVG, MIN, MAX</span><span class="yes">NULL</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">Texto y <em>fechas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="i1" style="font-size:36px">MIN y MAX también sirven con texto y fechas</span>
+            <div class="code" id="code9" style="width:1600px;font-size:34px"><span class="ln2 hl"><b>SELECT MIN</b>(fecha) <b>AS</b> primera_venta, <b>MAX</b>(fecha) <b>AS</b> ultima_venta</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s10"><div class="pad">
+        <div><div class="h1" id="s10-h">Error y buena <em>práctica</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="j1" style="width:1600px"><div class="k">error común</div><div class="ti serif" style="font-size:40px">COUNT(columna) esperando el total de filas</div><div class="de" id="j1d">el total se pide siempre con COUNT(*)</div></div>
+            <div class="card" id="j2" style="width:1600px"><div class="k">buena práctica</div><div class="ti serif" style="font-size:40px">Siempre un alias con AS</div><div class="de" id="j2d">sin alias, el nombre de columna rara vez es claro</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s11"><div class="pad">
+        <div><div class="h1" id="s11-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="k1" style="font-size:38px">muchas filas, un valor</span><span class="chip" id="k2" style="font-size:38px">ignoran los nulos</span></div>
+            <span class="chip fill" id="k3" style="font-size:38px">siguiente: GROUP BY</span>
+          </div>
+        </div>
+      </div></section>

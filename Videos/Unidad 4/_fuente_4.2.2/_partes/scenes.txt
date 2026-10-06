@@ -1,0 +1,108 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 4.2.2 · UPDATE sin WHERE</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Cuando falta el <em>WHERE</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1" style="font-size:38px">WHERE es opcional</span><span class="chip" id="a2" style="font-size:38px">SET se aplica a todas las filas</span></div>
+            <span class="chip fill" id="a3" style="font-size:38px">el error más costoso de DML</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Qué <em>pasa</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code2" style="width:1500px;font-size:38px">
+              <span class="ln2 hl"><b>UPDATE</b> vehiculos</span>
+              <span class="ln2 hl"><b>SET</b> disponible = 0;</span>
+            </div>
+            <span class="chip" id="b1" style="font-size:34px">cambia los 8 vehículos de AutoPrisma</span>
+            <span class="chip" id="b2" style="font-size:34px">el UPDATE tiene éxito</span>
+            <span class="chip fill" id="b3" style="font-size:34px">sin ningún error</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">A mano <em>alzada</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="c1" style="width:1600px"><div class="k">el marcador</div><div class="ti serif" style="font-size:42px">pasa por toda la lista de precios</div><div class="de" id="c1d">se reescribe también lo que estaba bien</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Sin <em>alertas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="d1" style="width:1600px"><div class="k">UPDATE tabla SET columna = valor</div><div class="ti serif" style="font-size:42px">es una sentencia completa y válida</div></div>
+            <span class="chip fill" id="d2" style="font-size:36px">la responsabilidad es de quien la escribe</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Tres <em>hábitos</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="e1" style="width:1500px"><b>1</b><span>un SELECT con el mismo WHERE, antes</span></div>
+            <div class="stp" id="e2" style="width:1500px"><b>2</b><span>contar las filas afectadas, después</span></div>
+            <div class="stp" id="e3" style="width:1500px"><b>3</b><span>usar transacciones en un motor real</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Una <em>transacción</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code6" style="width:1700px;font-size:32px">
+              <span class="ln2" id="f1"><b>BEGIN TRAN</b>;</span>
+              <span class="ln2" id="f2"><b>UPDATE</b> vehiculos <b>SET</b> disponible = 0 <b>WHERE</b> id_vehiculo = 2;</span>
+              <span class="ln2 hl" id="f3"><b>COMMIT</b>;   <i>-- confirma el cambio</i></span>
+              <span class="ln2 hl" id="f4"><b>ROLLBACK</b>;   <i>-- lo deshace por completo</i></span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Todo o <em>nada</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1600px"><div class="k">en el simulador del curso</div><div class="ti serif" style="font-size:42px">un UPDATE es todo o nada</div><div class="de" id="g1d">si una fila violaría una restricción, ninguna se modifica</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Casos <em>legítimos</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="h1" style="width:1600px"><div class="k">UPDATE sin WHERE intencional</div><div class="ti serif" style="font-size:42px">reiniciar un contador en toda la tabla</div></div>
+            <span class="chip fill" id="h2" style="font-size:34px">la diferencia: verificaste que querías afectar toda la tabla</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">Error y buena <em>práctica</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="i1" style="width:1600px"><div class="k">error común</div><div class="ti serif" style="font-size:40px">Un WHERE que no filtra nada</div><div class="de" id="i1d">por un error de tipeo, o al copiar y pegar</div></div>
+            <div class="card" id="i2" style="width:1600px"><div class="k">buena práctica</div><div class="ti serif" style="font-size:40px">Primero qué filas, después qué cambia</div><div class="de" id="i2d">aunque en el código el SET se escriba antes</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s10"><div class="pad">
+        <div><div class="h1" id="s10-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="j1" style="font-size:38px">sin WHERE: toda la tabla</span><span class="chip" id="j2" style="font-size:38px">el motor no avisa</span></div>
+            <span class="chip fill" id="j3" style="font-size:38px">siguiente: DELETE</span>
+          </div>
+        </div>
+      </div></section>

@@ -1,0 +1,52 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.10-   2.46  Con INSERT agregamos filas nuevas.
+   2.86-   4.46  UPDATE hace algo distinto:
+   4.78-   8.42  no crea filas, modifica los valores de filas que ya existen.
+   8.64-  11.36  Es la operación detrás de cualquier corrección de datos:
+  11.58-  15.48  cambiar un precio, corregir un correo mal escrito, actualizar un puesto.
+  16.14-  17.98  La sintaxis tiene tres partes:
+  18.24-  26.96  UPDATE, el nombre de la tabla, SET, las columnas que cambian y su nuevo valor, y WHERE, la condición que indica cuáles filas reciben el cambio.
+  27.18-  29.72  Es exactamente el mismo WHERE que ya dominas:
+  30.00-  34.14  comparaciones, AND, OR, BETWEEN, IN, LIKE.
+  34.58-  35.18  Un ejemplo:
+  35.42-  37.64  corregir el precio de un vehículo específico.
+  37.92-  45.14  UPDATE vehículos SET precio igual a doscientos setenta mil WHERE identificador del vehículo igual a dos.
+  45.40-  49.68  La Hilux pasaba de doscientos ochenta mil a doscientos setenta mil dólares.
+  49.92-  51.68  El motor confirma con un mensaje:
+  51.96-  53.18  una fila actualizada.
+  53.56-  56.04  Un UPDATE puede afectar varias filas a la vez.
+  56.34-  60.78  Si el WHERE coincide con varias, todas reciben el cambio en una sola sentencia.
+  61.04-  63.22  No hace falta repetirla fila por fila.
+  63.40-  66.74  Por ejemplo, un aumento de comisión para todos los vendedores.
+  67.02-  74.44  UPDATE empleados SET comisión igual a comisión más cero punto cinco WHERE puesto igual a vendedor.
+  74.94-  76.66  Fíjate en el lado derecho de SET.
+  76.90-  83.72  Comisión más cero punto cinco lee el valor actual de la columna en esa misma fila y calcula el nuevo a partir de él.
+  83.98-  87.00  No hay que escribir el valor final a mano para cada empleado.
+  87.28-  92.32  Autoprisma tiene cinco vendedores, así que el motor confirma cinco filas actualizadas.
+  92.60-  97.58  Ana pasa de cuatro a cuatro y medio, Bruno de tres y medio a cuatro, y así cada uno.
+  97.82- 102.94  El único que no cambia es Diego Mena, el gerente, porque su fila no cumple la condición.
+ 103.28- 105.88  Es como corregir una lista de precios con un marcador.
+ 106.14- 112.26  En vez de reescribir toda la lista, tachas el precio viejo de los artículos que cambiaron y escribes el nuevo encima.
+ 112.52- 114.18  Los demás se quedan intactos.
+ 114.72- 118.60  También puedes cambiar varias columnas en un solo SET separadas por coma.
+ 118.78- 119.36  Por ejemplo:
+ 119.74- 124.42  SET precio igual a ciento treinta mil, coma, disponible igual a uno.
+ 124.66- 127.70  Todas cambian en la misma fila, en la misma sentencia.
+ 128.12- 131.60  Y si el WHERE no coincide con ninguna fila, no es un error.
+ 131.86- 136.40  El motor reporta cero filas actualizadas y la tabla queda exactamente igual.
+ 136.62- 140.86  Es una situación normal, por ejemplo, al buscar un identificador que no existe.
+ 141.44- 142.24  Un error común:
+ 142.54- 146.96  escribir un valor absoluto cuando en realidad querías algo relativo al valor actual.
+ 147.28- 154.26  SET precio igual a cien no es lo mismo que SET precio igual a precio menos cien para aplicar un descuento.
+ 154.54- 156.04  Antes de escribir, pregúntate:
+ 156.28- 159.16  ¿es un valor nuevo o depende del que ya tenía la fila?
+ 159.64- 160.70  Y una buena práctica:
+ 160.96- 166.32  antes de ejecutar un UPDATE con una condición compleja, corre primero un SELECT con el mismo WHERE.
+ 166.58- 170.68  Así confirmas qué filas se van a modificar antes de modificarlas de verdad.
+ 171.10- 176.14  En resumen, UPDATE modifica filas existentes con SET y WHERE decide cuáles.
+ 176.34- 179.24  En el siguiente tema veremos el peligro de olvidar ese WHERE
+
+## Palabras (inicio:palabra)
+0.1:Con 0.3:INSERT 0.9:agregamos 1.6:filas 2.0:nuevas. 2.9:UPDATE 3.4:hace 3.7:algo 3.9:distinto: 4.8:no 5.0:crea 5.3:filas, 6.0:modifica 6.5:los 6.7:valores 7.0:de 7.2:filas 7.6:que 7.8:ya 7.9:existen. 8.6:Es 8.7:la 8.8:operación 9.4:detrás 9.7:de 9.8:cualquier 10.3:corrección 10.8:de 10.9:datos: 11.6:cambiar 11.9:un 12.0:precio, 12.6:corregir 13.0:un 13.1:correo 13.5:mal 13.6:escrito, 14.4:actualizar 14.9:un 15.1:puesto. 16.1:La 16.3:sintaxis 16.8:tiene 17.2:tres 17.5:partes: 18.2:UPDATE, 18.9:el 19.0:nombre 19.3:de 19.4:la 19.5:tabla, 20.2:SET, 20.7:las 20.8:columnas 21.2:que 21.4:cambian 21.9:y 22.0:su 22.2:nuevo 22.5:valor, 23.2:y 23.3:WHERE, 23.9:la 24.0:condición 24.5:que 24.6:indica 25.2:cuáles 25.6:filas 26.0:reciben 26.5:el 26.6:cambio. 27.2:Es 27.3:exactamente 28.1:el 28.2:mismo 28.6:WHERE 28.9:que 29.1:ya 29.2:dominas: 30.0:comparaciones, 31.2:AND, 31.8:OR, 32.2:BETWEEN, 33.1:IN, 33.7:LIKE. 34.6:Un 34.7:ejemplo: 35.4:corregir 35.8:el 36.0:precio 36.3:de 36.4:un 36.5:vehículo 36.9:específico. 37.9:UPDATE 38.5:vehículos 39.5:SET 40.0:precio 40.4:igual 40.8:a 40.9:doscientos 41.4:setenta 41.8:mil 42.5:WHERE 43.0:identificador 43.7:del 43.8:vehículo 44.5:igual 44.8:a 44.9:dos. 45.4:La 45.6:Hilux 46.1:pasaba 46.5:de 46.6:doscientos 47.2:ochenta 47.6:mil 48.0:a 48.1:doscientos 48.6:setenta 49.0:mil 49.2:dólares. 49.9:El 50.0:motor 50.4:confirma 50.9:con 51.1:un 51.2:mensaje: 52.0:una 52.2:fila 52.5:actualizada. 53.6:Un 53.7:UPDATE 54.2:puede 54.4:afectar 54.9:varias 55.3:filas 55.6:a 55.7:la 55.8:vez. 56.3:Si 56.5:el 56.6:WHERE 56.9:coincide 57.4:con 57.5:varias, 58.1:todas 58.5:reciben 58.9:el 59.0:cambio 59.5:en 59.7:una 59.9:sola 60.2:sentencia. 61.0:No 61.2:hace 61.4:falta 61.7:repetirla 62.4:fila 62.7:por 62.9:fila. 63.4:Por 63.5:ejemplo, 64.2:un 64.3:aumento 64.7:de 64.8:comisión 65.3:para 65.7:todos 66.0:los 66.1:vendedores. 67.0:UPDATE 67.6:empleados 68.5:SET 69.0:comisión 69.7:igual 70.0:a 70.1:comisión 70.9:más 71.1:cero 71.3:punto 71.6:cinco 72.4:WHERE 72.9:puesto 73.3:igual 73.8:a 73.9:vendedor. 74.9:Fíjate 75.3:en 75.5:el 75.6:lado 75.9:derecho 76.2:de 76.4:SET. 76.9:Comisión 77.6:más 77.8:cero 78.1:punto 78.4:cinco 79.0:lee 79.1:el 79.3:valor 79.5:actual 79.9:de 79.9:la 80.1:columna 80.7:en 80.9:esa 81.1:misma 81.4:fila 81.9:y 82.0:calcula 82.5:el 82.6:nuevo 82.9:a 83.0:partir 83.4:de 83.6:él. 84.0:No 84.1:hay 84.3:que 84.3:escribir 84.7:el 84.8:valor 85.1:final 85.4:a 85.5:mano 85.9:para 86.2:cada 86.5:empleado. 87.3:Autoprisma 87.9:tiene 88.3:cinco 88.7:vendedores, 89.4:así 89.7:que 89.8:el 89.9:motor 90.3:confirma 90.9:cinco 91.3:filas 91.6:actualizadas. 92.6:Ana 92.9:pasa 93.1:de 93.3:cuatro 93.7:a 93.8:cuatro 94.1:y 94.2:medio, 94.8:Bruno 95.2:de 95.3:tres 95.5:y 95.6:medio 95.9:a 96.0:cuatro, 96.6:y 96.7:así 97.1:cada 97.4:uno. 97.8:El 97.9:único 98.3:que 98.5:no 98.7:cambia 99.0:es 99.2:Diego 99.5:Mena, 100.0:el 100.1:gerente, 100.7:porque 101.0:su 101.2:fila 101.6:no 101.8:cumple 102.2:la 102.3:condición. 103.3:Es 103.4:como 103.6:corregir 104.0:una 104.2:lista 104.5:de 104.6:precios 105.1:con 105.2:un 105.4:marcador. 106.1:En 106.3:vez 106.4:de 106.5:reescribir 107.2:toda 107.4:la 107.5:lista, 108.1:tachas 108.5:el 108.6:precio 109.0:viejo 109.3:de 109.4:los 109.5:artículos 110.0:que 110.2:cambiaron 110.8:y 110.9:escribes 111.4:el 111.5:nuevo 111.8:encima. 112.5:Los 112.7:demás 113.1:se 113.3:quedan 113.6:intactos. 114.7:También 115.1:puedes 115.4:cambiar 115.8:varias 116.1:columnas 116.6:en 116.7:un 116.8:solo 117.1:SET 117.6:separadas 118.1:por 118.3:coma. 118.8:Por 118.9:ejemplo: 119.7:SET 120.2:precio 120.6:igual 121.0:a 121.1:ciento 121.5:treinta 121.9:mil, 122.4:coma, 122.9:disponible 123.7:igual 124.1:a 124.2:uno. 124.7:Todas 125.0:cambian 125.3:en 125.4:la 125.6:misma 125.9:fila, 126.4:en 126.6:la 126.8:misma 127.1:sentencia. 128.1:Y 128.2:si 128.4:el 128.5:WHERE 128.8:no 129.0:coincide 129.5:con 129.6:ninguna 130.1:fila, 130.8:no 131.0:es 131.1:un 131.3:error. 131.9:El 132.0:motor 132.3:reporta 132.9:cero 133.2:filas 133.5:actualizadas 134.4:y 134.5:la 134.6:tabla 134.9:queda 135.2:exactamente 136.0:igual. 136.6:Es 136.8:una 136.9:situación 137.5:normal, 138.1:por 138.2:ejemplo, 138.6:al 138.7:buscar 139.0:un 139.1:identificador 140.0:que 140.2:no 140.3:existe. 141.4:Un 141.6:error 141.9:común: 142.5:escribir 143.0:un 143.1:valor 143.3:absoluto 143.9:cuando 144.2:en 144.3:realidad 144.9:querías 145.2:algo 145.5:relativo 146.1:al 146.2:valor 146.5:actual. 147.3:SET 147.7:precio 148.1:igual 148.4:a 148.6:cien 149.1:no 149.3:es 149.4:lo 149.5:mismo 149.9:que 150.3:SET 150.8:precio 151.1:igual 151.6:a 151.8:precio 152.3:menos 152.6:cien 153.1:para 153.2:aplicar 153.6:un 153.7:descuento. 154.5:Antes 154.8:de 154.9:escribir, 155.4:pregúntate: 156.3:¿es 156.5:un 156.6:valor 156.9:nuevo 157.4:o 157.5:depende 157.9:del 158.1:que 158.2:ya 158.4:tenía 158.7:la 158.9:fila? 159.6:Y 159.8:una 159.9:buena 160.2:práctica: 161.0:antes 161.2:de 161.3:ejecutar 161.8:un 161.9:UPDATE 162.5:con 162.6:una 162.8:condición 163.3:compleja, 164.1:corre 164.3:primero 164.7:un 164.8:SELECT 165.3:con 165.5:el 165.7:mismo 166.1:WHERE. 166.6:Así 166.8:confirmas 167.4:qué 167.6:filas 167.9:se 168.0:van 168.1:a 168.2:modificar 169.1:antes 169.4:de 169.5:modificarlas 170.2:de 170.3:verdad. 171.1:En 171.3:resumen, 172.0:UPDATE 172.4:modifica 173.0:filas 173.3:existentes 174.0:con 174.3:SET 174.8:y 175.0:WHERE 175.3:decide 175.8:cuáles. 176.3:En 176.4:el 176.6:siguiente 177.0:tema 177.2:veremos 177.6:el 177.8:peligro 178.2:de 178.3:olvidar 178.7:ese 179.0:WHERE

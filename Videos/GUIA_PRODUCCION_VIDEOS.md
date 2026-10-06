@@ -223,3 +223,12 @@ El editor H5P vive en un `<iframe>` mismo-origen y su `<input type=file>` se cre
 - Las etiquetas de fila del árbol traen texto de iconos (`chevron_right`, `add`…): normalizar con un `rowLabel()`. El icono `chevron_right` no distingue expandido/colapsado (es CSS); expandir cada nodo **una sola vez**.
 - Refs de `find` cambian por video (avanzan +25 por ciclo); volver a hacer `find` en cada video.
 - **Auditoría final**: expandir lecciones y temas y contar filas "Interactive Video" (debe haber 1 por tema).
+
+
+### Estado de la subida y atajo automatizado (2026-10-05)
+- **Subida completa de las 5 unidades: 90/90 videos en la plataforma** (Unidad 1 el 2026-09-20; Unidad 2 con 5 reemplazos corregidos el 2026-10-05; Unidades 3, 4 y 5 el 2026-10-05, 38 videos nuevos). Auditado con el conteo de botones de cada fila de tema (2 botones = tiene recurso).
+- **Atajo que reduce la subida a 6 llamadas por video** (herramientas en `_video_kit/tools/`):
+  1. `split_for_upload.sh X.Y.Z ...` parte el mp4 en trozos de 9 MB dentro de `_video_upload_tmp/` e imprime `id|tamano|titulo|trozos`.
+  2. En la pagina Resources se inyectan los helpers JS (`__go`, `__start`, `__prepNew`, `__asm`, `__ready`, `__finish`, `__finClose`): abren el "+" del tema, `CREATE A NEW ONE` > `H5P` > `Interactive Video` (clic dentro del iframe hub), fijan el titulo, parchean `HTMLInputElement.prototype.click` del iframe para capturar el input de archivo, y al final marcan "Ocultar el titulo" con `dispatchEvent(new MouseEvent('click'))`, SAVE y CLOSE.
+  3. Entre llamadas: `find` de los 3 inputs `chunk1..3` y 3 `file_upload`, luego `__asm` + `__ready` + `__finish`.
+- **Trampas nuevas:** (a) el parche de `click` debe llamar al original para inputs que no son de archivo, si no los checkbox no responden; (b) CLOSE vuelve a colapsar el arbol: usar `__go(prefijo)`, que expande solo lo necesario (clic en un nodo ya expandido lo CIERRA); (c) la raiz tarda ~2.5 s en cargar tras elegir la unidad; (d) con dos Chrome conectados, `list_connected_browsers`/`select_browser` y elegir el que tiene sesion (la extension puede reconectar a otro Chrome sin sesion: Claude no inicia sesion).

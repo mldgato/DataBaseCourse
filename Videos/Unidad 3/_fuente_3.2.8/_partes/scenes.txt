@@ -1,0 +1,116 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.2.8 · IS NULL</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Filtrar valores <em>nulos</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1" style="font-size:38px">filas con valor</span><span class="chip" id="a2" style="font-size:38px">filas sin valor</span></div>
+            <span class="chip fill" id="a3" style="font-size:38px">IS NULL e IS NOT NULL</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Por qué el igual <em>falla</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code2" style="width:1400px;font-size:40px"><span class="ln2" id="b1"><b>WHERE</b> email = NULL</span></div>
+            <div class="card" id="b2" style="width:1500px"><div class="k">NULL</div><div class="ti serif" style="font-size:44px">es un valor desconocido, no uno concreto</div><div class="de" id="b2d">comparar con = nunca da un resultado útil</div></div>
+            <span class="chip fill" id="b3" style="font-size:38px">no devuelve ninguna fila</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">La forma <em>correcta</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code3" style="width:1600px;font-size:36px">
+              <span class="ln2 hl" id="c1"><b>WHERE</b> email <b>IS NULL</b></span>
+              <span class="ln2 hl" id="c2"><b>WHERE</b> email <b>IS NOT NULL</b></span>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="c3" style="font-size:34px">sin correo registrado</span><span class="chip" id="c4" style="font-size:34px">con correo registrado</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">En <em>AutoPrisma</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1600px;gap:8px">
+              <div class="tr th" style="grid-template-columns:700px 900px"><span>consulta</span><span>resultado</span></div>
+              <div class="tr" id="d1" style="grid-template-columns:700px 900px;font-size:32px"><span>email IS NULL</span><span class="yes">Iván Roca (1 fila)</span></div>
+              <div class="tr" id="d2" style="grid-template-columns:700px 900px;font-size:32px"><span>email IS NOT NULL</span><span class="yes">los otros cuatro clientes</span></div>
+            </div>
+            <span class="chip" id="d3" style="font-size:34px">María, Luis, Sara y Nora</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">El <em>casillero</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="e1" style="width:1500px"><div class="k">la pregunta correcta</div><div class="ti serif" style="font-size:44px">¿tu casillero tiene algo adentro?</div><div class="de" id="e1d">no: ¿tu casillero es igual a vacío?</div></div>
+            <span class="chip fill" id="e2" style="font-size:38px">IS NULL hace la primera pregunta</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Con <em>AND</em> y OR</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code6" style="width:1600px;font-size:34px">
+              <span class="ln2" id="f1"><b>WHERE</b> ciudad = 'Guatemala'</span>
+              <span class="ln2 hl" id="f2"><b>AND</b> email <b>IS NULL</b></span>
+            </div>
+            <span class="chip fill" id="f3" style="font-size:36px">clientes de Guatemala sin correo</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Error <em>común</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1600px"><div class="k">error común</div><div class="ti serif" style="font-size:40px">Usar &lt;&gt; NULL para «no sea NULL»</div><div class="de" id="g1d">igual que = NULL, nunca da el resultado esperado</div></div>
+            <span class="chip fill" id="g2" style="font-size:38px">la única forma: IS NOT NULL</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">NULL, cero y cadena <em>vacía</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1600px;gap:8px">
+              <div class="tr th" style="grid-template-columns:300px 800px 500px"><span>valor</span><span>qué es</span><span>IS NULL lo encuentra</span></div>
+              <div class="tr" id="h1" style="grid-template-columns:300px 800px 500px;font-size:32px"><span>0</span><span>un número real</span><span class="no">no</span></div>
+              <div class="tr" id="h2" style="grid-template-columns:300px 800px 500px;font-size:32px"><span>''</span><span>un texto real, longitud cero</span><span class="no">no</span></div>
+              <div class="tr" id="h3" style="grid-template-columns:300px 800px 500px;font-size:32px"><span>NULL</span><span>ausencia de valor conocido</span><span class="yes">sí</span></div>
+            </div>
+            <span class="chip fill" id="h4" style="font-size:36px">solo encuentra los NULL</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">Buena <em>práctica</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="i1" style="width:1600px"><div class="k">buena práctica</div><div class="ti serif" style="font-size:40px">Piensa qué pasa con las filas nulas</div><div class="de" id="i1d">¿se incluyen, se excluyen o se tratan aparte?</div></div>
+            <div class="card" id="i2" style="width:1600px"><div class="k">regla para recordar</div><div class="ti serif" style="font-size:40px">= NULL o &lt;&gt; NULL: siempre es un error</div><div class="de" id="i2d">la forma correcta siempre usa IS</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s10"><div class="pad">
+        <div><div class="h1" id="s10-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="j1" style="font-size:38px">IS NULL / IS NOT NULL</span><span class="chip" id="j2" style="font-size:38px">nunca el signo igual</span></div>
+            <span class="chip fill" id="j3" style="font-size:38px">siguiente: ANY y ALL</span>
+          </div>
+        </div>
+      </div></section>

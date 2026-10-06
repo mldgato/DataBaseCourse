@@ -1,0 +1,43 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.22-   3.48  Una sola condición en WHERE rara vez alcanza.
+   3.82-  10.90  En el lenguaje natural decimos Toyota y disponible, o ciudad Guatemala o ciudad Mixco.
+  11.26-  14.16  En SQL eso se hace con tres operadores:
+  14.58-  16.30  AND, OR y NOT.
+  16.78-  21.32  Cada condición simple se evalúa para cada fila como verdadera o falsa.
+  21.72-  25.54  Estos operadores combinan esos resultados con reglas exactas.
+  25.90-  29.14  Con AND se deben cumplir todas las condiciones.
+  29.50-  37.28  SELECT marca, modelo, precio FROM vehículos WHERE marca = "Toyota" AND disponible = 1.
+  37.62-  43.66  Un Toyota que no está disponible se descarta y un Honda disponible también porque no es Toyota.
+  43.96-  48.58  Puedes encadenar tantas condiciones como necesites y todas deben cumplirse.
+  48.92-  51.38  Con OR basta con que se cumpla una.
+  51.74-  55.60  WHERE ciudad = "Guatemala" OR ciudad = "Mixco".
+  56.02-  63.10  Un cliente de Guatemala aparece, uno de Mixco también y uno de Escuintla no, porque no cumple ninguna de las dos.
+  63.56-  69.42  Con NOT se invierte una condición, lo verdadero se vuelve falso y lo falso verdadero.
+  69.80-  73.90  Si quieres negar una condición compuesta completa, necesitas paréntesis.
+  74.18-  81.42  Por ejemplo, NOT, abre paréntesis, marca = "Toyota" AND disponible = 1, cierra paréntesis.
+  81.72-  84.50  Devuelve todo lo que no sea un Toyota disponible.
+  84.94-  87.02  Ahora, lo más importante de este tema:
+  87.34-  88.22  la precedencia.
+  88.52-  97.12  Cuando mezclas AND y OR sin paréntesis, SQL evalúa primero AND, igual que en matemáticas la multiplicación va antes que la suma.
+  97.50-  98.32  Mira este caso:
+  98.70- 103.26  marca = "Kia" OR marca = "Honda" AND disponible = 1.
+ 103.66- 104.34  Se lee como:
+ 104.66- 109.26  todos los Kia estén o no disponibles, más los Honda que sí lo estén.
+ 109.54- 111.50  Probablemente no era lo que querías.
+ 111.80- 114.10  Para decir otra cosa, usa paréntesis.
+ 114.44- 121.44  Abre paréntesis, marca = "Kia" OR marca = "Honda", cierra paréntesis, AND disponible = 1.
+ 121.76- 125.34  Ahora sí, los Kia o Honda que además están disponibles.
+ 125.66- 126.50  Es como la frase:
+ 126.76- 128.96  quiero pastel o helado y refresco.
+ 129.38- 134.16  Sin contexto, no sabes si el refresco va con las dos opciones o solo con el helado.
+ 134.48- 138.64  Los paréntesis cumplen el mismo papel, dejan la frase sin ambigüedad.
+ 139.02- 141.98  Un error común es confiar en la precedencia de memoria.
+ 142.30- 148.64  Aunque el resultado sea correcto, una consulta con paréntesis explícitos es más fácil de leer y de mantener.
+ 149.02- 157.14  Y recuerda, ante cualquier condición mezclada, primero identifica los bloques unidos por AND y luego mira cómo esos bloques se combinan con OR.
+ 157.58- 165.12  En resumen, AND exige todas, OR acepta cualquiera, NOT invierte y los paréntesis aclaran la intención.
+ 165.48- 169.56  En el siguiente tema veremos cómo ordenar los resultados con ORDER BY.
+
+## Palabras (inicio:palabra)
+0.2:Una 0.5:sola 0.8:condición 1.6:en 1.8:WHERE 2.4:rara 2.7:vez 2.9:alcanza. 3.8:En 3.9:el 4.0:lenguaje 4.5:natural 4.9:decimos 5.7:Toyota 6.5:y 6.6:disponible, 7.6:o 8.1:ciudad 8.5:Guatemala 9.5:o 10.0:ciudad 10.5:Mixco. 11.3:En 11.5:SQL 12.3:eso 12.6:se 12.7:hace 13.0:con 13.2:tres 13.5:operadores: 14.6:AND, 15.3:OR 15.8:y 16.0:NOT. 16.8:Cada 17.1:condición 17.6:simple 18.0:se 18.1:evalúa 18.8:para 19.0:cada 19.3:fila 19.8:como 20.1:verdadera 20.8:o 20.9:falsa. 21.7:Estos 22.1:operadores 22.7:combinan 23.4:esos 23.7:resultados 24.4:con 24.6:reglas 25.0:exactas. 25.9:Con 26.3:AND 26.9:se 27.0:deben 27.3:cumplir 27.9:todas 28.2:las 28.4:condiciones. 29.5:SELECT 30.0:marca, 30.6:modelo, 31.3:precio 32.1:FROM 32.4:vehículos 33.3:WHERE 33.6:marca 34.6:= 34.6:"Toyota" 35.5:AND 35.6:disponible 36.9:= 37.2:1. 37.6:Un 37.8:Toyota 38.3:que 38.6:no 38.7:está 39.0:disponible 39.6:se 39.7:descarta 40.6:y 40.7:un 40.9:Honda 41.2:disponible 41.8:también 42.4:porque 42.8:no 43.0:es 43.2:Toyota. 44.0:Puedes 44.3:encadenar 45.0:tantas 45.4:condiciones 46.0:como 46.1:necesites 47.0:y 47.3:todas 47.7:deben 48.0:cumplirse. 48.9:Con 49.3:OR 49.9:basta 50.3:con 50.4:que 50.6:se 50.7:cumpla 51.2:una. 51.7:WHERE 52.1:ciudad 53.1:= 53.1:"Guatemala" 54.0:OR 54.2:ciudad 55.2:= 55.2:"Mixco". 56.0:Un 56.2:cliente 56.6:de 56.7:Guatemala 57.2:aparece, 58.1:uno 58.3:de 58.4:Mixco 58.8:también 59.6:y 59.7:uno 59.9:de 60.0:Escuintla 60.6:no, 61.0:porque 61.4:no 61.6:cumple 62.0:ninguna 62.6:de 62.7:las 62.8:dos. 63.6:Con 63.8:NOT 64.4:se 64.5:invierte 65.1:una 65.2:condición, 66.1:lo 66.2:verdadero 66.8:se 66.9:vuelve 67.3:falso 67.9:y 68.0:lo 68.2:falso 68.8:verdadero. 69.8:Si 70.0:quieres 70.3:negar 70.6:una 70.8:condición 71.2:compuesta 71.8:completa, 72.5:necesitas 73.2:paréntesis. 74.2:Por 74.3:ejemplo, 75.1:NOT, 75.7:abre 75.9:paréntesis, 76.9:marca 77.2:= 77.6:"Toyota" 78.4:AND 78.5:disponible 79.8:= 80.0:1, 80.4:cierra 80.8:paréntesis. 81.7:Devuelve 82.4:todo 82.7:lo 82.8:que 83.0:no 83.1:sea 83.3:un 83.5:Toyota 83.9:disponible. 84.9:Ahora, 85.3:lo 85.6:más 85.8:importante 86.4:de 86.5:este 86.8:tema: 87.3:la 87.5:precedencia. 88.5:Cuando 88.9:mezclas 89.5:AND 90.0:y 90.1:OR 90.3:sin 90.5:paréntesis, 91.5:SQL 92.0:evalúa 92.5:primero 93.0:AND, 93.5:igual 93.9:que 93.9:en 94.1:matemáticas 94.8:la 94.9:multiplicación 95.9:va 96.2:antes 96.5:que 96.6:la 96.8:suma. 97.5:Mira 97.8:este 98.0:caso: 98.7:marca 99.1:= 99.4:"Kia" 100.0:OR 100.2:marca 100.4:= 100.5:"Honda" 101.5:AND 101.6:disponible 102.4:= 103.1:1. 103.7:Se 103.8:lee 104.1:como: 104.7:todos 105.0:los 105.2:Kia 105.7:estén 106.3:o 106.5:no 106.6:disponibles, 107.5:más 107.7:los 107.9:Honda 108.3:que 108.6:sí 108.7:lo 108.8:estén. 109.5:Probablemente 110.4:no 110.6:era 110.8:lo 110.9:que 111.0:querías. 111.8:Para 112.0:decir 112.3:otra 112.5:cosa, 113.2:usa 113.4:paréntesis. 114.4:Abre 114.7:paréntesis, 115.6:marca 115.9:= 116.3:"Kia" 116.9:OR 117.1:marca 117.4:= 117.8:"Honda", 118.5:cierra 118.9:paréntesis, 119.8:AND 119.9:disponible 120.7:= 121.3:1. 121.8:Ahora 122.1:sí, 122.6:los 122.8:Kia 123.2:o 123.4:Honda 123.8:que 124.0:además 124.4:están 124.7:disponibles. 125.7:Es 125.8:como 126.0:la 126.2:frase: 126.8:quiero 127.1:pastel 127.6:o 127.7:helado 128.3:y 128.5:refresco. 129.4:Sin 129.6:contexto, 130.4:no 130.6:sabes 130.9:si 131.0:el 131.1:refresco 131.6:va 131.8:con 131.9:las 132.1:dos 132.3:opciones 133.0:o 133.2:solo 133.5:con 133.7:el 133.8:helado. 134.5:Los 134.7:paréntesis 135.3:cumplen 135.9:el 136.0:mismo 136.4:papel, 137.1:dejan 137.4:la 137.5:frase 137.9:sin 138.0:ambigüedad. 139.0:Un 139.2:error 139.5:común 140.0:es 140.2:confiar 140.6:en 140.7:la 140.8:precedencia 141.4:de 141.5:memoria. 142.3:Aunque 142.5:el 142.7:resultado 143.2:sea 143.4:correcto, 144.2:una 144.4:consulta 144.9:con 145.1:paréntesis 145.6:explícitos 146.6:es 146.8:más 147.1:fácil 147.4:de 147.5:leer 148.0:y 148.0:de 148.1:mantener. 149.0:Y 149.2:recuerda, 149.9:ante 150.2:cualquier 150.6:condición 151.1:mezclada, 151.8:primero 152.2:identifica 152.8:los 153.0:bloques 153.4:unidos 153.8:por 154.0:AND 154.4:y 154.6:luego 154.9:mira 155.2:cómo 155.5:esos 155.8:bloques 156.2:se 156.3:combinan 156.8:con 157.0:OR. 157.6:En 157.7:resumen, 158.5:AND 158.9:exige 159.4:todas, 160.1:OR 160.5:acepta 160.9:cualquiera, 161.8:NOT 162.2:invierte 163.0:y 163.0:los 163.2:paréntesis 164.0:aclaran 164.5:la 164.6:intención. 165.5:En 165.6:el 165.7:siguiente 166.2:tema 166.5:veremos 167.0:cómo 167.3:ordenar 167.7:los 167.9:resultados 168.6:con 168.9:ORDER 169.3:BY.

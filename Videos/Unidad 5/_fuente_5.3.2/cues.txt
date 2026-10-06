@@ -1,0 +1,46 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.08-  13.74  Una sentencia puede estar perfectamente escrita y aun así fallar al ejecutarse porque violaría una restricción de la tabla, una clave foránea que no existe, una columna obligatoria sin valor o un tipo de dato incompatible.
+  14.02-  17.96  Son los errores en tiempo de ejecución más comunes en el trabajo real.
+  18.28-  22.16  Empecemos con la violación de clave foránea, que se presenta de dos formas.
+  22.42-  22.92  Caso A:
+  23.24-  25.80  un insert con una clave foránea que no existe.
+  26.06-  32.66  Intentas insertar un empleado en la sucursal nueve, pero Autoprisma solo tiene las sucursales uno, dos y tres.
+  32.88-  33.42  Caso B:
+  33.72-  36.70  un delete de una fila padre todavía referenciada.
+  36.98-  41.00  Intentas eliminar la sucursal uno, pero hay empleados que la referencian.
+  41.34-  48.36  En SQL Server, ambos casos muestran el mismo número, mensaje quinientos cuarenta y siete, nivel dieciséis.
+  48.66-  54.98  En el insert dice que hubo un conflicto con la restricción FOREIGN KEY, en el delete, con la restricción REFERENCE.
+  55.24-  57.96  En los dos nombra la tabla y la columna del conflicto.
+  58.18-  63.64  Comparten número porque son la misma regla, la integridad referencial vista desde dos direcciones.
+  63.86-  68.38  Para distinguirlos, lee el verbo, insert o delete, y la tabla nombrada.
+  68.72-  69.44  Segundo tipo:
+  69.70-  71.12  violación de NOT NULL.
+  71.40-  75.62  Intentas insertar una sucursal sin indicar su ciudad, una columna obligatoria.
+  75.86-  79.06  En SQL Server es el mensaje quinientos quince.
+  79.30-  83.74  No se puede insertar el valor null en la columna ciudad porque no permite nulos.
+  84.02-  84.76  Tercer tipo:
+  85.00-  86.28  error de tipo de dato.
+  86.56-  92.72  Intentas guardar el texto 2024 escrito con letras en la columna año, que espera un número entero.
+  92.98-  96.56  En SQL Server es el mensaje doscientos cuarenta y cinco.
+  96.86-  99.10  Falló la conversión del texto al tipo entero.
+  99.38- 105.44  Para reconocerlos, si el mensaje menciona FOREIGN KEY o REFERENCE y una tabla, es una clave foránea.
+ 105.66- 108.38  Inserta primero la fila padre o corrige el valor.
+ 108.66- 113.36  Si menciona null y una columna, es NOT NULL, incluye un valor válido.
+ 113.64- 119.24  Y si el valor no tiene el formato esperado, es un tipo de dato, corrígelo para que coincida con el declarado.
+ 119.58- 121.90  Es como un formulario en línea bien diseñado.
+ 122.10- 127.68  Aunque llenes todos los campos, el sistema rechaza un correo sin arroba o un pedido que no existe.
+ 127.88- 130.58  Cada validación revisa el contenido, no la forma.
+ 130.96- 137.56  Un error común ante una clave foránea es revisar solo el insert que acabas de escribir y no la tabla referenciada.
+ 137.82- 139.88  La causa casi siempre está del otro lado.
+ 140.14- 143.76  Falta insertar la fila padre o tiene un identificador distinto.
+ 144.04- 145.06  Y una buena práctica:
+ 145.38- 150.50  antes de un insert con clave foránea, confirma con un select que el valor referenciado existe.
+ 150.76- 157.22  Y ante cualquier mensaje de error, identifica primero la restricción violada y después la tabla y la columna que menciona.
+ 157.60- 164.06  En resumen, clave foránea, NOT NULL y tipo de dato son las restricciones que más fallan al ejecutar.
+ 164.28- 166.54  Con esto cerramos la unidad cinco y el curso.
+ 166.82- 172.82  Ahora tienes las herramientas para crear, consultar, modificar y diagnosticar errores en una base de datos
+
+## Palabras (inicio:palabra)
+0.1:Una 0.3:sentencia 0.9:puede 1.1:estar 1.4:perfectamente 2.1:escrita 2.8:y 2.9:aun 3.1:así 3.5:fallar 4.1:al 4.2:ejecutarse 5.1:porque 5.4:violaría 6.0:una 6.2:restricción 6.8:de 6.9:la 7.1:tabla, 7.7:una 7.9:clave 8.3:foránea 8.8:que 8.9:no 9.1:existe, 9.8:una 10.1:columna 10.5:obligatoria 11.2:sin 11.4:valor 12.0:o 12.1:un 12.3:tipo 12.6:de 12.7:dato 13.0:incompatible. 14.0:Son 14.2:los 14.4:errores 14.9:en 15.1:tiempo 15.4:de 15.5:ejecución 16.2:más 16.5:comunes 17.0:en 17.1:el 17.2:trabajo 17.7:real. 18.3:Empecemos 18.9:con 19.0:la 19.1:violación 19.6:de 19.7:clave 20.1:foránea, 20.7:que 20.8:se 21.0:presenta 21.4:de 21.6:dos 21.8:formas. 22.4:Caso 22.8:A: 23.2:un 23.4:insert 23.8:con 24.0:una 24.2:clave 24.5:foránea 25.0:que 25.2:no 25.3:existe. 26.1:Intentas 26.6:insertar 27.1:un 27.2:empleado 27.6:en 27.7:la 27.9:sucursal 28.4:nueve, 28.9:pero 29.1:Autoprisma 29.9:solo 30.2:tiene 30.4:las 30.6:sucursales 31.5:uno, 31.8:dos 32.2:y 32.4:tres. 32.9:Caso 33.3:B: 33.7:un 33.9:delete 34.3:de 34.4:una 34.7:fila 35.0:padre 35.5:todavía 36.0:referenciada. 37.0:Intentas 37.5:eliminar 38.0:la 38.2:sucursal 38.7:uno, 39.1:pero 39.3:hay 39.5:empleados 40.1:que 40.2:la 40.3:referencian. 41.3:En 41.6:SQL 42.1:Server, 42.7:ambos 43.1:casos 43.5:muestran 44.0:el 44.2:mismo 44.5:número, 45.0:mensaje 45.7:quinientos 46.3:cuarenta 46.7:y 46.8:siete, 47.3:nivel 47.7:dieciséis. 48.7:En 48.8:el 49.0:insert 49.6:dice 49.9:que 50.0:hubo 50.2:un 50.3:conflicto 50.9:con 51.0:la 51.2:restricción 52.0:FOREIGN 52.4:KEY, 52.8:en 52.9:el 53.0:delete, 53.6:con 53.7:la 53.8:restricción 54.5:REFERENCE. 55.2:En 55.4:los 55.6:dos 55.8:nombra 56.1:la 56.3:tabla 56.7:y 56.7:la 56.9:columna 57.3:del 57.5:conflicto. 58.2:Comparten 58.7:número 59.1:porque 59.4:son 59.5:la 59.7:misma 60.0:regla, 60.5:la 60.7:integridad 61.3:referencial 62.2:vista 62.5:desde 62.8:dos 63.0:direcciones. 63.9:Para 64.1:distinguirlos, 65.1:lee 65.3:el 65.4:verbo, 66.0:insert 66.6:o 66.8:delete, 67.3:y 67.4:la 67.6:tabla 67.9:nombrada. 68.7:Segundo 69.2:tipo: 69.7:violación 70.4:de 70.6:NOT 70.9:NULL. 71.4:Intentas 71.9:insertar 72.4:una 72.5:sucursal 73.1:sin 73.3:indicar 73.7:su 73.8:ciudad, 74.4:una 74.6:columna 75.0:obligatoria. 75.9:En 76.1:SQL 76.6:Server 77.2:es 77.3:el 77.5:mensaje 78.1:quinientos 78.7:quince. 79.3:No 79.5:se 79.6:puede 79.8:insertar 80.3:el 80.4:valor 80.8:null 81.2:en 81.3:la 81.4:columna 81.9:ciudad 82.4:porque 82.7:no 82.9:permite 83.4:nulos. 84.0:Tercer 84.5:tipo: 85.0:error 85.4:de 85.6:tipo 85.8:de 85.9:dato. 86.6:Intentas 87.1:guardar 87.4:el 87.6:texto 88.1:2024 89.1:escrito 89.6:con 89.8:letras 90.3:en 90.4:la 90.6:columna 91.0:año, 91.4:que 91.5:espera 91.9:un 92.1:número 92.4:entero. 93.0:En 93.2:SQL 93.7:Server 94.3:es 94.4:el 94.6:mensaje 95.2:doscientos 95.8:cuarenta 96.1:y 96.2:cinco. 96.9:Falló 97.2:la 97.3:conversión 97.8:del 98.0:texto 98.4:al 98.5:tipo 98.7:entero. 99.4:Para 99.6:reconocerlos, 100.6:si 100.7:el 100.8:mensaje 101.3:menciona 101.9:FOREIGN 102.3:KEY 102.7:o 102.8:REFERENCE 103.5:y 103.6:una 103.8:tabla, 104.3:es 104.5:una 104.7:clave 105.0:foránea. 105.7:Inserta 106.1:primero 106.5:la 106.6:fila 106.9:padre 107.4:o 107.6:corrige 108.0:el 108.1:valor. 108.7:Si 108.8:menciona 109.4:null 109.8:y 109.9:una 110.1:columna, 110.8:es 111.2:NOT 111.6:NULL, 112.1:incluye 112.6:un 112.7:valor 113.0:válido. 113.6:Y 113.8:si 113.9:el 114.0:valor 114.3:no 114.4:tiene 114.6:el 114.7:formato 115.1:esperado, 115.8:es 116.0:un 116.1:tipo 116.3:de 116.5:dato, 117.0:corrígelo 117.6:para 117.8:que 117.9:coincida 118.5:con 118.6:el 118.7:declarado. 119.6:Es 119.7:como 119.9:un 120.1:formulario 120.6:en 120.7:línea 121.1:bien 121.4:diseñado. 122.1:Aunque 122.4:llenes 122.8:todos 123.1:los 123.3:campos, 123.9:el 124.0:sistema 124.5:rechaza 125.0:un 125.1:correo 125.5:sin 125.7:arroba 126.3:o 126.4:un 126.6:pedido 127.0:que 127.1:no 127.2:existe. 127.9:Cada 128.1:validación 128.7:revisa 129.0:el 129.1:contenido, 130.0:no 130.1:la 130.3:forma. 131.0:Un 131.1:error 131.4:común 131.7:ante 132.0:una 132.2:clave 132.5:foránea 133.1:es 133.3:revisar 133.8:solo 134.1:el 134.2:insert 134.7:que 134.8:acabas 135.3:de 135.3:escribir 136.0:y 136.2:no 136.4:la 136.6:tabla 136.9:referenciada. 137.8:La 138.0:causa 138.3:casi 138.6:siempre 139.0:está 139.2:del 139.4:otro 139.6:lado. 140.1:Falta 140.4:insertar 140.9:la 141.1:fila 141.4:padre 141.9:o 142.1:tiene 142.3:un 142.5:identificador 143.2:distinto. 144.0:Y 144.2:una 144.3:buena 144.6:práctica: 145.4:antes 145.7:de 145.8:un 145.9:insert 146.4:con 146.6:clave 146.9:foránea, 147.5:confirma 148.0:con 148.2:un 148.3:select 148.9:que 149.0:el 149.1:valor 149.4:referenciado 150.0:existe. 150.8:Y 150.9:ante 151.1:cualquier 151.5:mensaje 151.9:de 152.0:error, 152.6:identifica 153.2:primero 153.6:la 153.8:restricción 154.3:violada 155.0:y 155.1:después 155.5:la 155.7:tabla 156.0:y 156.1:la 156.2:columna 156.6:que 156.7:menciona. 157.6:En 157.8:resumen, 158.5:clave 158.8:foránea, 159.6:NOT 159.9:NULL 160.4:y 160.6:tipo 160.8:de 161.0:dato 161.5:son 161.7:las 161.9:restricciones 162.6:que 162.8:más 163.1:fallan 163.4:al 163.5:ejecutar. 164.3:Con 164.5:esto 164.7:cerramos 165.2:la 165.3:unidad 165.7:cinco 166.0:y 166.1:el 166.2:curso. 166.8:Ahora 167.1:tienes 167.4:las 167.5:herramientas 168.1:para 168.4:crear, 168.9:consultar, 169.7:modificar 170.5:y 170.6:diagnosticar 171.3:errores 171.7:en 171.8:una 172.0:base 172.3:de 172.4:datos

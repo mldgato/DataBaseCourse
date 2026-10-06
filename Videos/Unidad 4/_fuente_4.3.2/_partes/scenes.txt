@@ -1,0 +1,91 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 4.3.2 · DELETE, TRUNCATE, DROP</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Tres formas de <em>quitar</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1" style="font-size:38px">filas específicas</span><span class="chip" id="a2" style="font-size:38px">todos los datos</span><span class="chip" id="a3" style="font-size:38px">la tabla entera</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">La <em>comparación</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1620px;gap:8px">
+              <div class="tr th" style="grid-template-columns:330px 560px 200px 280px 250px"><span>sentencia</span><span>qué elimina</span><span>WHERE</span><span>la tabla sigue</span><span>tipo</span></div>
+              <div class="tr" id="b1" style="grid-template-columns:330px 560px 200px 280px 250px;font-size:30px"><span class="yes">DELETE</span><span>filas específicas</span><span>sí</span><span>sí, con filas</span><span>DML</span></div>
+              <div class="tr" id="b2" style="grid-template-columns:330px 560px 200px 280px 250px;font-size:30px"><span class="yes">TRUNCATE</span><span>todas las filas</span><span>no</span><span>sí, vacía</span><span>DDL</span></div>
+              <div class="tr" id="b3" style="grid-template-columns:330px 560px 200px 280px 250px;font-size:30px"><span class="yes">DROP</span><span>la tabla completa</span><span>no</span><span>no existe</span><span>DDL</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Con las <em>ventas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code3" style="width:1750px;font-size:32px">
+              <span class="ln2" id="c1"><b>DELETE FROM</b> ventas <b>WHERE</b> precio_venta &lt; 145000;  <i>-- algunas filas</i></span>
+              <span class="ln2" id="c2"><b>TRUNCATE TABLE</b> ventas;  <i>-- toda la tabla queda vacía</i></span>
+              <span class="ln2" id="c3"><b>DROP TABLE</b> ventas;  <i>-- la tabla ya no existe</i></span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">El <em>archivero</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="d1" style="width:1500px"><b>1</b><span>DELETE: sacar algunas carpetas</span></div>
+            <div class="stp" id="d2" style="width:1500px"><b>2</b><span>TRUNCATE: vaciarlo, dejarlo en su lugar</span></div>
+            <div class="stp" id="d3" style="width:1500px"><b>3</b><span>DROP: deshacerte del archivero entero</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Cuándo usar <em>cada una</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1600px;gap:8px">
+              <div class="tr" id="e1" style="grid-template-columns:900px 700px;font-size:30px"><span>quitar solo algunas filas</span><span class="yes">DELETE ... WHERE</span></div>
+              <div class="tr" id="e2" style="grid-template-columns:900px 700px;font-size:30px"><span>vaciar la tabla y conservarla</span><span class="yes">TRUNCATE TABLE</span></div>
+              <div class="tr" id="e3" style="grid-template-columns:900px 700px;font-size:30px"><span>ya no necesito ni la estructura</span><span class="yes">DROP TABLE</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Velocidad e <em>integridad</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="f1" style="width:1600px"><div class="k">en una tabla real muy grande</div><div class="ti serif" style="font-size:40px">TRUNCATE suele ser mucho más rápido</div><div class="de" id="f1d">no revisa fila por fila</div></div>
+            <span class="chip" id="f2" style="font-size:34px">ninguna procede si otra tabla referencia esas filas</span>
+            <span class="chip fill" id="f3" style="font-size:34px">el siguiente tema lo explica</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Error y buena <em>práctica</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1600px"><div class="k">error común</div><div class="ti serif" style="font-size:40px">DROP cuando querías vaciar o quitar filas</div><div class="de" id="g1d">recuperar la estructura exige volver a crear la tabla</div></div>
+            <div class="card" id="g2" style="width:1600px"><div class="k">buena práctica</div><div class="ti serif" style="font-size:40px">¿Vaciar y seguir usándola? TRUNCATE</div><div class="de" id="g2d">más simple y sin perder PK, FK ni NOT NULL</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="h1" style="font-size:38px">DELETE: filas con WHERE</span><span class="chip" id="h2" style="font-size:38px">TRUNCATE: vacía</span><span class="chip" id="h4" style="font-size:38px">DROP: elimina</span></div>
+            <span class="chip fill" id="h3" style="font-size:38px">siguiente: integridad referencial</span>
+          </div>
+        </div>
+      </div></section>

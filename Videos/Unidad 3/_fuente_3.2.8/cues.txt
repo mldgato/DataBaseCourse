@@ -1,0 +1,50 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.24-   3.22  Ya sabemos que null significa ausencia de valor.
+   3.66-   5.54  Ahora, una pregunta muy concreta:
+   5.76-  10.30  ¿cómo se filtran las filas que tienen o no tienen un valor en cierta columna?
+  10.56-  14.62  La respuesta no es el signo igual, sino una sintaxis especial:
+  14.98-  17.04  is null e is not null.
+  17.42-  20.44  ¿Por qué where email igual a null no funciona?
+  20.70-  24.58  Porque null representa un valor desconocido, no un valor concreto.
+  24.82-  30.52  Comparar cualquier cosa con null usando el signo igual no produce ni verdadero ni falso de forma útil.
+  30.76-  36.56  El resultado es siempre que no coincide, incluso para las filas que sí tienen null en esa columna.
+  36.84-  39.18  Esa consulta no devuelve ninguna fila.
+  39.54-  40.44  La forma correcta:
+  40.84-  48.84  where email is null para los clientes sin correo registrado y where email is not null para los clientes que sí lo tienen.
+  49.16-  53.30  En Autoprisma, el cliente Iván Roca no tiene correo registrado.
+  53.58-  59.98  Is null es la única forma correcta de encontrar esa fila y is not null encuentra a todos los demás.
+  60.26-  64.52  María Gómez, Luis Toc, Sara Cano y Nora Vela, cuatro filas.
+  64.86-  65.72  Es como preguntar:
+  65.92-  67.12  ¿tu casillero está vacío?
+  67.48-  68.74  No es lo mismo que preguntar:
+  68.96-  70.48  ¿tu casillero es igual a vacío?
+  70.84-  72.68  La primera es la pregunta correcta.
+  72.90-  74.04  ¿Tiene algo adentro o no?
+  74.40-  77.72  Is null es la forma de SQL de hacer esa primera pregunta.
+  78.18-  82.78  Is null se combina con and, or y not como cualquier otra condición.
+  83.04-  86.58  Por ejemplo, los clientes de Guatemala que además no tienen correo:
+  86.92-  90.52  where ciudad igual a Guatemala and email is null.
+  90.82-  96.32  El error común es usar menor que y mayor que juntos con null para decir que no sea null.
+  96.60- 100.84  Igual que con el signo igual, esa comparación nunca produce el resultado esperado.
+ 101.18- 103.92  La única forma correcta es is not null.
+ 104.26- 105.64  Y otra confusión frecuente:
+ 105.84- 111.02  pensar que null, cero y la cadena vacía son tres formas de decir que no hay nada.
+ 111.28- 114.40  Para SQL son tres cosas completamente distintas.
+ 114.70- 118.46  El cero es un número real, por ejemplo, el resultado de una resta.
+ 118.82- 123.42  La cadena vacía es un texto real de longitud cero, pero una cadena al fin.
+ 123.74- 126.58  Y null es la ausencia total de un valor conocido.
+ 126.86- 129.90  Por eso, is null encuentra únicamente los null.
+ 130.16- 132.38  No encuentra los ceros ni las cadenas vacías.
+ 132.72- 133.68  Una buena práctica:
+ 134.00- 143.28  cuando una columna admite null, es decir, fue definida sin not null, cualquier consulta que filtre por esa columna debería considerar qué pasa con las filas nulas.
+ 143.54- 146.72  ¿Deben incluirse, excluirse o tratarse aparte?
+ 147.12- 148.46  Y una regla para recordar:
+ 148.72- 154.36  ante una consulta con igual a null o distinto de null, reconoce de inmediato que es un error.
+ 154.68- 156.90  La forma correcta siempre usa is.
+ 157.34- 163.32  En resumen, para filtrar valores nulos usa is null e is not null, nunca el signo igual.
+ 163.60- 166.28  En el siguiente tema veremos any y all.
+
+## Palabras (inicio:palabra)
+0.2:Ya 0.4:sabemos 0.9:que 1.0:null 1.4:significa 2.2:ausencia 2.8:de 2.9:valor. 3.7:Ahora, 4.2:una 4.4:pregunta 4.9:muy 5.1:concreta: 5.8:¿cómo 6.1:se 6.3:filtran 6.7:las 6.8:filas 7.1:que 7.3:tienen 7.9:o 8.1:no 8.3:tienen 8.9:un 9.0:valor 9.4:en 9.5:cierta 9.9:columna? 10.6:La 10.7:respuesta 11.5:no 11.8:es 11.9:el 12.1:signo 12.4:igual, 13.0:sino 13.3:una 13.5:sintaxis 14.1:especial: 15.0:is 15.2:null 15.8:e 16.2:is 16.5:not 16.8:null. 17.4:¿Por 17.7:qué 18.0:where 18.3:email 18.9:igual 19.2:a 19.3:null 19.8:no 19.9:funciona? 20.7:Porque 21.0:null 21.5:representa 22.1:un 22.2:valor 22.5:desconocido, 23.5:no 23.7:un 23.8:valor 24.1:concreto. 24.8:Comparar 25.3:cualquier 25.7:cosa 26.0:con 26.2:null 26.6:usando 27.0:el 27.1:signo 27.3:igual 27.9:no 28.0:produce 28.5:ni 28.7:verdadero 29.2:ni 29.4:falso 29.7:de 29.9:forma 30.2:útil. 30.8:El 30.9:resultado 31.6:es 31.8:siempre 32.2:que 32.4:no 32.5:coincide, 33.3:incluso 33.8:para 34.0:las 34.2:filas 34.6:que 34.8:sí 35.0:tienen 35.4:null 35.8:en 35.9:esa 36.1:columna. 36.8:Esa 37.1:consulta 37.8:no 38.0:devuelve 38.5:ninguna 38.9:fila. 39.5:La 39.7:forma 40.0:correcta: 40.8:where 41.2:email 41.8:is 42.0:null 42.5:para 42.7:los 42.8:clientes 43.3:sin 43.4:correo 43.8:registrado 44.8:y 45.2:where 45.5:email 46.1:is 46.3:not 46.6:null 47.1:para 47.3:los 47.5:clientes 48.0:que 48.2:sí 48.3:lo 48.5:tienen. 49.2:En 49.3:Autoprisma, 50.2:el 50.3:cliente 50.9:Iván 51.3:Roca 51.9:no 52.1:tiene 52.4:correo 52.7:registrado. 53.6:Is 53.8:null 54.2:es 54.3:la 54.5:única 54.9:forma 55.2:correcta 55.6:de 55.7:encontrar 56.1:esa 56.4:fila 57.0:y 57.3:is 57.5:not 57.8:null 58.2:encuentra 58.8:a 59.1:todos 59.4:los 59.6:demás. 60.3:María 60.6:Gómez, 61.2:Luis 61.5:Toc, 62.0:Sara 62.3:Cano 62.8:y 63.0:Nora 63.2:Vela, 63.7:cuatro 64.1:filas. 64.9:Es 65.0:como 65.2:preguntar: 65.9:¿tu 66.1:casillero 66.5:está 66.7:vacío? 67.5:No 67.6:es 67.7:lo 67.8:mismo 68.1:que 68.3:preguntar: 69.0:¿tu 69.1:casillero 69.6:es 69.8:igual 70.0:a 70.1:vacío? 70.8:La 71.0:primera 71.6:es 71.7:la 71.8:pregunta 72.2:correcta. 72.9:¿Tiene 73.2:algo 73.4:adentro 73.8:o 73.9:no? 74.4:Is 74.6:null 75.0:es 75.2:la 75.3:forma 75.6:de 75.8:SQL 76.3:de 76.4:hacer 76.7:esa 76.9:primera 77.2:pregunta. 78.2:Is 78.4:null 78.8:se 78.9:combina 79.4:con 79.8:and, 80.3:or 80.8:y 81.0:not 81.4:como 81.6:cualquier 82.0:otra 82.3:condición. 83.0:Por 83.2:ejemplo, 83.8:los 84.0:clientes 84.3:de 84.4:Guatemala 85.0:que 85.1:además 85.7:no 85.9:tienen 86.2:correo: 86.9:where 87.2:ciudad 87.7:igual 88.0:a 88.1:Guatemala 89.0:and 89.5:email 90.0:is 90.2:null. 90.8:El 90.9:error 91.3:común 91.8:es 91.9:usar 92.3:menor 92.7:que 93.1:y 93.2:mayor 93.6:que 93.8:juntos 94.2:con 94.5:null 94.8:para 95.0:decir 95.4:que 95.6:no 95.8:sea 96.1:null. 96.6:Igual 96.9:que 97.0:con 97.2:el 97.3:signo 97.5:igual, 98.1:esa 98.3:comparación 99.1:nunca 99.5:produce 99.8:el 100.0:resultado 100.4:esperado. 101.2:La 101.4:única 101.7:forma 102.0:correcta 102.6:es 103.0:is 103.3:not 103.6:null. 104.3:Y 104.4:otra 104.7:confusión 105.1:frecuente: 105.8:pensar 106.2:que 106.5:null, 107.0:cero 107.5:y 107.6:la 107.8:cadena 108.1:vacía 108.9:son 109.1:tres 109.4:formas 109.7:de 109.8:decir 110.2:que 110.4:no 110.5:hay 110.7:nada. 111.3:Para 111.6:SQL 112.1:son 112.3:tres 112.6:cosas 112.9:completamente 113.8:distintas. 114.7:El 114.9:cero 115.3:es 115.5:un 115.6:número 116.0:real, 116.4:por 116.5:ejemplo, 117.1:el 117.2:resultado 117.8:de 117.9:una 118.1:resta. 118.8:La 119.0:cadena 119.3:vacía 119.9:es 120.0:un 120.2:texto 120.6:real 121.1:de 121.2:longitud 121.7:cero, 122.2:pero 122.5:una 122.7:cadena 123.0:al 123.2:fin. 123.7:Y 123.9:null 124.4:es 124.6:la 124.6:ausencia 125.2:total 125.6:de 125.7:un 125.8:valor 126.1:conocido. 126.9:Por 127.0:eso, 127.5:is 127.7:null 128.1:encuentra 128.8:únicamente 129.4:los 129.6:null. 130.2:No 130.2:encuentra 130.7:los 130.9:ceros 131.2:ni 131.3:las 131.5:cadenas 131.9:vacías. 132.7:Una 132.9:buena 133.2:práctica: 134.0:cuando 134.3:una 134.5:columna 134.9:admite 135.4:null, 135.8:es 136.0:decir, 136.5:fue 136.6:definida 137.2:sin 137.5:not 137.7:null, 138.4:cualquier 138.8:consulta 139.3:que 139.4:filtre 139.8:por 139.9:esa 140.1:columna 140.7:debería 141.1:considerar 141.8:qué 142.0:pasa 142.3:con 142.4:las 142.6:filas 142.9:nulas. 143.5:¿Deben 143.8:incluirse, 144.8:excluirse 145.7:o 145.9:tratarse 146.3:aparte? 147.1:Y 147.2:una 147.5:regla 147.8:para 148.0:recordar: 148.7:ante 149.0:una 149.1:consulta 149.7:con 150.1:igual 150.4:a 150.5:null 151.0:o 151.1:distinto 151.6:de 151.7:null, 152.3:reconoce 152.9:de 152.9:inmediato 153.6:que 153.8:es 153.9:un 154.0:error. 154.7:La 154.8:forma 155.1:correcta 155.7:siempre 156.2:usa 156.6:is. 157.3:En 157.5:resumen, 158.1:para 158.3:filtrar 158.7:valores 159.1:nulos 159.6:usa 160.0:is 160.3:null 160.8:e 161.1:is 161.4:not 161.6:null, 162.2:nunca 162.6:el 162.7:signo 163.0:igual. 163.6:En 163.7:el 163.8:siguiente 164.3:tema 164.7:veremos 165.3:any 165.9:y 166.1:all.

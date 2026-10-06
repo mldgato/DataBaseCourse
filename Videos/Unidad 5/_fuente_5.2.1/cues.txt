@@ -1,0 +1,48 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.22-   1.86  Ya sabes construir consultas.
+   2.08-   8.70  Eliges columnas, combinas tablas con join, filtras con where, agrupas con group by y ordenas con order by.
+   9.02-  12.32  Ahora aprenderás a diagnosticar por qué una consulta falla.
+  12.62-  14.66  Empezamos por los errores de sintaxis.
+  14.88-  20.56  La consulta está mal formada y el motor no logra entenderla sin llegar siquiera a revisar las tablas.
+  20.90-  22.32  La regla más importante:
+  22.54-  24.52  el orden de las cláusulas es fijo.
+  24.74-  34.38  Primero select con las columnas, segundo from con la tabla y sus join, tercero where, cuarto group by, quinto having y sexto order by.
+  34.64-  39.04  Ninguna otra combinación es válida, aunque todas las palabras estén bien escritas.
+  39.28-  45.00  Aunque una consulta no use todas las cláusulas, las que use deben respetar ese orden relativo.
+  45.34-  46.26  El error clásico:
+  46.54-  48.30  order by antes de group by.
+  48.56-  55.48  Imagina, select sucursal, count con asterisco, from empleados, order by sucursal y después group by sucursal.
+  55.72-  60.44  El motor se detiene en group by porque order by debe ser siempre la última cláusula.
+  60.72-  69.26  Es uno de los errores más frecuentes en consultas con agregación, porque escribimos las cláusulas en el orden en que las pensamos, en vez del orden que SQL exige.
+  69.48-  72.34  La corrección es simplemente intercambiar las dos líneas.
+  72.66-  75.10  Veamos otros errores de sintaxis frecuentes.
+  75.30-  76.82  Primero, un join sin on.
+  77.08-  79.34  Inner join sucursales, sin la condición.
+  79.58-  87.34  A diferencia de la forma antigua con comas, la palabra join explícita, sea inner, left, right o full, siempre exige su on.
+  87.60-  91.56  Omitirlo es un error de sintaxis, no un producto cartesiano silencioso.
+  91.88-  93.82  Segundo, where antes de from.
+  94.10-  97.72  From debe ir inmediatamente después de la lista de columnas del select.
+  97.92- 101.12  Y tercero, una coma de más al final de la lista de columnas.
+ 101.42- 104.80  Select marca, coma, modelo, coma, from vehículos.
+ 105.10- 107.58  La coma después de modelo deja la lista incompleta.
+ 107.80- 111.44  El motor espera un tercer nombre de columna y en su lugar encuentra from.
+ 111.72- 115.84  En SQL Server, estos errores suelen aparecer como el mensaje ciento dos:
+ 116.10- 118.58  sintaxis incorrecta cerca de cierta palabra.
+ 118.84- 122.14  Esa palabra es la pista, ahí es donde el motor dejó de entender.
+ 122.40- 125.38  Es como armar una oración con las palabras en el orden equivocado.
+ 125.60- 131.56  Una persona la entiende por el contexto, pero un motor SQL exige la gramática exacta, sin excepciones.
+ 131.86- 132.66  Un error común:
+ 132.86- 137.88  confundir el orden en que escribes las cláusulas con el orden en que el motor las ejecuta internamente.
+ 138.14- 144.30  Internamente, primero va from, luego where, group by, having, select y al final order by.
+ 144.52- 147.28  Pero para escribir, lo único que importa es el orden fijo:
+ 147.58- 151.12  select, from, where, group by, having, order by.
+ 151.36- 152.38  Y una buena práctica:
+ 152.60- 154.34  memoriza esa frase completa.
+ 154.58- 159.70  Cuando una consulta falle sin explicación aparente, revisa primero que cada cláusula esté en su lugar.
+ 159.98- 164.12  En resumen, el orden de las cláusulas es fijo y un join siempre lleva on.
+ 164.36- 170.98  En el siguiente tema veremos errores que aparecen aunque la sintaxis sea correcta, la columna ambigua y el group by inválido.
+
+## Palabras (inicio:palabra)
+0.2:Ya 0.4:sabes 0.7:construir 1.2:consultas. 2.1:Eliges 2.5:columnas, 3.1:combinas 3.6:tablas 4.0:con 4.2:join, 4.7:filtras 5.2:con 5.4:where, 6.0:agrupas 6.4:con 6.6:group 6.9:by 7.4:y 7.5:ordenas 7.9:con 8.2:order 8.5:by. 9.0:Ahora 9.3:aprenderás 9.9:a 9.9:diagnosticar 10.8:por 11.0:qué 11.2:una 11.4:consulta 12.0:falla. 12.6:Empezamos 13.2:por 13.3:los 13.5:errores 13.9:de 14.0:sintaxis. 14.9:La 15.0:consulta 15.4:está 15.7:mal 15.9:formada 16.4:y 16.5:el 16.6:motor 17.1:no 17.3:logra 17.6:entenderla 18.4:sin 18.6:llegar 18.9:siquiera 19.4:a 19.5:revisar 19.9:las 20.1:tablas. 20.9:La 21.1:regla 21.4:más 21.7:importante: 22.5:el 22.8:orden 23.0:de 23.1:las 23.3:cláusulas 24.0:es 24.2:fijo. 24.7:Primero 25.2:select 25.7:con 25.8:las 25.9:columnas, 26.7:segundo 27.3:from 27.8:con 27.9:la 28.1:tabla 28.4:y 28.5:sus 28.7:join, 29.2:tercero 30.0:where, 30.5:cuarto 31.1:group 31.4:by, 31.9:quinto 32.4:having 33.0:y 33.1:sexto 33.8:order 34.1:by. 34.6:Ninguna 35.2:otra 35.4:combinación 36.0:es 36.1:válida, 36.6:aunque 37.0:todas 37.3:las 37.5:palabras 37.9:estén 38.3:bien 38.5:escritas. 39.3:Aunque 39.6:una 39.8:consulta 40.4:no 40.6:use 40.9:todas 41.2:las 41.4:cláusulas, 42.2:las 42.3:que 42.5:use 42.9:deben 43.2:respetar 43.9:ese 44.2:orden 44.5:relativo. 45.3:El 45.5:error 45.8:clásico: 46.5:order 46.9:by 47.3:antes 47.7:de 47.8:group 48.1:by. 48.6:Imagina, 49.3:select 49.6:sucursal, 50.4:count 50.7:con 50.9:asterisco, 51.7:from 51.9:empleados, 52.7:order 53.0:by 53.1:sucursal 53.8:y 53.9:después 54.4:group 54.7:by 54.9:sucursal. 55.7:El 55.8:motor 56.2:se 56.3:detiene 56.7:en 56.8:group 57.1:by 57.5:porque 58.0:order 58.3:by 58.6:debe 58.8:ser 59.0:siempre 59.4:la 59.6:última 60.0:cláusula. 60.7:Es 60.8:uno 61.0:de 61.1:los 61.3:errores 61.7:más 61.9:frecuentes 62.5:en 62.6:consultas 63.2:con 63.4:agregación, 64.1:porque 64.4:escribimos 64.9:las 65.1:cláusulas 65.7:en 65.8:el 65.9:orden 66.2:en 66.3:que 66.4:las 66.6:pensamos, 67.3:en 67.5:vez 67.6:del 67.8:orden 68.1:que 68.3:SQL 68.8:exige. 69.5:La 69.6:corrección 70.1:es 70.2:simplemente 70.8:intercambiar 71.5:las 71.7:dos 71.9:líneas. 72.7:Veamos 73.1:otros 73.4:errores 73.7:de 73.9:sintaxis 74.5:frecuentes. 75.3:Primero, 75.9:un 76.1:join 76.4:sin 76.7:on. 77.1:Inner 77.4:join 77.6:sucursales, 78.5:sin 78.7:la 78.8:condición. 79.6:A 79.6:diferencia 80.1:de 80.2:la 80.4:forma 80.6:antigua 81.1:con 81.3:comas, 81.9:la 82.0:palabra 82.5:join 82.8:explícita, 83.6:sea 84.0:inner, 84.6:left, 85.1:right 85.5:o 85.7:full, 86.2:siempre 86.6:exige 87.0:su 87.2:on. 87.6:Omitirlo 88.1:es 88.3:un 88.4:error 88.7:de 88.8:sintaxis, 89.6:no 89.8:un 89.9:producto 90.3:cartesiano 90.9:silencioso. 91.9:Segundo, 92.6:where 93.1:antes 93.4:de 93.5:from. 94.1:From 94.4:debe 94.6:ir 94.8:inmediatamente 95.7:después 96.0:de 96.1:la 96.2:lista 96.6:de 96.7:columnas 97.1:del 97.3:select. 97.9:Y 98.0:tercero, 98.7:una 98.9:coma 99.1:de 99.3:más 99.6:al 99.7:final 100.0:de 100.1:la 100.2:lista 100.5:de 100.6:columnas. 101.4:Select 101.9:marca, 102.4:coma, 102.9:modelo, 103.5:coma, 104.0:from 104.2:vehículos. 105.1:La 105.3:coma 105.5:después 105.9:de 106.0:modelo 106.4:deja 106.6:la 106.7:lista 107.0:incompleta. 107.8:El 107.9:motor 108.2:espera 108.5:un 108.6:tercer 109.0:nombre 109.3:de 109.4:columna 110.0:y 110.1:en 110.2:su 110.3:lugar 110.6:encuentra 111.1:from. 111.7:En 111.9:SQL 112.4:Server, 113.0:estos 113.3:errores 113.6:suelen 113.9:aparecer 114.4:como 114.5:el 114.6:mensaje 115.2:ciento 115.6:dos: 116.1:sintaxis 116.7:incorrecta 117.3:cerca 117.7:de 117.8:cierta 118.2:palabra. 118.8:Esa 119.1:palabra 119.5:es 119.6:la 119.8:pista, 120.3:ahí 120.5:es 120.6:donde 120.8:el 120.9:motor 121.3:dejó 121.6:de 121.7:entender. 122.4:Es 122.5:como 122.7:armar 123.0:una 123.2:oración 123.6:con 123.7:las 123.9:palabras 124.3:en 124.4:el 124.5:orden 124.8:equivocado. 125.6:Una 125.8:persona 126.1:la 126.2:entiende 126.7:por 126.8:el 126.9:contexto, 127.6:pero 127.8:un 127.9:motor 128.3:SQL 128.9:exige 129.3:la 129.4:gramática 129.9:exacta, 130.7:sin 130.9:excepciones. 131.9:Un 132.0:error 132.3:común: 132.9:confundir 133.4:el 133.5:orden 133.8:en 133.9:que 134.0:escribes 134.4:las 134.6:cláusulas 135.3:con 135.4:el 135.6:orden 135.9:en 136.0:que 136.1:el 136.2:motor 136.5:las 136.7:ejecuta 137.2:internamente. 138.1:Internamente, 138.9:primero 139.3:va 139.6:from, 140.1:luego 140.4:where, 141.0:group 141.3:by, 141.8:having, 142.4:select 143.0:y 143.0:al 143.2:final 143.8:order 144.1:by. 144.5:Pero 144.7:para 144.9:escribir, 145.5:lo 145.6:único 145.9:que 146.0:importa 146.4:es 146.5:el 146.6:orden 147.0:fijo: 147.6:select, 148.1:from, 148.7:where, 149.2:group 149.5:by, 149.9:having, 150.6:order 150.9:by. 151.4:Y 151.5:una 151.6:buena 151.9:práctica: 152.6:memoriza 153.3:esa 153.5:frase 153.9:completa. 154.6:Cuando 154.8:una 155.0:consulta 155.5:falle 155.8:sin 155.9:explicación 156.5:aparente, 157.3:revisa 157.7:primero 158.1:que 158.3:cada 158.5:cláusula 159.0:esté 159.2:en 159.3:su 159.4:lugar. 160.0:En 160.1:resumen, 160.8:el 160.9:orden 161.2:de 161.3:las 161.5:cláusulas 162.0:es 162.2:fijo 162.6:y 162.7:un 162.9:join 163.2:siempre 163.6:lleva 164.0:on. 164.4:En 164.4:el 164.6:siguiente 165.0:tema 165.3:veremos 165.7:errores 166.0:que 166.1:aparecen 166.6:aunque 166.8:la 166.9:sintaxis 167.5:sea 167.8:correcta, 168.5:la 168.6:columna 169.0:ambigua 169.6:y 169.7:el 169.8:group 170.1:by 170.4:inválido.

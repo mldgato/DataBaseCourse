@@ -1,0 +1,117 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 5.2.1 · Errores en SELECT</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Errores de <em>sintaxis</em></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip fill" id="a3" style="font-size:38px">diagnosticar por qué falla una consulta</span>
+            <div class="tags" style="min-height:0"><span class="chip" id="a1" style="font-size:36px">la consulta está mal formada</span><span class="chip" id="a2" style="font-size:36px">el motor no logra entenderla</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">El orden es <em>fijo</em></div></div>
+        <div class="stage">
+          <div class="stg" style="gap:10px">
+            <div class="stp" id="b1" style="width:1100px;padding:6px 28px;font-size:34px"><b>1</b><span>SELECT: las columnas</span></div>
+            <div class="stp" id="b2" style="width:1100px;padding:6px 28px;font-size:34px"><b>2</b><span>FROM: la tabla y sus JOIN</span></div>
+            <div class="stp" id="b3" style="width:1100px;padding:6px 28px;font-size:34px"><b>3</b><span>WHERE</span></div>
+            <div class="stp" id="b4" style="width:1100px;padding:6px 28px;font-size:34px"><b>4</b><span>GROUP BY</span></div>
+            <div class="stp" id="b5" style="width:1100px;padding:6px 28px;font-size:34px"><b>5</b><span>HAVING</span></div>
+            <div class="stp" id="b6" style="width:1100px;padding:6px 28px;font-size:34px"><b>6</b><span>ORDER BY</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">El error <em>clásico</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code3" style="width:1600px;font-size:34px">
+              <span class="ln2" id="c1"><b>SELECT</b> id_sucursal, <b>COUNT</b>(*) <b>AS</b> n</span>
+              <span class="ln2" id="c2"><b>FROM</b> empleados</span>
+              <span class="ln2 hl" id="c3"><b>ORDER BY</b> id_sucursal</span>
+              <span class="ln2" id="c4"><b>GROUP BY</b> id_sucursal;  <i>-- error</i></span>
+            </div>
+            <span class="chip fill" id="c5" style="font-size:34px">ORDER BY debe ser siempre la última</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">La <em>corrección</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code4" style="width:1600px;font-size:34px">
+              <span class="ln2"><b>SELECT</b> id_sucursal, <b>COUNT</b>(*) <b>AS</b> n</span>
+              <span class="ln2"><b>FROM</b> empleados</span>
+              <span class="ln2 hl"><b>GROUP BY</b> id_sucursal</span>
+              <span class="ln2 hl"><b>ORDER BY</b> id_sucursal;</span>
+            </div>
+            <span class="chip fill" id="d2" style="font-size:36px">intercambiar las dos líneas</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Otros <em>errores</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1620px;gap:8px">
+              <div class="tr th" style="grid-template-columns:520px 1100px"><span>error</span><span>qué pasa</span></div>
+              <div class="tr" id="e1" style="grid-template-columns:520px 1100px;font-size:30px"><span>JOIN sin ON</span><span>el JOIN explícito siempre exige su ON</span></div>
+              <div class="tr" id="e2" style="grid-template-columns:520px 1100px;font-size:30px"><span>WHERE antes de FROM</span><span>FROM va justo después de las columnas</span></div>
+              <div class="tr" id="e3" style="grid-template-columns:520px 1100px;font-size:30px"><span>coma de más</span><span>SELECT marca, modelo, FROM ...</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">El mensaje <em>102</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="f1" style="width:1600px"><div class="k">SQL Server</div><div class="ti serif" style="font-size:40px">Msg 102: sintaxis incorrecta cerca de...</div></div>
+            <span class="chip fill" id="f2" style="font-size:36px">esa palabra es la pista</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Una oración <em>desordenada</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1500px"><div class="k">una persona lo entiende por contexto</div><div class="ti serif" style="font-size:44px">un motor SQL exige la gramática exacta</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Escribir frente a <em>ejecutar</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="h1" style="font-size:34px">no es el mismo orden</span>
+            <div class="card" id="h2" style="width:1700px"><div class="k">el motor ejecuta</div><div class="ti serif" style="font-size:36px">FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY</div></div>
+            <div class="card" id="h3" style="width:1700px"><div class="k">tú escribes</div><div class="ti serif" style="font-size:36px">SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">Buena <em>práctica</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="i1" style="width:1600px"><div class="k">memoriza la frase completa</div><div class="ti serif" style="font-size:38px">SELECT-FROM-WHERE-GROUP BY-HAVING-ORDER BY</div><div class="de" id="i1d">si una consulta falla, revisa primero que cada cláusula esté en su lugar</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s10"><div class="pad">
+        <div><div class="h1" id="s10-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="j1" style="font-size:38px">el orden de cláusulas es fijo</span><span class="chip" id="j2" style="font-size:38px">un JOIN siempre lleva ON</span></div>
+            <span class="chip fill" id="j3" style="font-size:38px">siguiente: columna ambigua y GROUP BY</span>
+          </div>
+        </div>
+      </div></section>

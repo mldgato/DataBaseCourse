@@ -1,0 +1,45 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.10-   3.40  El signo igual solo sirve para coincidencias exactas.
+   3.82-  10.60  Pero, ¿y si quieres los clientes cuyo nombre empieza con cierta letra o los correos que contienen cierto dominio?
+  11.20-  16.78  Para buscar un patrón dentro de un texto existe el operador LIKE junto con dos comodines.
+  17.34-  23.60  El primer comodín es el signo de porcentaje, que significa cualquier cantidad de caracteres, incluido ninguno.
+  24.04-  29.30  El segundo es el guion bajo, que significa exactamente un carácter, cualquiera que sea.
+  29.80-  31.86  Veamos tres ejemplos con Autoprisma.
+  32.32-  37.14  Primero, WHERE nombre LIKE entre comillas l%.
+  37.56-  40.12  Eso trae los clientes cuyo nombre empieza con l.
+  40.66-  42.86  Segundo, %Toc%.
+  44.32-  47.46  Eso trae los nombres que contienen Toc en cualquier parte.
+  47.86-  50.48  Y tercero, LIKE C_-_V.
+  52.68-  63.06  Cada guion bajo es exactamente un carácter, así que el patrón tiene cuatro posiciones y coincide con CR-V, pero no con un modelo de tres o de cinco caracteres.
+  63.50-  66.16  Para recordarlo, mira dónde están los comodines.
+  66.54-  69.14  Toyota%, empieza con Toyota.
+  69.52-  71.86  %Civic, termina en Civic.
+  72.30-  77.30  %Sport%, contiene Sport en cualquier parte, como Sportage.
+  77.74-  82.28  Y _ia, tres caracteres exactos terminando en ia, como Kia.
+  82.74-  85.36  Si antepones NOT, invierte la coincidencia.
+  85.78-  91.14  NOT LIKE %a%, selecciona los nombres que no contienen la letra a.
+  91.58-  95.76  Es como buscar un contacto en el celular escribiendo solo una parte del nombre.
+  96.20-  97.86  No hace falta escribirlo completo.
+  98.20- 100.92  Con que el patrón coincida en algún lado, alcanza.
+ 101.40- 104.76  Eso es exactamente lo que hace el porcentaje a ambos lados.
+ 105.22- 108.78  En este curso, LIKE no distingue mayúsculas de minúsculas.
+ 109.16- 111.52  Toc encuentra Toc igual que toc.
+ 111.94- 116.76  Es el comportamiento habitual en SQL Server con su configuración de idioma más común.
+ 117.20- 119.54  Y LIKE se combina con otras condiciones.
+ 119.84- 128.26  Por ejemplo, vehículos Toyota cuyo modelo empieza con C, marca igual a Toyota, AND modelo LIKE C%.
+ 128.76- 130.92  Un error común es olvidar el porcentaje.
+ 131.34- 135.90  WHERE nombre LIKE Luis, sin comodines, equivale a nombre igual a Luis.
+ 136.20- 139.24  Una coincidencia exacta, sin ninguna búsqueda parcial.
+ 139.72- 140.68  Una buena práctica:
+ 141.04- 149.30  usa porcentaje a ambos lados cuando el patrón puede estar en cualquier parte y usa el patrón seguido de porcentaje cuando sabes que debe estar al inicio.
+ 149.76- 154.14  Es una búsqueda más precisa y con índices normalmente más eficiente.
+ 154.66- 155.44  Un último dato:
+ 155.86- 166.26  si necesitas buscar un porcentaje o un guion bajo de verdad, como en un código, existe la cláusula ESCAPE, que le dice al motor que ese carácter es texto normal y no un comodín.
+ 166.70- 169.24  Es poco frecuente, pero conviene saber que existe.
+ 169.72- 177.94  En resumen, LIKE busca patrones con dos comodines, el porcentaje para cualquier cantidad de caracteres y el guion bajo para uno solo.
+ 178.36- 180.52  En el siguiente tema veremos BETWEEN.
+
+## Palabras (inicio:palabra)
+0.1:El 0.2:signo 0.5:igual 1.1:solo 1.4:sirve 1.8:para 2.0:coincidencias 2.8:exactas. 3.8:Pero, 4.3:¿y 4.5:si 4.7:quieres 5.0:los 5.2:clientes 5.7:cuyo 6.0:nombre 6.3:empieza 6.9:con 7.1:cierta 7.5:letra 8.3:o 8.4:los 8.6:correos 9.0:que 9.1:contienen 9.8:cierto 10.1:dominio? 11.2:Para 11.4:buscar 11.7:un 11.9:patrón 12.3:dentro 12.6:de 12.7:un 12.9:texto 13.5:existe 13.9:el 14.0:operador 14.8:LIKE 15.5:junto 15.8:con 15.9:dos 16.1:comodines. 17.3:El 17.5:primer 17.8:comodín 18.4:es 18.6:el 18.7:signo 19.0:de 19.1:porcentaje, 20.0:que 20.1:significa 20.8:cualquier 21.3:cantidad 21.7:de 21.8:caracteres, 22.6:incluido 23.1:ninguno. 24.0:El 24.2:segundo 24.7:es 24.8:el 24.9:guion 25.2:bajo, 25.7:que 25.8:significa 26.6:exactamente 27.5:un 27.7:carácter, 28.3:cualquiera 28.9:que 29.0:sea. 29.8:Veamos 30.2:tres 30.5:ejemplos 31.0:con 31.2:Autoprisma. 32.3:Primero, 33.2:WHERE 33.8:nombre 34.6:LIKE 35.1:entre 35.4:comillas 36.3:l%. 37.6:Eso 37.8:trae 38.1:los 38.3:clientes 38.7:cuyo 39.0:nombre 39.3:empieza 39.8:con 40.1:l. 40.7:Segundo, 41.8:%Toc%. 44.3:Eso 44.6:trae 44.9:los 45.1:nombres 45.4:que 45.6:contienen 46.1:Toc 46.5:en 46.6:cualquier 47.1:parte. 47.9:Y 48.0:tercero, 48.9:LIKE 49.6:C_-_V. 52.7:Cada 52.9:guion 53.2:bajo 53.5:es 53.7:exactamente 54.5:un 54.6:carácter, 55.3:así 55.6:que 55.6:el 55.8:patrón 56.2:tiene 56.5:cuatro 56.9:posiciones 57.7:y 57.8:coincide 58.4:con 58.7:CR-V, 60.2:pero 60.4:no 60.5:con 60.7:un 60.9:modelo 61.2:de 61.4:tres 61.8:o 61.9:de 62.1:cinco 62.5:caracteres. 63.5:Para 63.7:recordarlo, 64.6:mira 64.9:dónde 65.1:están 65.4:los 65.6:comodines. 66.5:Toyota%, 68.0:empieza 68.5:con 68.7:Toyota. 69.5:%Civic, 70.9:termina 71.3:en 71.5:Civic. 72.3:%Sport%, 74.3:contiene 74.8:Sport 75.3:en 75.4:cualquier 75.9:parte, 76.4:como 76.7:Sportage. 77.7:Y 77.8:_ia, 79.2:tres 79.4:caracteres 80.0:exactos 80.6:terminando 81.1:en 81.3:ia, 81.7:como 82.0:Kia. 82.7:Si 82.9:antepones 83.5:NOT, 84.0:invierte 84.5:la 84.6:coincidencia. 85.8:NOT 86.1:LIKE 86.9:%a%, 88.2:selecciona 88.8:los 89.0:nombres 89.4:que 89.7:no 89.8:contienen 90.4:la 90.5:letra 90.9:a. 91.6:Es 91.7:como 91.9:buscar 92.3:un 92.4:contacto 92.9:en 93.0:el 93.1:celular 93.7:escribiendo 94.4:solo 94.7:una 94.9:parte 95.2:del 95.4:nombre. 96.2:No 96.3:hace 96.6:falta 96.9:escribirlo 97.4:completo. 98.2:Con 98.4:que 98.5:el 98.6:patrón 99.0:coincida 99.4:en 99.6:algún 99.9:lado, 100.4:alcanza. 101.4:Eso 101.6:es 101.7:exactamente 102.5:lo 102.7:que 102.8:hace 103.0:el 103.1:porcentaje 103.9:a 104.1:ambos 104.4:lados. 105.2:En 105.3:este 105.6:curso, 106.2:LIKE 106.7:no 106.8:distingue 107.4:mayúsculas 108.0:de 108.2:minúsculas. 109.2:Toc 109.6:encuentra 110.2:Toc 110.7:igual 111.0:que 111.2:toc. 111.9:Es 112.1:el 112.2:comportamiento 112.9:habitual 113.5:en 113.7:SQL 114.2:Server 114.6:con 114.8:su 114.9:configuración 115.6:de 115.7:idioma 116.2:más 116.4:común. 117.2:Y 117.3:LIKE 117.8:se 118.0:combina 118.5:con 118.6:otras 118.9:condiciones. 119.8:Por 120.0:ejemplo, 120.7:vehículos 121.3:Toyota 121.9:cuyo 122.1:modelo 122.5:empieza 122.9:con 123.1:C, 123.7:marca 124.1:igual 124.4:a 124.5:Toyota, 125.4:AND 125.9:modelo 126.7:LIKE 127.4:C%. 128.8:Un 128.9:error 129.2:común 129.6:es 129.8:olvidar 130.1:el 130.3:porcentaje. 131.3:WHERE 131.6:nombre 132.3:LIKE 132.6:Luis, 133.1:sin 133.3:comodines, 134.2:equivale 134.7:a 134.8:nombre 135.2:igual 135.5:a 135.6:Luis. 136.2:Una 136.4:coincidencia 137.0:exacta, 137.7:sin 137.9:ninguna 138.4:búsqueda 138.8:parcial. 139.7:Una 139.9:buena 140.2:práctica: 141.0:usa 141.3:porcentaje 142.1:a 142.2:ambos 142.6:lados 142.9:cuando 143.1:el 143.3:patrón 143.7:puede 143.9:estar 144.1:en 144.3:cualquier 144.7:parte 145.4:y 145.5:usa 145.7:el 145.8:patrón 146.2:seguido 146.6:de 146.7:porcentaje 147.5:cuando 147.8:sabes 148.2:que 148.3:debe 148.5:estar 148.7:al 148.9:inicio. 149.8:Es 149.9:una 150.1:búsqueda 150.6:más 150.8:precisa 151.5:y 151.6:con 151.8:índices 152.5:normalmente 153.3:más 153.5:eficiente. 154.7:Un 154.8:último 155.2:dato: 155.9:si 156.0:necesitas 156.5:buscar 156.9:un 157.0:porcentaje 157.8:o 157.9:un 158.1:guion 158.4:bajo 158.7:de 158.8:verdad, 159.3:como 159.5:en 159.6:un 159.7:código, 160.5:existe 160.9:la 161.0:cláusula 161.7:ESCAPE, 162.5:que 162.6:le 162.7:dice 162.9:al 163.0:motor 163.4:que 163.5:ese 163.7:carácter 164.1:es 164.3:texto 164.7:normal 165.3:y 165.5:no 165.6:un 165.8:comodín. 166.7:Es 166.9:poco 167.1:frecuente, 167.7:pero 167.9:conviene 168.4:saber 168.7:que 168.7:existe. 169.7:En 169.9:resumen, 170.7:LIKE 171.2:busca 171.6:patrones 172.1:con 172.3:dos 172.5:comodines, 173.5:el 173.6:porcentaje 174.4:para 174.6:cualquier 174.9:cantidad 175.4:de 175.5:caracteres 176.3:y 176.4:el 176.5:guion 176.8:bajo 177.2:para 177.4:uno 177.6:solo. 178.4:En 178.5:el 178.6:siguiente 179.0:tema 179.3:veremos 180.0:BETWEEN.

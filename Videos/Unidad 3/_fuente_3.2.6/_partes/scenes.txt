@@ -1,0 +1,90 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.2.6 · IN y NOT IN</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Igual a <em>alguno</em> de la lista</div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1" style="font-size:38px">marca Kia o Mazda</span><span class="chip" id="a2" style="font-size:38px">igual a alguno de estos valores</span></div>
+            <span class="chip fill" id="a3" style="font-size:38px">el operador IN</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Dos formas <em>equivalentes</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code2" style="width:1700px;font-size:34px">
+              <span class="ln2" id="b1"><b>WHERE</b> marca = 'Kia' <b>OR</b> marca = 'Mazda'</span>
+              <span class="ln2 hl" id="b2"><b>WHERE</b> marca <b>IN</b> ('Kia', 'Mazda')</span>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="b3" style="font-size:34px">texto con comillas, números sin comillas</span><span class="chip" id="b4" style="font-size:34px">con listas largas, IN gana</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">NOT <em>IN</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="c1" style="font-size:36px">las filas cuyo valor no está en la lista</span>
+            <div class="code" id="code3" style="width:1500px;font-size:36px"><span class="ln2 hl" id="c2"><b>WHERE</b> ciudad <b>NOT IN</b> ('Guatemala')</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">El <em>clóset</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="d1" style="width:1500px"><div class="k">una sola pregunta</div><div class="ti serif" style="font-size:44px">¿este color está entre los que tengo?</div><div class="de" id="d1d">en vez de: ¿es azul? ¿es rojo? ¿es verde?</div></div>
+            <span class="chip fill" id="d2" style="font-size:38px">IN compara contra toda la lista</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">IN con <em>subconsulta</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="e0" style="font-size:34px">un SELECT que produce la lista de forma dinámica</span>
+            <div class="code" id="code5" style="width:1700px;font-size:32px">
+              <span class="ln2" id="e1"><b>SELECT</b> nombre <b>FROM</b> sucursales</span>
+              <span class="ln2" id="e2"><b>WHERE</b> id_sucursal <b>IN</b> (</span>
+              <span class="ln2 hl" id="e3">  <b>SELECT</b> id_sucursal <b>FROM</b> vehiculos</span>
+              <span class="ln2 hl" id="e4">  <b>WHERE</b> disponible = 1);</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Dos <em>pasos</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="f1"><b>1</b><span>se calcula la subconsulta: 1, 2, 3</span></div>
+            <div class="stp" id="f2"><b>2</b><span>la consulta externa usa esa lista</span></div>
+            <span class="chip fill" id="f3" style="font-size:36px">pensar en dos pasos ayuda a leer</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Dos <em>advertencias</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1600px"><div class="k">error común</div><div class="ti serif" style="font-size:40px">La subconsulta debe devolver una sola columna</div><div class="de" id="g1d">con varias, el motor la rechaza</div></div>
+            <div class="card" id="g2" style="width:1600px"><div class="k">buena práctica con NOT IN</div><div class="ti serif" style="font-size:40px">Filtra los NULL de la subconsulta</div><div class="de" id="g2d">agrega IS NOT NULL: un solo nulo puede vaciar el resultado</div></div>
+            <span class="chip fill" id="g3" style="font-size:34px">lista larga de OR en una columna: usa IN</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="h1" style="font-size:38px">IN: lista o subconsulta</span><span class="chip" id="h2" style="font-size:38px">NOT IN: lo contrario</span></div>
+            <span class="chip fill" id="h3" style="font-size:38px">siguiente: TOP</span>
+          </div>
+        </div>
+      </div></section>

@@ -1,0 +1,121 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.3.4 · Taller</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Reportes <em>completos</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1" style="font-size:38px">sin sintaxis nueva</span><span class="chip" id="a2" style="font-size:38px">todo lo aprendido</span></div>
+            <span class="chip fill" id="a3" style="font-size:38px">reportes de un gerente de AutoPrisma</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Reporte 1: <em>sucursales</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code2" style="width:1750px;font-size:28px">
+              <span class="ln2"><b>SELECT</b> s.nombre <b>AS</b> sucursal, <b>COUNT</b>(ve.id_venta) <b>AS</b> num_ventas,</span>
+              <span class="ln2">       <b>SUM</b>(ve.precio_venta) <b>AS</b> total_vendido</span>
+              <span class="ln2 hl"><b>FROM</b> sucursales s <b>LEFT JOIN</b> vehiculos v <b>ON</b> v.id_sucursal = s.id_sucursal</span>
+              <span class="ln2 hl">  <b>LEFT JOIN</b> ventas ve <b>ON</b> ve.id_vehiculo = v.id_vehiculo</span>
+              <span class="ln2"><b>GROUP BY</b> s.nombre <b>ORDER BY</b> total_vendido <b>DESC</b>;</span>
+            </div>
+            <span class="chip" id="c3" style="font-size:34px">LEFT JOIN: no se pierden sucursales sin ventas</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">El <em>resultado</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1400px;gap:6px">
+              <div class="tr th" style="grid-template-columns:600px 300px 500px"><span>sucursal</span><span>ventas</span><span>total</span></div>
+              <div class="tr" id="d1" style="grid-template-columns:600px 300px 500px;font-size:32px"><span>AutoPrisma Centro</span><span>3</span><span class="yes">416000</span></div>
+              <div class="tr" id="d2" style="grid-template-columns:600px 300px 500px;font-size:32px"><span>AutoPrisma Sur</span><span>1</span><span class="yes">205000</span></div>
+              <div class="tr" id="d3" style="grid-template-columns:600px 300px 500px;font-size:32px"><span>AutoPrisma Norte</span><span>1</span><span class="yes">148000</span></div>
+            </div>
+            <span class="chip fill" id="d4" style="font-size:34px">LEFT JOIN + GROUP BY + dos agregaciones</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Reporte 2: <em>promedios</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code4" style="width:1700px;font-size:30px">
+              <span class="ln2"><b>SELECT</b> marca, <b>AVG</b>(precio) <b>AS</b> precio_promedio, <b>COUNT</b>(*) <b>AS</b> cuantos</span>
+              <span class="ln2"><b>FROM</b> vehiculos</span>
+              <span class="ln2 hl"><b>WHERE</b> disponible = 1</span>
+              <span class="ln2"><b>GROUP BY</b> marca <b>ORDER BY</b> precio_promedio <b>DESC</b>;</span>
+            </div>
+            <span class="chip" id="e1" style="font-size:34px">WHERE filtra antes de agrupar</span>
+            <span class="chip fill" id="e2" style="font-size:34px">Nissan no aparece: su Sentra no está disponible</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Reporte 3: <em>comisiones</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code5" style="width:1750px;font-size:28px">
+              <span class="ln2"><b>SELECT</b> e.nombre, <b>COUNT</b>(ve.id_venta) <b>AS</b> ventas_realizadas,</span>
+              <span class="ln2">       <b>SUM</b>(ve.precio_venta * e.comision_pct / 100) <b>AS</b> comision_total</span>
+              <span class="ln2"><b>FROM</b> empleados e <b>INNER JOIN</b> ventas ve <b>ON</b> ve.id_empleado = e.id_empleado</span>
+              <span class="ln2"><b>GROUP BY</b> e.nombre</span>
+              <span class="ln2 hl"><b>HAVING SUM</b>(ve.precio_venta * e.comision_pct / 100) &gt; 5000</span>
+              <span class="ln2"><b>ORDER BY</b> comision_total <b>DESC</b>;</span>
+            </div>
+            <span class="chip" id="f1" style="font-size:34px">INNER JOIN + columna calculada + GROUP BY + HAVING</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Quién <em>supera</em> el umbral</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1200px;gap:6px">
+              <div class="tr" id="g1" style="grid-template-columns:600px 600px;font-size:32px"><span>Ana López</span><span class="yes">$11,000</span></div>
+              <div class="tr" id="g2" style="grid-template-columns:600px 600px;font-size:32px"><span>Elsa Peña</span><span class="yes">$9,225</span></div>
+              <div class="tr" id="g3" style="grid-template-columns:600px 600px;font-size:32px"><span>Carla Ruiz</span><span class="yes">$7,400</span></div>
+            </div>
+            <span class="chip fill" id="g4" style="font-size:34px">comision_pct es un porcentaje: se divide entre 100</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Método de cinco <em>pasos</em></div></div>
+        <div class="stage">
+          <div class="stg" style="gap:12px">
+            <div class="stp" id="h1" style="width:1500px;padding:6px 28px;font-size:34px"><b>1</b><span>métrica: ¿qué mido? → función de agregación</span></div>
+            <div class="stp" id="h2" style="width:1500px;padding:6px 28px;font-size:34px"><b>2</b><span>dimensión: ¿por qué separo? → GROUP BY</span></div>
+            <div class="stp" id="h3" style="width:1500px;padding:6px 28px;font-size:34px"><b>3</b><span>filtro de filas, antes de agrupar → WHERE</span></div>
+            <div class="stp" id="h4" style="width:1500px;padding:6px 28px;font-size:34px"><b>4</b><span>filtro de grupos, ya agrupado → HAVING</span></div>
+            <div class="stp" id="h5" style="width:1500px;padding:6px 28px;font-size:34px"><b>5</b><span>orden del reporte → ORDER BY</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Empieza por <em>dos</em> decisiones</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="i1" style="width:620px;height:190px"><div class="k">primero</div><div class="v serif" style="font-size:44px">la métrica</div></div><div class="nb" id="i2" style="width:620px;height:190px;border-color:#4fb3ea"><div class="k">segundo</div><div class="v serif" style="font-size:44px">la dimensión</div></div></div>
+            <span class="chip fill" id="i3" style="font-size:36px">el resto de la consulta se arma alrededor</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">Unidad 3 <em>completa</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="m1" style="font-size:36px">elegir columnas</span><span class="chip" id="m2" style="font-size:36px">combinar tablas</span><span class="chip" id="m3" style="font-size:36px">filtrar</span><span class="chip" id="m4" style="font-size:36px">ordenar</span><span class="chip" id="m5" style="font-size:36px">resumir datos</span></div>
+            <span class="chip fill" id="m6" style="font-size:38px">siguiente: INSERT, UPDATE y DELETE</span>
+          </div>
+        </div>
+      </div></section>

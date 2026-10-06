@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!--
+      PLANTILLA DE VIDEO POR TEMA · Tema 3.3.4 · Taller- reportes con agregación
+      ESTRUCTURA FIJA (no cambiar): [INTRO 3.0s con LogoCurso_Databases.png] → [CONTENIDO = narración 0s] → [pausa] → [CIERRE con logo ETC Iberoamérica].
+      Lo que SÍ se escribe por tema: las escenas de contenido (bloque "ESCENAS DE CONTENIDO") y sus animaciones (bloque "ANIMACIONES DE CONTENIDO").
+      Todas las marcas de tiempo de contenido se escriben como at(t), donde t = segundo dentro de la NARRACIÓN (ver cues.txt); at() suma la intro.
+      Patrones de escena ya resueltos (fichas, tabla, tarjetas, barrido, cambio de encabezado): Videos/Unidad 1/_fuente_1.0.1/index.html
+      Reglas de HyperFrames: sin exits antes de un barrido, sin Math.random, timelines síncronos, ver Videos/GUIA_PRODUCCION_VIDEOS.md
+    -->
+    <style>
+      @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-style: normal; }
+      :root { --bg: #0b2238; --surface: #123a5c; --text: #eaf4fb; --muted: #9fbdd6; --accent: #4fb3ea; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Fraunces", serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+
+      /* ---------- fondo persistente del contenido (navy + cuadrícula) ---------- */
+      #bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+      #grid { position: absolute; inset: -80px;
+        background-image: linear-gradient(rgba(79,179,234,0.07) 2px, transparent 2px), linear-gradient(90deg, rgba(79,179,234,0.07) 2px, transparent 2px);
+        background-size: 80px 80px; }
+      .glow { position: absolute; border-radius: 50%; }
+      #glow1 { width: 1100px; height: 1100px; left: -300px; top: -400px; background: radial-gradient(circle, rgba(79,179,234,0.16) 0%, rgba(79,179,234,0) 65%); }
+      #glow2 { width: 1000px; height: 1000px; right: -300px; bottom: -450px; background: radial-gradient(circle, rgba(26,111,163,0.28) 0%, rgba(26,111,163,0) 65%); }
+      #progress { position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: var(--accent); transform-origin: left center; z-index: 100; visibility: hidden; }
+      #brand { position: absolute; left: 100px; bottom: 30px; z-index: 100; font-family: "JetBrains Mono", monospace; font-size: 22px;
+        letter-spacing: .12em; color: var(--muted); opacity: .7; text-transform: uppercase; visibility: hidden; }
+
+      /* ---------- bloques base de contenido ---------- */
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      #s1 { z-index: 1; visibility: hidden; } /* se muestra con tl.set al inicio (ver abajo); evita falsos avisos de contraste del validador */
+      /* escenas 2+: opacity:0 + visibility:hidden + clip-path inset(0 100% 0 0) y z-index ascendente (ver wipe(); visibility evita falsos avisos de contraste del validador) */
+      .pad { width: 100%; height: 100%; padding: 90px 140px 100px; display: flex; flex-direction: column; }
+      .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 28px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+      .chip { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 38px; color: var(--text); background: rgba(18,58,92,.85);
+        border: 3px solid rgba(79,179,234,.55); border-radius: 999px; padding: 14px 34px; white-space: nowrap; }
+      .chip.fill { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+      .swap { display: grid; } .swap > * { grid-area: 1 / 1; }
+      .h1 { font-size: 118px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+      .h1 em { font-style: normal; color: var(--accent); }
+      .sub { font-size: 42px; font-weight: 300; color: var(--muted); margin-top: 12px; }
+
+      /* ---------- escenas de contenido (tema 3.3.4) ---------- */
+      .serif { font-family: "Fraunces", serif; }
+      #s2, #s3, #s4, #s5, #s6, #s7, #s8, #s9 { opacity: 0; visibility: hidden; clip-path: inset(0 100% 0 0); }
+      #s2 { z-index: 2; } #s3 { z-index: 3; } #s4 { z-index: 4; } #s5 { z-index: 5; } #s6 { z-index: 6; } #s7 { z-index: 7; } #s8 { z-index: 8; } #s9 { z-index: 9; }
+      .stg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+      .stage { position: relative; flex: 1; margin-top: 20px; }
+      .nb { width: 480px; height: 230px; flex: none; background: var(--surface); border: 3px solid rgba(79,179,234,.4); border-radius: 30px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+      .nb .k { font-family: "JetBrains Mono", monospace; font-size: 28px; letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
+      .nb .v { font-size: 52px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+      .card { background: var(--surface); border: 3px solid rgba(79,179,234,.3); border-radius: 28px; padding: 26px 30px; display: flex; flex-direction: column; gap: 10px; }
+      .card .k { font-family: "JetBrains Mono", monospace; font-size: 28px; color: var(--accent); letter-spacing: .14em; text-transform: uppercase; }
+      .card .ti { font-size: 52px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+      .card .de { font-size: 32px; font-weight: 300; color: var(--muted); line-height: 1.25; }
+      .tags { display: flex; flex-wrap: wrap; gap: 14px 22px; justify-content: center; width: 1560px; min-height: 76px; }
+      .tags .chip { font-size: 36px; }
+      .row { display: flex; align-items: center; justify-content: center; gap: 60px; width: 1500px; }
+      .stp { display: flex; align-items: center; gap: 24px; width: 1400px; background: var(--surface); border: 3px solid rgba(79,179,234,.3); border-radius: 22px; padding: 10px 28px; font-size: 40px; font-weight: 600; }
+      .stp b { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #0b2540; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 800; }
+
+      .code { width: 1500px; background: #0f172a; border: 3px solid rgba(79,179,234,.4); border-radius: 26px; padding: 22px 40px; font-family: "JetBrains Mono", monospace; font-size: 40px; color: #e2e8f0; line-height: 1.55; }
+      .code b { color: var(--accent); font-weight: 700; }
+      .code i { font-style: normal; color: #94a3b8; }
+      .code .ln2 { display: block; padding: 0 10px; border-radius: 10px; border: 3px solid transparent; white-space: pre; }
+      .code .hl { background: rgba(79,179,234,0.22); border-color: rgba(79,179,234,0.7); }
+      .tb { width: 1100px; display: flex; flex-direction: column; gap: 8px; }
+      .tr { display: grid; grid-template-columns: 700px 400px; gap: 6px; font-family: "JetBrains Mono", monospace; font-size: 38px; }
+      .tr span { height: 84px; display: flex; align-items: center; padding: 0 26px; background: var(--surface); border: 2px solid rgba(79,179,234,.25); border-radius: 12px; }
+      .tr.th span { background: #163a5c; color: var(--accent); font-weight: 700; height: 60px; font-size: 28px; letter-spacing: .08em; text-transform: uppercase; }
+      .tr .yes { color: var(--accent); font-weight: 700; }
+      .tr .no { color: var(--muted); }
+      #s10, #s11 { opacity: 0; visibility: hidden; clip-path: inset(0 100% 0 0); } #s10 { z-index: 10; } #s11 { z-index: 11; }
+
+      /* ---------- escenas de contenido (tema 3.3.4) ---------- */
+      .serif { font-family: "Fraunces", serif; }
+      #s2, #s3, #s4, #s5, #s6, #s7, #s8, #s9 { opacity: 0; visibility: hidden; clip-path: inset(0 100% 0 0); }
+      #s2 { z-index: 2; } #s3 { z-index: 3; } #s4 { z-index: 4; } #s5 { z-index: 5; } #s6 { z-index: 6; } #s7 { z-index: 7; } #s8 { z-index: 8; } #s9 { z-index: 9; }
+      .stg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+      .stage { position: relative; flex: 1; margin-top: 20px; }
+      .nb { width: 480px; height: 230px; flex: none; background: var(--surface); border: 3px solid rgba(79,179,234,.4); border-radius: 30px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+      .nb .k { font-family: "JetBrains Mono", monospace; font-size: 28px; letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
+      .nb .v { font-size: 52px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+      .card { background: var(--surface); border: 3px solid rgba(79,179,234,.3); border-radius: 28px; padding: 26px 30px; display: flex; flex-direction: column; gap: 10px; }
+      .card .k { font-family: "JetBrains Mono", monospace; font-size: 28px; color: var(--accent); letter-spacing: .14em; text-transform: uppercase; }
+      .card .ti { font-size: 52px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+      .card .de { font-size: 32px; font-weight: 300; color: var(--muted); line-height: 1.25; }
+      .tags { display: flex; flex-wrap: wrap; gap: 14px 22px; justify-content: center; width: 1560px; min-height: 76px; }
+      .tags .chip { font-size: 36px; }
+      .row { display: flex; align-items: center; justify-content: center; gap: 60px; width: 1500px; }
+      .stp { display: flex; align-items: center; gap: 24px; width: 1400px; background: var(--surface); border: 3px solid rgba(79,179,234,.3); border-radius: 22px; padding: 10px 28px; font-size: 40px; font-weight: 600; }
+      .stp b { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #0b2540; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 800; }
+
+      .code { width: 1500px; background: #0f172a; border: 3px solid rgba(79,179,234,.4); border-radius: 26px; padding: 22px 40px; font-family: "JetBrains Mono", monospace; font-size: 40px; color: #e2e8f0; line-height: 1.55; }
+      .code b { color: var(--accent); font-weight: 700; }
+      .code i { font-style: normal; color: #94a3b8; }
+      .code .ln2 { display: block; padding: 0 10px; border-radius: 10px; border: 3px solid transparent; white-space: pre; }
+      .code .hl { background: rgba(79,179,234,0.22); border-color: rgba(79,179,234,0.7); }
+      .tb { width: 1100px; display: flex; flex-direction: column; gap: 8px; }
+      .tr { display: grid; grid-template-columns: 700px 400px; gap: 6px; font-family: "JetBrains Mono", monospace; font-size: 38px; }
+      .tr span { height: 84px; display: flex; align-items: center; padding: 0 26px; background: var(--surface); border: 2px solid rgba(79,179,234,.25); border-radius: 12px; }
+      .tr.th span { background: #163a5c; color: var(--accent); font-weight: 700; height: 60px; font-size: 28px; letter-spacing: .08em; text-transform: uppercase; }
+      .tr .yes { color: var(--accent); font-weight: 700; }
+      .tr .no { color: var(--muted); }
+      #s10, #s11 { opacity: 0; visibility: hidden; clip-path: inset(0 100% 0 0); } #s10 { z-index: 10; } #s11 { z-index: 11; }
+
+      /* ---------- INTRO y CIERRE (pantallas de marca sobre fondo claro) ---------- */
+      .brandscreen { position: absolute; inset: 0; z-index: 200; background: #fbfdff; overflow: hidden;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .bwrap { position: relative; display: flex; flex-direction: column; align-items: center; }
+      .bbar { width: 280px; height: 8px; border-radius: 4px; background: #1a6fa3; transform-origin: left center; margin-top: 56px; }
+      #intro-logo { width: 1000px; height: auto; display: block; }
+      #outro { opacity: 0; visibility: hidden; clip-path: inset(0 100% 0 0); }
+      #outro-kicker { font-family: "JetBrains Mono", monospace; font-size: 34px; letter-spacing: .24em; text-transform: uppercase; color: #123a5c; margin-bottom: 48px; }
+      #outro-logo { width: 900px; height: auto; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="180.86" data-width="1920" data-height="1080">
+      <!-- La pista de audio real se mezcla al final con `kit.py render` (el mezclador de HyperFrames recorta el audio); esta etiqueta solo sirve para la vista previa -->
+      <audio id="narr" data-start="3.0" data-duration="172.36" data-track-index="2" src="narration.mp3" data-volume="1"></audio>
+
+      <div id="bg"><div id="grid"></div><div class="glow" id="glow1"></div><div class="glow" id="glow2"></div></div>
+
+      <!-- ================= ESCENAS DE CONTENIDO (reemplazar/extender por tema) ================= -->
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.3.4 · Taller</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Reportes <em>completos</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1" style="font-size:38px">sin sintaxis nueva</span><span class="chip" id="a2" style="font-size:38px">todo lo aprendido</span></div>
+            <span class="chip fill" id="a3" style="font-size:38px">reportes de un gerente de AutoPrisma</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Reporte 1: <em>sucursales</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code2" style="width:1750px;font-size:28px">
+              <span class="ln2"><b>SELECT</b> s.nombre <b>AS</b> sucursal, <b>COUNT</b>(ve.id_venta) <b>AS</b> num_ventas,</span>
+              <span class="ln2">       <b>SUM</b>(ve.precio_venta) <b>AS</b> total_vendido</span>
+              <span class="ln2 hl"><b>FROM</b> sucursales s <b>LEFT JOIN</b> vehiculos v <b>ON</b> v.id_sucursal = s.id_sucursal</span>
+              <span class="ln2 hl">  <b>LEFT JOIN</b> ventas ve <b>ON</b> ve.id_vehiculo = v.id_vehiculo</span>
+              <span class="ln2"><b>GROUP BY</b> s.nombre <b>ORDER BY</b> total_vendido <b>DESC</b>;</span>
+            </div>
+            <span class="chip" id="c3" style="font-size:34px">LEFT JOIN: no se pierden sucursales sin ventas</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">El <em>resultado</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1400px;gap:6px">
+              <div class="tr th" style="grid-template-columns:600px 300px 500px"><span>sucursal</span><span>ventas</span><span>total</span></div>
+              <div class="tr" id="d1" style="grid-template-columns:600px 300px 500px;font-size:32px"><span>AutoPrisma Centro</span><span>3</span><span class="yes">416000</span></div>
+              <div class="tr" id="d2" style="grid-template-columns:600px 300px 500px;font-size:32px"><span>AutoPrisma Sur</span><span>1</span><span class="yes">205000</span></div>
+              <div class="tr" id="d3" style="grid-template-columns:600px 300px 500px;font-size:32px"><span>AutoPrisma Norte</span><span>1</span><span class="yes">148000</span></div>
+            </div>
+            <span class="chip fill" id="d4" style="font-size:34px">LEFT JOIN + GROUP BY + dos agregaciones</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Reporte 2: <em>promedios</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code4" style="width:1700px;font-size:30px">
+              <span class="ln2"><b>SELECT</b> marca, <b>AVG</b>(precio) <b>AS</b> precio_promedio, <b>COUNT</b>(*) <b>AS</b> cuantos</span>
+              <span class="ln2"><b>FROM</b> vehiculos</span>
+              <span class="ln2 hl"><b>WHERE</b> disponible = 1</span>
+              <span class="ln2"><b>GROUP BY</b> marca <b>ORDER BY</b> precio_promedio <b>DESC</b>;</span>
+            </div>
+            <span class="chip" id="e1" style="font-size:34px">WHERE filtra antes de agrupar</span>
+            <span class="chip fill" id="e2" style="font-size:34px">Nissan no aparece: su Sentra no está disponible</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Reporte 3: <em>comisiones</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code5" style="width:1750px;font-size:28px">
+              <span class="ln2"><b>SELECT</b> e.nombre, <b>COUNT</b>(ve.id_venta) <b>AS</b> ventas_realizadas,</span>
+              <span class="ln2">       <b>SUM</b>(ve.precio_venta * e.comision_pct / 100) <b>AS</b> comision_total</span>
+              <span class="ln2"><b>FROM</b> empleados e <b>INNER JOIN</b> ventas ve <b>ON</b> ve.id_empleado = e.id_empleado</span>
+              <span class="ln2"><b>GROUP BY</b> e.nombre</span>
+              <span class="ln2 hl"><b>HAVING SUM</b>(ve.precio_venta * e.comision_pct / 100) &gt; 5000</span>
+              <span class="ln2"><b>ORDER BY</b> comision_total <b>DESC</b>;</span>
+            </div>
+            <span class="chip" id="f1" style="font-size:34px">INNER JOIN + columna calculada + GROUP BY + HAVING</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Quién <em>supera</em> el umbral</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1200px;gap:6px">
+              <div class="tr" id="g1" style="grid-template-columns:600px 600px;font-size:32px"><span>Ana López</span><span class="yes">$11,000</span></div>
+              <div class="tr" id="g2" style="grid-template-columns:600px 600px;font-size:32px"><span>Elsa Peña</span><span class="yes">$9,225</span></div>
+              <div class="tr" id="g3" style="grid-template-columns:600px 600px;font-size:32px"><span>Carla Ruiz</span><span class="yes">$7,400</span></div>
+            </div>
+            <span class="chip fill" id="g4" style="font-size:34px">comision_pct es un porcentaje: se divide entre 100</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Método de cinco <em>pasos</em></div></div>
+        <div class="stage">
+          <div class="stg" style="gap:12px">
+            <div class="stp" id="h1" style="width:1500px;padding:6px 28px;font-size:34px"><b>1</b><span>métrica: ¿qué mido? → función de agregación</span></div>
+            <div class="stp" id="h2" style="width:1500px;padding:6px 28px;font-size:34px"><b>2</b><span>dimensión: ¿por qué separo? → GROUP BY</span></div>
+            <div class="stp" id="h3" style="width:1500px;padding:6px 28px;font-size:34px"><b>3</b><span>filtro de filas, antes de agrupar → WHERE</span></div>
+            <div class="stp" id="h4" style="width:1500px;padding:6px 28px;font-size:34px"><b>4</b><span>filtro de grupos, ya agrupado → HAVING</span></div>
+            <div class="stp" id="h5" style="width:1500px;padding:6px 28px;font-size:34px"><b>5</b><span>orden del reporte → ORDER BY</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Empieza por <em>dos</em> decisiones</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="i1" style="width:620px;height:190px"><div class="k">primero</div><div class="v serif" style="font-size:44px">la métrica</div></div><div class="nb" id="i2" style="width:620px;height:190px;border-color:#4fb3ea"><div class="k">segundo</div><div class="v serif" style="font-size:44px">la dimensión</div></div></div>
+            <span class="chip fill" id="i3" style="font-size:36px">el resto de la consulta se arma alrededor</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">Unidad 3 <em>completa</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="m1" style="font-size:36px">elegir columnas</span><span class="chip" id="m2" style="font-size:36px">combinar tablas</span><span class="chip" id="m3" style="font-size:36px">filtrar</span><span class="chip" id="m4" style="font-size:36px">ordenar</span><span class="chip" id="m5" style="font-size:36px">resumir datos</span></div>
+            <span class="chip fill" id="m6" style="font-size:38px">siguiente: INSERT, UPDATE y DELETE</span>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ================= FIN ESCENAS DE CONTENIDO ================= -->
+
+      <div id="brand">AutoPrisma · Fundamentos de Bases de Datos</div>
+      <div id="progress"></div>
+
+      <!-- ================= INTRO (LogoCurso.png) ================= -->
+      <section class="brandscreen" id="intro">
+        <div class="bwrap"><img id="intro-logo" src="assets/LogoCurso_Databases.png" alt="Databases" /><div class="bbar" id="intro-bar"></div></div>
+      </section>
+
+      <!-- ================= CIERRE (ETC Iberoamérica) ================= -->
+      <section class="brandscreen" id="outro">
+        <div class="bwrap" id="outro-content">
+          <div id="outro-kicker">Un curso desarrollado por</div>
+          <img id="outro-logo" src="assets/etc_iberoamerica_logo.svg" alt="ETC Iberoamérica" />
+          <div class="bbar" id="outro-bar"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const ACC = "#4fb3ea", DIM = "rgba(79,179,234,0.25)";
+      const INTRO = 3.0;   // duración de la intro (≤ 3 s, incluye el barrido de salida)
+      const NARR  = 172.36;    // duración real de narration.mp3
+      const END   = 176.26;     // inicio del cierre = INTRO + NARR + pausa
+      const TOTAL = 180.86;   // duración total del video
+      const at = (t) => INTRO + t; // t = segundo dentro de la narración (cues.txt)
+
+      /* ---- helpers de contenido ---- */
+      // Barrido de escena: la nueva aparece de izquierda a derecha; la saliente se apaga al terminar (nunca antes).
+      function wipe(sel, t, prev) {
+        tl.set(sel, { opacity: 1, visibility: "visible" }, t);
+        tl.set(prev, { opacity: 0, visibility: "hidden", display: "none" }, t + 0.72);
+        tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.inOut" }, t);
+      }
+      // Cambio de encabezado/subtítulo dentro de una escena (elementos con opacity:0 inicial dentro de un .swap)
+      function swap(out, inn, t) {
+        tl.to(out, { opacity: 0, y: -28, duration: 0.35, ease: "power2.in" }, t);
+        tl.fromTo(inn, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, t + 0.25);
+      }
+
+      /* ---- ambiente del video (no tocar) ---- */
+      tl.to("#grid", { x: -80, y: -80, duration: TOTAL, ease: "none" }, 0);
+      tl.to("#glow1", { scale: 1.15, duration: TOTAL / 2, ease: "sine.inOut" }, 0);
+      tl.to("#glow1", { scale: 1.0, duration: TOTAL / 2, ease: "sine.inOut" }, TOTAL / 2);
+      tl.to("#glow2", { scale: 1.2, duration: TOTAL / 2, ease: "sine.inOut" }, 0);
+      tl.to("#glow2", { scale: 1.0, duration: TOTAL / 2, ease: "sine.inOut" }, TOTAL / 2);
+      tl.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: NARR, ease: "none" }, INTRO);
+
+      /* ---- INTRO: logo del curso; sale con barrido a INTRO (la narración arranca en INTRO) ---- */
+      tl.from("#intro-logo", { opacity: 0, scale: 0.94, y: 24, duration: 0.8, ease: "power3.out" }, 0.15);
+      tl.from("#intro-bar", { scaleX: 0, duration: 0.7, ease: "power2.inOut" }, 0.6);
+      tl.to("#intro", { clipPath: "inset(0 0 0 100%)", duration: 0.6, ease: "power3.inOut" }, INTRO - 0.6);
+      tl.set("#intro", { autoAlpha: 0 }, INTRO + 0.01);
+      // brand y progress solo existen mientras se ve el contenido (evita solaparse con las pantallas de marca claras)
+      tl.set("#brand, #progress", { visibility: "visible" }, INTRO);
+      tl.set("#s1", { visibility: "visible" }, 0.05);
+
+      /* ================= ANIMACIONES DE CONTENIDO (reemplazar/extender por tema) ================= */
+      /* ===== ESCENA 1 ===== */
+      tl.from("#s1-eyebrow", { y: -24, opacity: 0, duration: 0.6, ease: "power2.out" }, at(0.3));
+      tl.from("#s1-h", { y: 60, opacity: 0, duration: 0.8, ease: "power3.out" }, at(0.5));
+      tl.from("#a1", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(1.0));
+      tl.from("#a2", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(3.1));
+      tl.from("#a3", { x: 50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(10.5));
+
+      /* ===== ESCENA 2 (13.4) ===== */
+      wipe("#s2", at(13.4), "#s1");
+      tl.from("#s2-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(13.7));
+      tl.from("#code2", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(16.7));
+      tl.from("#c3", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(21.2));
+
+      /* ===== ESCENA 3 (31.0) ===== */
+      wipe("#s3", at(31.0), "#s2");
+      tl.from("#s3-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(31.3));
+      tl.from("#d1", { x: -50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(32.0));
+      tl.from("#d2", { x: -50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(36.0));
+      tl.from("#d3", { x: -50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(38.8));
+      tl.from("#d4", { x: 50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(41.8));
+
+      /* ===== ESCENA 4 (51.2) ===== */
+      wipe("#s4", at(51.2), "#s3");
+      tl.from("#s4-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(51.5));
+      tl.from("#code4", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(52.2));
+      tl.from("#e1", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(56.1));
+      tl.from("#e2", { x: 50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(65.7));
+
+      /* ===== ESCENA 5 (74.4) ===== */
+      wipe("#s5", at(74.4), "#s4");
+      tl.from("#s5-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(74.7));
+      tl.from("#code5", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(75.5));
+      tl.from("#f1", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(78.8));
+
+      /* ===== ESCENA 6 (95.5) ===== */
+      wipe("#s6", at(95.5), "#s5");
+      tl.from("#s6-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(95.8));
+      tl.from("#g1", { x: -50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(95.5));
+      tl.from("#g2", { x: -50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(97.5));
+      tl.from("#g3", { x: -50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(100.6));
+      tl.from("#g4", { x: 50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(103.1));
+
+      /* ===== ESCENA 7 (107.6) ===== */
+      wipe("#s7", at(107.6), "#s6");
+      tl.from("#s7-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(107.9));
+      tl.from("#h1", { x: -50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(112.8));
+      tl.from("#h2", { x: -50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(121.0));
+      tl.from("#h3", { x: -50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(129.9));
+      tl.from("#h4", { x: -50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(137.4));
+      tl.from("#h5", { x: -50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(144.3));
+
+      /* ===== ESCENA 8 (150.1) ===== */
+      wipe("#s8", at(150.1), "#s7");
+      tl.from("#s8-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(150.4));
+      tl.from("#i1", { x: -50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(153.3));
+      tl.from("#i2", { x: 50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(154.0));
+      tl.from("#i3", { x: 50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(155.1));
+
+      /* ===== ESCENA 9 (159.4) ===== */
+      wipe("#s9", at(159.4), "#s8");
+      tl.from("#s9-h", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, at(159.7));
+      tl.from("#m1", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(162.0));
+      tl.from("#m2", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(163.1));
+      tl.from("#m3", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(164.3));
+      tl.from("#m4", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(165.0));
+      tl.from("#m5", { y: 26, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, at(165.7));
+      tl.from("#m6", { x: 50, opacity: 0, duration: 0.5, ease: "expo.out" }, at(167.1));
+
+      /* ================= FIN ANIMACIONES DE CONTENIDO ================= */
+
+      /* ---- CIERRE: logo ETC Iberoamérica; único momento con salida (última escena) ---- */
+      tl.set("#brand, #progress", { visibility: "hidden" }, END);
+      tl.set("#outro", { autoAlpha: 1 }, END);
+      tl.fromTo("#outro", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.inOut" }, END);
+      tl.from("#outro-kicker", { y: -20, opacity: 0, duration: 0.6, ease: "power2.out" }, END + 0.8);
+      tl.from("#outro-logo", { opacity: 0, scale: 0.94, y: 24, duration: 0.8, ease: "power3.out" }, END + 1.0);
+      tl.from("#outro-bar", { scaleX: 0, duration: 0.7, ease: "power2.inOut" }, END + 1.5);
+      tl.to("#outro-content", { opacity: 0, duration: 0.6, ease: "power2.in" }, TOTAL - 0.7);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

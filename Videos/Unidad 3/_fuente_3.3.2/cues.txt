@@ -1,0 +1,49 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.12-   3.74  Las funciones de agregación resumen toda la tabla en un solo valor.
+   3.98-   6.70  Pero, ¿y si quieres un resumen por cada grupo?
+   7.14-  11.22  Un total de ventas por sucursal, un conteo de vehículos por marca.
+  11.56-  17.80  Para eso existe GROUP BY y junto con las funciones de agregación es la base de casi cualquier reporte.
+  18.26-  19.54  Veamos la sintaxis.
+  19.82-  22.56  Queremos saber cuántos vehículos hay de cada marca.
+  22.88-  30.74  SELECT marca, COUNT con asterisco AS cuantos FROM vehículos GROUP BY marca ORDER BY marca.
+  31.10-  36.86  GROUP BY toma todas las filas que comparten el mismo valor en marca y las junta en un solo grupo.
+  37.16-  41.46  La función de agregación se calcula por cada grupo, no sobre toda la tabla.
+  41.78-  42.54  El resultado:
+  42.86-  49.44  Honda, dos, Kia, dos, Mazda, uno, Nissan, uno, Toyota, dos.
+  49.82-  55.54  Es como separar una pila de fotos en montones por persona y contar cuántas fotos tiene cada quien.
+  55.80-  61.02  Primero se agrupa una pila por persona y luego se cuenta cada pila por separado.
+  61.38-  62.82  Ahora la regla de oro.
+  63.08-  70.02  Toda columna que aparece en el SELECT, si no está dentro de una función de agregación, debe aparecer también en GROUP BY.
+  70.34-  71.46  La razón es sencilla:
+  71.80-  78.64  dentro de un grupo puede haber varias filas con valores distintos en las demás columnas y SQL no sabe cuál mostrar.
+  78.96-  84.72  Por eso SELECT marca, modelo, COUNT con asterisco, GROUP BY marca es un error.
+  85.02-  86.76  El modelo no está agrupado.
+  87.06-  88.48  La corrección es agregarlo:
+  88.86-  90.58  GROUP BY marca, modelo.
+  90.92-  95.22  Con varias columnas, cada combinación distinta de valores forma su propio grupo.
+  95.48-  98.74  Por ejemplo, vehículos por sucursal y disponibilidad.
+  99.08- 103.64  GROUP BY también combina con SUM, el valor del inventario en cada sucursal.
+ 103.96- 107.68  SELECT sucursal, SUM de precio, GROUP BY sucursal.
+ 107.96- 115.80  La sucursal dos suma seiscientos cincuenta y cinco mil dólares, la uno quinientos sesenta mil y la tres trescientos ocho mil.
+ 116.18- 122.96  Agrupar por una dimensión y medir una métrica es, en esencia, cómo se construye la mayoría de los reportes de negocio.
+ 123.30- 125.14  Funciona igual en cualquier tabla.
+ 125.42- 128.58  Por ejemplo, la comisión promedio por puesto en empleados.
+ 128.90- 130.48  Y también después de un JOIN.
+ 130.78- 133.44  Las filas se combinan primero y después se agrupan.
+ 133.76- 138.02  Así puedes contar las ventas por sucursal usando el nombre en lugar del número.
+ 138.40- 141.46  El centro tiene tres, el norte una y el sur una.
+ 141.80- 143.38  El error común ya lo viste.
+ 143.68- 148.74  Poner una columna en el SELECT sin ponerla en GROUP BY ni dentro de una función de agregación.
+ 149.04- 150.80  El motor rechaza la consulta.
+ 151.14- 155.24  Y una buena práctica antes de escribir responde dos preguntas:
+ 155.52- 157.12  ¿por qué dimensión quiero agrupar?
+ 157.50- 158.56  Esa va en GROUP BY.
+ 158.82- 160.62  ¿Qué quiero medir dentro de cada grupo?
+ 161.02- 162.90  Eso va en una función de agregación.
+ 163.22- 169.40  En resumen, GROUP BY forma un grupo por cada valor distinto y calcula la agregación dentro de cada uno.
+ 169.72- 171.58  En el siguiente tema veremos HAVING
+
+## Palabras (inicio:palabra)
+0.1:Las 0.3:funciones 0.8:de 0.9:agregación 1.6:resumen 2.2:toda 2.4:la 2.6:tabla 2.9:en 3.0:un 3.2:solo 3.4:valor. 4.0:Pero, 4.6:¿y 4.7:si 4.9:quieres 5.2:un 5.3:resumen 5.9:por 6.1:cada 6.4:grupo? 7.1:Un 7.3:total 7.7:de 7.8:ventas 8.2:por 8.4:sucursal, 9.3:un 9.5:conteo 9.9:de 10.1:vehículos 10.7:por 10.8:marca. 11.6:Para 11.8:eso 12.0:existe 12.6:GROUP 12.9:BY 13.5:y 13.6:junto 13.9:con 14.0:las 14.2:funciones 14.7:de 14.8:agregación 15.6:es 15.8:la 15.9:base 16.2:de 16.4:casi 16.8:cualquier 17.3:reporte. 18.3:Veamos 18.7:la 18.8:sintaxis. 19.8:Queremos 20.2:saber 20.6:cuántos 21.0:vehículos 21.5:hay 21.8:de 21.9:cada 22.2:marca. 22.9:SELECT 23.4:marca, 24.1:COUNT 24.5:con 24.7:asterisco 25.7:AS 26.0:cuantos 27.0:FROM 27.2:vehículos 28.3:GROUP 28.7:BY 28.9:marca 29.7:ORDER 30.1:BY 30.3:marca. 31.1:GROUP 31.4:BY 31.7:toma 32.0:todas 32.3:las 32.5:filas 32.8:que 32.9:comparten 33.5:el 33.6:mismo 34.0:valor 34.3:en 34.4:marca 35.1:y 35.2:las 35.4:junta 35.9:en 36.0:un 36.2:solo 36.5:grupo. 37.2:La 37.3:función 37.7:de 37.7:agregación 38.4:se 38.5:calcula 39.1:por 39.3:cada 39.5:grupo, 40.2:no 40.4:sobre 40.7:toda 40.9:la 41.1:tabla. 41.8:El 41.9:resultado: 42.9:Honda, 43.5:dos, 44.2:Kia, 44.9:dos, 45.6:Mazda, 46.3:uno, 46.9:Nissan, 47.7:uno, 48.2:Toyota, 49.1:dos. 49.8:Es 49.9:como 50.2:separar 50.6:una 50.8:pila 51.1:de 51.2:fotos 51.6:en 51.7:montones 52.3:por 52.4:persona 53.2:y 53.3:contar 53.7:cuántas 54.2:fotos 54.7:tiene 54.9:cada 55.2:quien. 55.8:Primero 56.2:se 56.3:agrupa 57.1:una 57.3:pila 57.6:por 57.8:persona 58.6:y 58.7:luego 59.0:se 59.2:cuenta 59.7:cada 60.0:pila 60.3:por 60.5:separado. 61.4:Ahora 61.9:la 62.1:regla 62.4:de 62.6:oro. 63.1:Toda 63.3:columna 63.8:que 63.9:aparece 64.3:en 64.4:el 64.5:SELECT, 65.1:si 65.3:no 65.5:está 65.8:dentro 66.1:de 66.2:una 66.4:función 66.8:de 66.9:agregación, 67.9:debe 68.1:aparecer 68.6:también 69.2:en 69.4:GROUP 69.7:BY. 70.3:La 70.5:razón 70.8:es 70.9:sencilla: 71.8:dentro 72.1:de 72.3:un 72.4:grupo 72.8:puede 73.0:haber 73.3:varias 73.7:filas 74.1:con 74.2:valores 74.6:distintos 75.2:en 75.3:las 75.5:demás 75.8:columnas 76.6:y 76.8:SQL 77.4:no 77.6:sabe 78.0:cuál 78.2:mostrar. 79.0:Por 79.2:eso 79.5:SELECT 80.0:marca, 80.6:modelo, 81.4:COUNT 81.7:con 81.9:asterisco, 82.8:GROUP 83.1:BY 83.4:marca 84.0:es 84.2:un 84.3:error. 85.0:El 85.2:modelo 85.8:no 85.9:está 86.2:agrupado. 87.1:La 87.2:corrección 87.8:es 87.9:agregarlo: 88.9:GROUP 89.2:BY 89.5:marca, 90.1:modelo. 90.9:Con 91.1:varias 91.4:columnas, 92.0:cada 92.3:combinación 92.9:distinta 93.4:de 93.5:valores 94.0:forma 94.3:su 94.5:propio 94.8:grupo. 95.5:Por 95.6:ejemplo, 96.3:vehículos 96.9:por 97.0:sucursal 97.8:y 97.9:disponibilidad. 99.1:GROUP 99.3:BY 99.6:también 100.0:combina 100.5:con 100.7:SUM, 101.4:el 101.5:valor 101.8:del 102.0:inventario 102.6:en 102.8:cada 103.0:sucursal. 104.0:SELECT 104.4:sucursal, 105.4:SUM 105.6:de 105.8:precio, 106.5:GROUP 106.8:BY 107.0:sucursal. 108.0:La 108.1:sucursal 108.7:dos 108.9:suma 109.3:seiscientos 109.9:cincuenta 110.3:y 110.4:cinco 110.7:mil 110.9:dólares, 111.7:la 111.9:uno 112.3:quinientos 112.9:sesenta 113.3:mil 113.8:y 113.9:la 114.1:tres 114.6:trescientos 115.2:ocho 115.5:mil. 116.2:Agrupar 116.7:por 116.8:una 117.0:dimensión 117.6:y 117.7:medir 118.0:una 118.2:métrica 118.8:es, 119.1:en 119.3:esencia, 120.1:cómo 120.3:se 120.5:construye 121.0:la 121.1:mayoría 121.6:de 121.7:los 121.8:reportes 122.3:de 122.4:negocio. 123.3:Funciona 123.8:igual 124.2:en 124.3:cualquier 124.8:tabla. 125.4:Por 125.6:ejemplo, 126.2:la 126.3:comisión 126.8:promedio 127.3:por 127.5:puesto 127.8:en 128.0:empleados. 128.9:Y 129.0:también 129.5:después 129.9:de 130.0:un 130.1:JOIN. 130.8:Las 131.0:filas 131.2:se 131.3:combinan 131.8:primero 132.3:y 132.4:después 132.8:se 132.9:agrupan. 133.8:Así 134.0:puedes 134.3:contar 134.7:las 134.9:ventas 135.3:por 135.5:sucursal 136.2:usando 136.5:el 136.7:nombre 137.0:en 137.2:lugar 137.5:del 137.7:número. 138.4:El 138.6:centro 138.9:tiene 139.2:tres, 139.7:el 139.9:norte 140.3:una 140.7:y 140.8:el 141.0:sur 141.2:una. 141.8:El 141.9:error 142.3:común 142.7:ya 142.9:lo 143.0:viste. 143.7:Poner 144.0:una 144.2:columna 144.6:en 144.6:el 144.8:SELECT 145.3:sin 145.5:ponerla 145.9:en 146.1:GROUP 146.3:BY 146.7:ni 146.9:dentro 147.2:de 147.4:una 147.6:función 148.0:de 148.1:agregación. 149.0:El 149.2:motor 149.6:rechaza 150.1:la 150.2:consulta. 151.1:Y 151.3:una 151.5:buena 151.8:práctica 152.6:antes 152.9:de 153.0:escribir 153.8:responde 154.4:dos 154.6:preguntas: 155.5:¿por 155.7:qué 155.8:dimensión 156.4:quiero 156.7:agrupar? 157.5:Esa 157.7:va 157.9:en 158.0:GROUP 158.3:BY. 158.8:¿Qué 159.0:quiero 159.3:medir 159.6:dentro 159.9:de 160.1:cada 160.3:grupo? 161.0:Eso 161.3:va 161.4:en 161.6:una 161.8:función 162.1:de 162.2:agregación. 163.2:En 163.4:resumen, 164.2:GROUP 164.5:BY 164.8:forma 165.1:un 165.2:grupo 165.6:por 165.8:cada 166.0:valor 166.3:distinto 167.1:y 167.2:calcula 167.6:la 167.7:agregación 168.4:dentro 168.7:de 168.8:cada 169.2:uno. 169.7:En 169.8:el 170.0:siguiente 170.4:tema 170.7:veremos 171.2:HAVING

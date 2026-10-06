@@ -1,0 +1,50 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.16-   9.70  Tres sentencias distintas eliminan datos en SQL y es fácil confundirlas porque las tres quitan cosas, pero actúan a niveles completamente diferentes:
+  10.02-  13.62  filas específicas, todos los datos o la tabla entera.
+  14.14-  15.32  Empecemos con delete.
+  15.58-  19.20  Elimina filas específicas o todas si no usas where.
+  19.46-  23.58  Admite where y la tabla sigue existiendo con las filas que quedaron.
+  23.94-  28.78  Es DML porque modifica datos fila por fila sin tocar la estructura.
+  29.14-  30.92  Después truncate table.
+  31.22-  33.22  Elimina todas las filas de una vez.
+  33.54-  36.46  No admite where, así que no puedes elegir cuáles.
+  36.70-  38.94  La tabla sigue existiendo, pero vacía.
+  39.24-  40.38  Es DDL.
+  40.80-  42.60  Y por último, drop table.
+  42.86-  45.76  Elimina la tabla completa, filas y estructura.
+  46.14-  49.00  No admite where y la tabla deja de existir.
+  49.28-  52.90  Después de un drop, ni siquiera puedes hacer un select sobre ella.
+  53.16-  54.58  También es DDL.
+  55.06-  57.12  Veámoslo con las ventas de Autoprisma.
+  57.46-  61.66  Delete from ventas where precio de venta menor que ciento cuarenta y cinco mil.
+  61.94-  63.52  Quita solo algunas filas.
+  63.82-  65.22  Truncate table ventas.
+  65.46-  68.64  Vacía toda la tabla, pero la tabla sigue existiendo.
+  68.96-  70.22  Drop table ventas.
+  70.44-  72.06  Elimina la tabla por completo.
+  72.36-  73.40  Es como un archivero.
+  73.72-  76.30  Delete es sacar algunas carpetas específicas.
+  76.56-  82.10  Truncate es vaciar el archivero completo, pero dejarlo en su lugar listo para usarse de nuevo.
+  82.36-  84.72  Y drop es deshacerte del archivero entero.
+  85.02-  86.24  ¿Cuándo usar cada una?
+  86.56-  91.36  Si necesitas quitar solo algunas filas que cumplen una condición, usa delete con where.
+  91.70-  96.96  Si necesitas vaciar toda la tabla, pero conservarla para seguir usándola, usa truncate.
+  97.22- 100.90  Y si ya no necesitas ni la tabla ni su estructura, usa drop.
+ 101.22- 103.24  Hay una diferencia práctica adicional.
+ 103.52- 110.74  En una tabla real muy grande, truncate suele ser mucho más rápido que un delete sin where, porque no revisa fila por fila.
+ 111.08- 118.52  Y ninguna de las dos puede completarse si otra tabla todavía tiene filas que referencian, por clave foránea, las que intentas quitar.
+ 118.84- 120.58  Eso lo veremos en el siguiente tema.
+ 120.94- 121.80  Un error común:
+ 122.18- 127.40  usar drop table cuando en realidad querías vaciar la tabla o quitar solo algunas filas.
+ 127.76- 134.92  Drop es especialmente delicado porque para recuperar la estructura tendrías que volver a crear la tabla entera con create table.
+ 135.30- 136.48  Y una buena práctica.
+ 136.80- 137.62  Si la duda es:
+ 137.82- 145.00  quiero vaciar la tabla, pero seguir usándola, la respuesta casi siempre es truncate, no drop y volver a crear la tabla.
+ 145.28- 152.06  Es más simple y no arriesgas perder las restricciones, como claves primarias o foráneas, que habría que declarar de nuevo.
+ 152.46- 158.88  En resumen, delete quita filas con where, truncate vacía la tabla y drop la elimina por completo.
+ 159.18- 164.26  En el siguiente tema veremos qué pasa cuando otras tablas dependen de las filas que quieres eliminar
+
+## Palabras (inicio:palabra)
+0.2:Tres 0.4:sentencias 1.0:distintas 1.8:eliminan 2.3:datos 2.7:en 2.9:SQL 3.8:y 3.9:es 4.1:fácil 4.4:confundirlas 5.2:porque 5.5:las 5.7:tres 6.0:quitan 6.5:cosas, 7.2:pero 7.4:actúan 7.8:a 7.8:niveles 8.2:completamente 9.0:diferentes: 10.0:filas 10.4:específicas, 11.5:todos 11.8:los 12.0:datos 12.6:o 12.7:la 12.9:tabla 13.2:entera. 14.1:Empecemos 14.7:con 14.9:delete. 15.6:Elimina 16.0:filas 16.4:específicas 17.4:o 17.6:todas 18.2:si 18.4:no 18.5:usas 18.9:where. 19.5:Admite 19.9:where 20.5:y 20.6:la 20.8:tabla 21.2:sigue 21.4:existiendo 22.3:con 22.5:las 22.6:filas 22.9:que 23.1:quedaron. 23.9:Es 24.2:DML 25.1:porque 25.4:modifica 26.0:datos 26.5:fila 26.8:por 27.1:fila 27.6:sin 27.7:tocar 28.1:la 28.2:estructura. 29.1:Después 30.0:truncate 30.5:table. 31.2:Elimina 31.8:todas 32.1:las 32.3:filas 32.6:de 32.7:una 32.9:vez. 33.5:No 33.7:admite 34.2:where, 34.8:así 35.0:que 35.1:no 35.3:puedes 35.6:elegir 36.0:cuáles. 36.7:La 36.9:tabla 37.2:sigue 37.5:existiendo, 38.3:pero 38.5:vacía. 39.2:Es 39.8:DDL. 40.8:Y 40.9:por 41.1:último, 41.8:drop 42.2:table. 42.9:Elimina 43.3:la 43.4:tabla 43.7:completa, 44.6:filas 45.0:y 45.1:estructura. 46.1:No 46.4:admite 46.9:where 47.4:y 47.5:la 47.7:tabla 48.1:deja 48.4:de 48.4:existir. 49.3:Después 49.7:de 49.8:un 49.9:drop, 50.5:ni 50.7:siquiera 51.1:puedes 51.4:hacer 51.7:un 51.8:select 52.3:sobre 52.7:ella. 53.2:También 53.7:es 53.9:DDL. 55.1:Veámoslo 55.6:con 55.8:las 56.0:ventas 56.3:de 56.4:Autoprisma. 57.5:Delete 57.8:from 58.1:ventas 58.8:where 59.1:precio 59.4:de 59.5:venta 59.9:menor 60.2:que 60.4:ciento 60.7:cuarenta 61.0:y 61.1:cinco 61.4:mil. 61.9:Quita 62.4:solo 62.7:algunas 63.1:filas. 63.8:Truncate 64.3:table 64.7:ventas. 65.5:Vacía 66.0:toda 66.2:la 66.4:tabla, 66.9:pero 67.1:la 67.3:tabla 67.7:sigue 68.0:existiendo. 69.0:Drop 69.3:table 69.7:ventas. 70.4:Elimina 70.9:la 71.1:tabla 71.4:por 71.5:completo. 72.4:Es 72.5:como 72.7:un 72.9:archivero. 73.7:Delete 74.2:es 74.3:sacar 74.6:algunas 75.0:carpetas 75.5:específicas. 76.6:Truncate 77.3:es 77.5:vaciar 77.8:el 77.9:archivero 78.4:completo, 79.2:pero 79.4:dejarlo 79.8:en 79.9:su 80.0:lugar 80.6:listo 81.0:para 81.2:usarse 81.7:de 81.8:nuevo. 82.4:Y 82.5:drop 82.9:es 83.1:deshacerte 83.7:del 83.9:archivero 84.3:entero. 85.0:¿Cuándo 85.4:usar 85.7:cada 86.0:una? 86.6:Si 86.7:necesitas 87.3:quitar 87.6:solo 87.8:algunas 88.3:filas 88.6:que 88.7:cumplen 89.1:una 89.3:condición, 90.2:usa 90.5:delete 90.9:con 91.1:where. 91.7:Si 91.8:necesitas 92.4:vaciar 92.9:toda 93.1:la 93.3:tabla, 93.8:pero 94.0:conservarla 94.7:para 94.9:seguir 95.1:usándola, 96.0:usa 96.4:truncate. 97.2:Y 97.3:si 97.5:ya 97.7:no 97.8:necesitas 98.4:ni 98.5:la 98.7:tabla 99.1:ni 99.2:su 99.3:estructura, 100.2:usa 100.5:drop. 101.2:Hay 101.4:una 101.6:diferencia 102.2:práctica 102.6:adicional. 103.5:En 103.6:una 103.8:tabla 104.2:real 104.6:muy 104.8:grande, 105.4:truncate 106.0:suele 106.3:ser 106.5:mucho 106.8:más 107.1:rápido 107.6:que 107.7:un 107.8:delete 108.3:sin 108.5:where, 109.0:porque 109.3:no 109.5:revisa 109.9:fila 110.2:por 110.4:fila. 111.1:Y 111.2:ninguna 111.6:de 111.7:las 111.9:dos 112.2:puede 112.4:completarse 113.2:si 113.3:otra 113.6:tabla 114.0:todavía 114.5:tiene 114.8:filas 115.1:que 115.2:referencian, 116.1:por 116.3:clave 116.6:foránea, 117.4:las 117.6:que 117.7:intentas 118.1:quitar. 118.8:Eso 119.1:lo 119.2:veremos 119.6:en 119.7:el 119.8:siguiente 120.3:tema. 120.9:Un 121.1:error 121.4:común: 122.2:usar 122.7:drop 123.0:table 123.5:cuando 123.8:en 123.9:realidad 124.4:querías 124.7:vaciar 125.1:la 125.3:tabla 125.8:o 125.9:quitar 126.3:solo 126.6:algunas 127.0:filas. 127.8:Drop 128.2:es 128.4:especialmente 129.1:delicado 129.8:porque 130.1:para 130.4:recuperar 130.9:la 131.0:estructura 131.7:tendrías 132.1:que 132.2:volver 132.5:a 132.6:crear 132.9:la 133.1:tabla 133.4:entera 133.8:con 134.0:create 134.5:table. 135.3:Y 135.5:una 135.7:buena 136.0:práctica. 136.8:Si 136.9:la 137.1:duda 137.4:es: 137.8:quiero 138.0:vaciar 138.4:la 138.6:tabla, 139.0:pero 139.2:seguir 139.5:usándola, 140.2:la 140.4:respuesta 141.0:casi 141.3:siempre 141.7:es 141.9:truncate, 142.9:no 143.1:drop 143.6:y 143.8:volver 144.1:a 144.2:crear 144.5:la 144.7:tabla. 145.3:Es 145.5:más 145.6:simple 146.2:y 146.3:no 146.4:arriesgas 147.0:perder 147.4:las 147.6:restricciones, 148.6:como 148.8:claves 149.1:primarias 149.7:o 149.8:foráneas, 150.5:que 150.6:habría 151.0:que 151.1:declarar 151.6:de 151.7:nuevo. 152.5:En 152.6:resumen, 153.4:delete 153.9:quita 154.2:filas 154.5:con 154.7:where, 155.3:truncate 155.9:vacía 156.3:la 156.4:tabla 157.0:y 157.2:drop 157.6:la 157.7:elimina 158.2:por 158.4:completo. 159.2:En 159.3:el 159.4:siguiente 159.9:tema 160.1:veremos 160.6:qué 160.8:pasa 161.2:cuando 161.5:otras 161.8:tablas 162.2:dependen 162.7:de 162.8:las 163.0:filas 163.3:que 163.4:quieres 163.7:eliminar

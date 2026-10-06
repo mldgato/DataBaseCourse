@@ -1,0 +1,101 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.2.3 · ORDER BY</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Poner las filas en <em>orden</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="a1" style="width:1500px"><div class="k">sin ORDER BY</div><div class="ti serif" style="font-size:44px">el orden no está garantizado</div><div class="de" id="a1d">depende del almacenamiento o de un índice interno</div></div>
+            <span class="chip fill" id="a2" style="font-size:38px">ORDER BY: la única forma confiable</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h"><em>ASC</em> y DESC</div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="b1" style="width:620px;height:190px"><div class="k">ASC</div><div class="v serif" style="font-size:42px">de menor a mayor</div></div><div class="nb" id="b2" style="width:620px;height:190px;border-color:#4fb3ea"><div class="k">DESC</div><div class="v serif" style="font-size:42px">de mayor a menor</div></div></div>
+            <span class="chip" id="b3" style="font-size:34px">ASC es el valor por defecto</span>
+            <div class="code" id="code2" style="width:1500px;font-size:34px"><span class="ln2 hl" id="b4"><b>ORDER BY</b> precio <b>DESC</b>;</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Varias <em>columnas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code3" style="width:1500px;font-size:36px"><span class="ln2 hl" id="c1"><b>ORDER BY</b> id_sucursal <b>ASC</b>, precio <b>DESC</b></span></div>
+            <div class="tb" style="width:1100px">
+              <div class="tr" id="c2" style="grid-template-columns:300px 500px 300px;font-size:32px"><span>sucursal 1</span><span>Hilux</span><span>280000</span></div>
+              <div class="tr" id="c3" style="grid-template-columns:300px 500px 300px;font-size:32px"><span>sucursal 1</span><span>Corolla</span><span>145000</span></div>
+              <div class="tr" id="c4" style="grid-template-columns:300px 500px 300px;font-size:32px"><span>sucursal 2</span><span>Mazda</span><span>260000</span></div>
+            </div>
+            <span class="chip fill" id="c5" style="font-size:34px">la primera manda, la segunda desempata</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Después de <em>WHERE</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code4" style="width:1600px;font-size:34px">
+              <span class="ln2" id="d1"><b>SELECT</b> marca, modelo, precio</span>
+              <span class="ln2" id="d2"><b>FROM</b> vehiculos</span>
+              <span class="ln2" id="d3"><b>WHERE</b> disponible = 1</span>
+              <span class="ln2 hl" id="d4"><b>ORDER BY</b> precio <b>ASC</b>;</span>
+            </div>
+            <span class="chip fill" id="d5" style="font-size:36px">primero se filtra, después se ordena</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">Como una lista de <em>contactos</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="e1" style="width:1500px"><div class="k">ordénalos por apellido</div><div class="ti serif" style="font-size:44px">sin pedirlo, nada garantiza el orden alfabético</div><div class="de" id="e1d">podrían salir en el orden en que se guardaron</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Los valores <em>nulos</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="f1" style="width:620px;height:190px"><div class="k">ASC</div><div class="v serif" style="font-size:42px">NULL al principio</div></div><div class="nb" id="f2" style="width:620px;height:190px;border-color:#4fb3ea"><div class="k">DESC</div><div class="v serif" style="font-size:42px">NULL al final</div></div></div>
+            <span class="chip fill" id="f3" style="font-size:36px">se tratan como el valor más pequeño</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Más <em>posibilidades</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="stp" id="g1"><b>1</b><span>ordenar por una columna que no se muestra</span></div>
+            <div class="code" id="code7" style="width:1500px;font-size:32px"><span class="ln2" id="g2"><b>SELECT</b> marca, modelo <b>FROM</b> vehiculos <b>ORDER BY</b> anio <b>DESC</b>;</span></div>
+            <div class="stp" id="g3"><b>2</b><span>ordenar por el alias de una columna calculada</span></div>
+            <div class="code" id="code7b" style="width:1500px;font-size:32px"><span class="ln2" id="g4"><b>ORDER BY</b> precio_con_iva <b>DESC</b></span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Error <em>común</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="h1" style="width:1600px"><div class="k">error común</div><div class="ti serif" style="font-size:40px">Creer que sin ORDER BY salen en orden de inserción</div><div class="de" id="h1d">en pruebas pequeñas parece cierto, pero no está garantizado</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="i1" style="font-size:38px">ASC o DESC</span><span class="chip" id="i2" style="font-size:38px">una o varias columnas</span><span class="chip" id="i3" style="font-size:38px">después de WHERE</span></div>
+            <span class="chip fill" id="i4" style="font-size:38px">siguiente: LIKE</span>
+          </div>
+        </div>
+      </div></section>

@@ -1,0 +1,126 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.3.2 · GROUP BY</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Un resumen por <em>grupo</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1" style="font-size:38px">ventas por sucursal</span><span class="chip" id="a2" style="font-size:38px">vehículos por marca</span></div>
+            <span class="chip fill" id="a3" style="font-size:38px">GROUP BY</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">La <em>sintaxis</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code2" style="width:1600px;font-size:34px">
+              <span class="ln2" id="c1"><b>SELECT</b> marca, <b>COUNT</b>(*) <b>AS</b> cuantos</span>
+              <span class="ln2" id="c2"><b>FROM</b> vehiculos</span>
+              <span class="ln2 hl" id="c3"><b>GROUP BY</b> marca</span>
+              <span class="ln2" id="c4"><b>ORDER BY</b> marca;</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">Un grupo por <em>marca</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="d6" style="font-size:34px">la agregación se calcula por cada grupo</span>
+            <div class="tb" style="width:1000px;gap:6px">
+              <div class="tr" id="d1" style="grid-template-columns:600px 400px;font-size:32px"><span>Honda</span><span class="yes">2</span></div>
+              <div class="tr" id="d2" style="grid-template-columns:600px 400px;font-size:32px"><span>Kia</span><span class="yes">2</span></div>
+              <div class="tr" id="d3" style="grid-template-columns:600px 400px;font-size:32px"><span>Mazda</span><span class="yes">1</span></div>
+              <div class="tr" id="d4" style="grid-template-columns:600px 400px;font-size:32px"><span>Nissan</span><span class="yes">1</span></div>
+              <div class="tr" id="d5" style="grid-template-columns:600px 400px;font-size:32px"><span>Toyota</span><span class="yes">2</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Montones de <em>fotos</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="e1" style="width:1500px"><div class="k">primero se agrupa</div><div class="ti serif" style="font-size:44px">una pila por persona</div><div class="de" id="e1d">luego se cuenta cada pila por separado</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">La regla de <em>oro</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="f1" style="width:1600px"><div class="k">en el SELECT</div><div class="ti serif" style="font-size:40px">toda columna sin agregación debe estar en GROUP BY</div><div class="de" id="f1d">SQL no sabe cuál valor mostrar de un grupo</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Error y <em>corrección</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code6" style="width:1700px;font-size:30px">
+              <span class="ln2" id="g1"><b>SELECT</b> marca, modelo, <b>COUNT</b>(*) <b>FROM</b> vehiculos <b>GROUP BY</b> marca;</span>
+              <span class="ln2 hl" id="g2"><b>SELECT</b> marca, modelo, <b>COUNT</b>(*) <b>FROM</b> vehiculos <b>GROUP BY</b> marca, modelo;</span>
+            </div>
+            <span class="chip" id="g3" style="font-size:34px">error: modelo no está agrupado</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Varias <em>columnas</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="h1" style="font-size:36px">cada combinación distinta forma un grupo</span>
+            <div class="code" id="code7" style="width:1600px;font-size:34px"><span class="ln2 hl"><b>GROUP BY</b> id_sucursal, disponible</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Con <em>SUM</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code8" style="width:1600px;font-size:34px"><span class="ln2 hl"><b>SELECT</b> id_sucursal, <b>SUM</b>(precio) <b>FROM</b> vehiculos <b>GROUP BY</b> id_sucursal</span></div>
+            <div class="tb" style="width:1000px;gap:6px">
+              <div class="tr" id="i1" style="grid-template-columns:500px 500px;font-size:32px"><span>sucursal 2</span><span class="yes">655000</span></div>
+              <div class="tr" id="i2" style="grid-template-columns:500px 500px;font-size:32px"><span>sucursal 1</span><span class="yes">560000</span></div>
+              <div class="tr" id="i3" style="grid-template-columns:500px 500px;font-size:32px"><span>sucursal 3</span><span class="yes">308000</span></div>
+            </div>
+            <span class="chip fill" id="i4" style="font-size:34px">una dimensión + una métrica = un reporte</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">Otras tablas y <em>JOIN</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="j1" style="width:1600px"><div class="k">cualquier tabla</div><div class="ti serif" style="font-size:40px">comisión promedio por puesto</div><div class="de" id="j1d">en empleados</div></div>
+            <div class="card" id="j2" style="width:1600px"><div class="k">después de un JOIN</div><div class="ti serif" style="font-size:40px">ventas por sucursal, con su nombre</div><div class="de" id="j2d">Centro 3 · Norte 1 · Sur 1</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s10"><div class="pad">
+        <div><div class="h1" id="s10-h">Error y buena <em>práctica</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="k1" style="width:1600px"><div class="k">error común</div><div class="ti serif" style="font-size:40px">Columna en el SELECT sin GROUP BY</div><div class="de" id="k1d">el motor rechaza la consulta</div></div>
+            <div class="card" id="k2" style="width:1600px"><div class="k">dos preguntas antes de escribir</div><div class="ti serif" style="font-size:40px">¿Por qué dimensión agrupo? ¿Qué mido?</div><div class="de" id="k2d">la dimensión va en GROUP BY, la métrica en la agregación</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s11"><div class="pad">
+        <div><div class="h1" id="s11-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="l1" style="font-size:38px">un grupo por valor distinto</span><span class="chip" id="l2" style="font-size:38px">agregación dentro de cada uno</span></div>
+            <span class="chip fill" id="l3" style="font-size:38px">siguiente: HAVING</span>
+          </div>
+        </div>
+      </div></section>

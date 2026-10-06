@@ -1,0 +1,114 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 5.2.2 · Errores en ejecución</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Bien escrita, pero <em>falla</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1" style="font-size:38px">perfectamente escrita</span><span class="chip" id="a2" style="font-size:38px">aun así falla</span></div>
+            <span class="chip fill" id="a3" style="font-size:38px">errores en tiempo de ejecución, no de sintaxis</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">Columna <em>ambigua</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code2" style="width:1750px;font-size:32px">
+              <span class="ln2 hl"><b>SELECT</b> nombre</span>
+              <span class="ln2"><b>FROM</b> empleados e <b>JOIN</b> sucursales s <b>ON</b> e.id_sucursal = s.id_sucursal;</span>
+            </div>
+            <span class="chip" id="b1" style="font-size:34px">nombre existe en empleados y en sucursales</span>
+            <span class="chip fill" id="b2" style="font-size:34px">SQL Server: Msg 209, nombre de columna ambiguo</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">La solución: el <em>alias</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1500px;gap:8px">
+              <div class="tr" id="c1" style="grid-template-columns:700px 800px;font-size:30px"><span>SELECT nombre ...</span><span class="no">ambigua</span></div>
+              <div class="tr" id="c2" style="grid-template-columns:700px 800px;font-size:30px"><span>SELECT e.nombre ...</span><span class="yes">clara: la del empleado</span></div>
+              <div class="tr" id="c3" style="grid-template-columns:700px 800px;font-size:30px"><span>SELECT puesto ...</span><span class="yes">solo existe en empleados</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">GROUP BY <em>inválido</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code4" style="width:1750px;font-size:32px">
+              <span class="ln2 hl"><b>SELECT</b> id_sucursal, nombre, <b>COUNT</b>(*)</span>
+              <span class="ln2"><b>FROM</b> empleados <b>GROUP BY</b> id_sucursal;</span>
+            </div>
+            <span class="chip" id="d2" style="font-size:34px">nombre no está agrupada ni agregada</span>
+            <span class="chip fill" id="d3" style="font-size:34px">SQL Server: Msg 8120</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">La regla es <em>estricta</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="e1" style="width:1600px"><div class="k">toda columna del SELECT</div><div class="ti serif" style="font-size:40px">o está en GROUP BY, o está dentro de una agregación</div><div class="de" id="e1d">un grupo puede tener varios nombres distintos</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Dos <em>correcciones</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code6" style="width:1750px;font-size:30px">
+              <span class="ln2" id="f1"><b>GROUP BY</b> id_sucursal, nombre   <i>-- opción 1: agrupar también</i></span>
+              <span class="ln2" id="f2"><b>SELECT</b> id_sucursal, <b>MIN</b>(nombre) <b>AS</b> un_nombre   <i>-- opción 2: agregar</i></span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">El color del <em>carro</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1600px"><div class="k">carros agrupados por marca</div><div class="ti serif" style="font-size:42px">si hay varios colores, no hay una sola respuesta</div><div class="de" id="g1d">¿agrupas por color, o pides un resumen?</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Cómo <em>distinguirlos</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tb" style="width:1650px;gap:8px">
+              <div class="tr th" style="grid-template-columns:800px 850px"><span>el mensaje dice</span><span>causa</span></div>
+              <div class="tr" id="h1" style="grid-template-columns:800px 850px;font-size:28px"><span>la columna es ambigua</span><span>falta el alias en un JOIN</span></div>
+              <div class="tr" id="h2" style="grid-template-columns:800px 850px;font-size:28px"><span>debe aparecer en GROUP BY o agregarse</span><span>columna sin agrupar ni agregar</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">Error y buena <em>práctica</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="i1" style="width:1600px"><div class="k">error común</div><div class="ti serif" style="font-size:40px">Confundirlos porque ambos mencionan una columna</div><div class="de" id="i1d">uno es de qué tabla viene; el otro, cómo resumirla</div></div>
+            <div class="card" id="i2" style="width:1600px"><div class="k">buena práctica</div><div class="ti serif" style="font-size:40px">Califica siempre las columnas con su alias</div><div class="de" id="i2d">tu consulta no se rompe si agregan otra tabla</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s10"><div class="pad">
+        <div><div class="h1" id="s10-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="j1" style="font-size:38px">ambigua: alias</span><span class="chip" id="j2" style="font-size:38px">GROUP BY: agrupar o agregar</span></div>
+            <span class="chip fill" id="j3" style="font-size:38px">siguiente: INSERT, UPDATE y DELETE</span>
+          </div>
+        </div>
+      </div></section>

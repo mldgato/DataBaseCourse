@@ -1,0 +1,114 @@
+      <section class="scene" id="s1"><div class="pad">
+        <div class="eyebrow" id="s1-eyebrow">Tema 3.2.9 · ANY y ALL</div>
+        <div class="h1" id="s1-h" style="font-size:112px">Comparar con <em>listas</em></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="a1" style="font-size:38px">mayor que</span><span class="chip" id="a2" style="font-size:38px">menor que</span></div>
+            <span class="chip fill" id="a3" style="font-size:38px">ANY y ALL</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s2"><div class="pad">
+        <div><div class="h1" id="s2-h">ANY: <em>al menos uno</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="b0" style="font-size:34px">verdadero si se cumple contra al menos un valor</span>
+            <div class="code" id="code2" style="width:1700px;font-size:32px">
+              <span class="ln2 hl" id="b1"><b>WHERE</b> precio &gt; <b>ANY</b> (<b>SELECT</b> precio <b>FROM</b> vehiculos <b>WHERE</b> marca = 'Kia')</span>
+            </div>
+            <div class="tags" style="min-height:0"><span class="chip" id="b2" style="font-size:34px">Kia: 210000 y 98000</span><span class="chip" id="b3" style="font-size:34px">basta superar a uno</span></div>
+            <span class="chip fill" id="b4" style="font-size:36px">equivale a: precio &gt; 98000</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s3"><div class="pad">
+        <div><div class="h1" id="s3-h">ALL: <em>todos</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <span class="chip" id="c0" style="font-size:34px">verdadero solo si se cumple contra todos</span>
+            <div class="code" id="code3" style="width:1700px;font-size:32px"><span class="ln2 hl" id="c1"><b>WHERE</b> precio &gt; <b>ALL</b> (<b>SELECT</b> precio <b>FROM</b> vehiculos <b>WHERE</b> marca = 'Kia')</span></div>
+            <span class="chip" id="c2" style="font-size:34px">debe superar a ambos: más de 210000</span>
+            <div class="tb" style="width:1100px;gap:6px">
+              <div class="tr" id="c3" style="grid-template-columns:600px 500px;font-size:32px;"><span>Toyota Hilux</span><span class="yes">280000</span></div>
+              <div class="tr" id="c4" style="grid-template-columns:600px 500px;font-size:32px"><span>Honda CR-V</span><span class="yes">245000</span></div>
+              <div class="tr" id="c5" style="grid-template-columns:600px 500px;font-size:32px"><span>Mazda CX-5</span><span class="yes">260000</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s4"><div class="pad">
+        <div><div class="h1" id="s4-h">Una regla para <em>recordar</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="d1" style="width:700px;height:230px"><div class="k">&gt; ANY</div><div class="v serif" style="font-size:40px">mayor que el valor más pequeño</div></div><div class="nb" id="d2" style="width:700px;height:230px;border-color:#4fb3ea"><div class="k">&gt; ALL</div><div class="v serif" style="font-size:40px">mayor que el valor más grande</div></div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s5"><div class="pad">
+        <div><div class="h1" id="s5-h">= ANY es <em>IN</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="e1" style="width:1500px;font-size:38px"><span class="ln2 hl">columna <b>= ANY</b> (subconsulta)</span><span class="ln2 hl">columna <b>IN</b> (subconsulta)</span></div>
+            <span class="chip fill" id="e2" style="font-size:36px">IN es un caso especial, más legible</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s6"><div class="pad">
+        <div><div class="h1" id="s6-h">Con <em>empleados</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="code" id="code6" style="width:1700px;font-size:30px">
+              <span class="ln2"><b>SELECT</b> nombre, puesto, comision_pct <b>FROM</b> empleados</span>
+              <span class="ln2 hl"><b>WHERE</b> comision_pct &gt; <b>ALL</b> (<b>SELECT</b> comision_pct</span>
+              <span class="ln2 hl">  <b>FROM</b> empleados <b>WHERE</b> id_sucursal = 1 <b>AND</b> puesto = 'Vendedor')</span>
+            </div>
+            <span class="chip" id="f5" style="font-size:34px">vendedores de la sucursal 1: 4.0%, 3.5%, 3.0%</span>
+            <span class="chip fill" id="f6" style="font-size:36px">más de 4.0%: Carla Ruiz y Elsa Peña</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s7"><div class="pad">
+        <div><div class="h1" id="s7-h">Los <em>hermanos</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="g1" style="width:1500px"><div class="k">ANY</div><div class="ti serif" style="font-size:42px">más alto que alguno de mis hermanos</div><div class="de" id="g1d">fácil: basta superar al más bajito</div></div>
+            <div class="card" id="g2" style="width:1500px"><div class="k">ALL</div><div class="ti serif" style="font-size:42px">más alto que todos mis hermanos</div><div class="de" id="g2d">exigente: hay que superar al más alto</div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s8"><div class="pad">
+        <div><div class="h1" id="s8-h">Subconsulta <em>vacía</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="row" style="gap:50px"><div class="nb" id="h1" style="width:620px;height:190px"><div class="k">ANY</div><div class="v serif" style="font-size:44px">siempre falso</div></div><div class="nb" id="h2" style="width:620px;height:190px;border-color:#4fb3ea"><div class="k">ALL</div><div class="v serif" style="font-size:44px">siempre verdadero</div></div></div>
+            <span class="chip fill" id="h3" style="font-size:36px">regla del estándar: no es intuitiva</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s9"><div class="pad">
+        <div><div class="h1" id="s9-h">Error <em>común</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="card" id="i1" style="width:1600px"><div class="k">error común</div><div class="ti serif" style="font-size:40px">«Mayor que cualquiera» suena a «mayor que todos»</div><div class="de" id="i1d">en español se parecen, en SQL no</div></div>
+            <span class="chip fill" id="i2" style="font-size:34px">ANY: la más fácil · ALL: la más difícil</span>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene" id="s10"><div class="pad">
+        <div><div class="h1" id="s10-h">En <em>resumen</em></div></div>
+        <div class="stage">
+          <div class="stg">
+            <div class="tags" style="min-height:0"><span class="chip" id="j1" style="font-size:38px">ANY: al menos uno</span><span class="chip" id="j2" style="font-size:38px">ALL: todos</span></div>
+            <span class="chip fill" id="j3" style="font-size:38px">siguiente: funciones de agregación</span>
+          </div>
+        </div>
+      </div></section>

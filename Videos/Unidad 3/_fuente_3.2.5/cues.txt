@@ -1,0 +1,44 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.12-   2.62  Filtrar por un rango de valores es muy común.
+   2.92-   7.54  Precios entre dos cifras, fechas entre dos días, años entre dos límites.
+   7.86-  14.98  Se puede escribir con dos comparaciones unidas por AND, pero SQL ofrece una forma más corta y más legible:
+  15.38-  15.96  BETWEEN.
+  16.40-  18.36  Estas dos consultas son equivalentes.
+  18.62-  19.14  La primera:
+  19.52-  26.20  WHERE precio mayor o igual a ciento cuarenta mil AND precio menor o igual a ciento sesenta mil.
+  26.54-  27.16  La segunda:
+  27.52-  32.64  WHERE precio BETWEEN ciento cuarenta mil AND ciento sesenta mil.
+  32.98-  34.24  Un detalle fundamental:
+  34.62-  37.44  BETWEEN siempre incluye ambos límites.
+  37.76-  45.02  Un vehículo que cuesta exactamente ciento cuarenta mil dólares o exactamente ciento sesenta mil sí aparece en el resultado.
+  45.36-  54.02  De los ocho vehículos de Autoprisma, solo dos caen en ese rango, el Corolla, de ciento cuarenta y cinco mil, y el Civic, de ciento cincuenta mil.
+  54.34-  57.44  El resto queda fuera por estar por debajo o por encima.
+  57.74-  63.14  Es como el filtro de rango de precio de una tienda en línea con un deslizador de mínimo y máximo.
+  63.46-  65.78  BETWEEN es exactamente esa idea:
+  66.12-  69.98  dos límites y todo lo que cae adentro, extremos incluidos.
+  70.38-  72.96  BETWEEN funciona con distintos tipos de datos.
+  73.22-  73.84  Con fechas.
+  74.22-  82.00  Las ventas de febrero de 2025 son las que tienen fecha BETWEEN primero de febrero AND veintiocho de febrero.
+  82.32-  91.80  Y con años, los vehículos de modelo 2022 o 2023 se obtienen con año BETWEEN 2022 AND 2023.
+  92.08-  94.44  También puedes negarlo con NOT BETWEEN.
+  94.72-  99.90  Por ejemplo, los vehículos fuera de ese rango de precio, ya sea por debajo o por encima.
+ 100.20- 103.30  Y BETWEEN es en sí mismo una sola condición.
+ 103.60- 108.22  Se combina con AND, OR y NOT, igual que cualquier comparación simple.
+ 108.50- 112.78  Por ejemplo, Toyotas con precio entre ciento cuarenta mil y trescientos mil.
+ 113.14- 119.92  Marca igual a Toyota AND precio BETWEEN ciento cuarenta mil AND trescientos mil.
+ 120.28- 121.64  Ahora, el error común.
+ 121.98- 127.86  Escribir el límite mayor primero, BETWEEN ciento sesenta mil AND ciento cuarenta mil.
+ 128.24- 139.16  No produce un error de sintaxis, pero tampoco selecciona nada, porque ningún valor puede ser a la vez mayor o igual a ciento sesenta mil y menor o igual a ciento cuarenta mil.
+ 139.46- 144.04  El orden correcto siempre es primero el valor menor, después el valor mayor.
+ 144.36- 146.40  Y una idea que ayuda a leer consultas:
+ 146.72- 148.66  BETWEEN es azúcar sintáctico.
+ 148.94- 154.70  Todo lo que hace se puede escribir también con mayor o igual y menor o igual unidos por AND.
+ 155.20- 161.02  Reconocer esa equivalencia te permite leer cualquier consulta, sin importar cuál de las dos formas use.
+ 161.38- 165.32  En resumen, BETWEEN filtra un rango con ambos límites incluidos.
+ 165.62- 168.40  El menor va primero y se puede negar con NOT.
+ 168.68- 171.58  En el siguiente tema veremos IN y NOT IN.
+
+## Palabras (inicio:palabra)
+0.1:Filtrar 0.6:por 0.7:un 0.9:rango 1.2:de 1.3:valores 1.9:es 2.1:muy 2.3:común. 2.9:Precios 3.4:entre 3.6:dos 3.8:cifras, 4.5:fechas 4.9:entre 5.2:dos 5.5:días, 6.2:años 6.5:entre 6.8:dos 7.0:límites. 7.9:Se 8.0:puede 8.3:escribir 8.8:con 9.0:dos 9.2:comparaciones 9.9:unidas 10.3:por 10.7:AND, 11.4:pero 11.7:SQL 12.2:ofrece 12.6:una 12.8:forma 13.2:más 13.5:corta 14.0:y 14.2:más 14.5:legible: 15.4:BETWEEN. 16.4:Estas 16.7:dos 16.9:consultas 17.4:son 17.6:equivalentes. 18.6:La 18.8:primera: 19.5:WHERE 19.9:precio 20.3:mayor 20.7:o 20.8:igual 21.3:a 21.4:ciento 21.8:cuarenta 22.2:mil 22.8:AND 23.5:precio 23.9:menor 24.4:o 24.5:igual 25.0:a 25.2:ciento 25.5:sesenta 26.0:mil. 26.5:La 26.7:segunda: 27.5:WHERE 27.9:precio 28.6:BETWEEN 29.3:ciento 29.7:cuarenta 30.1:mil 30.7:AND 31.5:ciento 31.9:sesenta 32.4:mil. 33.0:Un 33.1:detalle 33.6:fundamental: 34.6:BETWEEN 35.4:siempre 35.9:incluye 36.6:ambos 36.9:límites. 37.8:Un 37.9:vehículo 38.4:que 38.5:cuesta 38.9:exactamente 39.7:ciento 40.1:cuarenta 40.5:mil 40.7:dólares 41.2:o 41.3:exactamente 42.1:ciento 42.5:sesenta 42.9:mil 43.5:sí 43.7:aparece 44.2:en 44.3:el 44.4:resultado. 45.4:De 45.5:los 45.7:ocho 45.9:vehículos 46.4:de 46.5:Autoprisma, 47.5:solo 47.8:dos 48.2:caen 48.5:en 48.6:ese 48.9:rango, 49.5:el 49.6:Corolla, 50.2:de 50.4:ciento 50.7:cuarenta 51.1:y 51.1:cinco 51.4:mil, 51.9:y 52.0:el 52.2:Civic, 52.8:de 52.9:ciento 53.3:cincuenta 53.8:mil. 54.3:El 54.5:resto 54.8:queda 55.1:fuera 55.4:por 55.5:estar 55.9:por 56.1:debajo 56.7:o 56.8:por 57.0:encima. 57.7:Es 57.9:como 58.1:el 58.2:filtro 58.6:de 58.7:rango 59.0:de 59.1:precio 59.5:de 59.6:una 59.8:tienda 60.1:en 60.2:línea 60.8:con 60.9:un 61.0:deslizador 61.7:de 61.9:mínimo 62.5:y 62.7:máximo. 63.5:BETWEEN 64.2:es 64.3:exactamente 65.2:esa 65.5:idea: 66.1:dos 66.4:límites 67.1:y 67.3:todo 67.5:lo 67.6:que 67.8:cae 68.0:adentro, 68.7:extremos 69.3:incluidos. 70.4:BETWEEN 70.8:funciona 71.3:con 71.5:distintos 72.1:tipos 72.4:de 72.6:datos. 73.2:Con 73.4:fechas. 74.2:Las 74.4:ventas 74.8:de 74.9:febrero 75.4:de 75.6:2025 76.8:son 76.9:las 77.1:que 77.2:tienen 77.5:fecha 78.1:BETWEEN 78.8:primero 79.2:de 79.3:febrero 80.0:AND 80.8:veintiocho 81.4:de 81.5:febrero. 82.3:Y 82.5:con 82.7:años, 83.3:los 83.5:vehículos 84.0:de 84.1:modelo 84.6:2022 85.6:o 85.8:2023 86.9:se 87.0:obtienen 87.4:con 87.7:año 88.2:BETWEEN 89.0:2022 90.0:AND 90.9:2023. 92.1:También 92.5:puedes 92.8:negarlo 93.3:con 93.7:NOT 94.0:BETWEEN. 94.7:Por 94.9:ejemplo, 95.6:los 95.7:vehículos 96.3:fuera 96.5:de 96.7:ese 97.0:rango 97.2:de 97.4:precio, 98.0:ya 98.2:sea 98.4:por 98.6:debajo 99.2:o 99.3:por 99.5:encima. 100.2:Y 100.3:BETWEEN 100.9:es 101.2:en 101.4:sí 101.6:mismo 102.1:una 102.4:sola 102.7:condición. 103.6:Se 103.7:combina 104.2:con 104.6:AND, 105.3:OR 105.7:y 105.8:NOT, 106.3:igual 106.6:que 106.8:cualquier 107.3:comparación 107.9:simple. 108.5:Por 108.6:ejemplo, 109.3:Toyotas 109.8:con 110.0:precio 110.3:entre 110.7:ciento 111.0:cuarenta 111.4:mil 111.8:y 111.9:trescientos 112.6:mil. 113.1:Marca 113.5:igual 113.7:a 113.8:Toyota 114.6:AND 115.4:precio 116.1:BETWEEN 116.8:ciento 117.2:cuarenta 117.5:mil 118.1:AND 119.0:trescientos 119.6:mil. 120.3:Ahora, 120.8:el 120.9:error 121.3:común. 122.0:Escribir 122.4:el 122.5:límite 122.9:mayor 123.3:primero, 124.0:BETWEEN 124.7:ciento 125.1:sesenta 125.6:mil 126.1:AND 126.9:ciento 127.3:cuarenta 127.7:mil. 128.2:No 128.4:produce 128.8:un 128.9:error 129.2:de 129.3:sintaxis, 130.2:pero 130.4:tampoco 130.9:selecciona 131.4:nada, 132.0:porque 132.3:ningún 132.6:valor 133.0:puede 133.3:ser 133.4:a 133.5:la 133.6:vez 133.8:mayor 134.4:o 134.6:igual 135.1:a 135.3:ciento 135.6:sesenta 136.1:mil 136.6:y 136.7:menor 137.3:o 137.4:igual 138.0:a 138.1:ciento 138.5:cuarenta 138.9:mil. 139.5:El 139.6:orden 139.9:correcto 140.5:siempre 140.9:es 141.4:primero 141.7:el 141.8:valor 142.2:menor, 142.8:después 143.3:el 143.4:valor 143.7:mayor. 144.4:Y 144.5:una 144.7:idea 145.0:que 145.1:ayuda 145.4:a 145.6:leer 145.8:consultas: 146.7:BETWEEN 147.4:es 147.5:azúcar 148.0:sintáctico. 148.9:Todo 149.2:lo 149.3:que 149.5:hace 149.7:se 149.9:puede 150.1:escribir 150.6:también 151.1:con 151.3:mayor 151.8:o 151.9:igual 152.5:y 152.6:menor 153.1:o 153.2:igual 153.7:unidos 154.2:por 154.4:AND. 155.2:Reconocer 155.7:esa 155.9:equivalencia 156.6:te 156.8:permite 157.2:leer 157.5:cualquier 158.1:consulta, 159.0:sin 159.1:importar 159.7:cuál 159.9:de 160.0:las 160.2:dos 160.4:formas 160.7:use. 161.4:En 161.5:resumen, 162.2:BETWEEN 162.8:filtra 163.2:un 163.3:rango 163.7:con 164.0:ambos 164.3:límites 164.7:incluidos. 165.6:El 165.8:menor 166.1:va 166.3:primero 167.0:y 167.1:se 167.3:puede 167.6:negar 167.9:con 168.1:NOT. 168.7:En 168.8:el 168.9:siguiente 169.4:tema 169.7:veremos 170.3:IN 170.7:y 170.9:NOT 171.4:IN.

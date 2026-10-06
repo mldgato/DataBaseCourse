@@ -1,0 +1,43 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.16-   5.74  Una clave foránea garantiza que su valor siempre apunte a una fila que realmente existe.
+   6.10-   9.00  DELETE respeta esa garantía en sentido inverso.
+   9.28-  16.24  No puedes eliminar una fila si otra tabla todavía la referencia, porque dejarías esa clave foránea apuntando a nada.
+  16.70-  18.16  Veamos el caso bloqueado.
+  18.46-  20.90  La sucursal uno tiene empleados asignados.
+  21.26-  28.68  Si escribes "DELETE FROM sucursales WHERE identificador de sucursal igual a uno", el motor responde con un error.
+  28.96-  31.54  Todavía hay filas en empleados que la referencian.
+  31.88-  38.86  Si lo permitiera, esos empleados quedarían con una clave foránea huérfana apuntando a una sucursal que ya no existe.
+  39.16-  45.66  Por eso lo rechaza, igual que rechazaría un INSERT o un UPDATE que crearan esa misma situación desde el otro lado.
+  45.98-  51.64  La solución no es forzar el DELETE, sino resolver primero las filas que dependen de la que quieres eliminar.
+  51.92-  52.88  Hay dos caminos:
+  53.20-  64.74  eliminar primero las filas dependientes, el hijo antes que el padre, si esas filas también deben desaparecer, o reasignar su clave foránea a otro valor válido con un UPDATE si deben conservarse.
+  65.10-  68.24  Veamos el primer camino, una eliminación en cascada manual.
+  68.48-  71.94  Primero, "DELETE FROM ventas de los vehículos de la sucursal uno".
+  72.34-  75.20  Segundo, "DELETE FROM vehículos de esa sucursal".
+  75.52-  78.32  Tercero, "DELETE FROM empleados de esa sucursal".
+  78.66-  81.54  Y al final, ahora sí, "DELETE FROM sucursales".
+  81.90-  82.78  El orden importa.
+  83.02-  90.14  Primero la tabla más nieta, ventas, después las hijas, vehículos y empleados, y al final la abuela, sucursales.
+  90.50-  95.58  Es exactamente al revés del orden de inserción, donde primero va el padre y después el hijo.
+  95.90-  98.22  Es como cerrar una sucursal física de verdad.
+  98.52- 102.20  No puedes desaparecer el edificio si todavía hay empleados asignados.
+ 102.48- 106.80  Primero los reubicas o das de baja y solo entonces cierras la sucursal.
+ 107.16- 107.78  Una mención:
+ 108.20- 115.52  SQL Server permite declarar una clave foránea con ON DELETE CASCADE, y entonces el motor elimina solo las filas hijas.
+ 115.84- 120.54  Es una decisión de diseño al crear la tabla y el simulador del curso no la implementa.
+ 120.92- 125.38  Aquí cada eliminación es explícita, para que veas qué se elimina y en qué orden.
+ 125.68- 132.68  Y en un motor real conviene envolver esa cascada en una transacción para poder deshacerla toda con rollback si algo falla.
+ 133.16- 138.44  Un error común es suponer que un DELETE eliminó la fila solo porque no vio un error de sintaxis.
+ 138.78- 144.76  Uno bloqueado por integridad referencial sí lanza un error visible, pero es fácil no leerlo con cuidado.
+ 145.08- 146.12  Y una buena práctica:
+ 146.48- 152.40  antes de eliminar una fila de una tabla padre, revisa con un SELECT COUNT si existen filas dependientes.
+ 152.72- 155.64  Si el resultado es mayor que cero, resuélvelas primero.
+ 156.14- 159.08  En resumen, no puedes eliminar una fila referenciada.
+ 159.36- 161.80  Elimina primero a los hijos o reasígnalos.
+ 162.10- 163.86  Con esto cerramos la unidad cuatro.
+ 164.14- 168.06  En la siguiente aprenderás a identificar y corregir errores en tus sentencias.
+
+## Palabras (inicio:palabra)
+0.2:Una 0.4:clave 0.9:foránea 1.5:garantiza 2.1:que 2.2:su 2.4:valor 2.9:siempre 3.2:apunte 3.7:a 3.8:una 4.1:fila 4.5:que 4.7:realmente 5.2:existe. 6.1:DELETE 6.8:respeta 7.3:esa 7.5:garantía 8.0:en 8.1:sentido 8.5:inverso. 9.3:No 9.4:puedes 9.7:eliminar 10.1:una 10.4:fila 10.8:si 11.0:otra 11.3:tabla 11.8:todavía 12.2:la 12.4:referencia, 13.2:porque 13.5:dejarías 14.0:esa 14.3:clave 14.7:foránea 15.3:apuntando 15.9:a 16.0:nada. 16.7:Veamos 17.1:el 17.3:caso 17.6:bloqueado. 18.5:La 18.6:sucursal 19.2:uno 19.4:tiene 19.7:empleados 20.2:asignados. 21.3:Si 21.4:escribes 22.1:"DELETE 22.5:FROM 23.0:sucursales 24.0:WHERE 24.4:identificador 25.2:de 25.3:sucursal 26.1:igual 26.3:a 26.5:uno", 27.0:el 27.1:motor 27.5:responde 28.0:con 28.2:un 28.3:error. 29.0:Todavía 29.4:hay 29.6:filas 29.9:en 30.1:empleados 30.6:que 30.7:la 30.9:referencian. 31.9:Si 32.0:lo 32.1:permitiera, 33.0:esos 33.2:empleados 33.8:quedarían 34.3:con 34.4:una 34.6:clave 35.0:foránea 35.5:huérfana 36.4:apuntando 36.9:a 37.0:una 37.2:sucursal 37.8:que 38.0:ya 38.2:no 38.3:existe. 39.2:Por 39.3:eso 39.5:lo 39.7:rechaza, 40.5:igual 40.8:que 40.9:rechazaría 41.5:un 41.6:INSERT 42.2:o 42.3:un 42.5:UPDATE 43.0:que 43.1:crearan 43.6:esa 43.8:misma 44.1:situación 44.7:desde 45.0:el 45.1:otro 45.3:lado. 46.0:La 46.1:solución 46.8:no 47.0:es 47.1:forzar 47.5:el 47.6:DELETE, 48.2:sino 48.5:resolver 48.9:primero 49.4:las 49.6:filas 49.9:que 50.0:dependen 50.5:de 50.6:la 50.7:que 50.9:quieres 51.2:eliminar. 51.9:Hay 52.2:dos 52.4:caminos: 53.2:eliminar 53.7:primero 54.0:las 54.2:filas 54.5:dependientes, 55.5:el 55.6:hijo 56.0:antes 56.3:que 56.4:el 56.6:padre, 57.2:si 57.4:esas 57.6:filas 58.0:también 58.4:deben 58.6:desaparecer, 59.6:o 59.7:reasignar 60.3:su 60.5:clave 60.8:foránea 61.4:a 61.6:otro 61.8:valor 62.1:válido 62.7:con 62.8:un 63.0:UPDATE 63.6:si 63.7:deben 64.0:conservarse. 65.1:Veamos 65.5:el 65.6:primer 65.9:camino, 66.5:una 66.7:eliminación 67.3:en 67.4:cascada 67.9:manual. 68.5:Primero, 69.1:"DELETE 69.5:FROM 69.8:ventas 70.1:de 70.2:los 70.4:vehículos 70.9:de 71.0:la 71.1:sucursal 71.8:uno". 72.3:Segundo, 73.1:"DELETE 73.4:FROM 73.7:vehículos 74.3:de 74.4:esa 74.6:sucursal". 75.5:Tercero, 76.2:"DELETE 76.6:FROM 76.8:empleados 77.4:de 77.5:esa 77.8:sucursal". 78.7:Y 78.8:al 78.9:final, 79.5:ahora 79.8:sí, 80.2:"DELETE 80.6:FROM 80.8:sucursales". 81.9:El 82.0:orden 82.3:importa. 83.0:Primero 83.4:la 83.6:tabla 83.9:más 84.1:nieta, 84.7:ventas, 85.3:después 85.7:las 85.9:hijas, 86.5:vehículos 87.2:y 87.3:empleados, 88.2:y 88.3:al 88.4:final 88.7:la 88.8:abuela, 89.4:sucursales. 90.5:Es 90.8:exactamente 91.5:al 91.6:revés 92.0:del 92.2:orden 92.4:de 92.5:inserción, 93.2:donde 93.5:primero 93.9:va 94.0:el 94.2:padre 94.7:y 94.8:después 95.2:el 95.3:hijo. 95.9:Es 96.1:como 96.3:cerrar 96.6:una 96.8:sucursal 97.3:física 97.7:de 97.8:verdad. 98.5:No 98.7:puedes 98.9:desaparecer 99.5:el 99.7:edificio 100.3:si 100.4:todavía 100.9:hay 101.1:empleados 101.6:asignados. 102.5:Primero 102.9:los 103.1:reubicas 103.8:o 103.9:das 104.1:de 104.2:baja 104.9:y 105.0:solo 105.2:entonces 105.7:cierras 106.1:la 106.2:sucursal. 107.2:Una 107.3:mención: 108.2:SQL 108.7:Server 109.2:permite 109.6:declarar 110.0:una 110.2:clave 110.5:foránea 111.0:con 111.4:ON 111.6:DELETE 111.9:CASCADE, 112.8:y 112.9:entonces 113.4:el 113.5:motor 113.8:elimina 114.4:solo 114.6:las 114.8:filas 115.2:hijas. 115.8:Es 116.0:una 116.1:decisión 116.6:de 116.7:diseño 117.2:al 117.3:crear 117.6:la 117.8:tabla 118.3:y 118.3:el 118.5:simulador 119.0:del 119.2:curso 119.7:no 119.8:la 119.9:implementa. 120.9:Aquí 121.3:cada 121.5:eliminación 122.1:es 122.3:explícita, 123.0:para 123.2:que 123.4:veas 123.7:qué 123.9:se 124.0:elimina 124.6:y 124.7:en 124.8:qué 125.0:orden. 125.7:Y 125.8:en 125.9:un 126.0:motor 126.3:real 126.8:conviene 127.2:envolver 127.6:esa 127.8:cascada 128.3:en 128.4:una 128.6:transacción 129.6:para 129.8:poder 130.1:deshacerla 130.7:toda 131.0:con 131.3:rollback 131.9:si 132.1:algo 132.3:falla. 133.2:Un 133.3:error 133.6:común 134.1:es 134.2:suponer 134.6:que 134.7:un 134.8:DELETE 135.3:eliminó 135.7:la 135.8:fila 136.3:solo 136.6:porque 136.9:no 137.1:vio 137.3:un 137.4:error 137.7:de 137.8:sintaxis. 138.8:Uno 139.0:bloqueado 139.5:por 139.7:integridad 140.2:referencial 141.1:sí 141.3:lanza 141.7:un 141.8:error 142.0:visible, 142.8:pero 143.0:es 143.1:fácil 143.6:no 143.7:leerlo 144.2:con 144.3:cuidado. 145.1:Y 145.2:una 145.4:buena 145.6:práctica: 146.5:antes 146.8:de 146.8:eliminar 147.3:una 147.5:fila 147.7:de 147.8:una 148.0:tabla 148.3:padre, 149.0:revisa 149.4:con 149.6:un 149.8:SELECT 150.2:COUNT 150.8:si 150.9:existen 151.4:filas 151.7:dependientes. 152.7:Si 152.8:el 153.0:resultado 153.5:es 153.6:mayor 154.0:que 154.1:cero, 154.6:resuélvelas 155.3:primero. 156.1:En 156.3:resumen, 157.0:no 157.2:puedes 157.5:eliminar 157.9:una 158.1:fila 158.4:referenciada. 159.4:Elimina 159.8:primero 160.1:a 160.2:los 160.4:hijos 160.9:o 161.1:reasígnalos. 162.1:Con 162.3:esto 162.5:cerramos 163.0:la 163.1:unidad 163.5:cuatro. 164.1:En 164.2:la 164.3:siguiente 165.0:aprenderás 165.5:a 165.6:identificar 166.2:y 166.3:corregir 166.7:errores 167.2:en 167.3:tus 167.4:sentencias.

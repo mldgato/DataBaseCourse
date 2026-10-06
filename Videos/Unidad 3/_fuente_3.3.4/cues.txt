@@ -1,0 +1,53 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.10-   2.78  Este tema no presenta sintaxis nueva.
+   3.12-  12.94  Junta todo lo aprendido en la lección y lo combina con lo de las lecciones anteriores para construir reportes completos del tipo que un gerente de Autoprisma pediría de verdad.
+  13.40-  14.16  Reporte uno:
+  14.60-  16.32  ventas totales por sucursal.
+  16.70-  23.22  Usamos un left join desde sucursales hacia vehículos y otro hacia ventas para no perder sucursales sin ventas.
+  23.52-  30.62  Agrupamos por el nombre de la sucursal, contamos las ventas y sumamos el precio de venta ordenado por el total vendido.
+  30.98-  31.66  El resultado:
+  32.04-  41.44  el centro, tres ventas por cuatrocientos dieciséis mil dólares, el sur una por doscientos cinco mil y el norte una por ciento cuarenta y ocho mil.
+  41.80-  50.68  Aquí se combinan tres ideas un left join, un group by por sucursal y dos funciones de agregación calculadas dentro de cada grupo.
+  51.16-  51.88  Reporte dos:
+  52.18-  55.74  precio promedio por marca solo de los vehículos disponibles.
+  56.12-  59.86  Where disponible igual a uno filtra antes de agrupar.
+  60.22-  65.40  Luego group by marca con el promedio y el conteo ordenado por precio promedio.
+  65.74-  73.96  Nissan no aparece porque su único vehículo no está disponible y where lo elimina antes de que group by llegue a formar ese grupo.
+  74.38-  75.14  Reporte tres:
+  75.46-  78.52  empleados cuya comisión total supera cierto umbral.
+  78.82-  82.12  Combinamos un inner join entre empleados y ventas.
+  82.40-  89.00  Una columna calculada dentro de sum, el precio de venta multiplicado por la comisión y dividido entre cien.
+  89.32-  95.20  Un group by por empleado y un having que exige que esa suma supere cinco mil dólares.
+  95.50- 102.74  Ana López acumula once mil, Elsa Peña nueve mil doscientos veinticinco y Carla Ruiz siete mil cuatrocientos.
+ 103.06- 107.18  Fíjate que la comisión es un porcentaje, por eso dividimos entre cien.
+ 107.56- 112.52  Con esto tienes un método de cinco pasos para construir cualquier reporte con agregación.
+ 112.84- 114.76  Primero, identifica la métrica.
+ 115.04- 115.82  ¿Qué quieres medir?
+ 116.16- 116.74  ¿Un total?
+ 116.96- 117.62  ¿Un conteo?
+ 117.84- 118.52  ¿Un promedio?
+ 118.82- 120.56  Eso es una función de agregación.
+ 120.98- 123.08  Segundo, identifica la dimensión.
+ 123.32- 125.06  ¿Por qué quieres separar el resultado?
+ 125.34- 126.16  ¿Por sucursal?
+ 126.34- 126.92  ¿Por marca?
+ 127.10- 127.78  ¿Por empleado?
+ 128.16- 129.54  Eso va en group by.
+ 129.86- 131.70  Tercero, el filtro de filas.
+ 131.94- 135.42  ¿Hay alguna condición sobre los datos originales antes de agrupar?
+ 135.82- 137.04  Eso va en where.
+ 137.38- 139.16  Cuarto, el filtro de grupos.
+ 139.42- 142.10  ¿Hay alguna condición sobre el resultado ya agrupado?
+ 142.46- 143.92  Eso va en having.
+ 144.28- 146.22  Y quinto, el orden del reporte.
+ 146.56- 149.66  Order by a menudo por la misma métrica calculada.
+ 150.08- 154.84  Ante cualquier enunciado de reporte, empieza siempre por la métrica y la dimensión.
+ 155.14- 159.04  El resto de la consulta se arma alrededor de esas dos decisiones.
+ 159.42- 161.28  Con esto terminamos la unidad tres.
+ 161.56- 166.76  Ya sabes elegir columnas, combinar tablas, filtrar, ordenar y resumir datos.
+ 167.06- 172.20  En la siguiente unidad aprenderás a modificar los datos con insert, update y delete
+
+## Palabras (inicio:palabra)
+0.1:Este 0.4:tema 1.0:no 1.2:presenta 1.8:sintaxis 2.4:nueva. 3.1:Junta 3.6:todo 3.8:lo 3.9:aprendido 4.4:en 4.5:la 4.6:lección 5.2:y 5.3:lo 5.5:combina 6.0:con 6.1:lo 6.2:de 6.3:las 6.5:lecciones 7.0:anteriores 7.7:para 7.9:construir 8.4:reportes 8.9:completos 9.8:del 10.0:tipo 10.3:que 10.5:un 10.6:gerente 11.0:de 11.1:Autoprisma 11.9:pediría 12.4:de 12.5:verdad. 13.4:Reporte 14.0:uno: 14.6:ventas 15.0:totales 15.6:por 15.7:sucursal. 16.7:Usamos 17.1:un 17.3:left 17.6:join 18.0:desde 18.2:sucursales 18.9:hacia 19.1:vehículos 19.9:y 20.1:otro 20.4:hacia 20.6:ventas 21.2:para 21.5:no 21.6:perder 22.0:sucursales 22.6:sin 22.8:ventas. 23.5:Agrupamos 24.2:por 24.3:el 24.4:nombre 24.7:de 24.8:la 24.9:sucursal, 25.7:contamos 26.3:las 26.5:ventas 27.2:y 27.3:sumamos 27.8:el 28.0:precio 28.3:de 28.4:venta 29.0:ordenado 29.6:por 29.7:el 29.8:total 30.2:vendido. 31.0:El 31.1:resultado: 32.0:el 32.2:centro, 33.0:tres 33.2:ventas 33.7:por 33.8:cuatrocientos 34.5:dieciséis 35.0:mil 35.2:dólares, 36.0:el 36.2:sur 36.9:una 37.1:por 37.3:doscientos 37.8:cinco 38.1:mil 38.7:y 38.8:el 39.0:norte 39.7:una 40.0:por 40.2:ciento 40.5:cuarenta 40.9:y 40.9:ocho 41.2:mil. 41.8:Aquí 42.0:se 42.2:combinan 42.8:tres 43.1:ideas 44.0:un 44.2:left 44.5:join, 45.2:un 45.4:group 45.7:by 46.1:por 46.2:sucursal 47.1:y 47.2:dos 47.4:funciones 47.9:de 48.0:agregación 48.8:calculadas 49.5:dentro 49.9:de 50.0:cada 50.3:grupo. 51.2:Reporte 51.6:dos: 52.2:precio 52.6:promedio 53.1:por 53.3:marca 54.0:solo 54.3:de 54.4:los 54.5:vehículos 55.0:disponibles. 56.1:Where 56.6:disponible 57.4:igual 57.7:a 57.9:uno 58.4:filtra 59.0:antes 59.3:de 59.4:agrupar. 60.2:Luego 60.9:group 61.2:by 61.5:marca 62.1:con 62.2:el 62.4:promedio 62.8:y 62.9:el 63.1:conteo 63.8:ordenado 64.4:por 64.6:precio 64.9:promedio. 65.7:Nissan 66.2:no 66.2:aparece 66.8:porque 67.1:su 67.3:único 67.6:vehículo 68.3:no 68.5:está 68.7:disponible 69.6:y 69.8:where 70.3:lo 70.4:elimina 71.1:antes 71.5:de 71.6:que 71.8:group 72.1:by 72.6:llegue 72.9:a 73.0:formar 73.4:ese 73.6:grupo. 74.4:Reporte 74.8:tres: 75.5:empleados 76.1:cuya 76.4:comisión 76.8:total 77.3:supera 77.8:cierto 78.1:umbral. 78.8:Combinamos 79.5:un 79.9:inner 80.2:join 80.8:entre 81.0:empleados 81.6:y 81.7:ventas. 82.4:Una 82.6:columna 83.0:calculada 83.7:dentro 84.0:de 84.2:sum, 84.8:el 85.0:precio 85.4:de 85.5:venta 86.0:multiplicado 86.8:por 86.9:la 87.1:comisión 87.8:y 87.9:dividido 88.4:entre 88.7:cien. 89.3:Un 89.6:group 89.9:by 90.2:por 90.4:empleado 91.2:y 91.3:un 91.6:having 92.1:que 92.2:exige 92.7:que 92.9:esa 93.2:suma 93.7:supere 94.2:cinco 94.5:mil 94.7:dólares. 95.5:Ana 95.7:López 96.2:acumula 96.7:once 97.0:mil, 97.5:Elsa 97.8:Peña 98.4:nueve 98.7:mil 98.9:doscientos 99.4:veinticinco 100.4:y 100.6:Carla 100.9:Ruiz 101.4:siete 101.8:mil 102.0:cuatrocientos. 103.1:Fíjate 103.5:que 103.6:la 103.7:comisión 104.4:es 104.5:un 104.7:porcentaje, 105.6:por 105.8:eso 106.0:dividimos 106.6:entre 106.9:cien. 107.6:Con 107.7:esto 108.2:tienes 108.5:un 108.6:método 109.1:de 109.2:cinco 109.6:pasos 110.0:para 110.2:construir 110.8:cualquier 111.3:reporte 111.7:con 111.9:agregación. 112.8:Primero, 113.5:identifica 114.2:la 114.3:métrica. 115.0:¿Qué 115.2:quieres 115.5:medir? 116.2:¿Un 116.3:total? 117.0:¿Un 117.2:conteo? 117.8:¿Un 118.0:promedio? 118.8:Eso 119.1:es 119.3:una 119.5:función 119.8:de 119.9:agregación. 121.0:Segundo, 121.7:identifica 122.4:la 122.5:dimensión. 123.3:¿Por 123.5:qué 123.7:quieres 123.9:separar 124.4:el 124.5:resultado? 125.3:¿Por 125.5:sucursal? 126.3:¿Por 126.6:marca? 127.1:¿Por 127.3:empleado? 128.2:Eso 128.4:va 128.8:en 129.0:group 129.3:by. 129.9:Tercero, 130.6:el 130.8:filtro 131.2:de 131.3:filas. 131.9:¿Hay 132.1:alguna 132.5:condición 133.0:sobre 133.3:los 133.4:datos 133.8:originales 134.7:antes 134.9:de 135.0:agrupar? 135.8:Eso 136.1:va 136.5:en 136.7:where. 137.4:Cuarto, 138.0:el 138.2:filtro 138.6:de 138.7:grupos. 139.4:¿Hay 139.6:alguna 140.0:condición 140.5:sobre 140.7:el 140.9:resultado 141.5:ya 141.6:agrupado? 142.5:Eso 142.8:va 143.2:en 143.4:having. 144.3:Y 144.4:quinto, 145.1:el 145.3:orden 145.6:del 145.7:reporte. 146.6:Order 146.9:by 147.3:a 147.5:menudo 147.9:por 148.1:la 148.3:misma 148.6:métrica 149.1:calculada. 150.1:Ante 150.3:cualquier 150.7:enunciado 151.3:de 151.4:reporte, 152.2:empieza 152.7:siempre 153.1:por 153.3:la 153.4:métrica 154.0:y 154.1:la 154.2:dimensión. 155.1:El 155.3:resto 155.6:de 155.7:la 155.8:consulta 156.6:se 156.7:arma 157.0:alrededor 157.6:de 157.7:esas 158.1:dos 158.3:decisiones. 159.4:Con 159.6:esto 159.8:terminamos 160.5:la 160.6:unidad 161.0:tres. 161.6:Ya 161.7:sabes 162.0:elegir 162.4:columnas, 163.1:combinar 163.6:tablas, 164.3:filtrar, 165.0:ordenar 165.7:y 165.9:resumir 166.3:datos. 167.1:En 167.2:la 167.3:siguiente 167.7:unidad 168.3:aprenderás 168.8:a 168.9:modificar 169.5:los 169.6:datos 170.1:con 170.3:insert, 171.1:update 171.7:y 171.8:delete

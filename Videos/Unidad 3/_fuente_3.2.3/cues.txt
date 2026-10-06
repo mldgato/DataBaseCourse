@@ -1,0 +1,45 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.14-   5.30  Si ejecutas un SELECT sin ninguna instrucción adicional, ¿en qué orden llegan las filas?
+   5.74-   7.26  La respuesta honesta es:
+   7.56-   9.14  el motor no lo garantiza.
+   9.44-  13.76  Puede depender del orden físico de almacenamiento o de un índice interno.
+  14.08-  17.76  La única forma confiable de pedir un orden es ORDER BY.
+  18.24-  20.40  ORDER BY admite dos direcciones.
+  20.70-  25.24  ASC es ascendente, de menor a mayor, y es el valor por defecto.
+  25.48-  28.36  Si no escribes nada, se asume ASC.
+  28.74-  32.86  DESC es descendente, de mayor a menor, y ese sí debes escribirlo.
+  33.20-  39.28  Por ejemplo, SELECT marca, modelo, precio FROM vehículos ORDER BY precio DESC.
+  39.56-  42.42  Obtienes los vehículos del más caro al más barato.
+  42.76-  45.82  Puedes ordenar por varias columnas separadas por coma.
+  46.06-  51.16  La primera manda y la segunda solo se usa para desempatar las filas que quedaron iguales.
+  51.44-  55.32  Por ejemplo, ORDER BY sucursal ASC, precio DESC.
+  55.60-  61.32  Los vehículos quedan agrupados por sucursal y dentro de cada una, del más caro al más barato.
+  61.64-  65.40  Cada columna puede llevar su propia dirección, no tienen que coincidir.
+  65.80-  69.86  ORDER BY siempre se escribe después de WHERE cuando ambos están presentes.
+  70.30-  72.40  SQL exige ese orden de cláusulas.
+  72.62-  76.78  Primero se filtran las filas y solo después se ordenan las que sobrevivieron.
+  77.04-  81.20  Por ejemplo, los vehículos disponibles, del más barato al más caro.
+  81.50-  85.76  WHERE disponible igual a uno ORDER BY precio ASC.
+  86.12-  88.60  Es como ordenar tu lista de contactos por apellido.
+  88.84-  93.16  Si no lo pides explícitamente, nada garantiza que queden en orden alfabético.
+  93.40-  95.72  Podrían aparecer en el orden en que se guardaron.
+  96.02-  97.00  Tres detalles más.
+  97.26-  99.50  Primero, ¿dónde quedan los valores nulos?
+  99.86- 105.02  La mayoría de los motores, incluido SQL Server, los tratan como el valor más pequeño.
+ 105.26- 109.80  Aparecen al principio en orden ascendente y al final en orden descendente.
+ 110.14- 112.84  Si el orden exacto importa, conviene revisarlo.
+ 113.20- 117.42  Segundo, puedes ordenar por una columna que ni siquiera aparece en el SELECT.
+ 117.68- 120.48  Puedes mostrar marca y modelo y ordenar por año.
+ 120.70- 123.96  El orden se calcula igual, solo que el año no se muestra.
+ 124.36- 128.10  Y tercero, ORDER BY puede usar el alias de una columna calculada.
+ 128.40- 136.94  Si calculas el precio con impuesto y le pones el alias "precio con IVA", puedes escribir ORDER BY precio con IVA DESC sin repetir toda la expresión.
+ 137.34- 138.14  Un error común:
+ 138.42- 143.22  asumir que un SELECT sin ORDER BY devuelve las filas en el orden en que se insertaron.
+ 143.56- 147.20  En pruebas pequeñas parece cierto, pero el lenguaje no lo garantiza.
+ 147.56- 156.08  En resumen, ORDER BY es la única forma segura de controlar el orden, ASC o DESC, una o varias columnas, siempre después de WHERE.
+ 156.46- 160.08  En el siguiente tema veremos cómo buscar patrones de texto con LIKE.
+
+## Palabras (inicio:palabra)
+0.1:Si 0.3:ejecutas 1.0:un 1.2:SELECT 1.8:sin 2.0:ninguna 2.4:instrucción 3.0:adicional, 3.8:¿en 4.0:qué 4.2:orden 4.5:llegan 4.8:las 5.0:filas? 5.7:La 5.9:respuesta 6.4:honesta 7.1:es: 7.6:el 7.7:motor 8.3:no 8.4:lo 8.6:garantiza. 9.4:Puede 9.7:depender 10.2:del 10.4:orden 10.8:físico 11.2:de 11.3:almacenamiento 12.4:o 12.5:de 12.7:un 12.8:índice 13.2:interno. 14.1:La 14.2:única 14.6:forma 14.9:confiable 15.5:de 15.6:pedir 15.9:un 16.1:orden 16.6:es 17.0:ORDER 17.4:BY. 18.2:ORDER 18.6:BY 18.8:admite 19.4:dos 19.7:direcciones. 20.7:ASC 21.6:es 21.8:ascendente, 22.7:de 22.8:menor 23.1:a 23.2:mayor, 23.8:y 24.0:es 24.1:el 24.3:valor 24.6:por 24.8:defecto. 25.5:Si 25.6:no 25.7:escribes 26.2:nada, 26.7:se 26.9:asume 27.6:ASC. 28.7:DESC 29.3:es 29.5:descendente, 30.4:de 30.5:mayor 30.8:a 30.9:menor, 31.4:y 31.5:ese 31.8:sí 32.0:debes 32.3:escribirlo. 33.2:Por 33.3:ejemplo, 34.0:SELECT 34.5:marca, 35.1:modelo, 35.8:precio 36.5:FROM 36.8:vehículos 37.7:ORDER 38.0:BY 38.3:precio 38.9:DESC. 39.6:Obtienes 40.0:los 40.2:vehículos 40.7:del 40.9:más 41.1:caro 41.6:al 41.7:más 42.0:barato. 42.8:Puedes 43.1:ordenar 43.6:por 43.7:varias 44.1:columnas 44.8:separadas 45.3:por 45.5:coma. 46.1:La 46.2:primera 46.6:manda 47.2:y 47.3:la 47.4:segunda 48.0:solo 48.3:se 48.5:usa 48.7:para 48.9:desempatar 49.6:las 49.8:filas 50.1:que 50.2:quedaron 50.7:iguales. 51.4:Por 51.6:ejemplo, 52.3:ORDER 52.6:BY 52.8:sucursal 53.6:ASC, 54.5:precio 55.0:DESC. 55.6:Los 55.8:vehículos 56.3:quedan 56.6:agrupados 57.2:por 57.4:sucursal 58.1:y 58.2:dentro 58.6:de 58.8:cada 59.1:una, 59.5:del 59.7:más 60.0:caro 60.5:al 60.7:más 60.9:barato. 61.6:Cada 61.9:columna 62.4:puede 62.6:llevar 62.9:su 63.1:propia 63.4:dirección, 64.2:no 64.4:tienen 64.7:que 64.8:coincidir. 65.8:ORDER 66.1:BY 66.3:siempre 66.7:se 66.8:escribe 67.2:después 67.7:de 67.8:WHERE 68.3:cuando 68.6:ambos 68.9:están 69.2:presentes. 70.3:SQL 70.7:exige 71.2:ese 71.4:orden 71.7:de 71.8:cláusulas. 72.6:Primero 73.0:se 73.2:filtran 73.5:las 73.7:filas 74.3:y 74.4:solo 74.6:después 75.2:se 75.3:ordenan 75.7:las 75.9:que 76.0:sobrevivieron. 77.0:Por 77.2:ejemplo, 77.9:los 78.0:vehículos 78.5:disponibles, 79.4:del 79.6:más 79.9:barato 80.5:al 80.7:más 80.9:caro. 81.5:WHERE 81.7:disponible 82.6:igual 83.0:a 83.1:uno 83.7:ORDER 84.1:BY 84.3:precio 85.0:ASC. 86.1:Es 86.3:como 86.5:ordenar 86.9:tu 87.0:lista 87.3:de 87.4:contactos 88.0:por 88.1:apellido. 88.8:Si 89.0:no 89.1:lo 89.3:pides 89.6:explícitamente, 90.8:nada 91.0:garantiza 91.6:que 91.8:queden 92.1:en 92.2:orden 92.5:alfabético. 93.4:Podrían 93.8:aparecer 94.3:en 94.4:el 94.6:orden 94.8:en 94.9:que 95.1:se 95.2:guardaron. 96.0:Tres 96.3:detalles 96.8:más. 97.3:Primero, 97.9:¿dónde 98.3:quedan 98.6:los 98.7:valores 99.1:nulos? 99.9:La 100.0:mayoría 100.4:de 100.5:los 100.7:motores, 101.4:incluido 102.0:SQL 102.6:Server, 103.1:los 103.3:tratan 103.7:como 103.8:el 103.9:valor 104.3:más 104.6:pequeño. 105.3:Aparecen 105.7:al 105.8:principio 106.6:en 106.7:orden 107.0:ascendente 107.8:y 107.9:al 108.1:final 108.6:en 108.8:orden 109.1:descendente. 110.1:Si 110.2:el 110.4:orden 110.6:exacto 111.1:importa, 111.8:conviene 112.2:revisarlo. 113.2:Segundo, 114.0:puedes 114.3:ordenar 114.8:por 114.9:una 115.1:columna 115.6:que 115.7:ni 115.9:siquiera 116.3:aparece 116.7:en 116.8:el 117.0:SELECT. 117.7:Puedes 118.0:mostrar 118.5:marca 118.8:y 118.9:modelo 119.5:y 119.6:ordenar 120.1:por 120.3:año. 120.7:El 120.8:orden 121.1:se 121.2:calcula 121.6:igual, 122.2:solo 122.5:que 122.6:el 122.8:año 123.2:no 123.4:se 123.6:muestra. 124.4:Y 124.5:tercero, 125.2:ORDER 125.6:BY 125.8:puede 126.0:usar 126.3:el 126.5:alias 126.8:de 126.9:una 127.1:columna 127.5:calculada. 128.4:Si 128.6:calculas 129.0:el 129.2:precio 129.5:con 129.6:impuesto 130.3:y 130.4:le 130.5:pones 130.8:el 131.0:alias 131.3:"precio 131.7:con 131.9:IVA", 132.3:puedes 132.6:escribir 133.2:ORDER 133.5:BY 133.8:precio 134.2:con 134.5:IVA 134.8:DESC 135.3:sin 135.5:repetir 136.0:toda 136.3:la 136.3:expresión. 137.3:Un 137.5:error 137.8:común: 138.4:asumir 138.9:que 139.0:un 139.2:SELECT 139.7:sin 139.9:ORDER 140.2:BY 140.6:devuelve 141.0:las 141.2:filas 141.5:en 141.6:el 141.8:orden 142.2:en 142.3:que 142.5:se 142.6:insertaron. 143.6:En 143.7:pruebas 144.0:pequeñas 144.5:parece 144.9:cierto, 145.5:pero 145.6:el 145.7:lenguaje 146.3:no 146.5:lo 146.6:garantiza. 147.6:En 147.7:resumen, 148.4:ORDER 148.7:BY 149.1:es 149.2:la 149.3:única 149.7:forma 150.0:segura 150.4:de 150.5:controlar 151.0:el 151.2:orden, 151.7:ASC 152.5:o 152.7:DESC, 153.3:una 153.7:o 153.8:varias 154.2:columnas, 154.9:siempre 155.3:después 155.6:de 155.8:WHERE. 156.5:En 156.6:el 156.7:siguiente 157.1:tema 157.4:veremos 157.8:cómo 158.0:buscar 158.4:patrones 158.9:de 159.1:texto 159.5:con 159.7:LIKE.

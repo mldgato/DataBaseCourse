@@ -4,15 +4,15 @@ Generado por `_video_kit/kit.py` a partir de `control_videos.json` (NO editar a 
 
 Leyenda: `[x]` hecho (con intro y cierre) · `[~]` hecho SIN intro/cierre (pendiente de re-render) · `[>]` en progreso · `[ ]` pendiente
 
-**Avance: 65/90 hechos** (0 hecho(s) sin intro/cierre).
+**Avance: 90/90 hechos** (0 hecho(s) sin intro/cierre).
 
 | Unidad | Hechos | Total |
 |---|---|---|
 | 1 | 35 | 35 |
 | 2 | 17 | 17 |
-| 3 | 8 | 24 |
-| 4 | 3 | 8 |
-| 5 | 2 | 6 |
+| 3 | 24 | 24 |
+| 4 | 8 | 8 |
+| 5 | 6 | 6 |
 
 ## Unidad 1
 
@@ -87,23 +87,23 @@ Leyenda: `[x]` hecho (con intro y cierre) · `[~]` hecho SIN intro/cierre (pendi
 | [x] | 3.1.5 NULLIF | 2:07 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
 | [x] | 3.1.6 INNER JOIN | 2:28 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
 | [x] | 3.1.7 LEFT JOIN y RIGHT JOIN | 2:31 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
-| [ ] | 3.1.8 FULL OUTER JOIN |  |  |  |  |
+| [x] | 3.1.8 FULL OUTER JOIN | 2:19 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
 | [x] | 3.1.9 CROSS JOIN | 2:45 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
-| [ ] | 3.1.10 Self join |  |  |  |  |
-| [ ] | 3.1.11 Combinar resultados- UNION e INTERSECT |  |  |  |  |
-| [ ] | 3.2.1 WHERE y operadores de comparación |  |  |  |  |
-| [ ] | 3.2.2 AND, OR, NOT |  |  |  |  |
-| [ ] | 3.2.3 ORDER BY |  |  |  |  |
-| [ ] | 3.2.4 LIKE y comodines |  |  |  |  |
-| [ ] | 3.2.5 BETWEEN |  |  |  |  |
-| [ ] | 3.2.6 IN - NOT IN |  |  |  |  |
-| [ ] | 3.2.7 TOP - LIMIT |  |  |  |  |
-| [ ] | 3.2.8 NULL - NOT NULL en filtros |  |  |  |  |
-| [ ] | 3.2.9 ANY y ALL |  |  |  |  |
-| [ ] | 3.3.1 COUNT, SUM, AVG, MIN, MAX |  |  |  |  |
-| [ ] | 3.3.2 GROUP BY |  |  |  |  |
-| [ ] | 3.3.3 HAVING (vs. WHERE) |  |  |  |  |
-| [ ] | 3.3.4 Taller- reportes con agregación |  |  |  |  |
+| [x] | 3.1.10 Self join | 2:36 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 3.1.11 Combinar resultados- UNION e INTERSECT | 2:41 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 3.2.1 WHERE y operadores de comparación | 2:36 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 3.2.2 AND, OR, NOT | 2:58 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 3.2.3 ORDER BY | 2:48 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 3.2.4 LIKE y comodines | 3:09 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 3.2.5 BETWEEN | 3:00 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 3.2.6 IN - NOT IN | 2:57 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 3.2.7 TOP - LIMIT | 2:40 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 3.2.8 NULL - NOT NULL en filtros | 2:54 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 3.2.9 ANY y ALL | 3:10 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 3.3.1 COUNT, SUM, AVG, MIN, MAX | 3:00 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 3.3.2 GROUP BY | 3:00 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 3.3.3 HAVING (vs. WHERE) | 3:08 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 3.3.4 Taller- reportes con agregación | 3:00 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
 
 ## Unidad 4
 
@@ -112,11 +112,11 @@ Leyenda: `[x]` hecho (con intro y cierre) · `[~]` hecho SIN intro/cierre (pendi
 | [x] | 4.1.1 INSERT INTO ... VALUES | 2:38 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
 | [x] | 4.1.2 INSERT INTO ... SELECT | 2:55 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
 | [x] | 4.1.3 Insertar respetando las restricciones | 2:45 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
-| [ ] | 4.2.1 UPDATE de una tabla con WHERE |  |  |  |  |
-| [ ] | 4.2.2 El peligro del UPDATE sin WHERE |  |  |  |  |
-| [ ] | 4.3.1 DELETE con WHERE |  |  |  |  |
-| [ ] | 4.3.2 DELETE vs. TRUNCATE vs. DROP |  |  |  |  |
-| [ ] | 4.3.3 DELETE e integridad referencial |  |  |  |  |
+| [x] | 4.2.1 UPDATE de una tabla con WHERE | 3:07 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 4.2.2 El peligro del UPDATE sin WHERE | 3:02 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 4.3.1 DELETE con WHERE | 2:42 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 4.3.2 DELETE vs. TRUNCATE vs. DROP | 2:52 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 4.3.3 DELETE e integridad referencial | 2:56 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
 
 ## Unidad 5
 
@@ -124,7 +124,7 @@ Leyenda: `[x]` hecho (con intro y cierre) · `[~]` hecho SIN intro/cierre (pendi
 |---|---|---|---|---|---|
 | [x] | 5.1.1 Errores de sintaxis comunes en DDL | 2:44 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
 | [x] | 5.1.2 Errores en tiempo de ejecución (objeto ya existe, dependencias) | 3:04 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
-| [ ] | 5.2.1 Errores de sintaxis en SELECT y JOIN |  |  |  |  |
-| [ ] | 5.2.2 Errores lógicos y runtime (columna ambigua, GROUP BY inválido) |  |  |  |  |
-| [ ] | 5.3.1 Errores de sintaxis en INSERT, UPDATE y DELETE |  |  |  |  |
-| [ ] | 5.3.2 Errores runtime (violación de FK, NOT NULL, tipo de dato) |  |  |  |  |
+| [x] | 5.2.1 Errores de sintaxis en SELECT y JOIN | 2:59 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 5.2.2 Errores lógicos y runtime (columna ambigua, GROUP BY inválido) | 3:13 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 5.3.1 Errores de sintaxis en INSERT, UPDATE y DELETE | 3:14 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |
+| [x] | 5.3.2 Errores runtime (violación de FK, NOT NULL, tipo de dato) | 3:01 | Jorge (7GCLDRn3tm42Ra1CZCPL) | 2026-10-05 |  |

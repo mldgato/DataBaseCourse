@@ -1,0 +1,46 @@
+# cues.txt — tiempos de la NARRACIÓN (segundos). En el HTML usa at(t): at() suma la intro.
+
+## Oraciones (inicio-fin)
+   0.12-   3.14  Imagina que quieres los vehículos de marca Kia o Mazda.
+   3.38-  12.84  Puedes escribir dos comparaciones unidas por OR, pero cuando la condición es que la columna sea igual a alguno de estos valores, existe una forma mucho más corta y clara:
+  13.08-  14.40  el operador IN.
+  14.90-  16.78  Estas dos consultas son equivalentes:
+  17.08-  25.76  WHERE marca igual a Kia OR marca igual a Mazda, o simplemente WHERE marca IN, entre paréntesis, Kia, coma, Mazda.
+  26.06-  29.90  La lista puede tener tantos valores como haga falta, separados por coma.
+  30.16-  32.88  Con texto, cada valor va entre comillas simples.
+  33.06-  34.54  Con números, sin comillas.
+  34.80-  46.06  Con dos valores, la diferencia es mínima, pero cuando la lista crece a cinco, diez o más valores, IN sigue siendo una sola línea clara, en vez de una cadena larga de comparaciones con OR.
+  46.54-  48.84  Si antepones NOT, obtienes lo contrario:
+  49.10-  51.26  las filas cuyo valor no está en la lista.
+  51.52-  56.54  Por ejemplo, las sucursales cuya ciudad NOT IN, entre paréntesis, Guatemala.
+  56.84-  60.62  Es como preguntar si este color está entre los que tengo disponibles en mi clóset.
+  60.78-  62.54  En lugar de preguntar uno por uno:
+  62.76-  63.30  ¿es azul?
+  63.54-  64.12  ¿Es rojo?
+  64.36-  64.86  ¿Es verde?
+  65.24-  68.22  IN compara contra toda una lista de una sola vez.
+  68.62-  69.78  Ahora viene lo poderoso.
+  70.08-  76.98  IN también acepta una subconsulta, es decir, un SELECT completo entre paréntesis, que produce la lista de forma dinámica.
+  77.34-  80.94  Es muy útil cuando los valores dependen de otra tabla y pueden cambiar.
+  81.32-  81.92  Un ejemplo:
+  82.14-  85.48  queremos las sucursales que tienen al menos un vehículo disponible.
+  85.78-  98.16  Escribimos SELECT nombre FROM sucursales WHERE identificador de sucursal IN y, entre paréntesis, un SELECT del identificador de sucursal FROM vehículos WHERE disponible igual a uno.
+  98.52- 100.32  El motor lo resuelve en dos pasos.
+ 100.56- 107.28  Primero calcula la subconsulta como si fuera independiente y obtiene, por ejemplo, las sucursales uno, dos y tres.
+ 107.58- 112.66  Después evalúa la consulta externa usando ese resultado como si fuera una lista escrita a mano.
+ 112.92- 117.64  Pensar en dos pasos separados te ayuda a leer subconsultas más complejas sin perderte.
+ 118.04- 119.56  Dos advertencias importantes.
+ 119.82- 121.36  La primera, un error común:
+ 121.66- 125.44  la subconsulta dentro de IN debe devolver una sola columna.
+ 125.76- 129.78  Si selecciona varias, el motor no sabe contra cuál comparar y lo rechaza.
+ 130.16- 133.16  La segunda, una buena práctica con NOT IN.
+ 133.48- 141.20  Si la subconsulta pudiera devolver algún valor nulo, conviene filtrarlo explícitamente, agregando IS NOT NULL dentro de la subconsulta.
+ 141.52- 148.66  En muchos motores reales, un solo nulo en la lista hace que NOT IN deje de encontrar filas, de una forma poco intuitiva.
+ 149.08- 150.16  Y una regla práctica:
+ 150.40- 156.82  ante una lista larga de condiciones unidas por OR sobre la misma columna, reescríbela como un solo IN.
+ 157.14- 158.72  Queda más corta y más clara.
+ 159.10- 166.52  En resumen, IN compara contra una lista de valores o contra el resultado de una subconsulta y NOT IN hace lo contrario.
+ 166.84- 168.74  En el siguiente tema veremos TOP.
+
+## Palabras (inicio:palabra)
+0.1:Imagina 0.5:que 0.7:quieres 1.0:los 1.1:vehículos 1.6:de 1.7:marca 2.2:Kia 2.6:o 2.8:Mazda. 3.4:Puedes 3.7:escribir 4.3:dos 4.5:comparaciones 5.2:unidas 5.6:por 5.9:OR, 6.6:pero 6.8:cuando 7.0:la 7.1:condición 7.6:es 7.7:que 7.8:la 8.0:columna 8.4:sea 8.6:igual 9.0:a 9.2:alguno 9.5:de 9.7:estos 9.9:valores, 10.6:existe 11.0:una 11.2:forma 11.6:mucho 12.0:más 12.2:corta 12.5:y 12.6:clara: 13.1:el 13.2:operador 13.9:IN. 14.9:Estas 15.2:dos 15.4:consultas 15.9:son 16.1:equivalentes: 17.1:WHERE 17.6:marca 17.9:igual 18.1:a 18.3:Kia 18.8:OR 19.4:marca 19.7:igual 19.9:a 20.0:Mazda, 20.6:o 20.8:simplemente 21.7:WHERE 22.0:marca 22.7:IN, 23.2:entre 23.5:paréntesis, 24.3:Kia, 24.8:coma, 25.4:Mazda. 26.1:La 26.2:lista 26.5:puede 26.8:tener 27.1:tantos 27.5:valores 27.9:como 28.1:haga 28.4:falta, 28.9:separados 29.5:por 29.6:coma. 30.2:Con 30.4:texto, 31.0:cada 31.2:valor 31.6:va 31.7:entre 32.0:comillas 32.4:simples. 33.1:Con 33.3:números, 33.8:sin 34.0:comillas. 34.8:Con 35.0:dos 35.2:valores, 35.8:la 35.9:diferencia 36.4:es 36.5:mínima, 37.1:pero 37.3:cuando 37.6:la 37.7:lista 38.0:crece 38.3:a 38.5:cinco, 39.1:diez 39.6:o 39.7:más 39.9:valores, 40.6:IN 41.0:sigue 41.3:siendo 41.7:una 42.0:sola 42.3:línea 42.6:clara, 43.1:en 43.3:vez 43.5:de 43.6:una 43.8:cadena 44.3:larga 44.6:de 44.7:comparaciones 45.5:con 45.8:OR. 46.5:Si 46.6:antepones 47.3:NOT, 47.8:obtienes 48.2:lo 48.3:contrario: 49.1:las 49.3:filas 49.6:cuyo 49.8:valor 50.3:no 50.5:está 50.7:en 50.8:la 50.9:lista. 51.5:Por 51.6:ejemplo, 52.3:las 52.4:sucursales 53.0:cuya 53.3:ciudad 53.9:NOT 54.4:IN, 54.8:entre 55.1:paréntesis, 55.9:Guatemala. 56.8:Es 57.0:como 57.2:preguntar 57.7:si 57.8:este 58.1:color 58.4:está 58.6:entre 58.9:los 59.0:que 59.2:tengo 59.4:disponibles 60.0:en 60.1:mi 60.2:clóset. 60.8:En 60.9:lugar 61.2:de 61.3:preguntar 61.9:uno 62.2:por 62.4:uno: 62.8:¿es 63.0:azul? 63.5:¿Es 63.8:rojo? 64.4:¿Es 64.6:verde? 65.2:IN 65.6:compara 66.0:contra 66.5:toda 66.8:una 67.0:lista 67.4:de 67.5:una 67.7:sola 68.0:vez. 68.6:Ahora 68.9:viene 69.2:lo 69.3:poderoso. 70.1:IN 70.4:también 70.8:acepta 71.2:una 71.4:subconsulta, 72.3:es 72.4:decir, 73.0:un 73.2:SELECT 73.7:completo 74.1:entre 74.4:paréntesis, 75.1:que 75.2:produce 75.6:la 75.7:lista 76.0:de 76.2:forma 76.5:dinámica. 77.3:Es 77.5:muy 77.7:útil 78.0:cuando 78.2:los 78.4:valores 78.8:dependen 79.2:de 79.4:otra 79.6:tabla 80.1:y 80.2:pueden 80.5:cambiar. 81.3:Un 81.4:ejemplo: 82.1:queremos 82.5:las 82.7:sucursales 83.3:que 83.4:tienen 83.7:al 83.9:menos 84.3:un 84.5:vehículo 84.9:disponible. 85.8:Escribimos 86.7:SELECT 87.4:nombre 88.0:FROM 88.2:sucursales 89.2:WHERE 89.6:identificador 90.4:de 90.5:sucursal 91.2:IN 91.8:y, 91.9:entre 92.2:paréntesis, 93.0:un 93.2:SELECT 93.7:del 93.9:identificador 94.6:de 94.7:sucursal 95.5:FROM 95.7:vehículos 96.5:WHERE 96.7:disponible 97.5:igual 97.8:a 97.9:uno. 98.5:El 98.7:motor 99.0:lo 99.2:resuelve 99.6:en 99.7:dos 100.0:pasos. 100.6:Primero 101.0:calcula 101.4:la 101.5:subconsulta 102.2:como 102.4:si 102.5:fuera 102.7:independiente 103.6:y 103.7:obtiene, 104.2:por 104.4:ejemplo, 105.0:las 105.1:sucursales 105.9:uno, 106.4:dos 106.8:y 107.0:tres. 107.6:Después 108.0:evalúa 108.4:la 108.5:consulta 109.0:externa 109.5:usando 109.9:ese 110.1:resultado 110.7:como 110.9:si 111.1:fuera 111.3:una 111.5:lista 111.8:escrita 112.3:a 112.4:mano. 112.9:Pensar 113.2:en 113.4:dos 113.6:pasos 113.8:separados 114.4:te 114.5:ayuda 114.8:a 114.9:leer 115.2:subconsultas 116.0:más 116.2:complejas 116.9:sin 117.1:perderte. 118.0:Dos 118.3:advertencias 118.9:importantes. 119.8:La 120.0:primera, 120.6:un 120.7:error 121.1:común: 121.7:la 121.8:subconsulta 122.5:dentro 122.8:de 123.1:IN 123.6:debe 123.8:devolver 124.5:una 124.7:sola 125.0:columna. 125.8:Si 125.9:selecciona 126.4:varias, 126.9:el 127.0:motor 127.4:no 127.6:sabe 127.8:contra 128.2:cuál 128.5:comparar 129.0:y 129.1:lo 129.3:rechaza. 130.2:La 130.3:segunda, 130.9:una 131.2:buena 131.4:práctica 132.0:con 132.4:NOT 132.9:IN. 133.5:Si 133.6:la 133.7:subconsulta 134.4:pudiera 134.7:devolver 135.1:algún 135.4:valor 135.7:nulo, 136.2:conviene 136.6:filtrarlo 137.1:explícitamente, 138.2:agregando 139.0:IS 139.2:NOT 139.5:NULL 140.0:dentro 140.3:de 140.4:la 140.5:subconsulta. 141.5:En 141.7:muchos 142.0:motores 142.4:reales, 143.0:un 143.2:solo 143.4:nulo 143.7:en 143.8:la 143.9:lista 144.4:hace 144.7:que 144.9:NOT 145.3:IN 145.7:deje 145.9:de 146.0:encontrar 146.5:filas, 147.1:de 147.2:una 147.4:forma 147.8:poco 148.1:intuitiva. 149.1:Y 149.2:una 149.4:regla 149.7:práctica: 150.4:ante 150.6:una 150.8:lista 151.2:larga 151.5:de 151.6:condiciones 152.2:unidas 152.6:por 153.0:OR 153.6:sobre 153.9:la 154.0:misma 154.3:columna, 154.9:reescríbela 155.6:como 155.9:un 156.1:solo 156.6:IN. 157.1:Queda 157.4:más 157.6:corta 158.1:y 158.2:más 158.4:clara. 159.1:En 159.3:resumen, 160.0:IN 160.3:compara 160.8:contra 161.1:una 161.2:lista 161.5:de 161.6:valores 162.2:o 162.3:contra 162.6:el 162.7:resultado 163.3:de 163.4:una 163.6:subconsulta 164.5:y 164.7:NOT 165.2:IN 165.6:hace 165.9:lo 166.0:contrario. 166.8:En 167.0:el 167.1:siguiente 167.5:tema 167.8:veremos 168.4:TOP.
